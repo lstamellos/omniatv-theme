@@ -38,8 +38,8 @@ function otv_get_subtitle( int $post_id ): string {
 function otv_get_primary_category( int $post_id ): ?WP_Term {
 	$settings = otv_td_settings( $post_id );
 	$primary  = (int) ( $settings['td_primary_cat'] ?? 0 );
-	if ( ! $primary ) {
-		// Yoast SEO primary term, when present.
+	if ( ! $primary && defined( 'WPSEO_VERSION' ) ) {
+		// Yoast SEO primary term, only while Yoast is active.
 		$primary = (int) get_post_meta( $post_id, '_yoast_wpseo_primary_category', true );
 	}
 	if ( $primary ) {
@@ -49,6 +49,15 @@ function otv_get_primary_category( int $post_id ): ?WP_Term {
 		}
 	}
 	$terms = get_the_category( $post_id );
+	// On a category archive, the archive's own category wins.
+	if ( $terms && is_category() ) {
+		$current = (int) get_queried_object_id();
+		foreach ( $terms as $term ) {
+			if ( $term->term_id === $current ) {
+				return $term;
+			}
+		}
+	}
 	return $terms ? $terms[0] : null;
 }
 
@@ -124,13 +133,30 @@ add_filter(
 			return $content;
 		}
 		// Raw HTML blocks hold base64 + urlencoded markup.
-		$content = preg_replace_callback(
-			'/\[vc_raw_html[^\]]*\](.*?)\[\/vc_raw_html\]/s',
-			static fn( $m ) => rawurldecode( (string) base64_decode( trim( $m[1] ), true ) ),
+		if ( ! shortcode_exists( 'vc_raw_html' ) ) {
+			$content = preg_replace_callback(
+				'/\[vc_raw_html[^\]]*\](.*?)\[\/vc_raw_html\]/s',
+				static fn( $m ) => rawurldecode( (string) base64_decode( trim( $m[1] ), true ) ),
+				$content
+			);
+		}
+		// Builder layouts are not paragraphs: skip wpautop for this content only.
+		if ( shortcode_exists( 'vc_row' ) && str_contains( $content, '[vc_row' ) && false !== has_filter( 'the_content', 'wpautop' ) ) {
+			$priority = has_filter( 'the_content', 'wpautop' );
+			remove_filter( 'the_content', 'wpautop', $priority );
+			$restore = static function ( $html ) use ( &$restore, $priority ) {
+				add_filter( 'the_content', 'wpautop', $priority );
+				remove_filter( 'the_content', $restore, 999 );
+				return $html;
+			};
+			add_filter( 'the_content', $restore, 999 );
+		}
+		// Drop the tags nobody renders (see newspaper-shortcodes.php), keep what they enclosed.
+		return preg_replace_callback(
+			'/\[\/?((?:vc_|tdc_|tdm_|td_|tdb_)[a-z0-9_]*)(?:\s[^\]]*)?\]/i',
+			static fn( $m ) => shortcode_exists( $m[1] ) ? $m[0] : '',
 			$content
 		);
-		// Drop the shortcode tags, keep what they enclosed.
-		return preg_replace( '/\[\/?(?:vc_|tdc_|tdm_|td_|tdb_)[a-z0-9_]*(?:\s[^\]]*)?\]/i', '', $content );
 	},
 	9
 );

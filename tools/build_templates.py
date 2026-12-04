@@ -165,6 +165,8 @@ def build():
     write('templates/index.html', template(archive_loop, 'otv-main--archive', 'archive'))
     write('templates/archive.html', template(
         pattern('omniatv/archive-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
+    write('templates/tag.html', template(
+        pattern('omniatv/tag-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/search.html', template(
         pattern('omniatv/search-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/404.html', template(pattern('omniatv/not-found'), 'otv-main--404'))
@@ -172,7 +174,6 @@ def build():
     # ---- pages
     write('templates/page.html', template(
         block('post-title', {'level': 1, 'className': 'otv-page-title'}) + '\n'
-        + block('omniatv/featured-media') + '\n'
         + block('post-content', {'layout': {'type': 'constrained'}, 'className': 'otv-content-box'}),
         'otv-main--page'))
     write('templates/page-wide.html', template(
@@ -229,22 +230,34 @@ def build():
         block('omniatv/term-children', {}),
     ]), inserter='false'))
 
-    write('patterns/search-header.php', php_pattern('omniatv/search-header', 'Search header', '\n'.join([
-        block('query-title', {'type': 'search', 'textAlign': 'center', 'className': 'is-style-badge otv-archive-title'}),
-        block('search', {'label': t('Search'), 'showLabel': False, 'buttonText': t('Search'), 'buttonUseIcon': True, 'className': 'otv-search-form'}),
+    write('patterns/tag-header.php', php_pattern('omniatv/tag-header', 'Topic header', '\n'.join([
+        block('query-title', {'type': 'archive', 'showPrefix': False, 'className': 'otv-topic-title'}),
+        block('term-description', {'textAlign': 'center', 'className': 'otv-archive-description'}),
     ]), inserter='false'))
 
-    write('patterns/not-found.php', php_pattern('omniatv/not-found', '404', '\n'.join([
-        heading(t('Page not found'), 1, 'otv-404-title', {'textAlign': 'center'}).replace('class="wp-block-heading otv-404-title"', 'class="wp-block-heading has-text-align-center otv-404-title"'),
-        paragraph(t('The page you are looking for does not exist or has moved. Try a search:'), 'otv-404-text has-text-align-center'),
-        block('search', {'label': t('Search'), 'showLabel': False, 'buttonText': t('Search'), 'buttonUseIcon': True, 'className': 'otv-search-form'}),
-        badge_title(t('Latest'), 2),
-        query(3, card_stacked(), per_page=4, cols=4),
+    wide_search = block('search', {'label': t('Search'), 'showLabel': False, 'buttonText': t('Search'), 'className': 'otv-search-wide'})
+
+    write('patterns/search-header.php', php_pattern('omniatv/search-header', 'Search header', '\n'.join([
+        block('query-title', {'type': 'search', 'className': 'otv-search-title'}),
+        wide_search,
+        paragraph(t('If you cannot find what you are looking for, try more specific or fewer keywords.'), 'otv-search-hint has-text-align-center'),
     ]), inserter='false'))
+
+    write('patterns/not-found.php', php_pattern('omniatv/not-found', '404', group('\n'.join([
+        part('not-found-aside'),
+        group('\n'.join([
+            paragraph(t('Sorry'), 'otv-404-sorry'),
+            heading(t('404 - Not found'), 1, 'otv-404-title'),
+            paragraph(t('It looks like you followed a link that no longer exists, or there is a typo in the address.'), 'otv-404-text'),
+            paragraph(t('Try searching for what you were looking for:'), 'otv-404-text'),
+            wide_search,
+        ]), 'otv-404__main'),
+    ]), 'otv-404', extra={'layout': {'type': 'flex', 'flexWrap': 'nowrap', 'verticalAlignment': 'top'}}), inserter='false'))
 
     # ---- parts
     write('parts/post-before.html', '')
     write('parts/post-after.html', '')
+    write('parts/not-found-aside.html', '')
     write('parts/header.html', pattern('omniatv/header') + '\n')
     write('parts/footer.html', pattern('omniatv/footer') + '\n')
 

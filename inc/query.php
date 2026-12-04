@@ -7,6 +7,11 @@
  * - "otvExcludeTerms": {"post_tag": [ids]} Leave out posts with these terms.
  * - "otvRelated": "tags"|"category" Posts related to the current single post.
  * - "otvExcludeCurrent": true      Leave out the post being viewed.
+ * - "otvPostIn": [ids]             Only these posts, in this order.
+ * - "otvOrderBy": "rand"|"comment_count" Extra sort orders.
+ * - "otvIncludeChildren": true     Category filters also match subcategories.
+ * - "otvUnique": true              Skip posts already shown by an earlier
+ *                                  "otvUnique" loop on the same page.
  *
  * @package omniatv-theme
  */
@@ -56,7 +61,58 @@ add_filter(
 			$vars['post__not_in'] = array_merge( (array) ( $vars['post__not_in'] ?? array() ), array( $current ) );
 		}
 
+		if ( ! empty( $q['otvIncludeChildren'] ) && ! empty( $vars['tax_query'] ) ) {
+			foreach ( $vars['tax_query'] as $i => $clause ) {
+				if ( is_array( $clause ) && isset( $clause['taxonomy'] ) && is_taxonomy_hierarchical( $clause['taxonomy'] ) && 'NOT IN' !== ( $clause['operator'] ?? 'IN' ) ) {
+					$vars['tax_query'][ $i ]['include_children'] = true;
+				}
+			}
+		}
+
+		if ( ! empty( $q['otvUnique'] ) ) {
+			$shown = otv_unique_posts();
+			if ( $shown ) {
+				$vars['post__not_in'] = array_merge( (array) ( $vars['post__not_in'] ?? array() ), $shown );
+			}
+			$vars['otv_unique'] = true;
+		}
+
+		if ( ! empty( $q['otvPostIn'] ) ) {
+			$vars['post__in'] = array_map( 'absint', (array) $q['otvPostIn'] );
+			$vars['orderby']  = 'post__in';
+		}
+
+		if ( ! empty( $q['otvOrderBy'] ) && in_array( $q['otvOrderBy'], array( 'rand', 'comment_count' ), true ) ) {
+			$vars['orderby'] = $q['otvOrderBy'];
+		}
+
 		return $vars;
+	},
+	10,
+	2
+);
+
+/**
+ * Posts shown so far by "unique" loops on this page; add more with $add.
+ *
+ * @param int[] $add Post ids to record.
+ * @return int[]
+ */
+function otv_unique_posts( array $add = array() ): array {
+	static $shown = array();
+	foreach ( $add as $id ) {
+		$shown[ (int) $id ] = (int) $id;
+	}
+	return array_values( $shown );
+}
+
+add_filter(
+	'the_posts',
+	static function ( $posts, $query ) {
+		if ( $query instanceof WP_Query && $query->get( 'otv_unique' ) && is_array( $posts ) ) {
+			otv_unique_posts( wp_list_pluck( $posts, 'ID' ) );
+		}
+		return $posts;
 	},
 	10,
 	2

@@ -364,6 +364,11 @@
 			"name": "post-after",
 			"title": "After article (e.g. support box)",
 			"area": "uncategorized"
+		},
+		{
+			"name": "not-found-aside",
+			"title": "404 page image",
+			"area": "uncategorized"
 		}
 	],
 	"customTemplates": [

@@ -58,3 +58,32 @@ add_filter(
 	10,
 	3
 );
+
+/*
+ * Archive titles in the Newspaper style:
+ * - topic (tag) archives: tag icon, light "Topic:" prefix, bold name;
+ * - search: "Search: <terms>", plus the page number.
+ */
+add_filter(
+	'render_block_core/query-title',
+	static function ( $html, $block ) {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( str_contains( $class, 'otv-topic-title' ) && ( is_tag() || is_category() || is_tax() ) ) {
+			$inner = otv_icon( 'tag', 'otv-topic-title__icon' )
+				. '<span class="otv-topic-title__prefix">' . esc_html( is_tag() ? __( 'Topic:', 'omniatv-theme' ) : __( 'Category:', 'omniatv-theme' ) ) . '</span> '
+				. '<strong>' . esc_html( single_term_title( '', false ) ) . '</strong>';
+			return (string) preg_replace( '~(<h[1-6][^>]*>).*?(</h[1-6]>)~s', '$1' . $inner . '$2', $html, 1 );
+		}
+		if ( str_contains( $class, 'otv-search-title' ) && is_search() ) {
+			$paged = max( 1, (int) get_query_var( 'paged' ) );
+			$inner = '<span class="otv-search-title__prefix">' . esc_html__( 'Search:', 'omniatv-theme' ) . '</span> '
+				. esc_html( get_search_query() )
+				/* translators: %d: page number. */
+				. ' <span class="otv-search-title__page">– ' . esc_html( sprintf( __( 'Page %d', 'omniatv-theme' ), $paged ) ) . '</span>';
+			return (string) preg_replace( '~(<h[1-6][^>]*>).*?(</h[1-6]>)~s', '$1' . $inner . '$2', $html, 1 );
+		}
+		return $html;
+	},
+	10,
+	2
+);

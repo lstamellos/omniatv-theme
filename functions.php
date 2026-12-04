@@ -15,6 +15,7 @@ require_once OTV_DIR . '/inc/setup.php';
 require_once OTV_DIR . '/inc/helpers.php';
 require_once OTV_DIR . '/inc/featured-video.php';
 require_once OTV_DIR . '/inc/newspaper-compat.php';
+require_once OTV_DIR . '/inc/newspaper-shortcodes.php';
 require_once OTV_DIR . '/inc/blocks.php';
 require_once OTV_DIR . '/inc/query.php';
 require_once OTV_DIR . '/inc/color-scheme.php';
