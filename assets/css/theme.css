@@ -283,7 +283,7 @@ html.otv-offcanvas-open { overflow: hidden; }
 
 /* ---------- Main areas ---------- */
 .otv-main { padding-top: 10px; padding-bottom: 40px; }
-.otv-main > * { max-width: var(--wp--style--global--wide-size); }
+.otv-main > :not(.alignfull) { max-width: var(--wp--style--global--wide-size); }
 .otv-main--single > *, .otv-main--page > * { max-width: var(--wp--style--global--content-size); }
 .otv-main--archive { padding-top: 25px; }
 

@@ -178,7 +178,7 @@ def build():
         + block('post-content', {'layout': {'type': 'constrained'}, 'className': 'otv-content-box'}),
         'otv-main--page'))
     write('templates/page-wide.html', template(
-        block('post-content', {'layout': {'type': 'constrained', 'contentSize': '1392px'}, 'align': 'full'}),
+        block('post-content', {'layout': {'type': 'constrained', 'contentSize': '1792px'}, 'align': 'full'}),
         'otv-main--wide'))
 
     # ---- single
