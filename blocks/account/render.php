@@ -14,7 +14,8 @@ defined( 'ABSPATH' ) || exit;
 $otv_wrapper = get_block_wrapper_attributes( array( 'class' => 'otv-account' ) );
 
 if ( ! is_user_logged_in() ) {
-	$otv_current = home_url( add_query_arg( array() ) );
+	/* The page being viewed. Not home_url( path ): on a site in a subfolder (/en/) the path already has it. */
+	$otv_current = preg_replace( '~^(https?://[^/]+).*$~', '$1', home_url( '/' ) ) . ( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$otv_login   = (string) apply_filters( 'otv_account_login_url', wp_login_url( $otv_current ), $otv_current );
 	$otv_label   = '' !== ( $attributes['label'] ?? '' ) ? $attributes['label'] : __( 'Sign in / Register', 'omniatv-theme' );
 	printf(

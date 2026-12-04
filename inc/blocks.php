@@ -103,3 +103,24 @@ add_filter(
 		return preg_replace( array( '~^(\s*)<p\b~', '~</p>(\s*)$~' ), array( '$1<h1', '</h1>$1' ), $html );
 	}
 );
+
+/**
+ * Social links: a relative link (such as /feed/) is a link on this site. The
+ * block itself would turn it into https:///feed/.
+ */
+add_filter(
+	'render_block_core/social-link',
+	static function ( $html, $block ) {
+		$url = (string) ( $block['attrs']['url'] ?? '' );
+		if ( ! str_starts_with( $url, '/' ) || str_starts_with( $url, '//' ) ) {
+			return $html;
+		}
+		$p = new WP_HTML_Tag_Processor( $html );
+		if ( $p->next_tag( 'a' ) ) {
+			$p->set_attribute( 'href', esc_url( home_url( $url ) ) );
+		}
+		return $p->get_updated_html();
+	},
+	10,
+	2
+);
