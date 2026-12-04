@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T15:22:04+00:00\n"
+"POT-Creation-Date: 2026-12-04T15:57:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: omniatv-theme\n"
@@ -74,6 +74,54 @@ msgstr ""
 
 #: blocks/contribution-banner/render.php:16
 msgid "Set a purchasable WooCommerce product ID."
+msgstr ""
+
+#: blocks/liveblog/render.php:16
+msgid "Liveblog: the live coverage appears here on posts with a liveblog."
+msgstr ""
+
+#: blocks/liveblog/render.php:27
+msgid "Live updates"
+msgstr ""
+
+#: blocks/liveblog/render.php:28
+msgid "This live coverage has ended"
+msgstr ""
+
+#: blocks/liveblog/render.php:29
+msgid "Key points"
+msgstr ""
+
+#: blocks/liveblog/render.php:30
+msgid "Key point"
+msgstr ""
+
+#: blocks/liveblog/render.php:96
+msgid "End this live coverage? Readers will no longer get new entries."
+msgstr ""
+
+#: blocks/liveblog/render.php:97
+msgid "Updating…"
+msgstr ""
+
+#: blocks/liveblog/render.php:98
+msgid "The liveblog could not be updated. Please try again."
+msgstr ""
+
+#: blocks/liveblog/render.php:103
+msgid "This liveblog is live."
+msgstr ""
+
+#: blocks/liveblog/render.php:103
+msgid "This liveblog has ended."
+msgstr ""
+
+#: blocks/liveblog/render.php:104
+msgid "Archive"
+msgstr ""
+
+#: blocks/liveblog/render.php:104
+msgid "Reopen"
 msgstr ""
 
 #: blocks/menu/render.php:16
@@ -418,15 +466,15 @@ msgstr ""
 msgid "Topics:"
 msgstr ""
 
-#: patterns/single.php:29
+#: patterns/single.php:30
 msgid "Related"
 msgstr ""
 
-#: patterns/single.php:65
+#: patterns/single.php:66
 msgid "Previous article"
 msgstr ""
 
-#: patterns/single.php:66
+#: patterns/single.php:67
 msgid "Next article"
 msgstr ""
 
@@ -523,6 +571,16 @@ msgstr ""
 #: blocks/featured-media/block.json
 msgctxt "block description"
 msgid "The post's featured video player, or its featured image when it has no video."
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block title"
+msgid "Liveblog"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block description"
+msgid "Shows the live coverage of the Liveblog plugin (Automattic) with the theme's look: key points, timeline, entries per page, a notice when the coverage has ended and Archive / Reopen buttons for editors. Shows nothing on posts without a liveblog."
 msgstr ""
 
 #: blocks/menu/block.json

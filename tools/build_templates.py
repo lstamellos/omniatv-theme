@@ -203,6 +203,7 @@ def build():
             ]), 'otv-single-meta is-style-box'),
             block('omniatv/share', {'position': 'top', 'className': 'otv-share--boxed'}),
             block('post-content', {'layout': {'type': 'constrained', 'contentSize': '1192px'}, 'className': 'otv-content-box'}),
+            block('omniatv/liveblog'),
             block('omniatv/share', {'position': 'bottom', 'className': 'otv-share--boxed'}),
             group(
                 badge_title(t('Related'), 2) + '\n'

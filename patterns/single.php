@@ -22,6 +22,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->
 <!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1192px"},"className":"otv-content-box"} /-->
+<!-- wp:omniatv/liveblog /-->
 <!-- wp:omniatv/share {"position":"bottom","className":"otv-share--boxed"} /-->
 <!-- wp:group {"className":"otv-related","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-related">

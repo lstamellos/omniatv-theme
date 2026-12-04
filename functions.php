@@ -19,6 +19,7 @@ require_once OTV_DIR . '/inc/newspaper-shortcodes.php';
 require_once OTV_DIR . '/inc/blocks.php';
 require_once OTV_DIR . '/inc/custom-css.php';
 require_once OTV_DIR . '/inc/share.php';
+require_once OTV_DIR . '/inc/liveblog.php';
 require_once OTV_DIR . '/inc/query.php';
 require_once OTV_DIR . '/inc/color-scheme.php';
 require_once OTV_DIR . '/inc/integrations.php';

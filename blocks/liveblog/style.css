@@ -1,0 +1,208 @@
+/*
+ * Liveblog block: the look of the Liveblog plugin's live coverage.
+ * The plugin draws the entries; these rules only style its markup.
+ * Colours follow the theme (light and dark) unless the block sets its own.
+ */
+.otv-lb {
+	--otv-lb-title: var(--wp--preset--color--red);
+	--otv-lb-accent: var(--wp--preset--color--accent);
+	--otv-lb-highlight: var(--wp--preset--color--red);
+	--otv-lb-radius: 15px;
+	--otv-lb-meta: color-mix(in srgb, var(--otv-ink) 65%, transparent);
+	--otv-lb-line: color-mix(in srgb, var(--otv-ink) 16%, transparent);
+	box-sizing: border-box;
+	margin-top: 20px !important;
+	padding: 10px;
+	border-radius: var(--otv-lb-radius);
+	background: var(--otv-surface);
+	color: var(--otv-text);
+}
+.otv-lb--placeholder { border: 1px dashed var(--otv-muted); color: var(--otv-muted); }
+
+/* Title pill with a dot, which pulses while the coverage is live. */
+.otv-lb__title {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 15px;
+	padding: 0 10px;
+	border-radius: 5px;
+	background: var(--otv-lb-title);
+	color: #fff;
+	font-family: var(--otv-font-heading);
+	font-weight: var(--otv-heading-weight);
+	font-size: 16px;
+	line-height: 31px;
+}
+.otv-lb__dot { width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
+.otv-lb--enable .otv-lb__dot { animation: otv-lb-pulse 1.6s ease-in-out infinite; }
+@keyframes otv-lb-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .otv-lb--enable .otv-lb__dot { animation: none; } }
+
+/* Editors: Archive / Reopen. */
+.otv-lb__manage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; line-height: 1.4; }
+.otv-lb__status { font-weight: 600; }
+.otv-lb__btn { padding: .35em .8em; border: 1px solid currentColor; border-radius: 100px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.otv-lb__btn:hover, .otv-lb__btn:focus-visible { background: var(--otv-lb-line); }
+.otv-lb__btn:disabled { cursor: progress; opacity: .6; }
+.otv-lb__feedback:empty { display: none; }
+
+/* Notice once the coverage has ended. */
+.otv-lb__notice {
+	margin: 0 0 20px;
+	padding: 12px;
+	border: 1px solid color-mix(in srgb, var(--otv-lb-highlight) 36%, transparent);
+	border-radius: var(--otv-lb-radius);
+	color: color-mix(in srgb, var(--otv-lb-highlight) 75%, var(--otv-ink));
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+/* Key points summary (filled by the plugin). */
+.otv-lb__keys {
+	margin: 0 0 24px;
+	padding: 16px;
+	border: 1px solid color-mix(in srgb, var(--otv-ink) 30%, transparent);
+	border-radius: var(--otv-lb-radius);
+	background: color-mix(in srgb, var(--otv-ink) 5%, var(--otv-surface));
+}
+.otv-lb__keys:has(> #liveblog-key-events:empty), .otv-lb__keys:has(.liveblog-events:empty) { display: none; }
+.otv-lb__keys .widget-title { margin: 0 0 6px; color: var(--otv-ink); font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); font-size: 20px; line-height: 1.25; }
+.otv-lb__keys .liveblog-events { margin: 0; padding: 0; list-style: none; }
+.otv-lb__keys .liveblog-event { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--otv-lb-line); }
+.otv-lb__keys .liveblog-event:last-child { border-bottom: 0; padding-bottom: 0; }
+.otv-lb__keys .liveblog-event-body { display: grid; grid-template-columns: minmax(72px, max-content) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.otv-lb__keys .liveblog-event-meta { color: var(--otv-lb-meta); font-size: .8125em; line-height: 1.6; white-space: nowrap; }
+.otv-lb--keys-list .otv-lb__keys .liveblog-event-body { grid-template-columns: minmax(0, 1fr); }
+.otv-lb--keys-list .otv-lb__keys .liveblog-event-meta { display: none; }
+.otv-lb__keys .liveblog-event-body > div:last-child { position: relative; min-width: 0; }
+.otv-lb__keys .liveblog-event-body > div:last-child:has(.liveblog-editor-delete) { padding-inline-end: 34px; }
+.otv-lb__keys .liveblog-event-content { display: block; color: var(--otv-ink); line-height: 1.45; cursor: pointer; overflow-wrap: anywhere; }
+.otv-lb__keys .liveblog-event-content:hover, .otv-lb__keys .liveblog-event-content:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.otv-lb__keys .liveblog-editor-delete { position: absolute; top: -4px; inset-inline-end: 0; width: 28px; height: 28px; opacity: .6; cursor: pointer; }
+@media (max-width: 600px) {
+	.otv-lb__keys .liveblog-event-body { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+	.otv-lb__keys .liveblog-event-meta { white-space: normal; }
+}
+
+/* Entries, over the timeline line. */
+.otv-lb .liveblog-pagination { margin-bottom: 24px; }
+.otv-lb .liveblog-feed { position: relative; isolation: isolate; }
+.otv-lb--timeline .liveblog-feed::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	inset-block: 0;
+	left: 30px;
+	width: 2px;
+	background: var(--otv-lb-accent);
+	pointer-events: none;
+}
+.otv-lb .liveblog-entry {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 5px;
+	box-sizing: border-box;
+	margin: 0 0 20px;
+	padding: 10px;
+	border: 1px solid color-mix(in srgb, var(--otv-lb-accent) 50%, transparent);
+	border-radius: var(--otv-lb-radius);
+	background: color-mix(in srgb, var(--otv-lb-accent) 7%, var(--otv-surface));
+	color: var(--otv-text);
+}
+.otv-lb .liveblog-entry:last-child { margin-bottom: 0; }
+.otv-lb .liveblog-entry-main { display: contents; }
+
+/* Time and author line. */
+.otv-lb .liveblog-entry-aside, .otv-lb .liveblog-meta-authors { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; margin: 0; color: var(--otv-lb-meta); }
+.otv-lb .liveblog-entry-aside { order: 10; }
+.otv-lb .liveblog-meta-authors { order: 20; }
+.otv-lb--author-first .liveblog-entry-aside { order: 20; }
+.otv-lb--author-first .liveblog-meta-authors { order: 10; }
+.otv-lb--meta-bottom .liveblog-entry-aside { order: 60; }
+.otv-lb--meta-bottom .liveblog-meta-authors { order: 70; }
+.otv-lb--meta-bottom.otv-lb--author-first .liveblog-entry-aside { order: 70; }
+.otv-lb--meta-bottom.otv-lb--author-first .liveblog-meta-authors { order: 60; }
+.otv-lb--stacked .liveblog-entry-aside, .otv-lb--stacked .liveblog-meta-authors { flex-basis: 100%; }
+.otv-lb--align-center .liveblog-entry { justify-content: center; }
+.otv-lb--align-center .liveblog-entry-aside, .otv-lb--align-center .liveblog-meta-authors { justify-content: center; }
+.otv-lb--align-right .liveblog-entry { justify-content: flex-end; }
+.otv-lb--align-right .liveblog-entry-aside, .otv-lb--align-right .liveblog-meta-authors { justify-content: flex-end; }
+
+.otv-lb .liveblog-meta-time { display: inline-flex; flex-direction: column; color: inherit; text-decoration: none; }
+.otv-lb .liveblog-meta-time:hover { color: var(--otv-ink); }
+.otv-lb .liveblog-meta-time > span:first-child { display: none; }
+.otv-lb--time-relative .liveblog-meta-time > span:first-child, .otv-lb--time-both .liveblog-meta-time > span:first-child { display: block; }
+.otv-lb--time-relative .liveblog-meta-time > span:last-child { display: none; }
+.otv-lb--time-both .liveblog-meta-time > span:last-child { font-size: .85em; }
+.otv-lb .liveblog-meta-author { display: inline-flex; align-items: center; gap: 5px; }
+.otv-lb .liveblog-meta-author-avatar { display: inline-flex; }
+.otv-lb .liveblog-meta-author-avatar img { width: 30px; height: 30px; border-radius: 50%; }
+.otv-lb--no-time .liveblog-entry-aside,
+.otv-lb--no-author .liveblog-meta-author-name,
+.otv-lb--no-avatar .liveblog-meta-author-avatar,
+.otv-lb--no-author.otv-lb--no-avatar .liveblog-meta-authors { display: none; }
+
+/* Symbols before the time and the author, and between them on one line (only when an entry shows both). */
+.otv-lb .liveblog-entry-aside::before { content: var(--otv-lb-time-prefix, none); }
+.otv-lb .liveblog-meta-author:first-child::before { content: var(--otv-lb-author-prefix, none); }
+.otv-lb--inline:not(.otv-lb--author-first, .otv-lb--no-time, .otv-lb--no-author.otv-lb--no-avatar) .liveblog-entry:has(.liveblog-meta-authors) .liveblog-entry-aside::after,
+.otv-lb--inline.otv-lb--author-first:not(.otv-lb--no-time) .liveblog-meta-authors::after { content: var(--otv-lb-sep, none); margin-inline: 3px; }
+
+/* The text box. */
+.otv-lb .liveblog-entry-content, .otv-lb .liveblog-entry-edit {
+	order: 50;
+	flex: 0 0 100%;
+	box-sizing: border-box;
+	padding: 20px;
+	border-radius: calc(var(--otv-lb-radius) - 5px);
+	background: var(--otv-surface);
+	color: var(--otv-text);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+.otv-lb .liveblog-entry-content > :first-child { margin-top: 0; }
+.otv-lb .liveblog-entry-content > :last-child { margin-bottom: 0; }
+.otv-lb .liveblog-entry-content img, .otv-lb .liveblog-entry-content iframe { max-width: 100%; height: auto; }
+.otv-lb .liveblog-entry-content a { color: var(--wp--preset--color--accent); }
+.otv-lb .liveblog-entry-tools { order: 90; flex: 0 0 100%; }
+
+/* Key entries. */
+.otv-lb--key-highlight .liveblog-entry.is-key-event {
+	--otv-lb-meta: rgba(0, 0, 0, .75);
+	border-color: var(--otv-lb-accent);
+	border-inline-start: 3px solid var(--otv-lb-highlight);
+	background: var(--otv-lb-accent);
+}
+.otv-lb--key-highlight.otv-lb--key-label .liveblog-entry.is-key-event::before {
+	content: var(--otv-lb-key-label);
+	order: 0;
+	flex: 0 0 100%;
+	box-sizing: border-box;
+	padding: 3px 8px;
+	border-radius: 5px;
+	background: rgba(255, 255, 255, .3);
+	color: #000;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .5px;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+	.otv-lb .liveblog-entry-aside, .otv-lb .liveblog-meta-authors { font-size: 14px; }
+	.otv-lb .liveblog-meta-author-avatar img { width: 24px; height: 24px; }
+	.otv-lb .liveblog-entry-content, .otv-lb .liveblog-entry-edit { padding: 15px; }
+	.otv-lb--timeline .liveblog-feed::before { left: 20px; }
+}
+
+/* A linked or jumped-to entry stops below the sticky header. */
+.otv-lb .liveblog-entry { scroll-margin-top: 140px; }
+@media (max-width: 1018px) { .otv-lb .liveblog-entry { scroll-margin-top: 80px; } }
+/* A paragraph holding only the /key command is empty. */
+.otv-lb .liveblog-entry-content > p:has(> .liveblog-command:only-child) { display: none; }
