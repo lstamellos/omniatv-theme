@@ -9,7 +9,7 @@
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"position": { "type": "string", "enum": [ "any", "top", "bottom" ], "default": "any", "label": "Position (top and bottom follow the site settings)" },
-		"networks": { "type": "string", "default": "", "label": "Own buttons (comma separated; empty uses the site settings): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, native" }
+		"networks": { "type": "string", "default": "", "label": "Own buttons (comma separated; empty uses the site settings): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, qr, native" }
 	},
 	"supports": { "spacing": { "margin": true, "padding": true }, "__experimentalBorder": { "color": true, "radius": true, "width": true, "style": true } },
 	"editorScript": "omniatv-editor-blocks",

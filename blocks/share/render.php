@@ -56,6 +56,19 @@ foreach ( $otv_keys as $otv_key ) {
 		$otv_items .= sprintf( '<button type="button" class="%s" data-otv-copy="%s" data-copied="%s">%s</button>', esc_attr( $otv_class ), esc_attr( $otv_link ), esc_attr__( 'Copied', 'omniatv-theme' ), $otv_inner );
 	} elseif ( 'native' === $otv_key ) {
 		$otv_items .= sprintf( '<button type="button" class="%s" data-otv-native="%s" data-title="%s" hidden>%s</button>', esc_attr( $otv_class ), esc_attr( $otv_link ), esc_attr( $otv_name ), $otv_inner );
+	} elseif ( 'qr' === $otv_key ) {
+		$otv_qr     = array(
+			'url'   => $otv_link,
+			'title' => $otv_name,
+			'file'  => sanitize_file_name( (string) get_post_field( 'post_name', $otv_post_id ) ) ?: 'qr',
+			'src'   => OTV_URI . '/assets/js/qr.js?ver=' . otv_asset_version( 'assets/js/qr.js' ),
+			'i18n'  => array(
+				'heading'  => __( 'Scan to open the article', 'omniatv-theme' ),
+				'download' => __( 'Download', 'omniatv-theme' ),
+				'close'    => __( 'Close', 'omniatv-theme' ),
+			),
+		);
+		$otv_items .= sprintf( '<button type="button" class="%s" data-otv-qr="%s" aria-haspopup="dialog">%s</button>', esc_attr( $otv_class ), esc_attr( wp_json_encode( $otv_qr ) ), $otv_inner );
 	} elseif ( 'fediverse' === $otv_key ) {
 		$otv_fedi = array(
 			'url'       => $otv_link,
@@ -78,7 +91,7 @@ foreach ( $otv_keys as $otv_key ) {
 	}
 }
 
-if ( array_intersect( array( 'fediverse', 'native' ), $otv_keys ) ) {
+if ( array_intersect( array( 'fediverse', 'native', 'qr' ), $otv_keys ) ) {
 	wp_enqueue_script( 'omniatv-share', OTV_URI . '/assets/js/share.js', array(), otv_asset_version( 'assets/js/share.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 

@@ -29,13 +29,14 @@ function otv_share_services(): array {
 		'reddit'    => array( 'Reddit', 'reddit' ),
 		'viber'     => array( 'Viber', 'viber' ),
 		'whatsapp'  => array( 'WhatsApp', 'whatsapp' ),
+		'qr'        => array( __( 'QR code', 'omniatv-theme' ), 'qr-code' ),
 		'native'    => array( __( 'More', 'omniatv-theme' ), 'share' ),
 	);
 }
 
 function otv_share_defaults(): array {
 	return array(
-		'networks'  => array( 'copy', 'email', 'fediverse', 'bluesky', 'facebook', 'telegram', 'whatsapp', 'native' ),
+		'networks'  => array( 'copy', 'email', 'fediverse', 'bluesky', 'facebook', 'telegram', 'whatsapp', 'qr', 'native' ),
 		'label'     => true,
 		'text'      => true,
 		'positions' => array( 'top', 'bottom' ),
@@ -157,6 +158,7 @@ function otv_share_page(): void {
 								</li>
 							<?php endforeach; ?>
 						</ul>
+						<p class="description"><?php esc_html_e( '"QR code" shows a code of the article link, made on the reader\'s device, to scan with a phone or download.', 'omniatv-theme' ); ?></p>
 						<p class="description"><?php esc_html_e( '"More" opens the device\'s own share menu and only appears on devices that have one (mostly phones).', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>

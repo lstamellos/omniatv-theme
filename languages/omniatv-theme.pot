@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T14:54:30+00:00\n"
+"POT-Creation-Date: 2026-12-04T15:22:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: omniatv-theme\n"
@@ -89,7 +89,7 @@ msgid "Close menu"
 msgstr ""
 
 #: blocks/share/render.php:46
-#: blocks/share/render.php:69
+#: blocks/share/render.php:82
 msgid "Share"
 msgstr ""
 
@@ -98,22 +98,34 @@ msgid "Copied"
 msgstr ""
 
 #: blocks/share/render.php:66
-msgid "Share on the Fediverse"
+msgid "Scan to open the article"
 msgstr ""
 
 #: blocks/share/render.php:67
-msgid "Your instance"
+msgid "Download"
 msgstr ""
 
 #: blocks/share/render.php:68
+msgid "Close"
+msgstr ""
+
+#: blocks/share/render.php:79
+msgid "Share on the Fediverse"
+msgstr ""
+
+#: blocks/share/render.php:80
+msgid "Your instance"
+msgstr ""
+
+#: blocks/share/render.php:81
 msgid "Mastodon, Misskey, Friendica, Lemmy and other Fediverse services. Your instance is remembered on this device only."
 msgstr ""
 
-#: blocks/share/render.php:70
+#: blocks/share/render.php:83
 msgid "Cancel"
 msgstr ""
 
-#: blocks/share/render.php:71
+#: blocks/share/render.php:84
 msgid "Type an instance address, like mastodon.social"
 msgstr ""
 
@@ -219,75 +231,83 @@ msgid "Fediverse"
 msgstr ""
 
 #: inc/share.php:32
+msgid "QR code"
+msgstr ""
+
+#: inc/share.php:33
 msgid "More"
 msgstr ""
 
-#: inc/share.php:92
+#: inc/share.php:93
 msgid "The account to mention must look like @name@instance.social."
 msgstr ""
 
-#: inc/share.php:123
-#: inc/share.php:139
+#: inc/share.php:124
+#: inc/share.php:140
 msgid "Share buttons"
 msgstr ""
 
-#: inc/share.php:140
+#: inc/share.php:141
 msgid "The buttons shown on articles. Tick the ones to show and use the arrows to set their order."
 msgstr ""
 
-#: inc/share.php:146
+#: inc/share.php:147
 msgid "Buttons"
 msgstr ""
 
-#: inc/share.php:155
+#: inc/share.php:156
 msgid "Move up"
 msgstr ""
 
-#: inc/share.php:156
+#: inc/share.php:157
 msgid "Move down"
 msgstr ""
 
-#: inc/share.php:160
+#: inc/share.php:161
+msgid "\"QR code\" shows a code of the article link, made on the reader's device, to scan with a phone or download."
+msgstr ""
+
+#: inc/share.php:162
 msgid "\"More\" opens the device's own share menu and only appears on devices that have one (mostly phones)."
 msgstr ""
 
-#: inc/share.php:164
+#: inc/share.php:166
 msgid "Position"
 msgstr ""
 
-#: inc/share.php:166
+#: inc/share.php:168
 msgid "Above the article"
 msgstr ""
 
-#: inc/share.php:167
+#: inc/share.php:169
 msgid "Below the article"
 msgstr ""
 
-#: inc/share.php:171
+#: inc/share.php:173
 msgid "Labels"
 msgstr ""
 
-#: inc/share.php:173
+#: inc/share.php:175
 msgid "Show the \"Share\" label"
 msgstr ""
 
-#: inc/share.php:174
+#: inc/share.php:176
 msgid "Show the service names next to the icons (on wide screens)"
 msgstr ""
 
-#: inc/share.php:178
+#: inc/share.php:180
 msgid "Suggested Fediverse instances"
 msgstr ""
 
-#: inc/share.php:181
+#: inc/share.php:183
 msgid "One per line. Readers can type any instance; these are offered as suggestions. The reader's own choice is remembered in their browser."
 msgstr ""
 
-#: inc/share.php:185
+#: inc/share.php:187
 msgid "Fediverse account to mention"
 msgstr ""
 
-#: inc/share.php:188
+#: inc/share.php:190
 msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr ""
 

@@ -157,4 +157,52 @@
 		}
 		open( d );
 	} );
+
+	/* QR code of the article link, drawn on the device by qr.js (loaded on first use). */
+	var qrDialog;
+	function loadQR( src, done ) {
+		if ( window.otvQR ) { done(); return; }
+		var sc = doc.createElement( 'script' );
+		sc.src = src;
+		sc.onload = done;
+		doc.head.appendChild( sc );
+	}
+	function showQR( d ) {
+		var svg = window.otvQR( d.url );
+		if ( ! qrDialog ) {
+			qrDialog = doc.createElement( 'dialog' );
+			qrDialog.className = 'otv-fedi otv-qr';
+			qrDialog.setAttribute( 'aria-labelledby', 'otv-qr-h' );
+			qrDialog.innerHTML = '<h2 id="otv-qr-h" class="otv-fedi__h"></h2><div class="otv-qr__code"></div><p class="otv-qr__title"></p>'
+				+ '<div class="otv-fedi__actions"><button type="button" class="otv-fedi__cancel"></button><a class="otv-qr__dl" download></a></div>';
+			doc.body.appendChild( qrDialog );
+			qrDialog.addEventListener( 'click', function ( e ) {
+				if ( e.target === qrDialog || e.target.closest( '.otv-fedi__cancel' ) ) { qrDialog.close(); }
+			} );
+		}
+		qrDialog.querySelector( 'h2' ).textContent = d.i18n.heading;
+		qrDialog.querySelector( '.otv-qr__code' ).innerHTML = svg;
+		qrDialog.querySelector( '.otv-qr__code svg' ).setAttribute( 'role', 'img' );
+		qrDialog.querySelector( '.otv-qr__code svg' ).setAttribute( 'aria-label', d.url );
+		qrDialog.querySelector( '.otv-qr__title' ).textContent = d.title;
+		qrDialog.querySelector( '.otv-fedi__cancel' ).textContent = d.i18n.close;
+		var dl = qrDialog.querySelector( '.otv-qr__dl' );
+		dl.textContent = d.i18n.download;
+		dl.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent( svg );
+		dl.setAttribute( 'download', d.file + '-qr.svg' );
+		qrDialog.showModal();
+		qrDialog.querySelector( '.otv-fedi__cancel' ).focus();
+	}
+	doc.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( '[data-otv-qr]' );
+		if ( ! b ) {
+			return;
+		}
+		e.preventDefault();
+		var d;
+		try { d = JSON.parse( b.getAttribute( 'data-otv-qr' ) ); } catch ( err ) { return; }
+		loadQR( d.src, function () {
+			if ( window.HTMLDialogElement ) { showQR( d ); } else { window.open( 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent( window.otvQR( d.url ) ) ); }
+		} );
+	} );
 }() );

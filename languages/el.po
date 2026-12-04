@@ -594,3 +594,18 @@ msgstr "Άκυρο"
 
 msgid "Type an instance address, like mastodon.social"
 msgstr "Γράψτε τη διεύθυνση ενός instance, π.χ. mastodon.social"
+
+msgid "QR code"
+msgstr "Κωδικός QR"
+
+msgid "\"QR code\" shows a code of the article link, made on the reader's device, to scan with a phone or download."
+msgstr "Ο «Κωδικός QR» δείχνει έναν κωδικό με τον σύνδεσμο του άρθρου, που δημιουργείται στη συσκευή του αναγνώστη, για σάρωση με κινητό ή αποθήκευση."
+
+msgid "Scan to open the article"
+msgstr "Σαρώστε για να ανοίξει το άρθρο"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Close"
+msgstr "Κλείσιμο"
