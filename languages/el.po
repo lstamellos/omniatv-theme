@@ -525,3 +525,72 @@ msgstr "Εικόνα σελίδας 404"
 msgctxt "Custom template name"
 msgid "Page (full width, no title)"
 msgstr "Σελίδα (πλήρες πλάτος, χωρίς τίτλο)"
+
+msgid "More"
+msgstr "Περισσότερα"
+
+msgid "Fediverse"
+msgstr "Fediverse"
+
+msgid "The account to mention must look like @name@instance.social."
+msgstr "Ο λογαριασμός προς αναφορά πρέπει να έχει τη μορφή @όνομα@instance.social."
+
+msgid "The buttons shown on articles. Tick the ones to show and use the arrows to set their order."
+msgstr "Τα κουμπιά που εμφανίζονται στα άρθρα. Επιλέξτε όσα θέλετε και ορίστε τη σειρά τους με τα βελάκια."
+
+msgid "Buttons"
+msgstr "Κουμπιά"
+
+msgid "Move up"
+msgstr "Μετακίνηση πάνω"
+
+msgid "Move down"
+msgstr "Μετακίνηση κάτω"
+
+msgid "\"More\" opens the device's own share menu and only appears on devices that have one (mostly phones)."
+msgstr "Το «Περισσότερα» ανοίγει το μενού κοινοποίησης της συσκευής και εμφανίζεται μόνο όπου υπάρχει (κυρίως σε κινητά)."
+
+msgid "Position"
+msgstr "Θέση"
+
+msgid "Above the article"
+msgstr "Πάνω από το άρθρο"
+
+msgid "Below the article"
+msgstr "Κάτω από το άρθρο"
+
+msgid "Labels"
+msgstr "Ετικέτες"
+
+msgid "Show the \"Share\" label"
+msgstr "Εμφάνιση της ετικέτας «Κοινοποίηση»"
+
+msgid "Show the service names next to the icons (on wide screens)"
+msgstr "Εμφάνιση των ονομάτων δίπλα στα εικονίδια (σε μεγάλες οθόνες)"
+
+msgid "Suggested Fediverse instances"
+msgstr "Προτεινόμενα instances του Fediverse"
+
+msgid "One per line. Readers can type any instance; these are offered as suggestions. The reader's own choice is remembered in their browser."
+msgstr "Ένα ανά γραμμή. Ο αναγνώστης μπορεί να γράψει οποιοδήποτε instance· αυτά προτείνονται. Η επιλογή του αναγνώστη αποθηκεύεται στον browser του."
+
+msgid "Fediverse account to mention"
+msgstr "Λογαριασμός Fediverse προς αναφορά"
+
+msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
+msgstr "Προαιρετικό. Προστίθεται ως «via @λογαριασμός» στις κοινοποιήσεις στο Fediverse."
+
+msgid "Share on the Fediverse"
+msgstr "Κοινοποίηση στο Fediverse"
+
+msgid "Your instance"
+msgstr "Το instance σας"
+
+msgid "Mastodon, Misskey, Friendica, Lemmy and other Fediverse services. Your instance is remembered on this device only."
+msgstr "Mastodon, Misskey, Friendica, Lemmy και άλλες υπηρεσίες του Fediverse. Το instance σας αποθηκεύεται μόνο σε αυτή τη συσκευή."
+
+msgid "Cancel"
+msgstr "Άκυρο"
+
+msgid "Type an instance address, like mastodon.social"
+msgstr "Γράψτε τη διεύθυνση ενός instance, π.χ. mastodon.social"

@@ -201,9 +201,9 @@ def build():
                 block('omniatv/post-category', {'all': True, 'className': 'otv-single-cats'}),
                 block('post-terms', {'term': 'post_tag', 'prefix': t('Topics:') + ' ', 'className': 'otv-single-tags'}),
             ]), 'otv-single-meta is-style-box'),
-            block('omniatv/share', {'className': 'otv-share--boxed'}),
+            block('omniatv/share', {'position': 'top', 'className': 'otv-share--boxed'}),
             block('post-content', {'layout': {'type': 'constrained', 'contentSize': '1192px'}, 'className': 'otv-content-box'}),
-            block('omniatv/share', {'className': 'otv-share--boxed'}),
+            block('omniatv/share', {'position': 'bottom', 'className': 'otv-share--boxed'}),
             group(
                 badge_title(t('Related'), 2) + '\n'
                 + query(2, card_row(show_category=True), per_page=4, cols=2, style='rows',

@@ -20,9 +20,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:post-terms {"term":"post_tag","prefix":"<?php echo esc_html__( 'Topics:', 'omniatv-theme' ); ?> ","className":"otv-single-tags"} /-->
 </div>
 <!-- /wp:group -->
-<!-- wp:omniatv/share {"className":"otv-share--boxed"} /-->
+<!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->
 <!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1192px"},"className":"otv-content-box"} /-->
-<!-- wp:omniatv/share {"className":"otv-share--boxed"} /-->
+<!-- wp:omniatv/share {"position":"bottom","className":"otv-share--boxed"} /-->
 <!-- wp:group {"className":"otv-related","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-related">
 <!-- wp:heading {"textAlign":"center","className":"is-style-badge"} -->

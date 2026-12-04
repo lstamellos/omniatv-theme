@@ -5,11 +5,11 @@
 	"title": "Share buttons",
 	"category": "theme",
 	"icon": "share",
-	"description": "Share the current post: copy link, email and social networks.",
+	"description": "Share the current post: copy link, email, the Fediverse and social networks. Set up under Appearance → Share buttons.",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
-		"networks": { "type": "string", "default": "copy,email,facebook,telegram,reddit,viber,whatsapp", "label": "Buttons (comma separated: copy, email, facebook, x, telegram, reddit, viber, whatsapp, mastodon, bluesky)" },
-		"showLabel": { "type": "boolean", "default": true, "label": "Show the Share label" }
+		"position": { "type": "string", "enum": [ "any", "top", "bottom" ], "default": "any", "label": "Position (top and bottom follow the site settings)" },
+		"networks": { "type": "string", "default": "", "label": "Own buttons (comma separated; empty uses the site settings): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, native" }
 	},
 	"supports": { "spacing": { "margin": true, "padding": true }, "__experimentalBorder": { "color": true, "radius": true, "width": true, "style": true } },
 	"editorScript": "omniatv-editor-blocks",

@@ -1,0 +1,160 @@
+/* OmniaTV share buttons: the device share sheet and sharing to the reader's Fediverse instance. Loaded only with the share block. */
+( function () {
+	'use strict';
+
+	var doc = document;
+	var KEY = 'otv-fedi';
+
+	/* Device share sheet, where the browser has one. */
+	if ( navigator.share ) {
+		doc.querySelectorAll( '[data-otv-native]' ).forEach( function ( b ) { b.hidden = false; } );
+	}
+	doc.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( '[data-otv-native]' );
+		if ( b && navigator.share ) {
+			navigator.share( { title: b.getAttribute( 'data-title' ), url: b.getAttribute( 'data-otv-native' ) } ).catch( function () {} );
+		}
+	} );
+
+	/*
+	 * Fediverse. Each server software has its own "compose" address; it is read
+	 * from the instance's public nodeinfo. Unknown or unreachable: the Mastodon
+	 * address, which most services understand.
+	 */
+	var PATHS = {
+		friendica: 'compose?title={title}&body={text}',
+		hubzilla: 'rpost?title={title}&body={text}',
+		streams: 'rpost?title={title}&body={text}',
+		forte: 'rpost?title={title}&body={text}',
+		gnusocial: 'notice/new?status_textarea={text}',
+		lemmy: 'create_post?url={url}&title={title}',
+		kbin: 'new/link?url={url}',
+		mbin: 'new/link?url={url}',
+		diaspora: 'bookmarklet?title={title}&url={url}',
+		microdotblog: 'post?text={text}'
+	};
+
+	function saved() {
+		try { return JSON.parse( localStorage.getItem( KEY ) ) || {}; } catch ( err ) { return {}; }
+	}
+	function save( v ) {
+		try { localStorage.setItem( KEY, JSON.stringify( v ) ); } catch ( err ) {}
+	}
+	function domainOf( v ) {
+		v = String( v || '' ).trim().toLowerCase().replace( /^https?:\/\//, '' ).replace( /^@?[^@\/]+@/, '' ).replace( /[\/?#].*$/, '' );
+		return /^[a-z0-9.-]+\.[a-z]{2,}$/.test( v ) ? v : '';
+	}
+	function getJSON( url ) {
+		var ctl = window.AbortController ? new AbortController() : null;
+		var t = ctl && setTimeout( function () { ctl.abort(); }, 4000 );
+		return fetch( url, { signal: ctl && ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' } ).then( function ( r ) {
+			clearTimeout( t );
+			if ( ! r.ok ) { throw new Error( r.status ); }
+			return r.json();
+		} );
+	}
+	function detect( domain ) {
+		var s = saved();
+		if ( s.domain === domain && s.software ) {
+			return Promise.resolve( s.software );
+		}
+		return getJSON( 'https://' + domain + '/.well-known/nodeinfo' ).then( function ( j ) {
+			var links = ( j && j.links ) || [];
+			return getJSON( links[ links.length - 1 ].href );
+		} ).then( function ( j ) {
+			return String( ( j && j.software && j.software.name ) || '' ).toLowerCase().replace( /[^a-z0-9]/g, '' );
+		} ).catch( function () { return ''; } ).then( function ( software ) {
+			save( { domain: domain, software: software || 'mastodon' } );
+			return software;
+		} );
+	}
+	function shareUrl( domain, software, d ) {
+		var text = d.title + '\n\n' + d.url + ( d.via ? '\n\nvia ' + d.via : '' );
+		var path = PATHS[ software ] || 'share?text={text}';
+		return 'https://' + domain + '/' + path
+			.replace( '{text}', encodeURIComponent( text ) )
+			.replace( '{title}', encodeURIComponent( d.title ) )
+			.replace( '{url}', encodeURIComponent( d.url ) );
+	}
+
+	var dialog;
+	function open( d ) {
+		var t = d.i18n;
+		if ( ! dialog ) {
+			dialog = doc.createElement( 'dialog' );
+			dialog.className = 'otv-fedi';
+			dialog.setAttribute( 'aria-labelledby', 'otv-fedi-h' );
+			dialog.innerHTML = '<form method="dialog" class="otv-fedi__form"><h2 id="otv-fedi-h" class="otv-fedi__h"></h2>'
+				+ '<label class="otv-fedi__label" for="otv-fedi-i"></label>'
+				+ '<input id="otv-fedi-i" class="otv-fedi__input" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="mastodon.social" list="otv-fedi-l"><datalist id="otv-fedi-l"></datalist>'
+				+ '<p class="otv-fedi__err" role="alert" hidden></p><p class="otv-fedi__help"></p>'
+				+ '<div class="otv-fedi__actions"><button type="button" value="cancel" class="otv-fedi__cancel"></button><button type="submit" value="share" class="otv-fedi__go"></button></div></form>';
+			doc.body.appendChild( dialog );
+			dialog.addEventListener( 'click', function ( e ) {
+				if ( e.target === dialog || e.target.closest( '.otv-fedi__cancel' ) ) { dialog.close(); }
+			} );
+			dialog.querySelector( 'form' ).addEventListener( 'submit', function ( e ) {
+				e.preventDefault();
+				var data = dialog._data;
+				var input = dialog.querySelector( 'input' );
+				var err = dialog.querySelector( '.otv-fedi__err' );
+				var domain = domainOf( input.value );
+				if ( ! domain ) {
+					err.textContent = data.i18n.invalid;
+					err.hidden = false;
+					input.focus();
+					return;
+				}
+				var s = saved();
+				if ( s.domain === domain && s.software ) {
+					window.open( shareUrl( domain, s.software, data ), '_blank', 'noopener' );
+					dialog.close();
+					return;
+				}
+				/* Open the window now, while the click still counts, and point it at the instance once known. */
+				var w = window.open( '', '_blank' );
+				if ( w ) { w.opener = null; }
+				dialog.close();
+				detect( domain ).then( function ( software ) {
+					var url = shareUrl( domain, software, data );
+					if ( w ) { w.location.href = url; } else { window.location.href = url; }
+				} );
+			} );
+		}
+		dialog._data = d;
+		dialog.querySelector( 'h2' ).textContent = t.heading;
+		dialog.querySelector( 'label' ).textContent = t.label;
+		dialog.querySelector( '.otv-fedi__help' ).textContent = t.help;
+		dialog.querySelector( '.otv-fedi__cancel' ).textContent = t.cancel;
+		dialog.querySelector( '.otv-fedi__go' ).textContent = t.share;
+		dialog.querySelector( '.otv-fedi__err' ).hidden = true;
+		var list = dialog.querySelector( 'datalist' );
+		list.textContent = '';
+		( d.instances || [] ).forEach( function ( i ) {
+			var o = doc.createElement( 'option' );
+			o.value = i;
+			list.appendChild( o );
+		} );
+		var input = dialog.querySelector( 'input' );
+		input.value = saved().domain || '';
+		dialog.showModal();
+		input.focus();
+		input.select();
+	}
+
+	doc.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( '[data-otv-fedi]' );
+		if ( ! b ) {
+			return;
+		}
+		e.preventDefault();
+		var d;
+		try { d = JSON.parse( b.getAttribute( 'data-otv-fedi' ) ); } catch ( err ) { return; }
+		if ( ! window.HTMLDialogElement ) {
+			var domain = domainOf( window.prompt( d.i18n.label, saved().domain || '' ) );
+			if ( domain ) { window.open( shareUrl( domain, 'mastodon', d ), '_blank', 'noopener' ); }
+			return;
+		}
+		open( d );
+	} );
+}() );

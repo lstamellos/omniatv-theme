@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T13:36:00+00:00\n"
+"POT-Creation-Date: 2026-12-04T14:54:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: omniatv-theme\n"
@@ -88,20 +88,33 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
-#: blocks/share/render.php:15
-msgid "Copy URL"
-msgstr ""
-
-#: blocks/share/render.php:16
-msgid "Email"
-msgstr ""
-
-#: blocks/share/render.php:29
+#: blocks/share/render.php:46
+#: blocks/share/render.php:69
 msgid "Share"
 msgstr ""
 
-#: blocks/share/render.php:37
+#: blocks/share/render.php:56
 msgid "Copied"
+msgstr ""
+
+#: blocks/share/render.php:66
+msgid "Share on the Fediverse"
+msgstr ""
+
+#: blocks/share/render.php:67
+msgid "Your instance"
+msgstr ""
+
+#: blocks/share/render.php:68
+msgid "Mastodon, Misskey, Friendica, Lemmy and other Fediverse services. Your instance is remembered on this device only."
+msgstr ""
+
+#: blocks/share/render.php:70
+msgid "Cancel"
+msgstr ""
+
+#: blocks/share/render.php:71
+msgid "Type an instance address, like mastodon.social"
 msgstr ""
 
 #: inc/blocks.php:73
@@ -141,7 +154,7 @@ msgstr ""
 msgid "Article data"
 msgstr ""
 
-#: inc/newspaper-shortcodes.php:262
+#: inc/newspaper-shortcodes.php:274
 msgid "Load more"
 msgstr ""
 
@@ -191,6 +204,91 @@ msgstr ""
 
 #: inc/setup.php:71
 msgid "Rows (image left)"
+msgstr ""
+
+#: inc/share.php:20
+msgid "Copy URL"
+msgstr ""
+
+#: inc/share.php:21
+msgid "Email"
+msgstr ""
+
+#: inc/share.php:22
+msgid "Fediverse"
+msgstr ""
+
+#: inc/share.php:32
+msgid "More"
+msgstr ""
+
+#: inc/share.php:92
+msgid "The account to mention must look like @name@instance.social."
+msgstr ""
+
+#: inc/share.php:123
+#: inc/share.php:139
+msgid "Share buttons"
+msgstr ""
+
+#: inc/share.php:140
+msgid "The buttons shown on articles. Tick the ones to show and use the arrows to set their order."
+msgstr ""
+
+#: inc/share.php:146
+msgid "Buttons"
+msgstr ""
+
+#: inc/share.php:155
+msgid "Move up"
+msgstr ""
+
+#: inc/share.php:156
+msgid "Move down"
+msgstr ""
+
+#: inc/share.php:160
+msgid "\"More\" opens the device's own share menu and only appears on devices that have one (mostly phones)."
+msgstr ""
+
+#: inc/share.php:164
+msgid "Position"
+msgstr ""
+
+#: inc/share.php:166
+msgid "Above the article"
+msgstr ""
+
+#: inc/share.php:167
+msgid "Below the article"
+msgstr ""
+
+#: inc/share.php:171
+msgid "Labels"
+msgstr ""
+
+#: inc/share.php:173
+msgid "Show the \"Share\" label"
+msgstr ""
+
+#: inc/share.php:174
+msgid "Show the service names next to the icons (on wide screens)"
+msgstr ""
+
+#: inc/share.php:178
+msgid "Suggested Fediverse instances"
+msgstr ""
+
+#: inc/share.php:181
+msgid "One per line. Readers can type any instance; these are offered as suggestions. The reader's own choice is remembered in their browser."
+msgstr ""
+
+#: inc/share.php:185
+msgid "Fediverse account to mention"
+msgstr ""
+
+#: inc/share.php:188
+msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr ""
 
 #: patterns/archive-header.php
@@ -317,31 +415,33 @@ msgctxt "Pattern title"
 msgid "Topic header"
 msgstr ""
 
-#: assets/js/editor-video.js:25
+#: assets/js/editor-video.js:21
 msgid "Featured video"
 msgstr ""
 
-#: assets/js/editor-video.js:27
+#: assets/js/editor-video.js:23
 msgid "Video URL"
 msgstr ""
 
-#: assets/js/editor-video.js:28
+#: assets/js/editor-video.js:24
 msgid "YouTube, Vimeo, Dailymotion, PeerTube or a video file. Shown in place of the featured image. If the post has no featured image, the video thumbnail is used."
 msgstr ""
 
-#: assets/js/editor-video.js:58
+#: assets/js/editor-video.js:53
 msgid "Subtitle & source"
 msgstr ""
 
-#: assets/js/editor-video.js:59
+#: assets/js/editor-video.js:54
+#: assets/js/editor-video.js:86
+#: assets/js/editor-video.js:87
 msgid "Subtitle"
 msgstr ""
 
-#: assets/js/editor-video.js:60
+#: assets/js/editor-video.js:55
 msgid "Source name"
 msgstr ""
 
-#: assets/js/editor-video.js:61
+#: assets/js/editor-video.js:56
 msgid "Source URL"
 msgstr ""
 
@@ -442,7 +542,7 @@ msgstr ""
 
 #: blocks/share/block.json
 msgctxt "block description"
-msgid "Share the current post: copy link, email and social networks."
+msgid "Share the current post: copy link, email, the Fediverse and social networks. Set up under Appearance → Share buttons."
 msgstr ""
 
 #: blocks/subtitle/block.json
