@@ -96,3 +96,21 @@ add_filter(
 		return $services;
 	}
 );
+
+/**
+ * Discourse topic lists (<d-topics-list discourse-url="…">) placed in content:
+ * load the forum's embed script, only on pages that have one.
+ */
+add_filter(
+	'the_content',
+	static function ( $content ) {
+		if ( is_string( $content ) && str_contains( $content, '<d-topics-list' ) && preg_match( '~<d-topics-list\b[^>]*\bdiscourse-url=(["\'])(https://[^"\'\s<>]+?)/?\1~i', $content, $m ) ) {
+			$src = esc_url_raw( untrailingslashit( $m[2] ) . '/javascripts/embed-topics.js', array( 'https' ) );
+			if ( $src ) {
+				wp_enqueue_script( 'otv-discourse-topics', $src, array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The forum's own file.
+			}
+		}
+		return $content;
+	},
+	20
+);

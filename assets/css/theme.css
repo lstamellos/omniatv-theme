@@ -132,6 +132,7 @@ img { max-width: 100%; height: auto; }
 	color: var(--wp--preset--color--light);
 	font-family: var(--otv-font-light);
 	font-size: 12px;
+	font-weight: 400;
 	line-height: 1;
 	letter-spacing: 1.8px;
 }

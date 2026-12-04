@@ -125,3 +125,60 @@ function otv_liveblog_attach_script(): void {
 		wp_add_inline_script( 'liveblog', (string) file_get_contents( $file ), 'before' );
 	}
 }
+
+/**
+ * Polling for new entries can send back entries the reader already has, as new
+ * ones, and the app then shows them twice. The block's script passes what is
+ * already shown (otv_lb_seen) and the latest entry when the page was built
+ * (otv_lb_base_id, otv_lb_base_ts): such "new" entries are left out. Changes
+ * and removals of entries are never touched.
+ */
+add_filter(
+	'rest_post_dispatch',
+	static function ( $response, $server, $request ) {
+		if ( is_wp_error( $response ) || ! preg_match( '#^/liveblog/v1/\d+/entries/\d+/\d+/?$#', (string) $request->get_route() ) ) {
+			return $response;
+		}
+		$seen = array();
+		foreach ( array_slice( explode( ',', (string) $request->get_param( 'otv_lb_seen' ) ), 0, 100 ) as $id ) {
+			if ( ctype_digit( trim( $id ) ) && (int) $id > 0 ) {
+				$seen[ (int) $id ] = true;
+			}
+		}
+		$base_id = absint( $request->get_param( 'otv_lb_base_id' ) );
+		$base_ts = absint( $request->get_param( 'otv_lb_base_ts' ) );
+		if ( ! $seen && ! $base_id && ! $base_ts ) {
+			return $response;
+		}
+		$response = rest_ensure_response( $response );
+		$data     = $response->get_data();
+		if ( ! is_array( $data ) || empty( $data['entries'] ) || ! is_array( $data['entries'] ) ) {
+			return $response;
+		}
+		$data['entries'] = array_values(
+			array_filter(
+				$data['entries'],
+				static function ( $entry ) use ( $seen, $base_id, $base_ts ) {
+					$entry = (array) $entry;
+					if ( 'new' !== ( $entry['type'] ?? null ) ) {
+						return true;
+					}
+					$id = (int) ( $entry['id'] ?? 0 );
+					$ts = (int) ( $entry['timestamp'] ?? 0 );
+					if ( $id > 0 && isset( $seen[ $id ] ) ) {
+						return false;
+					}
+					if ( $base_ts > 0 && $ts > 0 && $ts < $base_ts ) {
+						return false;
+					}
+					/* Same second as the latest known entry: a later entry has a higher id. */
+					return ! ( $base_ts > 0 && $base_id > 0 && $ts === $base_ts && $id > 0 && $id <= $base_id );
+				}
+			)
+		);
+		$response->set_data( $data );
+		return $response;
+	},
+	10,
+	3
+);

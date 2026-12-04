@@ -87,3 +87,19 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * The front page has no title of its own: there the first tagline (in the
+ * header) is the page's main heading, as on the previous theme.
+ */
+add_filter(
+	'render_block_core/site-tagline',
+	static function ( $html ) {
+		static $done = false;
+		if ( $done || ! is_front_page() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
+			return $html;
+		}
+		$done = true;
+		return preg_replace( array( '~^(\s*)<p\b~', '~</p>(\s*)$~' ), array( '$1<h1', '</h1>$1' ), $html );
+	}
+);

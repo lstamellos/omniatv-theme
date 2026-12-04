@@ -46,12 +46,41 @@
 	function setAnchor( url, a ) {
 		return url.replace( /(jump-to-key-event\/\d+\/)[^/?]+/, '$1' + a ).replace( /(get-entries\/\d+\/)[^/?]+/, '$1' + a );
 	}
+	/*
+	 * Polling for new entries: the app can be sent entries it already shows, as
+	 * new ones, and then shows them twice. Tell the server what is already here,
+	 * so it leaves those out (see inc/liveblog.php).
+	 */
+	var settings = window.liveblog_settings || {};
+	var baseId = parseInt( settings.latest_entry_id, 10 ) || 0;
+	var baseTs = parseInt( settings.latest_entry_timestamp, 10 ) || 0;
+	function pollArgs( url ) {
+		var seen = [];
+		var nodes = slot.querySelectorAll( 'article.liveblog-entry[id^="id_"]' );
+		for ( var i = 0; i < nodes.length && seen.length < 100; i++ ) {
+			var id = nodes[ i ].id.slice( 3 );
+			if ( /^\d+$/.test( id ) ) { seen.push( id ); }
+		}
+		var add = [];
+		if ( seen.length ) { add.push( 'otv_lb_seen=' + seen.join( ',' ) ); }
+		if ( baseId > 0 ) { add.push( 'otv_lb_base_id=' + baseId ); }
+		if ( baseTs > 0 ) { add.push( 'otv_lb_base_ts=' + baseTs ); }
+		if ( ! add.length ) { return url; }
+		var cut = url.indexOf( '#' );
+		var frag = cut === -1 ? '' : url.slice( cut );
+		var base = cut === -1 ? url : url.slice( 0, cut );
+		return base + ( base.indexOf( '?' ) === -1 ? '?' : '&' ) + add.join( '&' ) + frag;
+	}
+
 	var open = XMLHttpRequest.prototype.open;
 	XMLHttpRequest.prototype.open = function ( method, url ) {
 		var args = Array.prototype.slice.call( arguments );
-		var u = typeof url === 'string' ? url : '';
+		var u = typeof url === 'string' ? url : ( url && url.href ) || '';
 		var jump = u.indexOf( 'jump-to-key-event/' ) !== -1;
 		var page = u.match( /get-entries\/(\d+)\// );
+		if ( /\/liveblog\/v1\/\d+\/entries\/\d+\/\d+\/?(?:[?&#]|$)/.test( u ) ) {
+			args[ 1 ] = pollArgs( u );
+		}
 		if ( jump || page ) {
 			if ( deepSession && jump ) {
 				u = setAnchor( u, 'latest' );
