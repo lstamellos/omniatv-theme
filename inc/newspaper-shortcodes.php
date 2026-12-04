@@ -625,7 +625,13 @@ add_action(
 		}
 		foreach ( otv_np_shortcodes() as $tag => $callback ) {
 			if ( ! shortcode_exists( $tag ) ) {
-				add_shortcode( $tag, $callback );
+				add_shortcode(
+					$tag,
+					static function ( ...$args ) use ( $callback ) {
+						otv_np_used( true );
+						return $callback( ...$args );
+					}
+				);
 			}
 		}
 	},
@@ -676,4 +682,28 @@ add_action(
 			1
 		);
 	}
+);
+
+/**
+ * Whether this page renders any Newspaper content (set as it renders).
+ */
+function otv_np_used( bool $set = false ): bool {
+	static $used = false;
+	$used = $used || $set;
+	return $used;
+}
+
+/*
+ * Their styles load only on pages that use them. Block themes render the
+ * page before <head>, so by now we know; queued here, the file comes after
+ * the theme's and the global styles, as if it were part of theme.css.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( otv_np_used() ) {
+			wp_enqueue_style( 'omniatv-newspaper', OTV_URI . '/assets/css/newspaper.css', array( 'omniatv-theme' ), otv_asset_version( 'assets/css/newspaper.css' ) );
+		}
+	},
+	20
 );

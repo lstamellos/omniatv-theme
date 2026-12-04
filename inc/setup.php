@@ -71,3 +71,27 @@ add_action(
 		register_block_style( 'core/post-template', array( 'name' => 'rows', 'label' => __( 'Rows (image left)', 'omniatv-theme' ) ) );
 	}
 );
+
+/**
+ * WordPress prints its default gradients, duotone filters and shadows on every
+ * page even when the theme hides them from the editor. The theme uses none of
+ * them, so leave them out of the page's CSS. (Default colors and font sizes
+ * stay: older post content uses their classes.)
+ */
+add_filter(
+	'wp_theme_json_data_default',
+	static function ( $theme_json ) {
+		return $theme_json->update_with(
+			array(
+				'version'  => 3,
+				'settings' => array(
+					'color'  => array(
+						'gradients' => array(),
+						'duotone'   => array(),
+					),
+					'shadow' => array( 'presets' => array() ),
+				),
+			)
+		);
+	}
+);

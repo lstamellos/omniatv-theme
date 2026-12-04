@@ -25,7 +25,11 @@ jobs:
       - name: Build the theme zip
         run: |
           SLUG=omniatv-theme
-          git archive --format=zip --prefix="$SLUG/" -o "$SLUG.zip" HEAD
+          mkdir -p build
+          git archive --format=tar --prefix="$SLUG/" HEAD | tar xf - -C build
+          python3 tools/minify.py "build/$SLUG"
+          rm -rf "build/$SLUG/tools" "build/$SLUG/.github"
+          (cd build && zip -qr "../$SLUG.zip" "$SLUG")
           unzip -l "$SLUG.zip" | tail -1
 
       - name: Publish the release
