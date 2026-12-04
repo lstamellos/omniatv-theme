@@ -377,6 +377,10 @@ html.otv-offcanvas-open { overflow: hidden; }
 .is-style-rows .otv-card__body { flex: 1 1 auto; min-width: 0; padding: 10px 15px; display: flex; flex-direction: column; gap: 8px; }
 .is-style-rows .otv-card__title { font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); font-size: 16px; line-height: 1.2; }
 .is-style-rows .otv-post-category { margin: 0; }
+/* Card titles follow the card's own width, so narrow columns (tablet, boxed lists) don't split words. */
+.otv-card { container-type: inline-size; }
+.is-style-cards .otv-card__title { font-size: clamp(17px, 7.5cqi, 24px); }
+@container (max-width: 300px) { .is-style-rows .otv-card__title { font-size: 14px; } }
 
 /* Play icon */
 .otv-play-ico {
@@ -578,6 +582,8 @@ html[data-otv-resolved="dark"] .otv-content-box .wp-block-quote { background: #2
 .otv-footer .is-style-box { background: var(--wp--preset--color--footer-panel); border-radius: 15px; padding: 10px; color: #fff; }
 .otv-footer__bottom { max-width: var(--wp--style--global--wide-size); margin-inline: auto; padding: 10px 0 30px; color: #666; }
 .otv-footer__bottom p { font-size: 16px; line-height: 28px; color: #666; }
+@media (max-width: 767px) { .otv-footer__bottom { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; } }
+.otv-footer__bottom a { overflow-wrap: anywhere; }
 
 /* ---------- Floating buttons ---------- */
 .otv-scheme.is-floating { position: fixed; left: 10px; top: 50%; z-index: 90; }
@@ -628,6 +634,16 @@ html[data-otv-resolved="dark"] .otv-content-box .wp-block-quote { background: #2
 /* Contribution banner label */
 .otv-cfb__label { margin: 0 0 26px; }
 .otv-cfb__label .otv-pill { display: inline-block; margin: 0 !important; background: #000; font-size: 16px; padding: 0 10px; }
+
+/* ---------- Narrow desktop: keep the primary menu on one line ---------- */
+@media (min-width: 1019px) and (max-width: 1279px) {
+	.otv-menu--primary > .otv-menu__list > li > a { padding: 0 6px; letter-spacing: .2px; }
+	.otv-header__main .otv-social .wp-social-link a { padding: 6.5px 5px; }
+}
+/* ---------- Ultra-wide: header content lines up with the page content ---------- */
+@media (min-width: 1441px) {
+	.otv-header__top, .otv-header__main { padding-inline: max(24px, calc((100% - var(--wp--style--global--wide-size)) / 2)); }
+}
 
 /* ---------- Tablet: the desktop header, wrapped ---------- */
 @media (min-width: 768px) and (max-width: 1018px) {
