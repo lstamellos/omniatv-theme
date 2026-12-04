@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/contribution-banner",
+	"title": "Contribution banner",
+	"category": "theme",
+	"icon": "heart",
+	"description": "Banner with an amount field and button that adds a WooCommerce contribution product (open pricing / crowdfunding) to the cart, with an optional progress bar.",
+	"attributes": {
+		"productId": { "type": "integer", "default": 0, "label": "WooCommerce product ID" },
+		"label": { "type": "string", "default": "", "label": "Label above the banner" },
+		"title": { "type": "string", "default": "", "label": "Title (empty = product name)" },
+		"buttonText": { "type": "string", "default": "", "label": "Button text" },
+		"moreText": { "type": "string", "default": "", "label": "Secondary link text" },
+		"moreUrl": { "type": "string", "default": "", "label": "Secondary link URL (empty = product page)" },
+		"showProgress": { "type": "boolean", "default": true, "label": "Show funding progress (Crowdfunding for WooCommerce)" },
+		"imageUrl": { "type": "string", "default": "", "label": "Background image URL (empty = product image)" },
+		"aspectRatio": { "type": "string", "enum": [ "2 / 1", "3 / 1", "4 / 1", "5 / 1" ], "default": "5 / 1", "label": "Aspect ratio" },
+		"overlayOpacity": { "type": "integer", "default": 45, "label": "Overlay opacity (0-100)" }
+	},
+	"supports": { "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

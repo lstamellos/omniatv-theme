@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/byline",
+	"title": "Byline with avatar",
+	"category": "theme",
+	"icon": "admin-users",
+	"description": "Author avatar(s) and linked name(s) for the article page.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"avatarSize": { "type": "integer", "default": 36, "label": "Avatar size (px)" }
+	},
+	"supports": { "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

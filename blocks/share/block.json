@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/share",
+	"title": "Share buttons",
+	"category": "theme",
+	"icon": "share",
+	"description": "Share the current post: copy link, email and social networks.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"networks": { "type": "string", "default": "copy,email,facebook,telegram,reddit,viber,whatsapp", "label": "Buttons (comma separated: copy, email, facebook, x, telegram, reddit, viber, whatsapp, mastodon, bluesky)" },
+		"showLabel": { "type": "boolean", "default": true, "label": "Show the Share label" }
+	},
+	"supports": { "spacing": { "margin": true, "padding": true }, "__experimentalBorder": { "color": true, "radius": true, "width": true, "style": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

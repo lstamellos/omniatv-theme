@@ -1,0 +1,22 @@
+<?php
+/**
+ * OmniaTV block theme bootstrap.
+ *
+ * @package omniatv-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'OTV_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
+define( 'OTV_DIR', get_template_directory() );
+define( 'OTV_URI', get_template_directory_uri() );
+
+require_once OTV_DIR . '/inc/setup.php';
+require_once OTV_DIR . '/inc/helpers.php';
+require_once OTV_DIR . '/inc/featured-video.php';
+require_once OTV_DIR . '/inc/newspaper-compat.php';
+require_once OTV_DIR . '/inc/blocks.php';
+require_once OTV_DIR . '/inc/query.php';
+require_once OTV_DIR . '/inc/color-scheme.php';
+require_once OTV_DIR . '/inc/integrations.php';
+require_once OTV_DIR . '/inc/updater.php';

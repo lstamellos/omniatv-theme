@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/color-scheme-toggle",
+	"title": "Light/dark toggle",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "Lets visitors choose automatic, light or dark colors. The choice is stored in the browser only.",
+	"attributes": {
+		"floating": { "type": "boolean", "default": true, "label": "Floating button at the left edge" }
+	},
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

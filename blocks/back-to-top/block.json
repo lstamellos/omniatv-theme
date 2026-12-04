@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/back-to-top",
+	"title": "Back to top",
+	"category": "theme",
+	"icon": "arrow-up-alt",
+	"description": "Floating button that scrolls back to the top of the page.",
+	"attributes": {},
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

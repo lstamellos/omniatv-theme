@@ -1,0 +1,150 @@
+/* OmniaTV theme: small progressive enhancements. No dependencies. */
+( function () {
+	'use strict';
+
+	var doc = document;
+	var root = doc.documentElement;
+
+	/* Video facade: load the player only on click. */
+	doc.addEventListener( 'click', function ( e ) {
+		var btn = e.target.closest( '.otv-video__facade' );
+		if ( ! btn ) {
+			return;
+		}
+		var fig = btn.closest( '.otv-video' );
+		var src = fig && fig.getAttribute( 'data-embed' );
+		if ( ! src ) {
+			return;
+		}
+		e.preventDefault();
+		var iframe = doc.createElement( 'iframe' );
+		iframe.src = src + ( src.indexOf( '?' ) > -1 ? '&' : '?' ) + 'autoplay=1';
+		iframe.title = fig.getAttribute( 'data-title' ) || '';
+		iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+		iframe.setAttribute( 'allowfullscreen', '' );
+		iframe.setAttribute( 'sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms allow-presentation' );
+		fig.classList.add( 'is-playing' );
+		btn.replaceWith( iframe );
+		iframe.focus();
+	} );
+
+	/* Copy link. */
+	doc.addEventListener( 'click', function ( e ) {
+		var a = e.target.closest( '[data-otv-copy]' );
+		if ( ! a ) {
+			return;
+		}
+		e.preventDefault();
+		var txt = a.querySelector( '.otv-share__txt' );
+		var done = function () {
+			if ( txt ) {
+				var old = txt.textContent;
+				txt.textContent = a.getAttribute( 'data-copied' ) || 'OK';
+				setTimeout( function () { txt.textContent = old; }, 1600 );
+			}
+		};
+		if ( navigator.clipboard ) {
+			navigator.clipboard.writeText( a.getAttribute( 'data-otv-copy' ) ).then( done );
+		}
+	} );
+
+	/* Off-canvas menu. */
+	function closePanel( panel ) {
+		var btn = doc.querySelector( '[aria-controls="' + panel.id + '"]' );
+		panel.hidden = true;
+		root.classList.remove( 'otv-offcanvas-open' );
+		if ( btn ) {
+			btn.setAttribute( 'aria-expanded', 'false' );
+			btn.focus();
+		}
+	}
+	doc.addEventListener( 'click', function ( e ) {
+		var open = e.target.closest( '.otv-offcanvas__open' );
+		if ( open ) {
+			var panel = doc.getElementById( open.getAttribute( 'aria-controls' ) );
+			panel.hidden = false;
+			open.setAttribute( 'aria-expanded', 'true' );
+			root.classList.add( 'otv-offcanvas-open' );
+			var first = panel.querySelector( 'a, button' );
+			if ( first ) {
+				first.focus();
+			}
+			return;
+		}
+		var close = e.target.closest( '.otv-offcanvas__close' );
+		if ( close ) {
+			closePanel( close.closest( '.otv-offcanvas__panel' ) );
+		}
+	} );
+	doc.addEventListener( 'keydown', function ( e ) {
+		if ( e.key !== 'Escape' ) {
+			return;
+		}
+		doc.querySelectorAll( '.otv-offcanvas__panel:not([hidden])' ).forEach( closePanel );
+		doc.querySelectorAll( '.otv-scheme__menu:not([hidden])' ).forEach( function ( m ) { m.hidden = true; } );
+		doc.querySelectorAll( 'details.otv-account__menu[open]' ).forEach( function ( d ) { d.open = false; } );
+	} );
+
+	/* Color scheme. */
+	var KEY = 'otv-color-scheme';
+	var mq = window.matchMedia ? window.matchMedia( '(prefers-color-scheme: dark)' ) : null;
+	function apply( pref ) {
+		var dark = pref === 'dark' || ( pref === 'auto' && mq && mq.matches );
+		root.setAttribute( 'data-otv-scheme', pref );
+		root.setAttribute( 'data-otv-resolved', dark ? 'dark' : 'light' );
+		doc.querySelectorAll( '.otv-scheme__menu [data-scheme]' ).forEach( function ( b ) {
+			b.setAttribute( 'aria-pressed', b.getAttribute( 'data-scheme' ) === pref ? 'true' : 'false' );
+		} );
+	}
+	apply( root.getAttribute( 'data-otv-scheme' ) || 'auto' );
+	if ( mq && mq.addEventListener ) {
+		mq.addEventListener( 'change', function () { apply( root.getAttribute( 'data-otv-scheme' ) || 'auto' ); } );
+	}
+	doc.addEventListener( 'click', function ( e ) {
+		var t = e.target.closest( '.otv-scheme__toggle' );
+		if ( t ) {
+			var menu = t.nextElementSibling;
+			menu.hidden = ! menu.hidden;
+			t.setAttribute( 'aria-expanded', menu.hidden ? 'false' : 'true' );
+			return;
+		}
+		var b = e.target.closest( '.otv-scheme__menu [data-scheme]' );
+		if ( b ) {
+			var pref = b.getAttribute( 'data-scheme' );
+			try {
+				if ( pref === 'auto' ) {
+					localStorage.removeItem( KEY );
+				} else {
+					localStorage.setItem( KEY, pref );
+				}
+			} catch ( err ) {}
+			apply( pref );
+			b.closest( '.otv-scheme__menu' ).hidden = true;
+			return;
+		}
+		doc.querySelectorAll( '.otv-scheme__menu:not([hidden])' ).forEach( function ( m ) {
+			if ( ! m.parentNode.contains( e.target ) ) {
+				m.hidden = true;
+			}
+		} );
+		doc.querySelectorAll( 'details.otv-account__menu[open]' ).forEach( function ( d ) {
+			if ( ! d.contains( e.target ) ) {
+				d.open = false;
+			}
+		} );
+	} );
+
+	/* Back to top: visible after one screen of scrolling. */
+	var totop = doc.querySelector( '.otv-totop' );
+	if ( totop ) {
+		var onScroll = function () {
+			totop.classList.toggle( 'is-visible', window.scrollY > window.innerHeight );
+		};
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		onScroll();
+		totop.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			window.scrollTo( { top: 0, behavior: 'smooth' } );
+		} );
+	}
+} )();

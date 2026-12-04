@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/featured-media",
+	"title": "Featured video or image",
+	"category": "theme",
+	"icon": "format-video",
+	"description": "The post's featured video player, or its featured image when it has no video.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showCaption": { "type": "boolean", "default": false, "label": "Show image caption" }
+	},
+	"supports": { "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

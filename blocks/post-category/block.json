@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/post-category",
+	"title": "Category badge",
+	"category": "theme",
+	"icon": "category",
+	"description": "The post's primary category (or all categories) as dark badges.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"all": { "type": "boolean", "default": false, "label": "Show all categories" },
+		"overlay": { "type": "boolean", "default": false, "label": "Overlay at the bottom of the image above" }
+	},
+	"supports": { "typography": { "fontSize": true }, "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

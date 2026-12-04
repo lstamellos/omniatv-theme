@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/term-children",
+	"title": "Sub-categories",
+	"category": "theme",
+	"icon": "category",
+	"description": "On a category archive: its sub-categories, or its sibling categories when it has none, as badges.",
+	"attributes": {
+		"siblings": { "type": "boolean", "default": true, "label": "Show siblings when there are no sub-categories" }
+	},
+	"supports": { "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

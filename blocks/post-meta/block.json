@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/post-meta",
+	"title": "Author and date",
+	"category": "theme",
+	"icon": "admin-users",
+	"description": "Author name(s) and publish date, as on article cards.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showAuthor": { "type": "boolean", "default": true, "label": "Show author" },
+		"showDate": { "type": "boolean", "default": true, "label": "Show date" },
+		"dateFormat": { "type": "string", "default": "d/m/Y H:i", "label": "Date format (PHP)" },
+		"linkAuthor": { "type": "boolean", "default": true, "label": "Link author" }
+	},
+	"supports": { "typography": { "fontSize": true, "textAlign": true }, "spacing": { "margin": true }, "color": { "text": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

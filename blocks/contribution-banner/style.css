@@ -1,0 +1,306 @@
+/* Contribution banner (WooCommerce). */
+.otv-cfb .otv-cfb-banner {
+    --otv-cfb-aspect-ratio: 3 / 1;
+    --otv-cfb-banner-radius: 0px;
+    --otv-cfb-bg-image: none;
+    --otv-cfb-bg-position: center center;
+    --otv-cfb-overlay-color: #000000;
+    --otv-cfb-overlay-opacity: .45;
+    --otv-cfb-content-items: flex-start;
+    --otv-cfb-form-justify: flex-start;
+    --otv-cfb-text-align: left;
+    --otv-cfb-title-font-family: inherit;
+    --otv-cfb-title-font-size: clamp(20px, 2.35vw, 38px);
+    --otv-cfb-title-font-weight: 700;
+    --otv-cfb-title-line-height: 1.08;
+    --otv-cfb-title-letter-spacing: normal;
+    --otv-cfb-title-font-style: normal;
+    --otv-cfb-title-text-transform: none;
+    --otv-cfb-title-text-color: #ffffff;
+    --otv-cfb-amount-text-color: #111111;
+    --otv-cfb-currency-text-color: #ffffff;
+    --otv-cfb-contribute-text-color: #000000;
+    --otv-cfb-more-text-color: #ffffff;
+    --otv-cfb-progress-text-color: #ffffff;
+    --otv-cfb-progress-height: 16px;
+
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--otv-cfb-aspect-ratio);
+    min-height: 170px;
+    overflow: hidden;
+    border-radius: var(--otv-cfb-banner-radius);
+    isolation: isolate;
+    display: flex;
+    background-image: var(--otv-cfb-bg-image);
+    background-size: cover;
+    background-position: var(--otv-cfb-bg-position);
+    background-repeat: no-repeat;
+}
+
+.otv-cfb .otv-cfb-banner__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--otv-cfb-overlay-color);
+    opacity: var(--otv-cfb-overlay-opacity);
+    pointer-events: none;
+}
+
+.otv-cfb .otv-cfb-banner__content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: var(--otv-cfb-content-items);
+    gap: clamp(10px, 1.3vw, 18px);
+    padding: clamp(16px, 3.2vw, 46px);
+    text-align: var(--otv-cfb-text-align);
+}
+
+.otv-cfb .otv-cfb-banner__title {
+    max-width: min(760px, 78%);
+    margin: 0;
+    color: var(--otv-cfb-title-text-color);
+    -webkit-text-fill-color: var(--otv-cfb-title-text-color);
+    font-family: var(--otv-cfb-title-font-family);
+    font-size: var(--otv-cfb-title-font-size);
+    font-weight: var(--otv-cfb-title-font-weight);
+    font-style: var(--otv-cfb-title-font-style);
+    line-height: var(--otv-cfb-title-line-height);
+    letter-spacing: var(--otv-cfb-title-letter-spacing);
+    text-transform: var(--otv-cfb-title-text-transform);
+    text-align: var(--otv-cfb-text-align);
+    text-wrap: balance;
+}
+
+.otv-cfb .otv-cfb-banner__progress {
+    position: relative;
+    box-sizing: border-box;
+    width: min(760px, 78%);
+    height: var(--otv-cfb-progress-height);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 999px;
+    background: rgba(255,255,255,.22);
+}
+
+.otv-cfb .otv-cfb-banner__progress-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: block;
+    max-width: 100%;
+    background: rgba(255,255,255,.88);
+}
+
+.otv-cfb .otv-cfb-banner__progress-label {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--otv-cfb-progress-text-color);
+    -webkit-text-fill-color: var(--otv-cfb-progress-text-color);
+    font-family: var(--otv-cfb-control-font-family, inherit);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.7);
+    pointer-events: none;
+}
+
+.otv-cfb .otv-cfb-banner__form {
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: var(--otv-cfb-form-justify);
+    gap: 10px;
+}
+
+.otv-cfb .otv-cfb-banner__form form.cart,
+.otv-cfb .otv-cfb-banner__form .cart.otv-cfb-banner__preview-form {
+    margin: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: var(--otv-cfb-form-justify) !important;
+    gap: 10px;
+    /* Crowdfunding for WooCommerce outputs the currency as a raw text node. */
+    color: var(--otv-cfb-currency-text-color) !important;
+    -webkit-text-fill-color: var(--otv-cfb-currency-text-color) !important;
+}
+
+.otv-cfb .otv-cfb-banner__form form.cart::before,
+.otv-cfb .otv-cfb-banner__form form.cart::after {
+    display: none !important;
+}
+
+/* The banner always submits one contribution. */
+.otv-cfb .otv-cfb-banner__form form.cart > .quantity {
+    display: none !important;
+}
+
+/* Product Open Pricing markup is inserted via WooCommerce's add-to-cart hooks. */
+.otv-cfb .otv-cfb-banner__form label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.otv-cfb .otv-cfb-banner .otv-cfb-banner__form form.cart input.alg_open_price.text[type="number"],
+.otv-cfb .otv-cfb-banner .otv-cfb-banner__form input.alg_open_price,
+.otv-cfb .otv-cfb-banner .otv-cfb-banner__form form.cart input[name="alg_crowdfunding_open_price"],
+.otv-cfb .otv-cfb-banner .otv-cfb-banner__form form.cart #alg_crowdfunding_open_price {
+    box-sizing: border-box !important;
+    width: clamp(110px, 13vw, 170px) !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 5px 0 0 !important;
+    padding: 0 12px !important;
+    border: 1px solid rgba(255,255,255,.78) !important;
+    border-radius: 2px !important;
+    background: rgba(255,255,255,.96) !important;
+    color: var(--otv-cfb-amount-text-color) !important;
+    -webkit-text-fill-color: var(--otv-cfb-amount-text-color) !important;
+    font-family: var(--otv-cfb-control-font-family, inherit) !important;
+    font-size: var(--otv-cfb-control-font-size, 15px) !important;
+    font-weight: var(--otv-cfb-control-font-weight, 400) !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+}
+
+.otv-cfb .otv-cfb-banner .otv-cfb-banner__content .otv-cfb-banner__form form.cart .popfwc-currency-symbol,
+.otv-cfb .otv-cfb-banner .otv-cfb-banner__content .otv-cfb-banner__form .popfwc-currency-symbol {
+    color: var(--otv-cfb-currency-text-color) !important;
+    -webkit-text-fill-color: var(--otv-cfb-currency-text-color) !important;
+    margin-right: 5px;
+    font-family: var(--otv-cfb-control-font-family, inherit) !important;
+    font-size: var(--otv-cfb-control-font-size, 15px) !important;
+    font-weight: var(--otv-cfb-control-font-weight, 700) !important;
+}
+
+.otv-cfb .otv-cfb-banner__form button.single_add_to_cart_button,
+.otv-cfb .otv-cfb-banner__form .single_add_to_cart_button {
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 0 22px !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+    color: var(--otv-cfb-contribute-text-color) !important;
+    -webkit-text-fill-color: var(--otv-cfb-contribute-text-color) !important;
+    font-family: var(--otv-cfb-control-font-family, inherit) !important;
+    font-size: var(--otv-cfb-control-font-size, 15px) !important;
+    font-weight: var(--otv-cfb-control-font-weight, 700) !important;
+    line-height: 44px !important;
+    white-space: nowrap;
+}
+
+.otv-cfb .otv-cfb-banner__form .otv-cfb-banner__more-link {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 0 22px !important;
+    border: 1px solid rgba(255,255,255,.88) !important;
+    border-radius: 2px !important;
+    background: transparent !important;
+    color: var(--otv-cfb-more-text-color) !important;
+    -webkit-text-fill-color: var(--otv-cfb-more-text-color) !important;
+    font-family: var(--otv-cfb-control-font-family, inherit) !important;
+    font-size: var(--otv-cfb-control-font-size, 15px) !important;
+    font-weight: var(--otv-cfb-control-font-weight, 700) !important;
+    line-height: 42px !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.otv-cfb .otv-cfb-banner__form a.otv-cfb-banner__more-link:hover,
+.otv-cfb .otv-cfb-banner__form a.otv-cfb-banner__more-link:focus {
+    background: rgba(255,255,255,.14) !important;
+    color: var(--otv-cfb-more-text-color) !important;
+    -webkit-text-fill-color: var(--otv-cfb-more-text-color) !important;
+}
+
+.otv-cfb .otv-cfb-banner__more-link--preview {
+    pointer-events: none;
+}
+
+.otv-cfb .otv-cfb-banner--message {
+    aspect-ratio: auto;
+    min-height: 80px;
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    color: #222;
+}
+
+@media (max-width: 767px) {
+    .otv-cfb .otv-cfb-banner {
+        /* Preserve the banner feel without making touch controls unusably short. */
+        min-height: 150px;
+    }
+
+    .otv-cfb .otv-cfb-banner__content {
+        padding: 14px;
+        gap: 9px;
+    }
+
+    .otv-cfb .otv-cfb-banner__title {
+        max-width: 100%;
+        /* Only override the responsive default; explicit typography settings win. */
+        font-size: var(--otv-cfb-title-font-size);
+    }
+
+    .otv-cfb .otv-cfb-banner__progress {
+        width: 100%;
+        height: var(--otv-cfb-progress-height);
+    }
+
+    .otv-cfb .otv-cfb-banner__form form.cart,
+    .otv-cfb .otv-cfb-banner__form .cart.otv-cfb-banner__preview-form {
+        gap: 7px;
+    }
+
+    .otv-cfb .otv-cfb-banner .otv-cfb-banner__form form.cart input.alg_open_price.text[type="number"],
+    .otv-cfb .otv-cfb-banner .otv-cfb-banner__form input.alg_open_price,
+    .otv-cfb .otv-cfb-banner .otv-cfb-banner__form form.cart input[name="alg_crowdfunding_open_price"],
+    .otv-cfb .otv-cfb-banner .otv-cfb-banner__form form.cart #alg_crowdfunding_open_price {
+        width: 105px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        line-height: 1.2 !important;
+    }
+
+    .otv-cfb .otv-cfb-banner__form button.single_add_to_cart_button,
+    .otv-cfb .otv-cfb-banner__form .single_add_to_cart_button {
+        min-height: 40px;
+        padding: 0 14px !important;
+        line-height: 40px !important;
+    }
+
+    .otv-cfb .otv-cfb-banner__form .otv-cfb-banner__more-link {
+        min-height: 40px;
+        padding: 0 14px !important;
+        line-height: 38px !important;
+    }
+}
+
+/* Composer preview controls are intentionally non-interactive. */
+.otv-cfb .otv-cfb-banner__preview-form [disabled] {
+    opacity: 1 !important;
+    cursor: default !important;
+}

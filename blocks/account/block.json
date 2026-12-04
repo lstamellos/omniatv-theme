@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/account",
+	"title": "Account (login / user menu)",
+	"category": "theme",
+	"icon": "admin-users",
+	"description": "Sign-in button for visitors, account dropdown for signed-in users (links from the Account menu location).",
+	"attributes": {
+		"label": { "type": "string", "default": "", "label": "Button text (empty = default)" }
+	},
+	"supports": { "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

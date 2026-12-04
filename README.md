@@ -1,0 +1,71 @@
+# OmniaTV block theme
+
+A lightweight news and video theme for the WordPress site editor (full site
+editing). It started as the omniatv.com design without page builders and
+works on any WordPress site.
+
+## Features
+
+- **Featured video** in place of the featured image: YouTube, Vimeo,
+  Dailymotion, any PeerTube instance, self-hosted files, plus oEmbed. Players
+  load on click (lightweight facade). Video posts get a play icon on cards.
+  When a post has a video and no featured image, the video thumbnail is
+  downloaded and used.
+- **Newspaper (tagDiv) compatibility**: reads `td_post_video`,
+  `td_post_theme_settings` (subtitle, source, primary category) as they are,
+  and unwraps leftover Composer shortcodes. A site can switch from Newspaper
+  without migrating data, and back.
+- Cards, row lists, framed sections and badge titles as block styles and
+  patterns; Query Loop extensions (`otvExcludeCategories`, `otvExcludeTerms`,
+  `otvRelated`, `otvExcludeCurrent`).
+- Theme blocks: featured video/image, category badge, author and date,
+  byline with avatar (Molongui Authorship and Co-Authors Plus aware),
+  subtitle, share buttons, menu by location (incl. off-canvas mobile menu),
+  account (login / user menu), light/dark toggle, back to top, sub-categories,
+  WooCommerce contribution banner.
+- Light/dark color scheme: automatic, with a per-browser override.
+- Classic menu locations, so existing menus keep working.
+- Template part slots for site-specific content: `post-before`, `post-after`.
+
+Site-specific content (logo, menus, social links, footer text, fonts, home
+page sections) is set in the site editor and stored in the database, never in
+the theme.
+
+## Fonts
+
+The theme uses the system font stack. Install your own fonts in
+Appearance > Editor > Styles > Typography (Font Library), then point the
+theme's font roles to them in your global styles:
+
+```json
+"settings": { "custom": { "font": {
+  "body": "var(--wp--preset--font-family--my-body)",
+  "heading": "var(--wp--preset--font-family--my-heading)",
+  "light": "var(--wp--preset--font-family--my-light)",
+  "headingWeight": "400"
+} } }
+```
+
+## Updates
+
+The theme updates itself through WordPress from this repository's GitHub
+releases (header `Update URI`). To release: bump `Version` in `style.css`,
+commit, then push a tag `vX.Y.Z`. The workflow checks the tag against the
+version, builds `omniatv-theme.zip` and publishes the release; sites see the
+update within a few hours (or at once with "Check again" under Dashboard >
+Updates).
+
+If the repository is private, add a read-only fine-grained token to
+`wp-config.php`:
+
+```php
+define( 'OTV_GITHUB_TOKEN', 'github_pat_...' );
+```
+
+## Development
+
+- `tools/build_templates.py` generates templates, parts and loop patterns.
+  Edit it, not the generated files, then run it.
+- Requirements: WordPress 6.8+, PHP 8.1+.
+
+License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC).

@@ -1,0 +1,57 @@
+<?php
+/**
+ * Account: login button or user dropdown.
+ *
+ * The login URL is WordPress' own (wp_login_url), so SSO plugins that filter
+ * login_url take over transparently. Override with the otv_account_login_url
+ * filter.
+ *
+ * @package omniatv-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$otv_wrapper = get_block_wrapper_attributes( array( 'class' => 'otv-account' ) );
+
+if ( ! is_user_logged_in() ) {
+	$otv_current = home_url( add_query_arg( array() ) );
+	$otv_login   = (string) apply_filters( 'otv_account_login_url', wp_login_url( $otv_current ), $otv_current );
+	$otv_label   = '' !== ( $attributes['label'] ?? '' ) ? $attributes['label'] : __( 'Sign in / Register', 'omniatv-theme' );
+	printf(
+		'<div %s><a class="otv-account__login" href="%s" rel="nofollow">%s<span>%s</span></a></div>',
+		$otv_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
+		esc_url( $otv_login ),
+		otv_icon( 'user' ), // phpcs:ignore WordPress.Security.EscapeOutput
+		esc_html( $otv_label )
+	);
+	return;
+}
+
+$otv_user  = wp_get_current_user();
+$otv_links = '';
+if ( has_nav_menu( 'account' ) ) {
+	$otv_links = (string) wp_nav_menu(
+		array(
+			'theme_location' => 'account',
+			'container'      => false,
+			'menu_class'     => 'otv-account__list',
+			'depth'          => 1,
+			'echo'           => false,
+			'fallback_cb'    => false,
+		)
+	);
+} else {
+	$otv_profile = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : get_edit_profile_url();
+	$otv_links   = '<ul class="otv-account__list"><li><a href="' . esc_url( $otv_profile ) . '">' . esc_html__( 'My account', 'omniatv-theme' ) . '</a></li></ul>';
+}
+$otv_links .= '<a class="otv-account__logout" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . esc_html__( 'Sign out', 'omniatv-theme' ) . '</a>';
+
+printf(
+	'<div %1$s><details class="otv-account__menu"><summary>%2$s<span class="otv-account__name">%3$s</span>%4$s</summary><nav class="otv-account__links" aria-label="%5$s">%6$s</nav></details></div>',
+	$otv_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
+	get_avatar( $otv_user->ID, 26 ),
+	esc_html( $otv_user->display_name ),
+	otv_icon( 'chevron-down' ), // phpcs:ignore WordPress.Security.EscapeOutput
+	esc_attr__( 'Account', 'omniatv-theme' ),
+	$otv_links // phpcs:ignore WordPress.Security.EscapeOutput
+);

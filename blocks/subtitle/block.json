@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/subtitle",
+	"title": "Subtitle",
+	"category": "theme",
+	"icon": "editor-textcolor",
+	"description": "The article subtitle (Subtitle & source panel in the editor). Hidden when empty.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"tagName": { "type": "string", "enum": [ "p", "h2", "h3" ], "default": "p", "label": "HTML tag" }
+	},
+	"supports": { "typography": { "fontSize": true, "lineHeight": true }, "color": { "text": true }, "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}
