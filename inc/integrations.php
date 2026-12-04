@@ -114,3 +114,60 @@ add_filter(
 	},
 	20
 );
+
+/*
+ * Comment plugins (Discourse, Disqus and similar) take over comments through
+ * the classic `comments_template` filter, which the Comments block does not
+ * call. When a plugin asks for its own template, or prints something there,
+ * render the classic comments template in place of the block.
+ */
+add_filter(
+	'render_block_core/comments',
+	static function ( $content, $parsed_block, $instance ) {
+		global $wp_filter, $post;
+		if ( empty( $parsed_block['innerBlocks'] ) || ! has_filter( 'comments_template' ) || is_admin() || wp_is_serving_rest_request() ) {
+			return $content; // Legacy mode already calls comments_template().
+		}
+		$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : get_the_ID();
+		if ( ! $post_id ) {
+			return $content;
+		}
+		$previous_post = $post;
+		$post          = get_post( $post_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		setup_postdata( $post );
+
+		$sentinel = get_stylesheet_directory() . '/comments.php';
+		ob_start();
+		$file    = apply_filters( 'comments_template', $sentinel );
+		$printed = ob_get_clean();
+
+		if ( $file === $sentinel ) {
+			// The plugin keeps the native comments (perhaps after its own output).
+			$output = '' === $printed ? $content : $printed . $content;
+		} else {
+			// Render the plugin's template with the comment query core sets up,
+			// without running the filter (and its output) a second time.
+			$saved                         = $wp_filter['comments_template'];
+			$wp_filter['comments_template'] = new WP_Hook(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			add_filter(
+				'comments_template',
+				static function () use ( $file ) {
+					return $file;
+				}
+			);
+			ob_start();
+			comments_template();
+			$output                         = $printed . ob_get_clean();
+			$wp_filter['comments_template'] = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$output = '<div class="wp-block-comments otv-comments otv-comments--plugin">' . $output . '</div>';
+		}
+
+		$post = $previous_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		if ( $previous_post ) {
+			setup_postdata( $previous_post );
+		}
+		return $output;
+	},
+	10,
+	3
+);
