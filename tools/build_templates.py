@@ -159,7 +159,8 @@ def t(s):
 
 def build():
     archive_loop = query(1, card_stacked(), per_page=20, cols=4, inherit=True, pagination=True,
-                         no_results=paragraph(t('Nothing found.')))
+                         no_results=pattern('omniatv/no-results'))
+    write('patterns/no-results.php', php_pattern('omniatv/no-results', 'Nothing found', paragraph(t('Nothing found.'), 'otv-no-results'), inserter='false'))
 
     # ---- index / archive / search
     write('templates/index.html', template(archive_loop, 'otv-main--archive', 'archive'))

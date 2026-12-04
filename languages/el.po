@@ -1,0 +1,515 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OmniaTV theme\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: omniatv-theme\n"
+
+#: blocks/account/render.php:19
+msgid "Sign in / Register"
+msgstr "Σύνδεση / Εγγραφή"
+
+#: blocks/account/render.php:45
+msgid "My account"
+msgstr "Ο λογαριασμός μου"
+
+#: blocks/account/render.php:47
+msgid "Sign out"
+msgstr "Αποσύνδεση"
+
+#: blocks/account/render.php:55
+msgid "Account"
+msgstr "Λογαριασμός"
+
+#: blocks/back-to-top/render.php:13
+msgid "Back to top"
+msgstr "Επιστροφή στην κορυφή"
+
+#: blocks/color-scheme-toggle/render.php:17
+msgid "Color scheme"
+msgstr "Χρώματα"
+
+#: blocks/color-scheme-toggle/render.php:20
+msgid "Automatic"
+msgstr "Αυτόματα"
+
+#: blocks/color-scheme-toggle/render.php:22
+msgid "Light"
+msgstr "Φωτεινά"
+
+#: blocks/color-scheme-toggle/render.php:24
+msgid "Dark"
+msgstr "Σκοτεινά"
+
+#: blocks/contribution-banner/render.php:16
+msgid "Set a purchasable WooCommerce product ID."
+msgstr "Ορίστε το ID ενός προϊόντος WooCommerce που αγοράζεται."
+
+#: blocks/menu/render.php:16
+msgid "Assign a menu to this location under Appearance > Menus."
+msgstr "Ορίστε μενού για αυτή τη θέση στο Εμφάνιση > Μενού."
+
+#: blocks/menu/render.php:46
+msgid "Menu"
+msgstr "Μενού"
+
+#: blocks/menu/render.php:48
+msgid "Close menu"
+msgstr "Κλείσιμο μενού"
+
+#: blocks/share/render.php:15
+msgid "Copy URL"
+msgstr "Αντιγραφή συνδέσμου"
+
+#: blocks/share/render.php:16
+msgid "Email"
+msgstr "Email"
+
+#: blocks/share/render.php:29
+msgid "Share"
+msgstr "Κοινοποίηση"
+
+#: blocks/share/render.php:37
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+#: inc/blocks.php:73
+msgid "Topic:"
+msgstr "Θέμα:"
+
+#: inc/blocks.php:73
+msgid "Category:"
+msgstr "Κατηγορία:"
+
+#: inc/blocks.php:79
+msgid "Search:"
+msgstr "Αναζήτηση:"
+
+#. translators: %d: page number.
+#: inc/blocks.php:82
+#, php-format
+msgid "Page %d"
+msgstr "Σελίδα %d"
+
+#. translators: %s: post title
+#: inc/featured-video.php:199
+#, php-format
+msgid "Play video: %s"
+msgstr "Αναπαραγωγή βίντεο: %s"
+
+#: inc/featured-video.php:211
+msgid "Watch the video"
+msgstr "Δείτε το βίντεο"
+
+#: inc/helpers.php:55
+#: inc/helpers.php:57
+msgid "and"
+msgstr "και"
+
+#: inc/newspaper-compat.php:99
+msgid "Article data"
+msgstr "Στοιχεία άρθρου"
+
+#: inc/setup.php:28
+msgid "Header top bar"
+msgstr "Πάνω μπάρα κεφαλίδας"
+
+#: inc/setup.php:29
+msgid "Header main bar"
+msgstr "Κύρια μπάρα κεφαλίδας"
+
+#: inc/setup.php:30
+msgid "Mobile menu (off-canvas)"
+msgstr "Μενού κινητού (πλαϊνό)"
+
+#: inc/setup.php:31
+msgid "Footer: pages"
+msgstr "Υποσέλιδο: σελίδες"
+
+#: inc/setup.php:32
+msgid "Footer: sections"
+msgstr "Υποσέλιδο: ενότητες"
+
+#: inc/setup.php:33
+msgid "Account dropdown (logged-in users)"
+msgstr "Μενού λογαριασμού (συνδεδεμένοι χρήστες)"
+
+#: inc/setup.php:57
+msgid "OmniaTV: home sections"
+msgstr "OmniaTV: ενότητες αρχικής"
+
+#: inc/setup.php:67
+msgid "Badge title"
+msgstr "Τίτλος ετικέτα"
+
+#: inc/setup.php:68
+msgid "Section frame"
+msgstr "Πλαίσιο ενότητας"
+
+#: inc/setup.php:69
+msgid "White box"
+msgstr "Λευκό κουτί"
+
+#: inc/setup.php:70
+msgid "Cards"
+msgstr "Κάρτες"
+
+#: inc/setup.php:71
+msgid "Rows (image left)"
+msgstr "Γραμμές (εικόνα αριστερά)"
+
+#: patterns/archive-header.php
+msgctxt "Pattern title"
+msgid "Archive header"
+msgstr "Κεφαλίδα αρχείου"
+
+#: patterns/comments.php
+msgctxt "Pattern title"
+msgid "Comments"
+msgstr "Σχόλια"
+
+#: patterns/comments.php:12
+msgid "Discussion"
+msgstr "Συζήτηση"
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "Υποσέλιδο"
+
+#: patterns/footer.php:38
+#: patterns/header.php:23
+#: patterns/not-found.php:28
+#: patterns/search-header.php:12
+msgid "Search"
+msgstr "Αναζήτηση"
+
+#: patterns/footer.php:38
+msgid "search"
+msgstr "αναζήτηση"
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr "Κεφαλίδα"
+
+#: patterns/no-results.php
+msgctxt "Pattern title"
+msgid "Nothing found"
+msgstr "Δεν βρέθηκε τίποτα"
+
+#: patterns/no-results.php:12
+msgid "Nothing found."
+msgstr "Δεν βρέθηκε τίποτα."
+
+#: patterns/not-found.php
+msgctxt "Pattern title"
+msgid "404"
+msgstr "404"
+
+#: patterns/not-found.php:17
+msgid "Sorry"
+msgstr "Συγγνώμη"
+
+#: patterns/not-found.php:20
+msgid "404 - Not found"
+msgstr "404 - Δεν βρέθηκε"
+
+#: patterns/not-found.php:23
+msgid "It looks like you followed a link that no longer exists, or there is a typo in the address."
+msgstr "Φαίνεται πως ακολουθήσατε κάποιο λινκ που δεν υπάρχει πια ή κάνατε κάποιο λάθος στη γραμμή διεύθυνσης στον περιηγητή σας."
+
+#: patterns/not-found.php:26
+msgid "Try searching for what you were looking for:"
+msgstr "Δοκιμάστε να αναζητήσετε το περιεχόμενο που ψάχνετε:"
+
+#: patterns/search-header.php
+msgctxt "Pattern title"
+msgid "Search header"
+msgstr "Κεφαλίδα αναζήτησης"
+
+#: patterns/search-header.php:14
+msgid "If you cannot find what you are looking for, try more specific or fewer keywords."
+msgstr "Αν δεν βρίσκετε αυτό που ψάχνετε, δοκιμάστε με πιο συγκεκριμένες ή λιγότερες λέξεις-κλειδιά"
+
+#: patterns/section-featured.php
+msgctxt "Pattern title"
+msgid "Section: framed, 1 large + 2 rows"
+msgstr "Ενότητα: πλαίσιο, 1 μεγάλο + 2 γραμμές"
+
+#: patterns/section-featured.php:12
+#: patterns/section-list.php:12
+msgid "Section"
+msgstr "Ενότητα"
+
+#: patterns/section-grid.php
+msgctxt "Pattern title"
+msgid "Section: title + 4 cards"
+msgstr "Ενότητα: τίτλος + 4 κάρτες"
+
+#: patterns/section-grid.php:12
+msgid "Latest"
+msgstr "Τα νεότερα"
+
+#: patterns/section-list.php
+msgctxt "Pattern title"
+msgid "Section: list of rows"
+msgstr "Ενότητα: λίστα γραμμών"
+
+#: patterns/single.php
+msgctxt "Pattern title"
+msgid "Article"
+msgstr "Άρθρο"
+
+#: patterns/single.php:20
+msgid "Topics:"
+msgstr "Θέματα:"
+
+#: patterns/single.php:29
+msgid "Related"
+msgstr "Σχετικά"
+
+#: patterns/single.php:65
+msgid "Previous article"
+msgstr "Προηγούμενο άρθρο"
+
+#: patterns/single.php:66
+msgid "Next article"
+msgstr "Επόμενο άρθρο"
+
+#: patterns/tag-header.php
+msgctxt "Pattern title"
+msgid "Topic header"
+msgstr "Κεφαλίδα θέματος"
+
+#: assets/js/editor-video.js:25
+msgid "Featured video"
+msgstr "Βίντεο άρθρου"
+
+#: assets/js/editor-video.js:27
+msgid "Video URL"
+msgstr "Σύνδεσμος βίντεο"
+
+#: assets/js/editor-video.js:58
+msgid "Subtitle & source"
+msgstr "Υπότιτλος & πηγή"
+
+#: assets/js/editor-video.js:59
+msgid "Subtitle"
+msgstr "Υπότιτλος"
+
+#: assets/js/editor-video.js:60
+msgid "Source name"
+msgstr "Όνομα πηγής"
+
+#: assets/js/editor-video.js:61
+msgid "Source URL"
+msgstr "Σύνδεσμος πηγής"
+
+#: blocks/account/block.json
+msgctxt "block title"
+msgid "Account (login / user menu)"
+msgstr "Λογαριασμός (σύνδεση / μενού χρήστη)"
+
+#: blocks/back-to-top/block.json
+msgctxt "block title"
+msgid "Back to top"
+msgstr "Επιστροφή στην κορυφή"
+
+#: blocks/back-to-top/block.json
+msgctxt "block description"
+msgid "Floating button that scrolls back to the top of the page."
+msgstr "Αιωρούμενο κουμπί που επιστρέφει στην κορυφή της σελίδας."
+
+#: blocks/byline/block.json
+msgctxt "block title"
+msgid "Byline with avatar"
+msgstr "Συντάκτης με avatar"
+
+#: blocks/byline/block.json
+msgctxt "block description"
+msgid "Author avatar(s) and linked name(s) for the article page."
+msgstr "Avatar και όνομα συντάκτη(ών) για τη σελίδα του άρθρου."
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block title"
+msgid "Light/dark toggle"
+msgstr "Φωτεινά/σκοτεινά"
+
+#: blocks/contribution-banner/block.json
+msgctxt "block title"
+msgid "Contribution banner"
+msgstr "Banner στήριξης"
+
+#: blocks/featured-media/block.json
+msgctxt "block title"
+msgid "Featured video or image"
+msgstr "Βίντεο ή εικόνα άρθρου"
+
+#: blocks/featured-media/block.json
+msgctxt "block description"
+msgid "The post's featured video player, or its featured image when it has no video."
+msgstr "Το βίντεο του άρθρου, ή η εικόνα του όταν δεν έχει βίντεο."
+
+#: blocks/menu/block.json
+msgctxt "block title"
+msgid "Menu (by location)"
+msgstr "Μενού (ανά θέση)"
+
+#: blocks/menu/block.json
+msgctxt "block description"
+msgid "Renders the menu assigned to a location under Appearance > Menus."
+msgstr "Εμφανίζει το μενού μιας θέσης από το Εμφάνιση > Μενού."
+
+#: blocks/post-category/block.json
+msgctxt "block title"
+msgid "Category badge"
+msgstr "Ετικέτα κατηγορίας"
+
+#: blocks/post-meta/block.json
+msgctxt "block title"
+msgid "Author and date"
+msgstr "Συντάκτης και ημερομηνία"
+
+#: blocks/share/block.json
+msgctxt "block title"
+msgid "Share buttons"
+msgstr "Κουμπιά κοινοποίησης"
+
+#: blocks/share/block.json
+msgctxt "block description"
+msgid "Share the current post: copy link, email and social networks."
+msgstr "Κοινοποίηση του άρθρου: αντιγραφή συνδέσμου, email και κοινωνικά δίκτυα."
+
+#: blocks/subtitle/block.json
+msgctxt "block title"
+msgid "Subtitle"
+msgstr "Υπότιτλος"
+
+#: blocks/term-children/block.json
+msgctxt "block title"
+msgid "Sub-categories"
+msgstr "Υποκατηγορίες"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Κύριο χρώμα"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent dark"
+msgstr "Κύριο χρώμα σκούρο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr "Μελάνι"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr "Κείμενο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Black"
+msgstr "Μαύρο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr "Λευκό"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Badge"
+msgstr "Ετικέτα"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr "Αχνό"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Subtitle"
+msgstr "Υπότιτλος"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Header bar"
+msgstr "Μπάρα κεφαλίδας"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer"
+msgstr "Υποσέλιδο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer panel"
+msgstr "Πλαίσιο υποσέλιδου"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Page background"
+msgstr "Φόντο σελίδας"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Archive background"
+msgstr "Φόντο αρχείου"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light text"
+msgstr "Ανοιχτό κείμενο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Red"
+msgstr "Κόκκινο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Purple"
+msgstr "Μωβ"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray"
+msgstr "Γκρι"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Κεφαλίδα"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Υποσέλιδο"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Before article (e.g. banner)"
+msgstr "Πριν το άρθρο (π.χ. banner)"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "After article (e.g. support box)"
+msgstr "Μετά το άρθρο (π.χ. στήριξη)"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "404 page image"
+msgstr "Εικόνα σελίδας 404"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page (full width, no title)"
+msgstr "Σελίδα (πλήρες πλάτος, χωρίς τίτλο)"

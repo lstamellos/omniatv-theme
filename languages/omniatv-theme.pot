@@ -1,0 +1,667 @@
+# Copyright (C) 2026 OmniaTV
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: OmniaTV 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-04T12:45:01+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: omniatv-theme\n"
+
+#. Theme Name of the theme
+#. Author of the theme
+#: style.css
+#: inc/setup.php:56
+msgid "OmniaTV"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/lstamellos/omniatv-theme"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Lightweight news & video block theme for the WordPress site editor. Featured videos (YouTube, Vimeo, Dailymotion, PeerTube, self-hosted), card layouts, light/dark scheme, and a compatibility layer that reads content created with the tagDiv Newspaper theme as is."
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://github.com/lstamellos"
+msgstr ""
+
+#: blocks/account/render.php:19
+msgid "Sign in / Register"
+msgstr ""
+
+#: blocks/account/render.php:45
+msgid "My account"
+msgstr ""
+
+#: blocks/account/render.php:47
+msgid "Sign out"
+msgstr ""
+
+#: blocks/account/render.php:55
+msgid "Account"
+msgstr ""
+
+#: blocks/back-to-top/render.php:13
+msgid "Back to top"
+msgstr ""
+
+#: blocks/color-scheme-toggle/render.php:17
+msgid "Color scheme"
+msgstr ""
+
+#: blocks/color-scheme-toggle/render.php:20
+msgid "Automatic"
+msgstr ""
+
+#: blocks/color-scheme-toggle/render.php:22
+msgid "Light"
+msgstr ""
+
+#: blocks/color-scheme-toggle/render.php:24
+msgid "Dark"
+msgstr ""
+
+#: blocks/contribution-banner/render.php:16
+msgid "Set a purchasable WooCommerce product ID."
+msgstr ""
+
+#: blocks/menu/render.php:16
+msgid "Assign a menu to this location under Appearance > Menus."
+msgstr ""
+
+#: blocks/menu/render.php:46
+msgid "Menu"
+msgstr ""
+
+#: blocks/menu/render.php:48
+msgid "Close menu"
+msgstr ""
+
+#: blocks/share/render.php:15
+msgid "Copy URL"
+msgstr ""
+
+#: blocks/share/render.php:16
+msgid "Email"
+msgstr ""
+
+#: blocks/share/render.php:29
+msgid "Share"
+msgstr ""
+
+#: blocks/share/render.php:37
+msgid "Copied"
+msgstr ""
+
+#: inc/blocks.php:73
+msgid "Topic:"
+msgstr ""
+
+#: inc/blocks.php:73
+msgid "Category:"
+msgstr ""
+
+#: inc/blocks.php:79
+msgid "Search:"
+msgstr ""
+
+#. translators: %d: page number.
+#: inc/blocks.php:82
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#. translators: %s: post title
+#: inc/featured-video.php:199
+#, php-format
+msgid "Play video: %s"
+msgstr ""
+
+#: inc/featured-video.php:211
+msgid "Watch the video"
+msgstr ""
+
+#: inc/helpers.php:55
+#: inc/helpers.php:57
+msgid "and"
+msgstr ""
+
+#: inc/newspaper-compat.php:99
+msgid "Article data"
+msgstr ""
+
+#: inc/setup.php:28
+msgid "Header top bar"
+msgstr ""
+
+#: inc/setup.php:29
+msgid "Header main bar"
+msgstr ""
+
+#: inc/setup.php:30
+msgid "Mobile menu (off-canvas)"
+msgstr ""
+
+#: inc/setup.php:31
+msgid "Footer: pages"
+msgstr ""
+
+#: inc/setup.php:32
+msgid "Footer: sections"
+msgstr ""
+
+#: inc/setup.php:33
+msgid "Account dropdown (logged-in users)"
+msgstr ""
+
+#: inc/setup.php:57
+msgid "OmniaTV: home sections"
+msgstr ""
+
+#: inc/setup.php:67
+msgid "Badge title"
+msgstr ""
+
+#: inc/setup.php:68
+msgid "Section frame"
+msgstr ""
+
+#: inc/setup.php:69
+msgid "White box"
+msgstr ""
+
+#: inc/setup.php:70
+msgid "Cards"
+msgstr ""
+
+#: inc/setup.php:71
+msgid "Rows (image left)"
+msgstr ""
+
+#: patterns/archive-header.php
+msgctxt "Pattern title"
+msgid "Archive header"
+msgstr ""
+
+#: patterns/comments.php
+msgctxt "Pattern title"
+msgid "Comments"
+msgstr ""
+
+#: patterns/comments.php:12
+msgid "Discussion"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer.php:38
+#: patterns/header.php:23
+#: patterns/not-found.php:28
+#: patterns/search-header.php:12
+msgid "Search"
+msgstr ""
+
+#: patterns/footer.php:38
+msgid "search"
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr ""
+
+#: patterns/no-results.php
+msgctxt "Pattern title"
+msgid "Nothing found"
+msgstr ""
+
+#: patterns/no-results.php:12
+msgid "Nothing found."
+msgstr ""
+
+#: patterns/not-found.php
+msgctxt "Pattern title"
+msgid "404"
+msgstr ""
+
+#: patterns/not-found.php:17
+msgid "Sorry"
+msgstr ""
+
+#: patterns/not-found.php:20
+msgid "404 - Not found"
+msgstr ""
+
+#: patterns/not-found.php:23
+msgid "It looks like you followed a link that no longer exists, or there is a typo in the address."
+msgstr ""
+
+#: patterns/not-found.php:26
+msgid "Try searching for what you were looking for:"
+msgstr ""
+
+#: patterns/search-header.php
+msgctxt "Pattern title"
+msgid "Search header"
+msgstr ""
+
+#: patterns/search-header.php:14
+msgid "If you cannot find what you are looking for, try more specific or fewer keywords."
+msgstr ""
+
+#: patterns/section-featured.php
+msgctxt "Pattern title"
+msgid "Section: framed, 1 large + 2 rows"
+msgstr ""
+
+#: patterns/section-featured.php:12
+#: patterns/section-list.php:12
+msgid "Section"
+msgstr ""
+
+#: patterns/section-grid.php
+msgctxt "Pattern title"
+msgid "Section: title + 4 cards"
+msgstr ""
+
+#: patterns/section-grid.php:12
+msgid "Latest"
+msgstr ""
+
+#: patterns/section-list.php
+msgctxt "Pattern title"
+msgid "Section: list of rows"
+msgstr ""
+
+#: patterns/single.php
+msgctxt "Pattern title"
+msgid "Article"
+msgstr ""
+
+#: patterns/single.php:20
+msgid "Topics:"
+msgstr ""
+
+#: patterns/single.php:29
+msgid "Related"
+msgstr ""
+
+#: patterns/single.php:65
+msgid "Previous article"
+msgstr ""
+
+#: patterns/single.php:66
+msgid "Next article"
+msgstr ""
+
+#: patterns/tag-header.php
+msgctxt "Pattern title"
+msgid "Topic header"
+msgstr ""
+
+#: assets/js/editor-video.js:25
+msgid "Featured video"
+msgstr ""
+
+#: assets/js/editor-video.js:27
+msgid "Video URL"
+msgstr ""
+
+#: assets/js/editor-video.js:28
+msgid "YouTube, Vimeo, Dailymotion, PeerTube or a video file. Shown in place of the featured image. If the post has no featured image, the video thumbnail is used."
+msgstr ""
+
+#: assets/js/editor-video.js:58
+msgid "Subtitle & source"
+msgstr ""
+
+#: assets/js/editor-video.js:59
+msgid "Subtitle"
+msgstr ""
+
+#: assets/js/editor-video.js:60
+msgid "Source name"
+msgstr ""
+
+#: assets/js/editor-video.js:61
+msgid "Source URL"
+msgstr ""
+
+#: blocks/account/block.json
+msgctxt "block title"
+msgid "Account (login / user menu)"
+msgstr ""
+
+#: blocks/account/block.json
+msgctxt "block description"
+msgid "Sign-in button for visitors, account dropdown for signed-in users (links from the Account menu location)."
+msgstr ""
+
+#: blocks/back-to-top/block.json
+msgctxt "block title"
+msgid "Back to top"
+msgstr ""
+
+#: blocks/back-to-top/block.json
+msgctxt "block description"
+msgid "Floating button that scrolls back to the top of the page."
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block title"
+msgid "Byline with avatar"
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block description"
+msgid "Author avatar(s) and linked name(s) for the article page."
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block title"
+msgid "Light/dark toggle"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block description"
+msgid "Lets visitors choose automatic, light or dark colors. The choice is stored in the browser only."
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block title"
+msgid "Contribution banner"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block description"
+msgid "Banner with an amount field and button that adds a WooCommerce contribution product (open pricing / crowdfunding) to the cart, with an optional progress bar."
+msgstr ""
+
+#: blocks/featured-media/block.json
+msgctxt "block title"
+msgid "Featured video or image"
+msgstr ""
+
+#: blocks/featured-media/block.json
+msgctxt "block description"
+msgid "The post's featured video player, or its featured image when it has no video."
+msgstr ""
+
+#: blocks/menu/block.json
+msgctxt "block title"
+msgid "Menu (by location)"
+msgstr ""
+
+#: blocks/menu/block.json
+msgctxt "block description"
+msgid "Renders the menu assigned to a location under Appearance > Menus."
+msgstr ""
+
+#: blocks/post-category/block.json
+msgctxt "block title"
+msgid "Category badge"
+msgstr ""
+
+#: blocks/post-category/block.json
+msgctxt "block description"
+msgid "The post's primary category (or all categories) as dark badges."
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block title"
+msgid "Author and date"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block description"
+msgid "Author name(s) and publish date, as on article cards."
+msgstr ""
+
+#: blocks/share/block.json
+msgctxt "block title"
+msgid "Share buttons"
+msgstr ""
+
+#: blocks/share/block.json
+msgctxt "block description"
+msgid "Share the current post: copy link, email and social networks."
+msgstr ""
+
+#: blocks/subtitle/block.json
+msgctxt "block title"
+msgid "Subtitle"
+msgstr ""
+
+#: blocks/subtitle/block.json
+msgctxt "block description"
+msgid "The article subtitle (Subtitle & source panel in the editor). Hidden when empty."
+msgstr ""
+
+#: blocks/term-children/block.json
+msgctxt "block title"
+msgid "Sub-categories"
+msgstr ""
+
+#: blocks/term-children/block.json
+msgctxt "block description"
+msgid "On a category archive: its sub-categories, or its sibling categories when it has none, as badges."
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Black"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Badge"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Subtitle"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Header bar"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer panel"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Page background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Archive background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Red"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Purple"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Body (system sans)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Heading (system sans)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Light (system sans)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XX small (11)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "X small (13)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small (14)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Base (16)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium (18)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Card title (24)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large (27)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "X large (34)"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge (42)"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "10"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "20"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "24"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "40"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Before article (e.g. banner)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "After article (e.g. support box)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "404 page image"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page (full width, no title)"
+msgstr ""
