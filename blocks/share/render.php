@@ -58,7 +58,7 @@ foreach ( $otv_keys as $otv_key ) {
 		$otv_items .= sprintf( '<button type="button" class="%s" data-otv-native="%s" data-title="%s" hidden>%s</button>', esc_attr( $otv_class ), esc_attr( $otv_link ), esc_attr( $otv_name ), $otv_inner );
 	} elseif ( 'qr' === $otv_key ) {
 		$otv_qr     = array(
-			'url'   => $otv_link,
+			'url'   => wp_get_shortlink( $otv_post_id ) ?: $otv_link, /* Shorter link, smaller code: easier to scan. */
 			'title' => $otv_name,
 			'file'  => sanitize_file_name( (string) get_post_field( 'post_name', $otv_post_id ) ) ?: 'qr',
 			'src'   => OTV_URI . '/assets/js/qr.js?ver=' . otv_asset_version( 'assets/js/qr.js' ),

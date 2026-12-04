@@ -1,5 +1,5 @@
 /*
- * Minimal QR code encoder (byte mode, error correction level M) that returns an SVG.
+ * Minimal QR code encoder (byte mode, error correction level M) that returns a round-style SVG.
  * Follows ISO/IEC 18004, after Project Nayuki's reference implementation (MIT).
  * Loaded on demand by share.js. Usage: window.otvQR( text ) -> '<svg ...>'.
  */
@@ -222,15 +222,65 @@
 		return { size: size, mod: mod };
 	}
 
+	/*
+	 * Round style: dots for modules, ring-and-dot finder and alignment marks,
+	 * and the code set in a circle filled with decorative dots (kept two modules
+	 * away from the code, so its quiet zone stays clear).
+	 */
 	window.otvQR = function ( text ) {
 		var q = encode( text );
 		if ( ! q ) { return ''; }
-		var d = '', w = q.size + 8;
-		for ( var y = 0; y < q.size; y++ ) {
-			for ( var x = 0; x < q.size; x++ ) {
-				if ( q.mod[ y ][ x ] ) { d += 'M' + ( x + 4 ) + ' ' + ( y + 4 ) + 'h1v1h-1z'; }
+		var n = q.size, mod = q.mod, x, y, out = '';
+		var fr = Math.ceil( n * Math.SQRT1_2 + 2 );       /* radius of the dotted disc, in modules */
+		var ring = fr + 1.2, half = ring + 1.5, off = half - n / 2;
+		var f = function ( v ) { return Math.round( v * 100 ) / 100; };
+		var dot = function ( cx, cy, r ) { return 'M' + f( cx - r ) + ' ' + f( cy ) + 'a' + r + ' ' + r + ' 0 1 0 ' + f( 2 * r ) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + f( -2 * r ) + ' 0z'; };
+		var skip = function ( x, y ) {
+			/* The three finder marks are drawn as rings. */
+			return ( x < 7 && y < 7 ) || ( x >= n - 7 && y < 7 ) || ( x < 7 && y >= n - 7 );
+		};
+		var al = [], rings = [];
+		rings.push( [ 3.5, 3.5, 3, 1.5 ], [ n - 3.5, 3.5, 3, 1.5 ], [ 3.5, n - 3.5, 3, 1.5 ] );
+		if ( n > 21 ) {
+			var v = ( n - 17 ) / 4, na = Math.floor( v / 7 ) + 2, step = v === 32 ? 26 : Math.ceil( ( v * 4 + 4 ) / ( na * 2 - 2 ) ) * 2;
+			al = [ 6 ];
+			for ( var p = n - 7; al.length < na; p -= step ) { al.splice( 1, 0, p ); }
+		}
+		var isAl = {};
+		al.forEach( function ( ay, i ) {
+			al.forEach( function ( ax, j ) {
+				var last = al.length - 1;
+				if ( ( i === 0 && j === 0 ) || ( i === 0 && j === last ) || ( i === last && j === 0 ) ) { return; }
+				rings.push( [ ax + 0.5, ay + 0.5, 2, 0.5 ] );
+				for ( var dy = -2; dy <= 2; dy++ ) { for ( var dx = -2; dx <= 2; dx++ ) { isAl[ ( ax + dx ) + ',' + ( ay + dy ) ] = 1; } }
+			} );
+		} );
+		for ( y = 0; y < n; y++ ) {
+			for ( x = 0; x < n; x++ ) {
+				if ( mod[ y ][ x ] && ! skip( x, y ) && ! isAl[ x + ',' + y ] ) { out += dot( x + 0.5 + off, y + 0.5 + off, 0.48 ); }
 			}
 		}
-		return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + w + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+		var ringPaths = '';
+		rings.forEach( function ( r ) {
+			ringPaths += '<circle cx="' + f( r[ 0 ] + off ) + '" cy="' + f( r[ 1 ] + off ) + '" r="' + r[ 2 ] + '" fill="none" stroke="#000" stroke-width="1"/>';
+			out += dot( r[ 0 ] + off, r[ 1 ] + off, r[ 3 ] );
+		} );
+		/* Decorative dots between the code and the outer ring (deterministic, from the text). */
+		var seed = 0, k;
+		for ( k = 0; k < text.length; k++ ) { seed = ( seed * 31 + text.charCodeAt( k ) ) | 0; }
+		var rnd = function () { seed = ( seed * 1103515245 + 12345 ) & 0x7fffffff; return seed / 0x7fffffff; };
+		var c = n / 2, lo = -Math.ceil( fr - c ), hi = n + Math.ceil( fr - c );
+		for ( y = lo; y < hi; y++ ) {
+			for ( x = lo; x < hi; x++ ) {
+				var inCode = x >= -2 && x < n + 2 && y >= -2 && y < n + 2;
+				var dx = x + 0.5 - c, dy = y + 0.5 - c;
+				if ( ! inCode && Math.sqrt( dx * dx + dy * dy ) <= fr - 0.6 && rnd() < 0.45 ) { out += dot( x + 0.5 + off, y + 0.5 + off, 0.48 ); }
+			}
+		}
+		var w = f( half * 2 );
+		return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + w + '">'
+			+ '<circle cx="' + f( half ) + '" cy="' + f( half ) + '" r="' + f( half ) + '" fill="#fff"/>'
+			+ '<circle cx="' + f( half ) + '" cy="' + f( half ) + '" r="' + f( ring ) + '" fill="none" stroke="#000" stroke-width="1"/>'
+			+ ringPaths + '<path d="' + out + '" fill="#000"/></svg>';
 	};
 }() );
