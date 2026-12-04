@@ -35,6 +35,8 @@ html[data-otv-resolved="dark"] {
 }
 
 body { -webkit-font-smoothing: antialiased; }
+/* Pages outside the theme's own templates (WooCommerce) still get readable text. */
+html[data-otv-resolved="dark"] body { color: var(--otv-text); }
 img { max-width: 100%; height: auto; }
 .screen-reader-text { position: absolute !important; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 
@@ -872,3 +874,11 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 /* Editor: subtitle field under the post title. */
 .otv-subtitle-field { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 0; border: 0; background: transparent; resize: none; overflow: hidden; outline: none; }
 .otv-subtitle-field::placeholder { color: inherit; opacity: .55; }
+
+/* WooCommerce's own templates (product, cart...): the original's white page,
+   1068px container and quiet breadcrumbs. */
+html:not([data-otv-resolved="dark"]) body.woocommerce-page:not(:has(.otv-main)) { background-color: #fff; }
+body.woocommerce-page:not(:has(.otv-main)) .content-area { max-width: 1068px; margin-inline: auto; }
+.woocommerce .woocommerce-breadcrumb { margin: 10px 0 15px; font-size: 11px; color: var(--otv-muted); }
+.woocommerce .woocommerce-breadcrumb a { color: var(--otv-muted); }
+.woocommerce .woocommerce-breadcrumb a:hover { color: var(--wp--preset--color--accent); }
