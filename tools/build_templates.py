@@ -67,10 +67,10 @@ def badge_title(text, level=2, color=None):
 
 # ---------------------------------------------------------------- cards
 
-def card_stacked():
+def card_stacked(category=True, ratio='20/13'):
     media = group(
-        block('post-featured-image', {'isLink': True, 'aspectRatio': '20/13', 'sizeSlug': 'medium_large'}) + '\n'
-        + block('omniatv/post-category', {'overlay': True}),
+        block('post-featured-image', {'isLink': True, 'aspectRatio': ratio, 'sizeSlug': 'medium_large'})
+        + ('\n' + block('omniatv/post-category', {'overlay': True}) if category else ''),
         'otv-card__media')
     body = group(
         block('post-title', {'level': 3, 'isLink': True, 'className': 'otv-card__title'}) + '\n'
@@ -91,14 +91,14 @@ def card_row(show_category=False):
     return group(media + '\n' + group(body_inner, 'otv-card__body'), 'otv-card otv-card--row')
 
 
-def query(query_id, card, per_page=4, cols=4, style='cards', inherit=False, extra_query=None, cls='', pagination=False, no_results=None):
+def query(query_id, card, per_page=4, cols=4, style='cards', inherit=False, extra_query=None, cls='', pagination=False, no_results=None, tpl_cls=''):
     q = {'perPage': per_page, 'pages': 0, 'offset': 0, 'postType': 'post', 'order': 'desc',
          'orderBy': 'date', 'author': '', 'search': '', 'exclude': [], 'sticky': '', 'inherit': inherit}
     q.update(extra_query or {})
     a = {'queryId': query_id, 'query': q}
     if cls:
         a['className'] = cls
-    tpl = block('post-template', {'className': f'is-style-{style} otv-cols-{cols}', 'layout': {'type': 'default'}},
+    tpl = block('post-template', {'className': f'is-style-{style} otv-cols-{cols}' + (f' {tpl_cls}' if tpl_cls else ''), 'layout': {'type': 'default'}},
                 '\n' + card + '\n', ('', ''))
     inner = '\n' + tpl
     if pagination:
@@ -164,6 +164,11 @@ def build():
 
     # ---- index / archive / search
     write('templates/index.html', template(archive_loop, 'otv-main--archive', 'archive'))
+    # The posts page: a plain 3-column list, as in classic news themes.
+    write('templates/home.html', template(
+        query(2, card_stacked(category=False, ratio='2'), per_page=20, cols=3, inherit=True, pagination=True,
+              no_results=pattern('omniatv/no-results'), cls='otv-blog', tpl_cls='otv-posts--plain'),
+        'otv-main--blog'))
     write('templates/archive.html', template(
         pattern('omniatv/archive-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/tag.html', template(

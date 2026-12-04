@@ -8,6 +8,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: omniatv-theme\n"
 
+"Project-Id-Version: OmniaTV theme\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: omniatv-theme\n"
+
 #: blocks/account/render.php:19
 msgid "Sign in / Register"
 msgstr "Σύνδεση / Εγγραφή"
@@ -112,6 +120,10 @@ msgstr "και"
 #: inc/newspaper-compat.php:99
 msgid "Article data"
 msgstr "Στοιχεία άρθρου"
+
+#: inc/newspaper-shortcodes.php:262
+msgid "Load more"
+msgstr "Φόρτωση περισσότερων"
 
 #: inc/setup.php:28
 msgid "Header top bar"

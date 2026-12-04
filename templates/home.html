@@ -1,0 +1,41 @@
+<!-- wp:template-part {"slug":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"otv-main otv-main--blog","backgroundColor":"page","layout":{"type":"constrained"}} -->
+<main class="wp-block-group otv-main otv-main--blog has-page-background-color has-background">
+<!-- wp:query {"queryId":2,"query":{"perPage":20,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"otv-blog"} -->
+<div class="wp-block-query otv-blog">
+<!-- wp:post-template {"className":"is-style-cards otv-cols-3 otv-posts--plain","layout":{"type":"default"}} -->
+
+<!-- wp:group {"className":"otv-card","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-card">
+<!-- wp:group {"className":"otv-card__media","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-card__media">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2","sizeSlug":"medium_large"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"otv-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-card__body">
+<!-- wp:post-title {"level":3,"isLink":true,"className":"otv-card__title"} /-->
+<!-- wp:omniatv/post-meta {"className":"otv-card__meta"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"left"},"className":"otv-pagination"} -->
+
+<!-- wp:query-pagination-previous {"label":"‹"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"›"} /-->
+
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+
+<!-- wp:pattern {"slug":"omniatv/no-results"} /-->
+
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer"} /-->
