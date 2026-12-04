@@ -658,6 +658,7 @@ html[data-otv-resolved="dark"] .otv-content-box .wp-block-quote { background: #2
 /* Contribution banner label */
 .otv-cfb__label { margin: 0 0 26px; }
 .otv-cfb__label .otv-pill { display: inline-block; margin: 0 !important; background: #000; font-size: 16px; padding: 0 10px; }
+@media (max-width: 480px) { .otv-cfb__label { margin-bottom: 16px; } .otv-cfb__label .otv-pill { font-size: 14px; line-height: 1.35; padding: 4px 10px; } }
 
 /* ---------- Narrow desktop: keep the primary menu on one line ---------- */
 @media (min-width: 1019px) and (max-width: 1279px) {

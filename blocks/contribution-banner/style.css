@@ -27,8 +27,8 @@
     position: relative;
     width: 100%;
     aspect-ratio: var(--otv-cfb-aspect-ratio);
-    min-height: 170px;
-    overflow: hidden;
+    /* No overflow clipping: the ratio is then only a minimum, and the banner
+       grows when its content needs more room (narrow phones, long titles). */
     border-radius: var(--otv-cfb-banner-radius);
     isolation: isolate;
     display: flex;
@@ -44,6 +44,7 @@
     z-index: -1;
     background: var(--otv-cfb-overlay-color);
     opacity: var(--otv-cfb-overlay-opacity);
+    border-radius: inherit;
     pointer-events: none;
 }
 
@@ -56,6 +57,7 @@
     justify-content: center;
     align-items: var(--otv-cfb-content-items);
     gap: clamp(10px, 1.3vw, 18px);
+    min-height: 170px; /* The banner's floor; on the content so the banner can still grow past its ratio. */
     padding: clamp(16px, 3.2vw, 46px);
     text-align: var(--otv-cfb-text-align);
 }
@@ -83,6 +85,7 @@
     height: var(--otv-cfb-progress-height);
     overflow: hidden;
     border: 1px solid rgba(255,255,255,.72);
+    flex-shrink: 0;
     border-radius: 999px;
     background: rgba(255,255,255,.22);
 }
@@ -250,12 +253,14 @@
 }
 
 @media (max-width: 767px) {
+    /* Phones: height follows the content (a wide ratio leaves no room for wrapped controls). */
     .otv-cfb .otv-cfb-banner {
-        /* Preserve the banner feel without making touch controls unusably short. */
-        min-height: 150px;
+        aspect-ratio: auto;
     }
 
     .otv-cfb .otv-cfb-banner__content {
+        /* Preserve the banner feel without making touch controls unusably short. */
+        min-height: 150px;
         padding: 14px;
         gap: 9px;
     }
@@ -306,7 +311,7 @@
     cursor: default !important;
 }
 
-html[data-otv-resolved="dark"] .otv-cfb {
+html[data-otv-resolved="dark"] .otv-cfb .otv-cfb-banner {
     --otv-cfb-contribute-bg: #4a4d50;
     --otv-cfb-contribute-text-color: #f1f3f4;
 }
