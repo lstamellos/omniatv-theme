@@ -75,7 +75,7 @@ if ( '' !== $attributes['moreText'] ) {
 }
 
 $otv_style = sprintf(
-	'--otv-cfb-aspect-ratio:%s;--otv-cfb-title-font-family:var(--otv-font-heading);--otv-cfb-control-font-family:var(--otv-font-body);--otv-cfb-title-font-size:34px;--otv-cfb-progress-height:28px;--otv-cfb-overlay-opacity:%s;--otv-cfb-content-items:center;--otv-cfb-form-justify:center;--otv-cfb-text-align:center;%s',
+	'--otv-cfb-aspect-ratio:%s;--otv-cfb-title-font-family:var(--otv-font-heading);--otv-cfb-control-font-family:var(--otv-font-body);--otv-cfb-title-font-size:clamp(18px, 2.4vw, 34px);--otv-cfb-progress-height:28px;--otv-cfb-overlay-opacity:%s;--otv-cfb-content-items:center;--otv-cfb-form-justify:center;--otv-cfb-text-align:center;%s',
 	$otv_ratio,
 	max( 0, min( 100, (int) $attributes['overlayOpacity'] ) ) / 100,
 	$otv_image ? "--otv-cfb-bg-image:url('" . esc_url( $otv_image ) . "');" : ''
