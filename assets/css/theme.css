@@ -7,7 +7,7 @@
 :root {
 	--otv-surface: #ffffff;
 	--otv-ink: var(--wp--preset--color--ink);
-	--otv-text: var(--wp--preset--color--text);
+	--otv-text: var(--wp--preset--color--body);
 	--otv-muted: var(--wp--preset--color--muted);
 	--otv-line: #e9e9e9;
 	--otv-badge-bg: var(--wp--preset--color--badge);
@@ -30,7 +30,7 @@ html[data-otv-resolved="dark"] {
 	--wp--preset--color--page: #121416;
 	--wp--preset--color--archive: #0e1012;
 	--wp--preset--color--ink: #f1f3f4;
-	--wp--preset--color--text: #d5d9dc;
+	--wp--preset--color--body: #d5d9dc;
 	--wp--preset--color--muted: #9aa3a8;
 }
 

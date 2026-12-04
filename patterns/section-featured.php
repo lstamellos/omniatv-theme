@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading has-text-align-center is-style-badge has-accent-background-color has-background"><?php echo esc_html__( 'Section', 'omniatv-theme' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:group {"className":"is-style-frame","style":{"border":{"color":"#00a1b9","width":"1px"},"color":{"background":"rgba(0,161,185,0.25)"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-frame" style="border-color:#00a1b9;border-width:1px;background-color:rgba(0,161,185,0.25)">
+<div class="wp-block-group is-style-frame has-border-color has-background" style="border-color:#00a1b9;border-width:1px;background-color:rgba(0,161,185,0.25)">
 <!-- wp:query {"queryId":11,"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
 <div class="wp-block-query">
 <!-- wp:post-template {"className":"is-style-cards otv-cols-1","layout":{"type":"default"}} -->

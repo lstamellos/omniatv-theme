@@ -39,9 +39,17 @@
 						var p = {}; p[ k ] = v; props.setAttributes( p );
 					} );
 				} );
+				/*
+				 * Preview only with the attributes the server knows: plugins add their
+				 * own to every block in the editor, and the server refuses unknown ones.
+				 */
+				var known = {};
+				Object.keys( props.attributes ).forEach( function ( k ) {
+					if ( attrs[ k ] || k === 'className' ) { known[ k ] = props.attributes[ k ]; }
+				} );
 				return el( 'div', BE.useBlockProps(),
 					controls.length ? el( BE.InspectorControls, {}, el( C.PanelBody, { title: def.title }, controls ) ) : null,
-					el( SSR, { block: name, attributes: props.attributes, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } )
+					el( SSR, { block: name, attributes: known, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } )
 				);
 			},
 			save: function () { return null; },

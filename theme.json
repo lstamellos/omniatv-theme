@@ -29,8 +29,8 @@
 					"color": "#111111"
 				},
 				{
-					"slug": "text",
-					"name": "Text",
+					"slug": "body",
+					"name": "Body text",
 					"color": "#333333"
 				},
 				{
@@ -314,7 +314,7 @@
 					"lineHeight": "1.74"
 				},
 				"color": {
-					"text": "var(--wp--preset--color--text)"
+					"text": "var(--wp--preset--color--body)"
 				}
 			},
 			"core/post-title": {

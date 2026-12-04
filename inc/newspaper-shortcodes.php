@@ -292,6 +292,29 @@ function otv_np_posts( array $atts, int $default_cols = 3, string $variant = '' 
 }
 
 /**
+ * A Newspaper video playlist as one player per video (no oEmbed requests).
+ */
+function otv_np_playlist( array $atts, string $key, string $url ): string {
+	$out = '';
+	foreach ( otv_np_list( $atts[ $key ] ?? '' ) as $id ) {
+		$id = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $id );
+		if ( '' === $id ) {
+			continue;
+		}
+		$out .= sprintf(
+			'<figure class="wp-block-embed is-type-video wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper"><iframe src="%s" title="%s" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%%;height:auto;aspect-ratio:16/9;border:0"></iframe></div></figure>',
+			esc_url( sprintf( $url, $id ) ),
+			esc_attr( (string) ( $atts['playlist_title'] ?? '' ) )
+		);
+	}
+	if ( '' === $out ) {
+		return '';
+	}
+	$title = trim( (string) ( $atts['playlist_title'] ?? '' ) );
+	return '<div class="otv-np-playlist">' . ( '' !== $title ? '<h2 class="otv-np-playlist__title">' . esc_html( html_entity_decode( $title, ENT_QUOTES ) ) . '</h2>' : '' ) . $out . '</div>';
+}
+
+/**
  * Shortcode handlers.
  */
 function otv_np_shortcodes(): array {
@@ -384,6 +407,17 @@ function otv_np_shortcodes(): array {
 		'td_flex_block_4'            => $posts( 3 ),
 		'td_flex_block_5'            => $posts( 1 ),
 		// Classic blocks: plain modules without a card box.
+		// Grid of 3 (Newspaper "Block 14"). Titles may hold double-encoded brackets ("&amp;#91;").
+		'td_block_14'                => static function ( $atts ) {
+			$atts = (array) $atts;
+			if ( isset( $atts['custom_title'] ) ) {
+				$atts['custom_title'] = html_entity_decode( html_entity_decode( (string) $atts['custom_title'], ENT_QUOTES ), ENT_QUOTES );
+			}
+			return otv_np_posts( $atts, 3 );
+		},
+		// Video playlists: one embed per video id, with the playlist title.
+		'td_block_video_youtube'     => static fn( $atts ) => otv_np_playlist( (array) $atts, 'playlist_yt', 'https://www.youtube-nocookie.com/embed/%s' ),
+		'td_block_video_vimeo'       => static fn( $atts ) => otv_np_playlist( (array) $atts, 'playlist_v', 'https://player.vimeo.com/video/%s?dnt=1' ),
 		'td_block_5'                 => static fn( $atts ) => otv_np_posts( (array) $atts, 1, 'plain' ),
 		'td_block_16'                => static fn( $atts ) => otv_np_posts( array_merge( (array) $atts, array( 'image_floated' => 'float_left' ) ), 1, 'plain' ),
 		// The latest-posts loop: Newspaper shows it in its 3-column article list.

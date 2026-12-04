@@ -36,6 +36,16 @@ def group(inner, cls='', tag='div', extra=None, style_attrs=''):
         classes += [f"has-{a['backgroundColor']}-background-color", 'has-background']
     if 'textColor' in a:
         classes += [f"has-{a['textColor']}-color", 'has-text-color']
+    # Classes the editor adds for custom colours; without them it flags the block as invalid.
+    st = a.get('style', {})
+    if st.get('border', {}).get('color') or 'borderColor' in a:
+        classes.append('has-border-color')
+    if 'borderColor' in a:
+        classes.append(f"has-{a['borderColor']}-border-color")
+    if st.get('color', {}).get('background') and 'has-background' not in classes:
+        classes.append('has-background')
+    if st.get('color', {}).get('text') and 'has-text-color' not in classes:
+        classes.append('has-text-color')
     return block('group', a, '\n' + inner + '\n', (f'<{tag} class="{" ".join(classes)}"{style_attrs}>', f'</{tag}>'))
 
 
