@@ -10,7 +10,7 @@
 	"attributes": {
 		"tagName": { "type": "string", "enum": [ "p", "h2", "h3" ], "default": "p", "label": "HTML tag" }
 	},
-	"supports": { "typography": { "fontSize": true, "lineHeight": true }, "color": { "text": true }, "spacing": { "margin": true } },
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true, "lineHeight": true }, "color": { "text": true }, "spacing": { "margin": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

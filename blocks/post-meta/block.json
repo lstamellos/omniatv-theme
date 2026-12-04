@@ -13,7 +13,7 @@
 		"dateFormat": { "type": "string", "default": "d/m/Y H:i", "label": "Date format (PHP)" },
 		"linkAuthor": { "type": "boolean", "default": true, "label": "Link author" }
 	},
-	"supports": { "typography": { "fontSize": true, "textAlign": true }, "spacing": { "margin": true }, "color": { "text": true } },
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true, "textAlign": true }, "spacing": { "margin": true }, "color": { "text": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

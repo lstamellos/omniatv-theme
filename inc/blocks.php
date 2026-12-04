@@ -25,10 +25,18 @@ add_action(
 		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
 			$type = register_block_type( dirname( $file ) );
 			if ( $type ) {
+				/*
+				 * Only the block's own attributes (block.json). Plugins add theirs to
+				 * every block, some only on admin pages: the block renderer (REST)
+				 * then refuses them, and they are not settings of this block.
+				 */
+				$own = (array) ( wp_json_file_decode( $file, array( 'associative' => true ) )['attributes'] ?? array() );
 				$names[ $type->name ] = array(
 					'title'      => $type->title,
 					'icon'       => $type->icon ? $type->icon : 'layout',
-					'attributes' => $type->attributes,
+					'attributes' => array_intersect_key( (array) $type->attributes, $own ),
+					/* Sent to the preview: its own and those of the block supports. */
+					'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
 				);
 			}
 		}

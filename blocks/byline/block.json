@@ -10,7 +10,7 @@
 	"attributes": {
 		"avatarSize": { "type": "integer", "default": 36, "label": "Avatar size (px)" }
 	},
-	"supports": { "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

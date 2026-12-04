@@ -45,7 +45,7 @@
 				 */
 				var known = {};
 				Object.keys( props.attributes ).forEach( function ( k ) {
-					if ( attrs[ k ] || k === 'className' ) { known[ k ] = props.attributes[ k ]; }
+					if ( ( def.preview || [] ).indexOf( k ) !== -1 ) { known[ k ] = props.attributes[ k ]; }
 				} );
 				return el( 'div', BE.useBlockProps(),
 					controls.length ? el( BE.InspectorControls, {}, el( C.PanelBody, { title: def.title }, controls ) ) : null,

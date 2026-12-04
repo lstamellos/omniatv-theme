@@ -11,7 +11,7 @@
 		"all": { "type": "boolean", "default": false, "label": "Show all categories" },
 		"overlay": { "type": "boolean", "default": false, "label": "Overlay at the bottom of the image above" }
 	},
-	"supports": { "typography": { "fontSize": true }, "spacing": { "margin": true } },
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true }, "spacing": { "margin": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

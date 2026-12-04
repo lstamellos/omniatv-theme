@@ -9,7 +9,7 @@
 	"attributes": {
 		"siblings": { "type": "boolean", "default": true, "label": "Show siblings when there are no sub-categories" }
 	},
-	"supports": { "spacing": { "margin": true } },
+	"supports": { "interactivity": { "clientNavigation": true }, "spacing": { "margin": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }
