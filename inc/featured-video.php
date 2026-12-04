@@ -255,11 +255,12 @@ add_action(
 		wp_enqueue_script(
 			'omniatv-editor-video',
 			OTV_URI . '/assets/js/editor-video.js',
-			array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-i18n' ),
+			array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data', 'wp-i18n', 'wp-dom-ready' ),
 			otv_asset_version( 'assets/js/editor-video.js' ),
 			true
 		);
 		wp_localize_script( 'omniatv-editor-video', 'otvVideo', array( 'metaKey' => otv_video_meta_key() ) );
+		wp_set_script_translations( 'omniatv-editor-video', 'omniatv-theme', OTV_DIR . '/languages' );
 	}
 );
 

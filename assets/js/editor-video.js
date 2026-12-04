@@ -62,6 +62,87 @@
 		);
 	}
 
+	/*
+	 * Subtitle field right under the post title, in the editor canvas. Plain
+	 * DOM (the canvas is an iframe the plugin API has no slot in), kept in
+	 * sync with the same meta the sidebar panel edits.
+	 */
+	function subtitleField() {
+		var store = wp.data.select( 'core/editor' );
+		var field = null;
+		var setting = false;
+
+		function current() {
+			var meta = store.getEditedPostAttribute( 'meta' ) || {};
+			var s = meta.td_post_theme_settings && typeof meta.td_post_theme_settings === 'object' ? meta.td_post_theme_settings : {};
+			return { settings: s, text: s.td_subtitle || '' };
+		}
+		function fit() {
+			field.style.height = 'auto';
+			field.style.height = field.scrollHeight + 'px';
+		}
+		function canvas() {
+			var frame = document.querySelector( 'iframe[name="editor-canvas"]' );
+			var doc = frame ? frame.contentDocument : document;
+			return doc && doc.querySelector( '.editor-visual-editor__post-title-wrapper .editor-post-title' );
+		}
+		function place() {
+			var title = canvas();
+			if ( ! title || ( field && field.isConnected && field.ownerDocument === title.ownerDocument ) ) {
+				return;
+			}
+			var doc = title.ownerDocument;
+			field = doc.createElement( 'textarea' );
+			field.className = 'otv-subtitle otv-subtitle-field';
+			field.rows = 1;
+			field.placeholder = __( 'Subtitle', 'omniatv-theme' );
+			field.setAttribute( 'aria-label', __( 'Subtitle', 'omniatv-theme' ) );
+			field.value = current().text;
+			field.addEventListener( 'input', function () {
+				var next = Object.assign( {}, current().settings, { td_subtitle: field.value } );
+				setting = true;
+				wp.data.dispatch( 'core/editor' ).editPost( { meta: { td_post_theme_settings: next } } );
+				setting = false;
+				fit();
+			} );
+			field.addEventListener( 'keydown', function ( e ) {
+				if ( 'Enter' === e.key && ! e.shiftKey ) {
+					e.preventDefault(); // Like the title: Enter does not add lines.
+				}
+			} );
+			title.insertAdjacentElement( 'afterend', field );
+			fit();
+		}
+
+		var queued = false;
+		function update() {
+			queued = false;
+			if ( store.getCurrentPostType() !== 'post' ) {
+				return;
+			}
+			place();
+			if ( field && ! setting && field.ownerDocument.activeElement !== field ) {
+				var text = current().text;
+				if ( field.value !== text ) {
+					field.value = text;
+					fit();
+				}
+			}
+		}
+		// The store changes often; look at the page at most once a frame.
+		wp.data.subscribe( function () {
+			if ( ! queued ) {
+				queued = true;
+				window.requestAnimationFrame( update );
+			}
+		} );
+	}
+	if ( wp.domReady ) {
+		wp.domReady( subtitleField );
+	} else {
+		subtitleField();
+	}
+
 	wp.plugins.registerPlugin( 'otv-featured-video', { render: FeaturedVideoPanel } );
 	wp.plugins.registerPlugin( 'otv-article-details', { render: ArticleDetailsPanel } );
 } )( window.wp );

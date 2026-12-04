@@ -868,3 +868,7 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 :is(.otv-np-posts--plain, .otv-posts--plain) .otv-card__meta { padding-top: 0 !important; }
 :is(.otv-np-posts--plain, .otv-posts--plain).is-style-cards .otv-card__title { font-size: 18px !important; }
 :is(.otv-np-posts--plain, .otv-posts--plain) .otv-card__title a { color: var(--otv-ink); }
+
+/* Editor: subtitle field under the post title. */
+.otv-subtitle-field { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 0; border: 0; background: transparent; resize: none; overflow: hidden; outline: none; }
+.otv-subtitle-field::placeholder { color: inherit; opacity: .55; }
