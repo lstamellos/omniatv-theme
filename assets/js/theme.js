@@ -134,6 +134,52 @@
 		} );
 	} );
 
+	/*
+	 * Sticky header: past the header's own height, mark the page so the CSS
+	 * fixes the header at the top (desktop) or shadows the top bar (mobile).
+	 * The header's place in the page keeps its height meanwhile, so nothing
+	 * below it jumps.
+	 */
+	var header = doc.querySelector( '.otv-header' );
+	var place  = header && header.parentElement;
+	if ( header && place ) {
+		var root  = doc.documentElement;
+		var stuck = false;
+		var limit = 0;
+		var measure = function () {
+			if ( ! stuck ) {
+				limit = place.getBoundingClientRect().top + window.scrollY + header.offsetHeight;
+			}
+		};
+		var onHeader = function () {
+			var on = window.scrollY > limit;
+			if ( on === stuck ) {
+				return;
+			}
+			if ( on ) {
+				place.style.minHeight = header.offsetHeight + 'px';
+			}
+			stuck = on;
+			root.classList.toggle( 'otv-header-stuck', on );
+			if ( ! on ) {
+				place.style.minHeight = '';
+				measure();
+			}
+		};
+		measure();
+		window.addEventListener( 'scroll', onHeader, { passive: true } );
+		window.addEventListener( 'resize', function () {
+			if ( stuck ) {
+				stuck = false;
+				root.classList.remove( 'otv-header-stuck' );
+				place.style.minHeight = '';
+			}
+			measure();
+			onHeader();
+		} );
+		onHeader();
+	}
+
 	/* Back to top: visible after one screen of scrolling. */
 	var totop = doc.querySelector( '.otv-totop' );
 	if ( totop ) {
