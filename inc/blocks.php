@@ -16,7 +16,7 @@ add_action(
 		wp_register_script(
 			'omniatv-editor-blocks',
 			OTV_URI . '/assets/js/editor-blocks.js',
-			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ),
+			array( 'wp-hooks', 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ),
 			otv_asset_version( 'assets/js/editor-blocks.js' ),
 			true
 		);

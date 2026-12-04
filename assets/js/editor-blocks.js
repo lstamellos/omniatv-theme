@@ -24,6 +24,30 @@
 		return el( C.TextControl, { key: name, label: label, value: value || '', onChange: set, __nextHasNoMarginBottom: true } );
 	}
 
+	/*
+	 * Plugins add their own attributes to every block, with defaults. The preview
+	 * fills in every default before it asks the server, which does not know them
+	 * (some are added on admin pages only) and refuses the request. On the theme's
+	 * blocks, attributes that are not theirs lose their default: they stay
+	 * usable, but are only sent once set.
+	 */
+	wp.hooks.addFilter( 'blocks.registerBlockType', 'omniatv/own-attributes', function ( settings, name ) {
+		var def = defs && defs[ name ];
+		if ( ! def || ! settings.attributes ) {
+			return settings;
+		}
+		var attrs = {};
+		Object.keys( settings.attributes ).forEach( function ( k ) {
+			var a = settings.attributes[ k ];
+			if ( ( def.preview || [] ).indexOf( k ) === -1 && a && a.default !== undefined ) {
+				a = Object.assign( {}, a );
+				delete a.default;
+			}
+			attrs[ k ] = a;
+		} );
+		return Object.assign( {}, settings, { attributes: attrs } );
+	}, 999 );
+
 	Object.keys( defs || {} ).forEach( function ( name ) {
 		var def = defs[ name ];
 		if ( wp.blocks.getBlockType( name ) ) {
