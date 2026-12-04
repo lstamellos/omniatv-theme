@@ -21,7 +21,9 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 <!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->
+<!-- wp:omniatv/sidebar {"sidebar":"otv-article-before","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1192px"},"className":"otv-content-box"} /-->
+<!-- wp:omniatv/sidebar {"sidebar":"otv-article-after","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:omniatv/liveblog /-->
 <!-- wp:omniatv/share {"position":"bottom","className":"otv-share--boxed"} /-->
 <!-- wp:group {"className":"otv-related","layout":{"type":"default"}} -->

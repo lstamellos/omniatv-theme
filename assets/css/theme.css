@@ -923,3 +923,14 @@ body.woocommerce-page:not(:has(.otv-main)) .content-area { max-width: 1068px; ma
 .woocommerce .woocommerce-breadcrumb { margin: 10px 0 15px; font-size: 11px; color: var(--otv-muted); }
 .woocommerce .woocommerce-breadcrumb a { color: var(--otv-muted); }
 .woocommerce .woocommerce-breadcrumb a:hover { color: var(--wp--preset--color--accent); }
+
+/* Widgets (Sidebar block and widget areas). */
+.otv-sidebar { display: flex; flex-direction: column; gap: 20px; }
+.otv-sidebar--placeholder { padding: 12px; border: 1px dashed var(--otv-muted); color: var(--otv-muted); }
+.otv-widget { min-width: 0; }
+.otv-widget > :first-child { margin-top: 0; }
+.otv-widget > :last-child { margin-bottom: 0; }
+.otv-widget__title { display: table; margin: 0 auto 15px; padding: 0 12px; border-radius: var(--otv-radius); background: var(--wp--preset--color--accent); color: #fff; font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); font-size: 18px; line-height: 31px; }
+.otv-widget img { max-width: 100%; height: auto; }
+.otv-widget ul, .otv-widget ol { margin: 0; padding-inline-start: 1.2em; }
+.otv-widget select { max-width: 100%; }

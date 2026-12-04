@@ -32,7 +32,7 @@ add_action(
 				);
 			}
 		}
-		wp_localize_script( 'omniatv-editor-blocks', 'otvBlocks', $names );
+		wp_localize_script( 'omniatv-editor-blocks', 'otvBlocks', apply_filters( 'otv_block_editor_defs', $names ) );
 	}
 );
 

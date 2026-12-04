@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/sidebar",
+	"title": "Sidebar",
+	"category": "theme",
+	"icon": "welcome-widgets-menus",
+	"description": "Shows the widgets of a sidebar. Make sidebars under Appearance → Sidebars and fill them under Appearance → Widgets.",
+	"attributes": {
+		"sidebar": { "type": "string", "default": "", "label": "Sidebar" }
+	},
+	"supports": { "align": [ "wide", "full" ], "spacing": { "margin": true, "padding": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

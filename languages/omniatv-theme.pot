@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T15:57:27+00:00\n"
+"POT-Creation-Date: 2026-12-04T16:04:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: omniatv-theme\n"
@@ -175,6 +175,16 @@ msgstr ""
 
 #: blocks/share/render.php:84
 msgid "Type an instance address, like mastodon.social"
+msgstr ""
+
+#: blocks/sidebar/render.php:17
+msgid "Sidebar: choose one in the block settings."
+msgstr ""
+
+#. translators: %s: sidebar name
+#: blocks/sidebar/render.php:19
+#, php-format
+msgid "Sidebar \"%s\" has no widgets yet. Add them under Appearance → Widgets."
 msgstr ""
 
 #: inc/blocks.php:73
@@ -359,6 +369,85 @@ msgstr ""
 msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr ""
 
+#: inc/widgets.php:22
+msgid "Before the article text"
+msgstr ""
+
+#: inc/widgets.php:22
+msgid "Shown on articles, between the share buttons and the text."
+msgstr ""
+
+#: inc/widgets.php:23
+msgid "After the article text"
+msgstr ""
+
+#: inc/widgets.php:23
+msgid "Shown on articles, after the text and before the share buttons."
+msgstr ""
+
+#: inc/widgets.php:53
+msgid "Kept from the previous theme. Rename or remove it under Appearance → Sidebars."
+msgstr ""
+
+#: inc/widgets.php:82
+msgid "— Choose —"
+msgstr ""
+
+#: inc/widgets.php:99
+#: inc/widgets.php:162
+msgid "Sidebars"
+msgstr ""
+
+#: inc/widgets.php:107
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: inc/widgets.php:163
+msgid "Sidebars are areas that hold widgets. Fill them under Appearance → Widgets and place them on pages and templates with the Sidebar block in the site editor."
+msgstr ""
+
+#: inc/widgets.php:165
+msgid "Sidebars saved."
+msgstr ""
+
+#: inc/widgets.php:172
+msgid "Name"
+msgstr ""
+
+#: inc/widgets.php:173
+msgid "Description"
+msgstr ""
+
+#: inc/widgets.php:174
+msgid "ID"
+msgstr ""
+
+#: inc/widgets.php:175
+msgid "Widgets"
+msgstr ""
+
+#: inc/widgets.php:176
+msgid "Remove"
+msgstr ""
+
+#. translators: %s: sidebar name
+#: inc/widgets.php:191
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: inc/widgets.php:196
+msgid "New sidebar name"
+msgstr ""
+
+#: inc/widgets.php:197
+msgid "Description (optional)"
+msgstr ""
+
+#: inc/widgets.php:202
+msgid "The widgets of a removed sidebar are kept under \"Inactive widgets\". Sidebars of the theme cannot be removed."
+msgstr ""
+
 #: patterns/archive-header.php
 msgctxt "Pattern title"
 msgid "Archive header"
@@ -466,15 +555,15 @@ msgstr ""
 msgid "Topics:"
 msgstr ""
 
-#: patterns/single.php:30
+#: patterns/single.php:32
 msgid "Related"
 msgstr ""
 
-#: patterns/single.php:66
+#: patterns/single.php:68
 msgid "Previous article"
 msgstr ""
 
-#: patterns/single.php:67
+#: patterns/single.php:69
 msgid "Next article"
 msgstr ""
 
@@ -621,6 +710,16 @@ msgstr ""
 #: blocks/share/block.json
 msgctxt "block description"
 msgid "Share the current post: copy link, email, the Fediverse and social networks. Set up under Appearance → Share buttons."
+msgstr ""
+
+#: blocks/sidebar/block.json
+msgctxt "block title"
+msgid "Sidebar"
+msgstr ""
+
+#: blocks/sidebar/block.json
+msgctxt "block description"
+msgid "Shows the widgets of a sidebar. Make sidebars under Appearance → Sidebars and fill them under Appearance → Widgets."
 msgstr ""
 
 #: blocks/subtitle/block.json

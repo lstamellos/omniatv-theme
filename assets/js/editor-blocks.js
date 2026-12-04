@@ -14,7 +14,7 @@
 		if ( schema.enum ) {
 			return el( C.SelectControl, {
 				key: name, label: label, value: value, __nextHasNoMarginBottom: true,
-				options: schema.enum.map( function ( v ) { return { label: String( v ), value: v }; } ),
+				options: schema.enum.map( function ( v ) { return { label: schema.labels && schema.labels[ v ] !== undefined ? schema.labels[ v ] : String( v ), value: v }; } ),
 				onChange: set,
 			} );
 		}

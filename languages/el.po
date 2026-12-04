@@ -645,3 +645,68 @@ msgstr "Αρχειοθέτηση"
 
 msgid "Reopen"
 msgstr "Επαναφορά"
+
+msgid "Before the article text"
+msgstr "Πριν από το κείμενο του άρθρου"
+
+msgid "After the article text"
+msgstr "Μετά το κείμενο του άρθρου"
+
+msgid "Shown on articles, between the share buttons and the text."
+msgstr "Εμφανίζεται στα άρθρα, ανάμεσα στα κουμπιά κοινοποίησης και στο κείμενο."
+
+msgid "Shown on articles, after the text and before the share buttons."
+msgstr "Εμφανίζεται στα άρθρα, μετά το κείμενο και πριν από τα κουμπιά κοινοποίησης."
+
+msgid "Kept from the previous theme. Rename or remove it under Appearance → Sidebars."
+msgstr "Από το προηγούμενο θέμα. Μετονομάζεται ή αφαιρείται στο Εμφάνιση → Sidebars."
+
+msgid "— Choose —"
+msgstr "— Επιλέξτε —"
+
+msgid "Sidebars"
+msgstr "Sidebars"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "Δεν έχετε δικαίωμα για αυτή την ενέργεια."
+
+msgid "Sidebars are areas that hold widgets. Fill them under Appearance → Widgets and place them on pages and templates with the Sidebar block in the site editor."
+msgstr "Οι sidebars είναι περιοχές για widgets. Τα widgets προστίθενται στο Εμφάνιση → Μικροεφαρμογές και οι sidebars τοποθετούνται σε σελίδες και templates με το block «Sidebar» στον επεξεργαστή ιστότοπου."
+
+msgid "Sidebars saved."
+msgstr "Οι sidebars αποθηκεύτηκαν."
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Description"
+msgstr "Περιγραφή"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Widgets"
+msgstr "Widgets"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#. translators: %s: sidebar name
+msgid "Remove %s"
+msgstr "Αφαίρεση: %s"
+
+msgid "New sidebar name"
+msgstr "Όνομα νέας sidebar"
+
+msgid "Description (optional)"
+msgstr "Περιγραφή (προαιρετικά)"
+
+msgid "The widgets of a removed sidebar are kept under \"Inactive widgets\". Sidebars of the theme cannot be removed."
+msgstr "Τα widgets μιας sidebar που αφαιρείται κρατιούνται στις «Ανενεργές μικροεφαρμογές». Οι sidebars του θέματος δεν αφαιρούνται."
+
+msgid "Sidebar: choose one in the block settings."
+msgstr "Sidebar: επιλέξτε μία στις ρυθμίσεις του block."
+
+#. translators: %s: sidebar name
+msgid "Sidebar \"%s\" has no widgets yet. Add them under Appearance → Widgets."
+msgstr "Η sidebar «%s» δεν έχει ακόμη widgets. Προσθέστε τα στο Εμφάνιση → Μικροεφαρμογές."

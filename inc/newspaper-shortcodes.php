@@ -358,9 +358,11 @@ function otv_np_shortcodes(): array {
 		'vc_raw_html'                => static fn( $atts, $content = '' ) => '<div class="otv-np-html">' . rawurldecode( (string) base64_decode( trim( wp_strip_all_tags( (string) $content ) ), true ) ) . '</div>',
 		'vc_empty_space'             => static fn( $atts ) => '<div class="otv-np-space" style="height:' . esc_attr( preg_replace( '/[^0-9.a-z%]/i', '', (string) ( $atts['height'] ?? '32px' ) ) ) . '"></div>',
 		'vc_widget_sidebar'          => static function ( $atts ) {
+			$id = (string) ( $atts['sidebar_id'] ?? '' );
 			ob_start();
-			dynamic_sidebar( (string) ( $atts['sidebar_id'] ?? '' ) );
-			return (string) ob_get_clean();
+			dynamic_sidebar( $id );
+			$html = trim( (string) ob_get_clean() );
+			return '' === $html ? '' : '<div class="otv-sidebar otv-sidebar--' . sanitize_html_class( $id ) . '">' . $html . '</div>';
 		},
 		'vc_single_image'            => static function ( $atts ) {
 			$atts   = (array) $atts;

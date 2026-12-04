@@ -202,7 +202,9 @@ def build():
                 block('post-terms', {'term': 'post_tag', 'prefix': t('Topics:') + ' ', 'className': 'otv-single-tags'}),
             ]), 'otv-single-meta is-style-box'),
             block('omniatv/share', {'position': 'top', 'className': 'otv-share--boxed'}),
+            block('omniatv/sidebar', {'sidebar': 'otv-article-before', 'style': {'spacing': {'margin': {'top': '20px'}}}}),
             block('post-content', {'layout': {'type': 'constrained', 'contentSize': '1192px'}, 'className': 'otv-content-box'}),
+            block('omniatv/sidebar', {'sidebar': 'otv-article-after', 'style': {'spacing': {'margin': {'top': '20px'}}}}),
             block('omniatv/liveblog'),
             block('omniatv/share', {'position': 'bottom', 'className': 'otv-share--boxed'}),
             group(
