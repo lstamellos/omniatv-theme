@@ -31,7 +31,6 @@ html[data-otv-resolved="dark"] {
 	--wp--preset--color--archive: #0e1012;
 	--wp--preset--color--ink: #f1f3f4;
 	--wp--preset--color--text: #d5d9dc;
-	--wp--preset--color--black: #e8eaeb;
 	--wp--preset--color--muted: #9aa3a8;
 }
 
@@ -370,9 +369,9 @@ html.otv-offcanvas-open { overflow: hidden; }
 	background: var(--otv-surface);
 	border-radius: var(--otv-radius);
 }
-.is-style-rows .otv-card__media { flex: 0 0 30%; }
+.is-style-rows .otv-card__media { flex: 0 0 30%; min-width: 0; max-width: 30%; overflow: hidden; align-self: stretch; }
 .is-style-rows .otv-card__media .wp-block-post-featured-image,
-.is-style-rows .otv-card__media .wp-block-post-featured-image img { border-radius: var(--otv-radius) 0 0 var(--otv-radius); height: 100%; }
+.is-style-rows .otv-card__media .wp-block-post-featured-image img { border-radius: var(--otv-radius) 0 0 var(--otv-radius); max-width: 100%; }
 .is-style-rows .otv-card__body { flex: 1 1 auto; min-width: 0; padding: 10px 15px; display: flex; flex-direction: column; gap: 8px; }
 .is-style-rows .otv-card__title { font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); font-size: 16px; line-height: 1.2; }
 .is-style-rows .otv-post-category { margin: 0; }
@@ -830,3 +829,19 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 @media (max-width: 767px) {
 	.otv-header__top .otv-offcanvas__open, .otv-header__top .otv-header-search .wp-block-search__button { color: var(--wp--preset--color--accent); }
 }
+
+/* Badge titles can sit on the left (heading alignment "left"): no caret. */
+.wp-block-heading.is-style-badge.has-text-align-left { margin-left: 0 !important; margin-right: auto !important; }
+.wp-block-heading.is-style-badge.has-text-align-left::after { display: none; }
+/* Wide pages (home): roomier sections, as in Newspaper. */
+.otv-main--wide .wp-block-post-content > .wp-block-heading.is-style-badge:not(:first-child),
+.otv-main--wide .wp-block-post-content > .wp-block-columns { margin-top: 40px !important; }
+/* Previous/next arrows under a loop. */
+.otv-pager { justify-content: center !important; gap: 6px !important; margin-top: 15px !important; }
+.otv-pager a, .otv-pager .is-disabled { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--wp--preset--color--accent); border-radius: 3px; color: var(--wp--preset--color--accent); text-decoration: none; font-size: 16px; line-height: 1; }
+.otv-pager a:hover { background: var(--wp--preset--color--accent); color: #fff; }
+
+/* Row images keep a fixed square, even when the file is missing. */
+.is-style-rows .otv-card__media .wp-block-post-featured-image { aspect-ratio: 1; overflow: hidden; height: auto !important; }
+.is-style-rows .otv-card__media .wp-block-post-featured-image a { display: block; height: 100%; }
+.is-style-rows .otv-card__media .wp-block-post-featured-image img { width: 100% !important; height: 100% !important; object-fit: cover; font-size: 0; }

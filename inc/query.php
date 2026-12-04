@@ -74,7 +74,6 @@ add_filter(
 			if ( $shown ) {
 				$vars['post__not_in'] = array_merge( (array) ( $vars['post__not_in'] ?? array() ), $shown );
 			}
-			$vars['otv_unique'] = true;
 		}
 
 		if ( ! empty( $q['otvPostIn'] ) ) {
@@ -106,14 +105,45 @@ function otv_unique_posts( array $add = array() ): array {
 	return array_values( $shown );
 }
 
+/*
+ * Record posts as they are rendered by a "unique" loop (each card has a post
+ * title). Counting rendered posts, not queried ones, keeps the extra queries
+ * of pagination blocks from hiding posts. Post Template renders its cards
+ * without the loop's context, so the loop's setting is kept here meanwhile.
+ */
+function otv_unique_loop( ?bool $set = null ): bool {
+	static $active = false;
+	if ( null !== $set ) {
+		$active = $set;
+	}
+	return $active;
+}
 add_filter(
-	'the_posts',
-	static function ( $posts, $query ) {
-		if ( $query instanceof WP_Query && $query->get( 'otv_unique' ) && is_array( $posts ) ) {
-			otv_unique_posts( wp_list_pluck( $posts, 'ID' ) );
+	'render_block_context',
+	static function ( $context, $parsed ) {
+		if ( 'core/post-template' === ( $parsed['blockName'] ?? '' ) ) {
+			otv_unique_loop( ! empty( $context['query']['otvUnique'] ) );
 		}
-		return $posts;
+		return $context;
 	},
 	10,
 	2
+);
+add_filter(
+	'render_block_core/post-template',
+	static function ( $html ) {
+		otv_unique_loop( false );
+		return $html;
+	}
+);
+add_filter(
+	'render_block_core/post-title',
+	static function ( $html, $parsed, $instance ) {
+		if ( otv_unique_loop() && $instance instanceof WP_Block && ! empty( $instance->context['postId'] ) ) {
+			otv_unique_posts( array( (int) $instance->context['postId'] ) );
+		}
+		return $html;
+	},
+	10,
+	3
 );

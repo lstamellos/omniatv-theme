@@ -197,6 +197,7 @@
     padding: 0 22px !important;
     border: 0 !important;
     border-radius: 2px !important;
+    background: var(--otv-cfb-contribute-bg, #efefef) !important;
     color: var(--otv-cfb-contribute-text-color) !important;
     -webkit-text-fill-color: var(--otv-cfb-contribute-text-color) !important;
     font-family: var(--otv-cfb-control-font-family, inherit) !important;
@@ -303,4 +304,9 @@
 .otv-cfb .otv-cfb-banner__preview-form [disabled] {
     opacity: 1 !important;
     cursor: default !important;
+}
+
+html[data-otv-resolved="dark"] .otv-cfb {
+    --otv-cfb-contribute-bg: #4a4d50;
+    --otv-cfb-contribute-text-color: #f1f3f4;
 }
