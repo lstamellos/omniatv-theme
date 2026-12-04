@@ -174,16 +174,20 @@ function otv_query_counts( array $blocks ): bool {
 /*
  * A Query Loop without pagination needs only its posts, not the total number
  * of matching posts, which the database has to count over the whole table on
- * every loop (SQL_CALC_FOUND_ROWS). Mark such loops so their query skips it.
- * The mark is a key of the "query" attribute, so it reaches the loop's context.
+ * every loop (SQL_CALC_FOUND_ROWS). The loop's Post Template gets a mark in
+ * its query context, and its query skips the count.
  */
 add_filter(
-	'render_block_data',
-	static function ( $parsed ) {
-		if ( 'core/query' === ( $parsed['blockName'] ?? '' ) && empty( $parsed['attrs']['query']['inherit'] ) && ! otv_query_counts( (array) ( $parsed['innerBlocks'] ?? array() ) )
-			&& apply_filters( 'otv_query_skip_count', true, $parsed ) ) {
-			$parsed['attrs']['query']['otvNoCount'] = true;
+	'render_block_context',
+	static function ( $context, $parsed, $parent = null ) {
+		if ( 'core/post-template' === ( $parsed['blockName'] ?? '' ) && $parent instanceof WP_Block && 'core/query' === $parent->name
+			&& isset( $context['query'] ) && is_array( $context['query'] ) && empty( $context['query']['inherit'] )
+			&& ! otv_query_counts( (array) ( $parent->parsed_block['innerBlocks'] ?? array() ) )
+			&& apply_filters( 'otv_query_skip_count', true, $parent->parsed_block ) ) {
+			$context['query']['otvNoCount'] = true;
 		}
-		return $parsed;
-	}
+		return $context;
+	},
+	10,
+	3
 );
