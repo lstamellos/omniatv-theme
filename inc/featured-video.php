@@ -173,7 +173,7 @@ function otv_render_featured_video( int $post_id, array $args = array() ): strin
 	}
 
 	if ( 'oembed' === $video['provider'] ) {
-		$html = wp_oembed_get( $url, array( 'width' => 1200 ) );
+		$html = otv_featured_oembed( $url, $post_id );
 		return $html ? '<figure class="' . esc_attr( $class ) . ' otv-video--raw">' . $html . '</figure>' : '';
 	}
 
@@ -210,6 +210,26 @@ function otv_render_featured_video( int $post_id, array $args = array() ): strin
 		esc_url( $url ),
 		esc_html__( 'Watch the video', 'omniatv-theme' )
 	);
+}
+
+/**
+ * oEmbed markup for a featured video, or ''.
+ *
+ * Through WordPress' own embed handler, which keeps the provider's answer in
+ * the post's meta (as for embeds in the text), so a page view does not ask
+ * the provider again. Embed filters (embed_oembed_html) apply as usual.
+ */
+function otv_featured_oembed( string $url, int $post_id ): string {
+	global $wp_embed;
+	if ( ! $wp_embed instanceof WP_Embed ) {
+		return (string) wp_oembed_get( $url, array( 'width' => 1200 ) );
+	}
+	$saved                          = array( $wp_embed->post_ID, $wp_embed->return_false_on_fail );
+	$wp_embed->post_ID              = $post_id;
+	$wp_embed->return_false_on_fail = true;
+	$html                           = $wp_embed->shortcode( array( 'width' => 1200 ), $url );
+	list( $wp_embed->post_ID, $wp_embed->return_false_on_fail ) = $saved;
+	return is_string( $html ) ? $html : '';
 }
 
 /**

@@ -45,6 +45,25 @@ function otv_np_decode( $value ) {
 }
 
 /**
+ * The markup of a Raw HTML block (base64 + urlencoded), as stored by the builder.
+ *
+ * Raw HTML bypasses the content filters, so it is printed as it is only when
+ * the post's author is trusted with it: someone who may post unfiltered HTML,
+ * or edit others' posts (on multisite, administrators and editors lack
+ * unfiltered_html). For anyone else it goes through the post content filter,
+ * so a contributor cannot slip scripts in through an old shortcode.
+ */
+function otv_np_raw_html( string $encoded ): string {
+	$html = rawurldecode( (string) base64_decode( trim( $encoded ), true ) );
+	if ( '' === $html ) {
+		return '';
+	}
+	$author  = (int) get_post_field( 'post_author', get_post() );
+	$trusted = $author && ( user_can( $author, 'unfiltered_html' ) || user_can( $author, 'edit_others_posts' ) );
+	return (bool) apply_filters( 'otv_np_raw_html_allowed', $trusted, get_post() ) ? $html : wp_kses_post( $html );
+}
+
+/**
  * Columns for a "modules_on_row" value ("33.33%", or encoded {"all": "25%"}).
  */
 function otv_np_columns( $value, int $fallback ): int {
@@ -378,7 +397,7 @@ function otv_np_shortcodes(): array {
 		},
 
 		// Wrapped, as in tagDiv: consent tools turn an embed's parent into its placeholder.
-		'vc_raw_html'                => static fn( $atts, $content = '' ) => '<div class="otv-np-html">' . rawurldecode( (string) base64_decode( trim( wp_strip_all_tags( (string) $content ) ), true ) ) . '</div>',
+		'vc_raw_html'                => static fn( $atts, $content = '' ) => '<div class="otv-np-html">' . otv_np_raw_html( wp_strip_all_tags( (string) $content ) ) . '</div>',
 		'vc_empty_space'             => static fn( $atts ) => '<div class="otv-np-space" style="height:' . esc_attr( preg_replace( '/[^0-9.a-z%]/i', '', (string) ( $atts['height'] ?? '32px' ) ) ) . '"></div>',
 		'vc_widget_sidebar'          => static function ( $atts ) {
 			$id = (string) ( $atts['sidebar_id'] ?? '' );

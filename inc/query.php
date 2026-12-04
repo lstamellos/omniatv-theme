@@ -13,6 +13,8 @@
  * - "otvUnique": true              Skip posts already shown by an earlier
  *                                  "otvUnique" loop on the same page.
  *
+ * Set by the theme: "otvNoCount" on loops without pagination (no total count).
+ *
  * @package omniatv-theme
  */
 
@@ -85,6 +87,11 @@ add_filter(
 			$vars['orderby'] = $q['otvOrderBy'];
 		}
 
+		/* No pagination below the loop: skip counting every matching post (see otv_query_counts()). */
+		if ( ! empty( $q['otvNoCount'] ) ) {
+			$vars['no_found_rows'] = true;
+		}
+
 		return $vars;
 	},
 	10,
@@ -146,4 +153,37 @@ add_filter(
 	},
 	10,
 	3
+);
+
+/**
+ * Whether any of these blocks shows the number of results or pages.
+ */
+function otv_query_counts( array $blocks ): bool {
+	foreach ( $blocks as $block ) {
+		$name = (string) ( $block['blockName'] ?? '' );
+		if ( str_starts_with( $name, 'core/query-pagination' ) || 'core/query-total' === $name || 'core/query' === $name ) {
+			return true; // A nested loop keeps its own count; play safe.
+		}
+		if ( ! empty( $block['innerBlocks'] ) && otv_query_counts( $block['innerBlocks'] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/*
+ * A Query Loop without pagination needs only its posts, not the total number
+ * of matching posts, which the database has to count over the whole table on
+ * every loop (SQL_CALC_FOUND_ROWS). Mark such loops so their query skips it.
+ * The mark is a key of the "query" attribute, so it reaches the loop's context.
+ */
+add_filter(
+	'render_block_data',
+	static function ( $parsed ) {
+		if ( 'core/query' === ( $parsed['blockName'] ?? '' ) && empty( $parsed['attrs']['query']['inherit'] ) && ! otv_query_counts( (array) ( $parsed['innerBlocks'] ?? array() ) )
+			&& apply_filters( 'otv_query_skip_count', true, $parsed ) ) {
+			$parsed['attrs']['query']['otvNoCount'] = true;
+		}
+		return $parsed;
+	}
 );
