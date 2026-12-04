@@ -86,7 +86,7 @@
 	} );
 
 	/* Color scheme. */
-	var KEY = 'otv-color-scheme';
+	var KEY = root.getAttribute( 'data-otv-scheme-key' ) || 'otv-color-scheme';
 	var mq = window.matchMedia ? window.matchMedia( '(prefers-color-scheme: dark)' ) : null;
 	function apply( pref ) {
 		var dark = pref === 'dark' || ( pref === 'auto' && mq && mq.matches );
@@ -193,4 +193,38 @@
 			window.scrollTo( { top: 0, behavior: 'smooth' } );
 		} );
 	}
+
+	/*
+	 * Images in the article text that link to their own file open in a lightbox,
+	 * as on the previous theme. Ctrl/Cmd-click still opens the file.
+	 */
+	var lightbox = null;
+	doc.addEventListener( 'click', function ( e ) {
+		var a = e.target.closest( '.wp-block-post-content a[href]' );
+		if ( ! a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank' ) {
+			return;
+		}
+		var img = a.querySelector( 'img' );
+		if ( ! img || ! /\.(?:jpe?g|png|gif|webp|avif)(?:[?#].*)?$/i.test( a.getAttribute( 'href' ) ) || ! window.HTMLDialogElement ) {
+			return;
+		}
+		e.preventDefault();
+		if ( ! lightbox ) {
+			lightbox = doc.createElement( 'dialog' );
+			lightbox.className = 'otv-lightbox';
+			lightbox.innerHTML = '<button type="button" class="otv-lightbox__close" aria-label="&times;">&times;</button><figure><img alt=""><figcaption></figcaption></figure>';
+			lightbox.addEventListener( 'click', function ( ev ) {
+				if ( ev.target === lightbox || ev.target.closest( '.otv-lightbox__close' ) ) { lightbox.close(); }
+			} );
+			lightbox.addEventListener( 'close', function () { lightbox.querySelector( 'img' ).removeAttribute( 'src' ); } );
+			doc.body.appendChild( lightbox );
+		}
+		var label = a.closest( 'figure' ) && a.closest( 'figure' ).querySelector( 'figcaption' );
+		var big = lightbox.querySelector( 'img' );
+		big.src = a.href;
+		big.alt = img.alt || '';
+		lightbox.querySelector( 'figcaption' ).textContent = label ? label.textContent : '';
+		lightbox.querySelector( '.otv-lightbox__close' ).setAttribute( 'aria-label', doc.documentElement.lang && doc.documentElement.lang.indexOf( 'el' ) === 0 ? 'Κλείσιμο' : 'Close' );
+		lightbox.showModal();
+	} );
 } )();
