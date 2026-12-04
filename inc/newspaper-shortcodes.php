@@ -60,12 +60,24 @@ function otv_np_columns( $value, int $fallback ): int {
 }
 
 /**
+ * The custom classes of a tagDiv block ("el_class"), with a leading space.
+ */
+function otv_np_extra_class( array $atts ): string {
+	$classes = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( $atts['el_class'] ?? '' ) ) ) );
+	return $classes ? ' ' . implode( ' ', $classes ) : '';
+}
+
+/**
  * Inline style from a tagDiv "tdc_css" attribute (desktop values only).
  */
 function otv_np_style( $tdc_css ): string {
 	$css = otv_np_decode( (string) $tdc_css );
 	$all = is_array( $css ) ? (array) ( $css['all'] ?? array() ) : array();
 	$out = array();
+	if ( isset( $all['height'] ) ) {
+		$all['min-height'] = $all['height']; // Boxes grow with their content.
+		unset( $all['height'] );
+	}
 	if ( preg_match( '/content-horiz-(center|right|left)/', (string) ( $all['content-h-align'] ?? '' ), $m ) ) {
 		$all['text-align'] = $m[1];
 	}
@@ -75,7 +87,7 @@ function otv_np_style( $tdc_css ): string {
 			continue; // tagDiv draws no border without a width.
 		}
 		$value = (string) $value;
-		if ( '' === $value || ! preg_match( '/^(margin|padding|border)(-(top|right|bottom|left))?(-(width|radius|color))?$|^background-color$|^border-(radius|color)$|^text-align$/', $prop ) ) {
+		if ( '' === $value || ! preg_match( '/^(margin|padding|border)(-(top|right|bottom|left))?(-(width|radius|color))?$|^background-color$|^border-(radius|color)$|^text-align$|^(width|min-height)$/', $prop ) ) {
 			continue;
 		}
 		if ( is_numeric( $value ) ) {
@@ -267,11 +279,12 @@ function otv_np_posts( array $atts, int $default_cols = 3, string $variant = '' 
 
 	$classes = ( $rows ? 'is-style-rows otv-np-rows' : 'is-style-cards' ) . ' otv-cols-' . $cols . ( $variant ? ' otv-np-posts--' . $variant : '' );
 	$markup  = sprintf(
-		'<!-- wp:query %1$s --><div class="wp-block-query otv-np-posts"><!-- wp:post-template %2$s -->%3$s<!-- /wp:post-template -->%4$s</div><!-- /wp:query -->',
+		'<!-- wp:query %1$s --><div class="wp-block-query otv-np-posts%5$s"><!-- wp:post-template %2$s -->%3$s<!-- /wp:post-template -->%4$s</div><!-- /wp:query -->',
 		wp_json_encode( array( 'queryId' => $query_id, 'query' => $query, 'enhancedPagination' => '' !== $nav ) ),
 		wp_json_encode( array( 'className' => $classes, 'layout' => array( 'type' => 'default' ) ) ),
 		$card,
-		$nav
+		$nav,
+		esc_attr( otv_np_extra_class( $atts ) )
 	);
 
 	$title = otv_np_title( (string) ( $atts['custom_title'] ?? '' ), (string) ( $atts['custom_url'] ?? '' ), (string) ( $atts['header_color'] ?? '' ), 'h2', otv_np_centered( $atts ) );
@@ -284,7 +297,20 @@ function otv_np_posts( array $atts, int $default_cols = 3, string $variant = '' 
 function otv_np_shortcodes(): array {
 	$wrap = static function ( string $class ) {
 		return static function ( $atts, $content = '' ) use ( $class ) {
+			$atts  = (array) $atts;
 			$style = otv_np_style( $atts['tdc_css'] ?? '' );
+			// Flex settings (desktop value when given per device).
+			$flex = static function ( $value ) {
+				$value = otv_np_decode( (string) $value );
+				return is_array( $value ) ? (string) ( $value['all'] ?? '' ) : (string) $value;
+			};
+			$justify = $flex( $atts['flex_horiz_align'] ?? '' );
+			if ( in_array( $justify, array( 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly' ), true ) ) {
+				$style .= ( $style ? ';' : '' ) . 'justify-content:' . $justify;
+			}
+			if ( 'yes' === ( $atts['flex_layout_reverse'] ?? '' ) && 'row' === $flex( $atts['flex_layout'] ?? 'row' ) ) {
+				$style .= ( $style ? ';' : '' ) . 'flex-direction:row-reverse';
+			}
 			return '<div class="' . esc_attr( $class ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . do_shortcode( shortcode_unautop( (string) $content ) ) . '</div>';
 		};
 	};
@@ -295,6 +321,9 @@ function otv_np_shortcodes(): array {
 			$basis = round( 100 * (int) $m[1] / (int) $m[2], 4 ) . '%';
 		}
 		$style = otv_np_style( $atts['tdc_css'] ?? '' );
+		if ( preg_match( '/(^|;)width:/', $style ) ) {
+			$basis = 'auto'; // A fixed-width box.
+		}
 		return '<div class="otv-np-col" style="--otv-np-basis:' . esc_attr( $basis . ( $style ? ';' . $style : '' ) ) . '">' . do_shortcode( shortcode_unautop( (string) $content ) ) . '</div>';
 	};
 	$posts = static fn( int $cols ) => static fn( $atts ) => otv_np_posts( (array) $atts, $cols );
@@ -346,7 +375,9 @@ function otv_np_shortcodes(): array {
 			$style = otv_np_style( $atts['tdc_css'] ?? '' );
 			return '<figure class="otv-np-image' . ( $height ? ' otv-np-image--fixed' : '' ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . ( $url ? '<a href="' . esc_url( $url ) . '">' . $img . '</a>' : $img ) . '</figure>';
 		},
-		'td_block_title'             => static fn( $atts ) => otv_np_title( (string) ( $atts['custom_title'] ?? '' ), (string) ( $atts['custom_url'] ?? '' ), (string) ( $atts['header_color'] ?? '' ), (string) ( $atts['title_tag'] ?? 'h2' ), otv_np_centered( (array) $atts ) ),
+		'td_block_title'             => static fn( $atts ) => ! empty( $atts['big_title_text'] )
+			? '<div class="otv-np-bigtitle"><span class="otv-np-bigtitle__bg" aria-hidden="true">' . esc_html( $atts['big_title_text'] ) . '</span><h2 class="otv-np-bigtitle__title"' . ( preg_match( '/^#[0-9a-f]{3,8}$/i', (string) ( $atts['header_text_color'] ?? '' ) ) ? ' style="color:' . esc_attr( $atts['header_text_color'] ) . '"' : '' ) . '>' . esc_html( otv_np_decode( (string) ( $atts['custom_title'] ?? '' ) ) ) . '</h2></div>'
+			: otv_np_title( (string) ( $atts['custom_title'] ?? '' ), (string) ( $atts['custom_url'] ?? '' ), (string) ( $atts['header_color'] ?? '' ), (string) ( $atts['title_tag'] ?? 'h2' ), otv_np_centered( (array) $atts ) ),
 		'td_block_text_with_title'   => static fn( $atts, $content = '' ) => '<div class="otv-np-text" style="' . esc_attr( otv_np_style( ( (array) $atts )['tdc_css'] ?? '' ) ) . '">' . otv_np_title( (string) ( $atts['custom_title'] ?? '' ), (string) ( $atts['custom_url'] ?? '' ), (string) ( $atts['header_color'] ?? '' ), 'h2', otv_np_centered( (array) $atts ) ) . wpautop( do_shortcode( (string) $content ) ) . '</div>',
 		'td_flex_block_1'            => $posts( 1 ),
 		'td_flex_block_2'            => $posts( 1 ),
@@ -434,6 +465,125 @@ function otv_np_shortcodes(): array {
 			}
 			return $out . '</ul>';
 		},
+		'td_block_crowdfunding_banner' => static function ( $atts ) {
+			$atts = (array) $atts;
+			if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'omniatv/contribution-banner' ) ) {
+				return '';
+			}
+			$ratio = (string) ( $atts['aspect_ratio'] ?? '5 / 1' );
+			return render_block(
+				array(
+					'blockName'    => 'omniatv/contribution-banner',
+					'attrs'        => array(
+						'productId'   => (int) ( $atts['product_id'] ?? 0 ),
+						'label'       => (string) otv_np_decode( (string) ( $atts['custom_title'] ?? '' ) ),
+						'buttonText'  => (string) ( $atts['button_text'] ?? '' ),
+						'moreText'    => (string) ( $atts['more_text'] ?? '' ),
+						'moreUrl'     => (string) ( $atts['custom_url'] ?? '' ),
+						'aspectRatio' => in_array( $ratio, array( '2 / 1', '3 / 1', '4 / 1', '5 / 1' ), true ) ? $ratio : '5 / 1',
+					),
+					'innerBlocks'  => array(),
+					'innerHTML'    => '',
+					'innerContent' => array(),
+				)
+			);
+		},
+		'tdm_block_column_title'     => static function ( $atts ) {
+			$atts  = (array) $atts;
+			$title = wp_kses( rawurldecode( (string) otv_np_decode( (string) ( $atts['title_text'] ?? '' ) ) ), array( 'span' => array( 'style' => true ), 'br' => array(), 'b' => array(), 'strong' => array(), 'em' => array() ) );
+			if ( '' === trim( wp_strip_all_tags( $title ) ) ) {
+				return '';
+			}
+			$tag   = in_array( $atts['title_tag'] ?? '', array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ), true ) ? $atts['title_tag'] : 'h3';
+			$css   = array();
+			$color = (string) ( $atts['tds_title1-title_color'] ?? '' );
+			if ( preg_match( '/^#[0-9a-f]{3,8}$/i', $color ) ) {
+				$css[] = 'color:' . $color;
+			}
+			if ( otv_np_centered( $atts ) ) {
+				$css[] = 'text-align:center';
+			}
+			$class = 'otv-np-coltitle' . ( 'tds_title2' === ( $atts['tds_title'] ?? '' ) ? ' otv-np-coltitle--line' : '' )
+				. ( 'file_1' === ( $atts['tds_title1-f_title_font_family'] ?? '' ) ? ' otv-np-coltitle--heading' : '' );
+			return '<' . $tag . ' class="' . $class . '"' . ( $css ? ' style="' . esc_attr( implode( ';', $css ) ) . '"' : '' ) . '>' . $title . '</' . $tag . '>';
+		},
+		'tdm_block_column_title_simplified_2' => static function ( $atts ) {
+			$atts = (array) $atts;
+			$text = wp_kses( str_replace( '</br>', '<br>', rawurldecode( (string) otv_np_decode( (string) ( $atts['text'] ?? '' ) ) ) ), array( 'br' => array(), 'b' => array(), 'span' => array() ) );
+			$tag  = in_array( $atts['tag'] ?? '', array( 'h1', 'h2', 'h3', 'h4' ), true ) ? $atts['tag'] : 'h2';
+			return $text ? '<' . $tag . ' class="otv-np-coltitle otv-np-coltitle--simple">' . $text . '</' . $tag . '>' : '';
+		},
+		'tdm_block_list'             => static function ( $atts ) {
+			$atts  = (array) $atts;
+			$items = array_filter( array_map( 'trim', explode( "\n", rawurldecode( (string) otv_np_decode( (string) ( $atts['items'] ?? '' ) ) ) ) ), 'strlen' );
+			if ( ! $items ) {
+				return '';
+			}
+			$color = (string) ( $atts['icon_color'] ?? '' );
+			$style = preg_match( '/^#[0-9a-f]{3,8}$/i', $color ) ? ' style="--otv-np-icon:' . esc_attr( $color ) . '"' : '';
+			$box   = otv_np_style( $atts['tdc_css'] ?? '' );
+			$style = $style || $box ? ' style="' . esc_attr( trim( ( $style ? '--otv-np-icon:' . $color . ';' : '' ) . $box ) ) . '"' : '';
+			$out   = '<ul class="otv-np-list' . ( otv_np_centered( $atts ) ? ' otv-np-list--center' : '' ) . '"' . $style . '>';
+			foreach ( $items as $item ) {
+				$out .= '<li>' . wp_kses_post( $item ) . '</li>';
+			}
+			return $out . '</ul>';
+		},
+		'tdm_block_pricing'          => static function ( $atts ) {
+			$atts     = (array) $atts;
+			$title    = trim( rawurldecode( (string) otv_np_decode( (string) ( $atts['title_text'] ?? '' ) ) ) );
+			$price    = (string) ( $atts['initial_price'] ?? '' );
+			$desc     = trim( rawurldecode( (string) otv_np_decode( (string) ( $atts['description'] ?? '' ) ) ) );
+			$features = array_filter( array_map( 'trim', explode( "\n", rawurldecode( (string) otv_np_decode( (string) ( $atts['features'] ?? '' ) ) ) ) ), 'strlen' );
+			$out      = '<div class="otv-np-pricing">';
+			$out     .= $title ? '<h3 class="otv-np-pricing__title">' . esc_html( $title ) . '</h3>' : '';
+			if ( '' !== $price ) {
+				$numeric = is_numeric( $price );
+				$out    .= '<div class="otv-np-pricing__price' . ( $numeric ? '' : ' otv-np-pricing__price--text' ) . '">'
+					. ( $numeric && ! empty( $atts['currency'] ) ? '<span class="otv-np-pricing__currency">' . esc_html( $atts['currency'] ) . '</span>' : '' )
+					. '<span class="otv-np-pricing__amount">' . esc_html( $price ) . '</span>'
+					. ( ! empty( $atts['period'] ) ? '<span class="otv-np-pricing__period">' . esc_html( $atts['period'] ) . '</span>' : '' )
+					. '</div>';
+			}
+			$out .= $desc ? '<p class="otv-np-pricing__desc">' . wp_kses_post( $desc ) . '</p>' : '';
+			if ( $features ) {
+				$out .= '<ul class="otv-np-list otv-np-pricing__features">';
+				foreach ( $features as $feature ) {
+					$out .= '<li>' . wp_kses_post( $feature ) . '</li>';
+				}
+				$out .= '</ul>';
+			}
+			$btn  = otv_np_button( $atts );
+			$out .= $btn ? '<p class="otv-np-button">' . $btn . '</p>' : '';
+			return $out . '</div>';
+		},
+		'tdm_block_socials'          => static function ( $atts ) {
+			$atts  = (array) $atts;
+			$names = array( 'rss' => 'Rss', 'mastodon' => 'Mastodon', 'bluesky' => 'Bluesky', 'youtube' => 'Youtube', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'telegram' => 'Telegram', 'twitter' => 'Twitter' );
+			$order = array_filter( array_map( 'trim', explode( ',', (string) ( $atts['social_order'] ?? '' ) ) ) );
+			$order = $order ? $order : array_keys( $names );
+			$out   = '';
+			foreach ( $order as $key ) {
+				if ( empty( $atts[ $key ] ) || ! isset( $names[ $key ] ) ) {
+					continue;
+				}
+				$icon = otv_icon( 'twitter' === $key ? 'x-twitter' : $key );
+				$out .= '<a class="otv-np-social" href="' . esc_url( $atts[ $key ] ) . '" target="_blank" rel="noopener">' . $icon . '<span>' . esc_html( $names[ $key ] ) . '</span></a>';
+			}
+			if ( ! empty( $atts['extra_social_url'] ) ) {
+				$name = (string) ( $atts['extra_social_name'] ?? '' );
+				$out .= '<a class="otv-np-social" href="' . esc_url( $atts['extra_social_url'] ) . '" target="_blank" rel="noopener">' . otv_icon( 'peertube' === strtolower( $name ) ? 'peertube' : 'play' ) . '<span>' . esc_html( $name ) . '</span></a>';
+			}
+			$style = otv_np_style( $atts['tdc_css'] ?? '' );
+			return $out ? '<div class="otv-np-socials"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . $out . '</div>' : '';
+		},
+		'vc_separator'               => static function ( $atts ) {
+			$atts  = (array) $atts;
+			$color = (string) ( $atts['color'] ?? '' );
+			$width = (int) ( $atts['el_width'] ?? 100 );
+			return '<hr class="otv-np-separator" style="width:' . max( 1, min( 100, $width ) ) . '%' . ( preg_match( '/^#[0-9a-f]{3,8}$/i', $color ) ? ';border-color:' . esc_attr( $color ) : '' ) . '">';
+		},
+		'td_block_page_content_renderer' => static fn() => '',
 		'td_woo_products_block'      => static function ( $atts ) {
 			if ( ! class_exists( 'WooCommerce' ) ) {
 				return '';
@@ -458,7 +608,10 @@ function otv_np_shortcodes(): array {
 			foreach ( $args as $k => $v ) {
 				$sc .= ' ' . $k . '="' . esc_attr( (string) $v ) . '"';
 			}
-			$class = 'otv-np-products' . ( 'yes' === ( $atts['hide_image'] ?? '' ) || 'hidden' === ( $atts['img_pos'] ?? '' ) ? ' otv-np-products--no-image' : '' );
+			$class = 'otv-np-products'
+				. ( 'yes' === ( $atts['hide_image'] ?? '' ) || 'hidden' === ( $atts['img_pos'] ?? '' ) ? ' otv-np-products--no-image' : '' )
+				. ( '0' === (string) ( $atts['f_price_font_size'] ?? '' ) ? ' otv-np-products--no-price' : '' )
+				. ( ! empty( $atts['meta_info_border_size'] ) ? ' otv-np-products--boxed' : '' );
 			return '<div class="' . $class . '">' . do_shortcode( $sc . ']' ) . '</div>';
 		},
 	);
@@ -477,4 +630,50 @@ add_action(
 		}
 	},
 	20
+);
+
+/*
+ * WooCommerce shop page: the tagDiv theme shows its "Woo Shop Base" cloud
+ * template there instead of the product archive. Keep doing that, as a wide
+ * page, while the builders are absent and the template still exists.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( ! otv_np_fallback_active() || ! function_exists( 'is_shop' ) || ! is_shop() || is_search() || is_paged() || ! empty( $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+		$options = get_option( 'td_011' );
+		$ref     = is_array( $options ) ? (string) ( $options['tdb_woo_shop_base_template'] ?? '' ) : '';
+		$shop_id = (int) wc_get_page_id( 'shop' );
+		if ( $shop_id <= 0 || ! preg_match( '/^tdb_template_(\d+)$/', $ref, $m ) ) {
+			return;
+		}
+		$template = get_post( (int) $m[1] );
+		if ( ! $template || 'publish' !== $template->post_status || '' === trim( $template->post_content ) ) {
+			return;
+		}
+
+		global $wp_query, $wp_the_query, $post;
+		$wp_query     = new WP_Query( array( 'page_id' => $shop_id ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$wp_the_query = $wp_query; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		if ( ! $wp_query->have_posts() ) {
+			return;
+		}
+		$post = $wp_query->post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
+		add_filter(
+			'page_template_hierarchy',
+			static function ( $templates ) {
+				return array_merge( array( 'page-wide.php' ), (array) $templates );
+			}
+		);
+		add_filter(
+			'the_content',
+			static function ( $content ) use ( $shop_id, $template ) {
+				return (int) get_the_ID() === $shop_id ? $template->post_content : $content;
+			},
+			1
+		);
+	}
 );
