@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/post-source",
+	"title": "Article source",
+	"category": "theme",
+	"icon": "admin-links",
+	"description": "“Source: name” line with a link that opens in a new tab. Renders nothing when the post has no source.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"prefix": { "type": "string", "default": "", "label": "Label (empty = “Source:”)" }
+	},
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}
