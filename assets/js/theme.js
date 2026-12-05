@@ -166,7 +166,13 @@
 				}
 				stuck = on;
 				root.classList.toggle( 'otv-header-stuck', on );
-				if ( ! on ) {
+				if ( on ) {
+					// In-page links scroll to just below the stuck header (see theme.css).
+					var bar = 'fixed' === getComputedStyle( header ).position ? header : header.querySelector( '.otv-header__top' );
+					if ( bar ) {
+						root.style.scrollPaddingTop = ( bar.offsetHeight + ( parseFloat( getComputedStyle( bar ).top ) || 0 ) + 16 ) + 'px';
+					}
+				} else {
 					place.style.minHeight = '';
 					measure();
 				}
@@ -189,6 +195,7 @@
 				stuck = false;
 				root.classList.remove( 'otv-header-stuck' );
 				place.style.minHeight = '';
+				root.style.scrollPaddingTop = '';
 			}
 			measure();
 			update();

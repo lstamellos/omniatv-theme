@@ -881,6 +881,15 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 @media (prefers-reduced-motion: reduce) {
 	.otv-header-stuck .otv-header { animation: none; }
 }
+/*
+ * In-page links (tables of contents, footnotes) land below the sticky header,
+ * not under it. These are the stuck header's heights plus some room; theme.js
+ * puts the measured height in their place once the header is stuck.
+ */
+:root { --otv-anchor-offset: 77px; }
+@media (min-width: 768px) { :root { --otv-anchor-offset: 180px; } }
+@media (min-width: 1019px) { :root { --otv-anchor-offset: 135px; } }
+html { scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--otv-anchor-offset)); }
 
 /* Plain post grids (posts page; Newspaper "plain" blocks too). */
 :is(.otv-np-posts--plain, .otv-posts--plain) .otv-card { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
