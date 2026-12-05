@@ -18,6 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:omniatv/byline /-->
 <!-- wp:omniatv/post-category {"all":true,"className":"otv-single-cats"} /-->
 <!-- wp:post-terms {"term":"post_tag","prefix":"<?php echo esc_html__( 'Topics:', 'omniatv-theme' ); ?> ","className":"otv-single-tags"} /-->
+<!-- wp:omniatv/post-source {"className":"otv-single-source"} /-->
 </div>
 <!-- /wp:group -->
 <!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->

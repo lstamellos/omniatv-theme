@@ -473,6 +473,9 @@ html.otv-offcanvas-open { overflow: hidden; }
 	text-decoration: none;
 }
 .otv-single-tags a:hover { background: transparent; color: var(--wp--preset--color--accent); }
+.otv-single-source { font-family: var(--otv-font-light); font-size: 14px; font-weight: 600; color: var(--otv-ink); }
+.otv-single-source a { color: var(--wp--preset--color--accent); font-family: var(--otv-font-body); font-size: 16px; text-decoration: none; }
+.otv-single-source a:hover { text-decoration: underline; }
 
 /* Share */
 .otv-share { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }

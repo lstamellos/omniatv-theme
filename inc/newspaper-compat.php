@@ -25,6 +25,20 @@ function otv_td_settings( int $post_id ): array {
 }
 
 /**
+ * Article source: name and (optional) link.
+ *
+ * @return array{name:string,url:string}
+ */
+function otv_get_source( int $post_id ): array {
+	$settings = otv_td_settings( $post_id );
+	$source   = array(
+		'name' => trim( (string) ( $settings['td_source'] ?? '' ) ),
+		'url'  => trim( (string) ( $settings['td_source_url'] ?? '' ) ),
+	);
+	return (array) apply_filters( 'otv_source', $source, $post_id );
+}
+
+/**
  * Post subtitle.
  */
 function otv_get_subtitle( int $post_id ): string {
