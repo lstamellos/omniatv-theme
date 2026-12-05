@@ -22,6 +22,8 @@
 		iframe.title = fig.getAttribute( 'data-title' ) || '';
 		iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
 		iframe.setAttribute( 'allowfullscreen', '' );
+		/* Players such as YouTube refuse to play without the page's origin as referrer. */
+		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 		iframe.setAttribute( 'sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms allow-presentation' );
 		fig.classList.add( 'is-playing' );
 		btn.replaceWith( iframe );
@@ -139,55 +141,68 @@
 	 * fixes the header at the top (desktop) or shadows the top bar (mobile).
 	 * The header's place in the page keeps its height meanwhile, so nothing
 	 * below it jumps.
+	 * Back to top: visible after one screen of scrolling.
+	 * Both follow one scroll listener, at most once per frame.
 	 */
 	var header = doc.querySelector( '.otv-header' );
 	var place  = header && header.parentElement;
-	if ( header && place ) {
-		var root  = doc.documentElement;
-		var stuck = false;
-		var limit = 0;
-		var measure = function () {
-			if ( ! stuck ) {
-				limit = place.getBoundingClientRect().top + window.scrollY + header.offsetHeight;
+	var totop  = doc.querySelector( '.otv-totop' );
+	var stuck  = false;
+	var limit  = 0;
+	var ticking = false;
+	var measure = function () {
+		if ( place && ! stuck ) {
+			limit = place.getBoundingClientRect().top + window.scrollY + header.offsetHeight;
+		}
+	};
+	var update = function () {
+		ticking = false;
+		var y = window.scrollY;
+		if ( place ) {
+			var on = y > limit;
+			if ( on !== stuck ) {
+				if ( on ) {
+					place.style.minHeight = header.offsetHeight + 'px';
+				}
+				stuck = on;
+				root.classList.toggle( 'otv-header-stuck', on );
+				if ( on ) {
+					// In-page links scroll to just below the stuck header (see theme.css).
+					var bar = 'fixed' === getComputedStyle( header ).position ? header : header.querySelector( '.otv-header__top' );
+					if ( bar ) {
+						root.style.scrollPaddingTop = ( bar.offsetHeight + ( parseFloat( getComputedStyle( bar ).top ) || 0 ) + 16 ) + 'px';
+					}
+				} else {
+					place.style.minHeight = '';
+					measure();
+				}
 			}
-		};
-		var onHeader = function () {
-			var on = window.scrollY > limit;
-			if ( on === stuck ) {
-				return;
-			}
-			if ( on ) {
-				place.style.minHeight = header.offsetHeight + 'px';
-			}
-			stuck = on;
-			root.classList.toggle( 'otv-header-stuck', on );
-			if ( ! on ) {
-				place.style.minHeight = '';
-				measure();
-			}
-		};
+		}
+		if ( totop ) {
+			totop.classList.toggle( 'is-visible', y > window.innerHeight );
+		}
+	};
+	if ( place || totop ) {
 		measure();
-		window.addEventListener( 'scroll', onHeader, { passive: true } );
+		window.addEventListener( 'scroll', function () {
+			if ( ! ticking ) {
+				ticking = true;
+				window.requestAnimationFrame( update );
+			}
+		}, { passive: true } );
 		window.addEventListener( 'resize', function () {
 			if ( stuck ) {
 				stuck = false;
 				root.classList.remove( 'otv-header-stuck' );
 				place.style.minHeight = '';
+				root.style.scrollPaddingTop = '';
 			}
 			measure();
-			onHeader();
+			update();
 		} );
-		onHeader();
+		update();
 	}
-
-	/* Back to top: visible after one screen of scrolling. */
-	var totop = doc.querySelector( '.otv-totop' );
 	if ( totop ) {
-		var onScroll = function () {
-			totop.classList.toggle( 'is-visible', window.scrollY > window.innerHeight );
-		};
-		window.addEventListener( 'scroll', onScroll, { passive: true } );
-		onScroll();
 		totop.addEventListener( 'click', function ( e ) {
 			e.preventDefault();
 			window.scrollTo( { top: 0, behavior: 'smooth' } );

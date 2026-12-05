@@ -213,11 +213,6 @@ img { max-width: 100%; height: auto; }
 }
 .otv-menu--horizontal .sub-menu a:hover { color: var(--wp--preset--color--accent); }
 
-/* Font Awesome icon markup left in menu titles: draw it with the theme's icons. */
-.otv-menu i.fa { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -3px; background: currentColor; -webkit-mask: var(--otv-fa) center / contain no-repeat; mask: var(--otv-fa) center / contain no-repeat; }
-.otv-menu i.fa-tags, .otv-menu i.fa-tag { --otv-fa: url("../images/icons/tags.svg"); }
-.otv-menu i.fa-list { --otv-fa: url("../images/icons/list.svg"); }
-
 /* Account */
 .otv-account { flex: 0 0 auto; margin-right: 0; }
 .otv-account__login {
@@ -506,7 +501,6 @@ html.otv-offcanvas-open { overflow: hidden; }
 .otv-share__btn--reddit { background: #f54200; }
 .otv-share__btn--viber { background: #5d54a4; }
 .otv-share__btn--whatsapp { background: #7bbf6a; }
-.otv-share__btn--mastodon { background: #6364ff; }
 .otv-share__btn--bluesky { background: #1185fe; }
 .otv-share__btn--fediverse { background: #6364ff; }
 .otv-share__btn--linkedin { background: #0a66c2; }
@@ -583,7 +577,6 @@ html[data-otv-resolved="dark"] .otv-content-box .wp-block-quote { background: #2
 
 /* 404 */
 .otv-404-title { margin-top: 40px; }
-.otv-search-form { max-width: 600px; margin-inline: auto !important; }
 .otv-main--404 .wp-block-heading.is-style-badge { margin-top: 40px !important; }
 
 /* ---------- Footer ---------- */
@@ -834,9 +827,6 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 .otv-main--wide .wp-block-post-content > .wp-block-heading.is-style-badge:not(:first-child),
 .otv-main--wide .wp-block-post-content > .wp-block-columns { margin-top: 40px !important; }
 /* Previous/next arrows under a loop. */
-.otv-pager { justify-content: center !important; gap: 6px !important; margin-top: 15px !important; }
-.otv-pager a, .otv-pager .is-disabled { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--wp--preset--color--accent); border-radius: 3px; color: var(--wp--preset--color--accent); text-decoration: none; font-size: 16px; line-height: 1; }
-.otv-pager a:hover { background: var(--wp--preset--color--accent); color: #fff; }
 
 /* Row images keep a fixed square, even when the file is missing. */
 .is-style-rows .otv-card__media .wp-block-post-featured-image { aspect-ratio: 1; overflow: hidden; height: auto !important; }
@@ -891,6 +881,15 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 @media (prefers-reduced-motion: reduce) {
 	.otv-header-stuck .otv-header { animation: none; }
 }
+/*
+ * In-page links (tables of contents, footnotes) land below the sticky header,
+ * not under it. These are the stuck header's heights plus some room; theme.js
+ * puts the measured height in their place once the header is stuck.
+ */
+:root { --otv-anchor-offset: 77px; }
+@media (min-width: 768px) { :root { --otv-anchor-offset: 180px; } }
+@media (min-width: 1019px) { :root { --otv-anchor-offset: 135px; } }
+html { scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--otv-anchor-offset)); }
 
 /* Plain post grids (posts page; Newspaper "plain" blocks too). */
 :is(.otv-np-posts--plain, .otv-posts--plain) .otv-card { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }

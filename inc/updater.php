@@ -109,8 +109,12 @@ add_filter(
 add_filter(
 	'http_request_args',
 	static function ( $args, $url ) {
+		/* Cheap checks first: this runs on every HTTP request the site makes. */
+		if ( ! defined( 'OTV_GITHUB_TOKEN' ) || ! OTV_GITHUB_TOKEN || ! str_starts_with( (string) $url, 'https://api.github.com/repos/' ) ) {
+			return $args;
+		}
 		$repo = otv_updater_repo();
-		if ( '' !== $repo && defined( 'OTV_GITHUB_TOKEN' ) && OTV_GITHUB_TOKEN && str_starts_with( $url, 'https://api.github.com/repos/' . $repo . '/releases/assets/' ) ) {
+		if ( '' !== $repo && str_starts_with( $url, 'https://api.github.com/repos/' . $repo . '/releases/assets/' ) ) {
 			$args['headers'] = array_merge( (array) ( $args['headers'] ?? array() ), otv_updater_headers( 'application/octet-stream' ) );
 		}
 		return $args;

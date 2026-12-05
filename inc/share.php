@@ -118,6 +118,9 @@ add_action(
 	}
 );
 
+/* The screen is for whoever may edit the theme options; saving it too (options.php asks for manage_options otherwise). */
+add_filter( 'option_page_capability_otv_share', static fn() => 'edit_theme_options' );
+
 add_action(
 	'admin_menu',
 	static function () {

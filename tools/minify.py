@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Minify the theme's CSS (and lightly its JS) in place, for a build copy.
+"""Minify the theme's CSS, SVG icons (and lightly its JS) in place, for a build copy.
 
 Usage: python3 tools/minify.py <theme build dir>
 
 Run on a copy (release zip, deploy), never on the sources. CSS loses
 comments and spacing; JS loses whole-line comments and indentation only, which is
-safe without a parser.
+safe without a parser. SVG loses comments and the spacing between tags and
+attributes (icons are printed inline on every page, several times).
 """
 import pathlib
 import re
@@ -22,6 +23,14 @@ def css(text: str) -> str:
     text = text.replace(';}', '}')
     # Media queries need "and (" spacing back.
     text = re.sub(r'\band\(', 'and (', text)
+    return text.strip() + '\n'
+
+
+def svg(text: str) -> str:
+    text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    text = re.sub(r'>\s+<', '><', text)
+    text = re.sub(r'\s+', ' ', text)
+    text = re.sub(r'\s*(/?>)', r'\1', text)
     return text.strip() + '\n'
 
 
@@ -48,12 +57,12 @@ def main(root: str) -> None:
     base = pathlib.Path(root)
     before = after = 0
     for path in base.rglob('*'):
-        if path.suffix not in ('.css', '.js') or path.name.endswith(('.min.css', '.min.js')) or 'node_modules' in path.parts:
+        if path.suffix not in ('.css', '.js', '.svg') or path.name.endswith(('.min.css', '.min.js')) or 'node_modules' in path.parts:
             continue
         if path.name == 'style.css' and path.parent == base:
             continue  # Theme header; WordPress reads it, nothing loads it.
         source = path.read_text(encoding='utf-8')
-        result = css(source) if path.suffix == '.css' else js(source)
+        result = {'.css': css, '.svg': svg}.get(path.suffix, js)(source)
         before += len(source.encode())
         after += len(result.encode())
         path.write_text(result, encoding='utf-8')

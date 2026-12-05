@@ -20,28 +20,44 @@ add_action(
 			otv_asset_version( 'assets/js/editor-blocks.js' ),
 			true
 		);
-
-		$names = array();
 		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
-			$type = register_block_type( dirname( $file ) );
-			if ( $type ) {
-				/*
-				 * Only the block's own attributes (block.json). Plugins add theirs to
-				 * every block, some only on admin pages: the block renderer (REST)
-				 * then refuses them, and they are not settings of this block.
-				 */
-				$own = (array) ( wp_json_file_decode( $file, array( 'associative' => true ) )['attributes'] ?? array() );
-				$names[ $type->name ] = array(
-					'title'      => $type->title,
-					'icon'       => $type->icon ? $type->icon : 'layout',
-					'attributes' => array_intersect_key( (array) $type->attributes, $own ),
-					/* Sent to the preview: its own and those of the block supports. */
-					'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
-				);
+			register_block_type( dirname( $file ) );
+		}
+	}
+);
+
+/**
+ * The editor script's block definitions: titles, icons and sidebar controls.
+ * Built only for the block editor, not on every page view.
+ */
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		$registry = WP_Block_Type_Registry::get_instance();
+		$names    = array();
+		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
+			$own  = (array) wp_json_file_decode( $file, array( 'associative' => true ) );
+			$type = $registry->get_registered( (string) ( $own['name'] ?? '' ) );
+			if ( ! $type ) {
+				continue;
 			}
+			/*
+			 * Only the block's own attributes (block.json). Plugins add theirs to
+			 * every block, some only on admin pages: the block renderer (REST)
+			 * then refuses them, and they are not settings of this block.
+			 */
+			$own                  = (array) ( $own['attributes'] ?? array() );
+			$names[ $type->name ] = array(
+				'title'      => $type->title,
+				'icon'       => $type->icon ? $type->icon : 'layout',
+				'attributes' => array_intersect_key( (array) $type->attributes, $own ),
+				/* Sent to the preview: its own and those of the block supports. */
+				'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
+			);
 		}
 		wp_localize_script( 'omniatv-editor-blocks', 'otvBlocks', apply_filters( 'otv_block_editor_defs', $names ) );
-	}
+	},
+	1
 );
 
 /**

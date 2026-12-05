@@ -136,7 +136,7 @@ add_filter(
 		if ( ! shortcode_exists( 'vc_raw_html' ) ) {
 			$content = preg_replace_callback(
 				'/\[vc_raw_html[^\]]*\](.*?)\[\/vc_raw_html\]/s',
-				static fn( $m ) => rawurldecode( (string) base64_decode( trim( $m[1] ), true ) ),
+				static fn( $m ) => otv_np_raw_html( $m[1] ),
 				$content
 			);
 		}
@@ -159,4 +159,33 @@ add_filter(
 		);
 	},
 	9
+);
+
+/*
+ * Menu items whose title is only a Font Awesome icon (<i class="fa fa-tags">,
+ * as Newspaper menus had): the theme's icon of the same name, with the linked
+ * page's or term's name for screen readers. Unchanged when the theme has no
+ * such icon.
+ */
+add_filter(
+	'nav_menu_item_title',
+	static function ( $title, $item ) {
+		if ( ! is_string( $title ) || ! str_contains( $title, 'fa-' ) || ! preg_match( '/^\s*<i\s+class=["\']fa[srbl]?\s+fa-([a-z0-9-]+)["\'][^>]*>\s*<\/i>\s*$/', $title, $m ) ) {
+			return $title;
+		}
+		$icon = otv_icon( $m[1], 'otv-menu__icon' );
+		if ( '' === $icon ) {
+			return $title;
+		}
+		$label = trim( (string) $item->attr_title );
+		if ( '' === $label && 'post_type' === $item->type ) {
+			$label = get_the_title( (int) $item->object_id );
+		} elseif ( '' === $label && 'taxonomy' === $item->type ) {
+			$term  = get_term( (int) $item->object_id );
+			$label = $term instanceof WP_Term ? $term->name : '';
+		}
+		return $icon . ( '' !== $label ? '<span class="screen-reader-text">' . esc_html( wp_strip_all_tags( $label ) ) . '</span>' : '' );
+	},
+	10,
+	2
 );
