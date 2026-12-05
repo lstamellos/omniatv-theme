@@ -473,6 +473,20 @@ html.otv-offcanvas-open { overflow: hidden; }
 	text-decoration: none;
 }
 .otv-single-tags a:hover { background: transparent; color: var(--wp--preset--color--accent); }
+.otv-single-source { font-family: var(--otv-font-light); font-size: 14px; font-weight: 600; color: var(--otv-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+/* Same box and type as a tag, outlined instead of filled. The name keeps its case. */
+.otv-single-source a {
+	display: inline-block;
+	padding: 1px 7px 2px;
+	border: 2px solid var(--wp--preset--color--accent);
+	border-radius: var(--otv-radius);
+	color: var(--wp--preset--color--accent);
+	font-family: var(--otv-font-body);
+	font-size: 16px;
+	line-height: 1.5;
+	text-decoration: none;
+}
+.otv-single-source a:hover { background: var(--wp--preset--color--accent); color: #fff; }
 
 /* Share */
 .otv-share { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }

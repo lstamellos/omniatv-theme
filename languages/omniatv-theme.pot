@@ -946,3 +946,17 @@ msgstr ""
 msgctxt "Custom template name"
 msgid "Page (full width, no title)"
 msgstr ""
+
+#: blocks/post-source/render.php
+msgid "Source:"
+msgstr ""
+
+#: blocks/post-source/block.json
+msgctxt "block title"
+msgid "Article source"
+msgstr ""
+
+#: blocks/post-source/block.json
+msgctxt "block description"
+msgid "“Source: name” line with a link that opens in a new tab. Renders nothing when the post has no source."
+msgstr ""

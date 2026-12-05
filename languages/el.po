@@ -710,3 +710,17 @@ msgstr "Sidebar: επιλέξτε μία στις ρυθμίσεις του bloc
 #. translators: %s: sidebar name
 msgid "Sidebar \"%s\" has no widgets yet. Add them under Appearance → Widgets."
 msgstr "Η sidebar «%s» δεν έχει ακόμη widgets. Προσθέστε τα στο Εμφάνιση → Μικροεφαρμογές."
+
+#: blocks/post-source/render.php
+msgid "Source:"
+msgstr "Πηγή:"
+
+#: blocks/post-source/block.json
+msgctxt "block title"
+msgid "Article source"
+msgstr "Πηγή άρθρου"
+
+#: blocks/post-source/block.json
+msgctxt "block description"
+msgid "“Source: name” line with a link that opens in a new tab. Renders nothing when the post has no source."
+msgstr "Γραμμή «Πηγή: όνομα» με σύνδεσμο που ανοίγει σε νέα καρτέλα. Δεν εμφανίζει τίποτα όταν το άρθρο δεν έχει πηγή."
