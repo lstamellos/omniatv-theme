@@ -34,9 +34,10 @@ if ( ! empty( $attributes['showProgress'] ) && shortcode_exists( 'product_crowdf
 			$otv_pct      = max( 0, (float) $otv_m[0] );
 			$otv_label    = number_format_i18n( $otv_pct, 0 ) . '%';
 			$otv_progress = sprintf(
-				'<div class="otv-cfb-banner__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="%1$s" aria-valuetext="%2$s"><span class="otv-cfb-banner__progress-fill" style="width:%1$s%%"></span><span class="otv-cfb-banner__progress-label">%2$s</span></div>',
+				'<div class="otv-cfb-banner__progress" role="progressbar" aria-label="%3$s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="%1$s" aria-valuetext="%2$s"><span class="otv-cfb-banner__progress-fill" style="width:%1$s%%"></span><span class="otv-cfb-banner__progress-label">%2$s</span></div>',
 				esc_attr( (string) round( min( 100, $otv_pct ) ) ),
-				esc_html( $otv_label )
+				esc_html( $otv_label ),
+				esc_attr( $otv_title )
 			);
 		}
 	}
