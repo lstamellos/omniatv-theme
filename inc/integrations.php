@@ -171,3 +171,53 @@ add_filter(
 	10,
 	3
 );
+
+/**
+ * Links to the site's community services, shown in the signed-in account menu.
+ *
+ * Discourse: the forum address configured in the WP Discourse plugin.
+ * PeerTube: the `otv_peertube_url` option. Both can be changed or extended
+ * with the `otv_account_service_links` filter (array of label + url pairs;
+ * return an empty array to hide them).
+ *
+ * @return array<int,array{label:string,url:string}>
+ */
+function otv_account_service_links(): array {
+	$links = array();
+
+	$discourse = '';
+	foreach ( array( 'discourse_connect', 'discourse' ) as $option ) {
+		$value = get_option( $option );
+		if ( is_array( $value ) && ! empty( $value['url'] ) && is_string( $value['url'] ) ) {
+			$discourse = $value['url'];
+			break;
+		}
+	}
+	if ( '' !== $discourse ) {
+		$links[] = array(
+			'label' => __( 'Community forum', 'omniatv-theme' ),
+			'url'   => $discourse,
+		);
+	}
+
+	$peertube = get_option( 'otv_peertube_url' );
+	if ( is_string( $peertube ) && '' !== $peertube ) {
+		$links[] = array(
+			'label' => __( 'Video platform', 'omniatv-theme' ),
+			'url'   => $peertube,
+		);
+	}
+
+	$links = (array) apply_filters( 'otv_account_service_links', $links );
+	$out   = array();
+	foreach ( $links as $link ) {
+		$url = isset( $link['url'] ) ? esc_url_raw( (string) $link['url'], array( 'http', 'https' ) ) : '';
+		if ( '' !== $url && ! empty( $link['label'] ) ) {
+			$out[] = array(
+				'label' => (string) $link['label'],
+				'url'   => $url,
+			);
+		}
+	}
+	return $out;
+}
