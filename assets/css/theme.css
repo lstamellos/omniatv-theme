@@ -253,6 +253,7 @@ img { max-width: 100%; height: auto; }
 .otv-account__links ul { list-style: none; margin: 0; padding: 0; }
 .otv-account__links a { display: block; padding: 8px 16px; color: var(--otv-ink); font-size: 14px; text-decoration: none; }
 .otv-account__links a:hover { color: var(--wp--preset--color--accent); }
+.otv-account__services { border-top: 1px solid var(--otv-line); margin-top: 4px; padding-top: 4px; }
 .otv-account__logout { border-top: 1px solid var(--otv-line); margin-top: 4px; }
 
 /* Social icons */
