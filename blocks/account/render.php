@@ -51,7 +51,10 @@ foreach ( otv_account_service_links() as $otv_service ) {
 	if ( false !== strpos( $otv_links, esc_url( $otv_service['url'] ) ) ) {
 		continue; // Already in the Account menu.
 	}
-	$otv_services .= '<li><a href="' . esc_url( $otv_service['url'] ) . '" rel="noopener">' . esc_html( $otv_service['label'] ) . '</a></li>';
+	$otv_icon = '' !== $otv_service['icon']
+		? '<img class="otv-account__icon" src="' . esc_url( $otv_service['icon'] ) . '" width="18" height="18" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+		: otv_icon( $otv_service['fallback'], 'otv-account__icon' );
+	$otv_services .= '<li><a href="' . esc_url( $otv_service['url'] ) . '" rel="noopener">' . $otv_icon . '<span>' . esc_html( $otv_service['label'] ) . '</span></a></li>';
 }
 if ( '' !== $otv_services ) {
 	$otv_links .= '<ul class="otv-account__services">' . $otv_services . '</ul>';
