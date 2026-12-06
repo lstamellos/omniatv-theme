@@ -185,6 +185,39 @@ function otv_np_centered( array $atts ): bool {
 }
 
 /**
+ * Where a post block's title links when no custom URL is set: the archive of
+ * the single term it shows, or the posts page when it shows all posts.
+ * Empty when there is no such page, or it is the one being viewed.
+ *
+ * @param array $query Query Loop "query" attribute.
+ */
+function otv_np_default_title_url( array $query ): string {
+	if ( ! empty( $query['otvExcludeTerms'] ) || ! empty( $query['otvPostIn'] ) || ! empty( $query['author'] ) ) {
+		return '';
+	}
+
+	if ( empty( $query['taxQuery'] ) ) {
+		$page = (int) get_option( 'page_for_posts' );
+		if ( ! $page || get_queried_object_id() === $page ) {
+			return '';
+		}
+		return (string) get_permalink( $page );
+	}
+
+	$ids = array_unique( array_merge( ...array_values( $query['taxQuery'] ) ) );
+	if ( 1 !== count( $ids ) ) {
+		return '';
+	}
+	$term    = get_term( (int) reset( $ids ) );
+	$current = get_queried_object();
+	if ( ! $term instanceof WP_Term || ! is_taxonomy_viewable( $term->taxonomy ) || ( $current instanceof WP_Term && $current->term_id === $term->term_id ) ) {
+		return '';
+	}
+	$link = get_term_link( $term );
+	return is_wp_error( $link ) ? '' : $link;
+}
+
+/**
  * A post grid built from a Query Loop with the theme's card layout.
  *
  * @param array $atts Shortcode attributes (tagDiv names).
@@ -306,7 +339,11 @@ function otv_np_posts( array $atts, int $default_cols = 3, string $variant = '' 
 		esc_attr( otv_np_extra_class( $atts ) )
 	);
 
-	$title = otv_np_title( (string) ( $atts['custom_title'] ?? '' ), (string) ( $atts['custom_url'] ?? '' ), (string) ( $atts['header_color'] ?? '' ), 'h2', otv_np_centered( $atts ) );
+	$url = (string) ( $atts['custom_url'] ?? '' );
+	if ( '' === $url ) {
+		$url = otv_np_default_title_url( $query );
+	}
+	$title = otv_np_title( (string) ( $atts['custom_title'] ?? '' ), $url, (string) ( $atts['header_color'] ?? '' ), 'h2', otv_np_centered( $atts ) );
 	return '<div class="otv-np-block">' . $title . do_blocks( $markup ) . '</div>';
 }
 
