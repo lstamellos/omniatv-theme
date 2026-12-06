@@ -191,3 +191,114 @@ add_filter(
 	10,
 	3
 );
+
+/**
+ * The page that lists what a query shows: the archive of the single term it
+ * includes, or the posts page when it includes no particular term (leaving
+ * terms out does not count). Empty when there is no such page, or it is the
+ * one being viewed.
+ *
+ * @param array $query Query Loop "query" attribute.
+ */
+function otv_query_archive_url( array $query ): string {
+	foreach ( array( 'inherit', 'otvRelated', 'otvPostIn', 'author', 'search', 'parents' ) as $key ) {
+		if ( ! empty( $query[ $key ] ) ) {
+			return '';
+		}
+	}
+	if ( 'only' === ( $query['sticky'] ?? '' ) || 'post' !== ( $query['postType'] ?? 'post' ) ) {
+		return '';
+	}
+
+	$terms = (array) ( $query['taxQuery'] ?? array() );
+	$terms = isset( $terms['include'] ) || isset( $terms['exclude'] ) ? (array) ( $terms['include'] ?? array() ) : $terms;
+	$ids   = $terms ? array_unique( array_merge( ...array_values( array_map( 'array_values', $terms ) ) ) ) : array();
+
+	if ( ! $ids ) {
+		$page = (int) get_option( 'page_for_posts' );
+		if ( ! $page || get_queried_object_id() === $page ) {
+			return '';
+		}
+		return (string) get_permalink( $page );
+	}
+	if ( 1 !== count( $ids ) ) {
+		return '';
+	}
+	$term    = get_term( (int) reset( $ids ) );
+	$current = get_queried_object();
+	if ( ! $term instanceof WP_Term || ! is_taxonomy_viewable( $term->taxonomy ) || ( $current instanceof WP_Term && $current->term_id === $term->term_id ) ) {
+		return '';
+	}
+	$link = get_term_link( $term );
+	return is_wp_error( $link ) ? '' : $link;
+}
+
+/**
+ * The "query" attributes of every Query Loop in a block, or null when the
+ * block holds a heading of its own (it is then a section, not one list).
+ */
+function otv_block_queries( array $block ): ?array {
+	if ( 'core/heading' === $block['blockName'] ) {
+		return null;
+	}
+	if ( 'core/query' === $block['blockName'] ) {
+		return array( (array) ( $block['attrs']['query'] ?? array() ) );
+	}
+	$queries = array();
+	foreach ( $block['innerBlocks'] as $inner ) {
+		$found = otv_block_queries( $inner );
+		if ( null === $found ) {
+			return null;
+		}
+		array_push( $queries, ...$found );
+	}
+	return $queries;
+}
+
+/**
+ * Link each badge heading to the archive of the Query Loop(s) right after it.
+ * Headings that already contain a link are left as they are.
+ *
+ * @param array $blocks Sibling blocks, as parsed.
+ */
+function otv_link_block_titles( array $blocks ): array {
+	$heading = null; // Index of a badge heading waiting for its list.
+	foreach ( $blocks as $i => $block ) {
+		if ( null === $block['blockName'] && '' === trim( $block['innerHTML'] ) ) {
+			continue; // Whitespace between blocks.
+		}
+		if ( null !== $heading ) {
+			$urls = array_unique( array_map( 'otv_query_archive_url', (array) otv_block_queries( $block ) ) );
+			if ( 1 === count( $urls ) && '' !== $urls[0] ) {
+				$html = preg_replace_callback(
+					'~(<h([1-6])\b[^>]*>)(.*?)(</h\2>)~s',
+					static fn( $m ) => $m[1] . '<a href="' . esc_url( $urls[0] ) . '">' . $m[3] . '</a>' . $m[4],
+					$blocks[ $heading ]['innerHTML'],
+					1
+				);
+				$blocks[ $heading ]['innerHTML']    = $html;
+				$blocks[ $heading ]['innerContent'] = array( $html );
+			}
+		}
+		$heading = 'core/heading' === $block['blockName']
+			&& str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-badge' )
+			&& ! str_contains( $block['innerHTML'], '<a ' ) ? $i : null;
+
+		if ( $block['innerBlocks'] ) {
+			$blocks[ $i ]['innerBlocks'] = otv_link_block_titles( $block['innerBlocks'] );
+		}
+	}
+	return $blocks;
+}
+
+/* Before do_blocks (priority 9), while the content is still block markup. */
+add_filter(
+	'the_content',
+	static function ( $content ) {
+		if ( ! str_contains( $content, 'is-style-badge' ) || ! str_contains( $content, '<!-- wp:query ' ) ) {
+			return $content;
+		}
+		return serialize_blocks( otv_link_block_titles( parse_blocks( $content ) ) );
+	},
+	8
+);

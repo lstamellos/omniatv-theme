@@ -91,6 +91,7 @@ img { max-width: 100%; height: auto; }
 	border-top-color: inherit;
 	border-top-color: var(--otv-caret, currentColor);
 }
+.wp-block-heading.is-style-badge a { color: inherit; text-decoration: none; }
 .wp-block-heading.is-style-badge { --otv-caret: var(--wp--preset--color--accent); }
 .wp-block-heading.is-style-badge.has-red-background-color { --otv-caret: var(--wp--preset--color--red); }
 .wp-block-heading.is-style-badge.has-black-background-color { --otv-caret: #000; }
