@@ -306,7 +306,11 @@ function otv_np_posts( array $atts, int $default_cols = 3, string $variant = '' 
 		esc_attr( otv_np_extra_class( $atts ) )
 	);
 
-	$title = otv_np_title( (string) ( $atts['custom_title'] ?? '' ), (string) ( $atts['custom_url'] ?? '' ), (string) ( $atts['header_color'] ?? '' ), 'h2', otv_np_centered( $atts ) );
+	$url = (string) ( $atts['custom_url'] ?? '' );
+	if ( '' === $url ) {
+		$url = otv_query_archive_url( $query );
+	}
+	$title = otv_np_title( (string) ( $atts['custom_title'] ?? '' ), $url, (string) ( $atts['header_color'] ?? '' ), 'h2', otv_np_centered( $atts ) );
 	return '<div class="otv-np-block">' . $title . do_blocks( $markup ) . '</div>';
 }
 
