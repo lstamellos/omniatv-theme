@@ -968,3 +968,27 @@ msgstr ""
 #: inc/integrations.php
 msgid "Video platform"
 msgstr ""
+
+#: inc/settings.php
+msgid "Theme settings"
+msgstr ""
+
+#: inc/settings.php
+msgid "Fediverse instances to embed"
+msgstr ""
+
+#: inc/settings.php
+msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
+msgstr ""
+
+#: inc/settings.php
+msgid "Feeds"
+msgstr ""
+
+#: inc/settings.php
+msgid "Show the featured image and the subtitle above the text"
+msgstr ""
+
+#: inc/settings.php
+msgid "Applies to feeds that carry the full text of articles."
+msgstr ""

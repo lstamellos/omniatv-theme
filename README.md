@@ -11,6 +11,10 @@ works on any WordPress site.
   load on click (lightweight facade). Video posts get a play icon on cards.
   When a post has a video and no featured image, the video thumbnail is
   downloaded and used.
+- **Embeds**: links to the Fediverse instances you allow (PeerTube, Mastodon and
+  others) become players and post cards, and YouTube embeds use the
+  privacy-enhanced address. Optional featured image and subtitle in feeds.
+  Both are set under Appearance > Theme settings.
 - **Newspaper (tagDiv) compatibility**: reads `td_post_video`,
   `td_post_theme_settings` (subtitle, source, primary category) as they are,
   and unwraps leftover Composer shortcodes. A site can switch from Newspaper
