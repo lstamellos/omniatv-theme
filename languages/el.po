@@ -732,3 +732,27 @@ msgstr "Κοινότητα (forum)"
 #: inc/integrations.php
 msgid "Video platform"
 msgstr "Πλατφόρμα βίντεο"
+
+#: inc/settings.php
+msgid "Theme settings"
+msgstr "Ρυθμίσεις θέματος"
+
+#: inc/settings.php
+msgid "Fediverse instances to embed"
+msgstr "Instances του Fediverse για ενσωμάτωση"
+
+#: inc/settings.php
+msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
+msgstr "Ένα ανά γραμμή (PeerTube, Mastodon και άλλα). Ένας σύνδεσμος προς βίντεο ή ανάρτηση αυτών των instances, σε δική του γραμμή μέσα στο άρθρο, εμφανίζεται ως player ή κάρτα. Προσθέστε μόνο instances που εμπιστεύεστε."
+
+#: inc/settings.php
+msgid "Feeds"
+msgstr "Ροές (feeds)"
+
+#: inc/settings.php
+msgid "Show the featured image and the subtitle above the text"
+msgstr "Εμφάνιση της κύριας εικόνας και του υπότιτλου πάνω από το κείμενο"
+
+#: inc/settings.php
+msgid "Applies to feeds that carry the full text of articles."
+msgstr "Ισχύει για ροές που περιέχουν ολόκληρο το κείμενο των άρθρων."

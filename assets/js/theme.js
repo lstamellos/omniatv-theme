@@ -242,4 +242,22 @@
 		lightbox.querySelector( '.otv-lightbox__close' ).setAttribute( 'aria-label', doc.documentElement.lang && doc.documentElement.lang.indexOf( 'el' ) === 0 ? 'Κλείσιμο' : 'Close' );
 		lightbox.showModal();
 	} );
+
+	/* Embedded Fediverse posts: ask the instance how tall the post is. */
+	var posts = doc.querySelectorAll( 'iframe.otv-fediverse--post' );
+	if ( posts.length ) {
+		posts.forEach( function ( frame, i ) {
+			var ask = function () {
+				frame.contentWindow.postMessage( { type: 'setHeight', id: i + 1 }, new URL( frame.src ).origin );
+			};
+			frame.addEventListener( 'load', ask );
+		} );
+		window.addEventListener( 'message', function ( e ) {
+			var d = e.data;
+			var frame = d && 'setHeight' === d.type && posts[ d.id - 1 ];
+			if ( frame && frame.contentWindow === e.source && d.height > 0 ) {
+				frame.height = d.height;
+			}
+		} );
+	}
 } )();
