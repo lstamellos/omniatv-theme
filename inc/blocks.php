@@ -83,6 +83,53 @@ add_filter(
 	3
 );
 
+/**
+ * Thumbnails in post lists show the whole picture (contain) inside the box set
+ * by the block; any space left over is filled with an enlarged, blurred copy.
+ * The block only marks its image. The copy is made once core has settled the
+ * image's loading and sizes attributes, so both ask for the same file (one
+ * request) and lazy loading still applies.
+ */
+add_filter(
+	'render_block_data',
+	static function ( $block ) {
+		// The "thumbnail" size is hard cropped: use one that keeps the whole picture.
+		if ( 'core/post-featured-image' === $block['blockName'] && 'thumbnail' === ( $block['attrs']['sizeSlug'] ?? '' ) && ! empty( $block['attrs']['aspectRatio'] ) ) {
+			$block['attrs']['sizeSlug'] = 'medium';
+		}
+		return $block;
+	}
+);
+add_filter(
+	'render_block_core/post-featured-image',
+	static function ( $html, $block, $instance ) {
+		// Only blocks with a box of their own, and not the viewed post's own image.
+		if ( empty( $block['attrs']['aspectRatio'] ) && empty( $block['attrs']['height'] ) ) {
+			return $html;
+		}
+		if ( is_singular() && get_queried_object_id() === otv_context_post_id( $instance ) ) {
+			return $html;
+		}
+		$html = preg_replace( '/(<img\b[^>]*?\sclass="[^"]*)"/', '$1 otv-thumb__img"', $html, 1, $found );
+		return $found ? preg_replace( '/class="wp-block-post-featured-image/', 'class="wp-block-post-featured-image otv-thumb', $html, 1 ) : $html;
+	},
+	10,
+	3
+);
+add_filter(
+	'wp_content_img_tag',
+	static function ( $img ) {
+		if ( ! str_contains( $img, ' otv-thumb__img"' ) ) {
+			return $img;
+		}
+		// Dropping the marker keeps a second pass (post content, then template) from copying again.
+		$img = str_replace( ' otv-thumb__img"', '"', $img );
+		// Without width and height, core does not count the copy as a page image.
+		$copy = preg_replace( '/\s(?:class|alt|title|id|width|height|fetchpriority)="[^"]*"/', '', $img );
+		return $img . '<img class="otv-thumb__bg" alt="" aria-hidden="true"' . substr( $copy, 4 );
+	}
+);
+
 /*
  * Archive titles in the Newspaper style:
  * - topic (tag) archives: tag icon, light "Topic:" prefix, bold name;
