@@ -60,7 +60,9 @@ function otv_stream_card_html( array $atts, string $fallback = '', string $body_
 	if ( '' === $instance ) {
 		$instance = otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) );
 	}
-	$href = esc_url( '' !== (string) $atts['href'] ? (string) $atts['href'] : (string) get_option( 'otv_peertube_url', $instance ) );
+	// Where the card leads: its own link, else the programme page of the site settings, else the platform.
+	$page = (string) get_option( 'otv_stream_page_url', '' );
+	$href = esc_url( '' !== (string) $atts['href'] ? (string) $atts['href'] : ( '' !== $page ? $page : (string) get_option( 'otv_peertube_url', $instance ) ) );
 	if ( '' === $href ) {
 		$href = esc_url( $instance );
 	}
@@ -104,15 +106,18 @@ function otv_stream_card_html( array $atts, string $fallback = '', string $body_
 	$wrapper = 'omniatv/stream-card' === ( WP_Block_Supports::$block_to_render['blockName'] ?? '' )
 		? get_block_wrapper_attributes( array( 'class' => $class ) )
 		: 'class="' . esc_attr( $class ) . '"';
+	// A card with its own text and buttons links only through its picture: the links in the text stay as they are.
+	$link = $href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '';
 	$card = sprintf(
-		'<div %1$s%2$s><div class="otv-sc__media">%3$s</div>%4$s<div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
+		'<div %1$s%2$s><div class="otv-sc__media">%3$s%8$s</div>%4$s<div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
 		$wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
-		$href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '',
+		$href && '' === $body_html ? $link : '', // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above.
 		'' !== $body_html ? $body_html : $head, // phpcs:ignore WordPress.Security.EscapeOutput
 		'' !== $body_html ? '' : $body, // phpcs:ignore WordPress.Security.EscapeOutput
-		'' === $body_html && '' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
+		'' === $body_html && '' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : '',
+		$href && '' !== $body_html ? $link : '' // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above.
 	);
 	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
 }
@@ -151,7 +156,7 @@ function otv_stream_promo_card( string $html ): string {
 	return otv_stream_card_html(
 		array(
 			'buttonText' => trim( html_entity_decode( wp_strip_all_tags( $button[1] ), ENT_QUOTES, 'UTF-8' ) ),
-			'href'       => $url,
+			'href'       => '' !== (string) get_option( 'otv_stream_page_url', '' ) ? '' : $url,
 			'imageUrl'   => $img->next_tag( 'img' ) ? (string) $img->get_attribute( 'src' ) : '',
 		),
 		$html,

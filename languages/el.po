@@ -1049,3 +1049,11 @@ msgstr "Διεύθυνση status ζωντανού προγράμματος"
 #: inc/settings.php
 msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (setting otv_peertube_url) then plays a muted preview of the programme, and so does the “Live programme card” block."
 msgstr "Η δημόσια διεύθυνση status του plugin Linear TV του PeerTube. Μια κάρτα που οδηγεί στην πλατφόρμα βίντεο (ρύθμιση otv_peertube_url) παίζει τότε σιωπηλή προεπισκόπηση του προγράμματος, όπως και το μπλοκ «Κάρτα ζωντανού προγράμματος»."
+
+#: inc/settings.php
+msgid "Live programme page URL"
+msgstr "Διεύθυνση σελίδας ζωντανού προγράμματος"
+
+#: inc/settings.php
+msgid "Where the video of the live programme card leads. Empty: the link of the element the card replaces, or the video platform."
+msgstr "Προς τα πού οδηγεί το βίντεο της κάρτας ζωντανού προγράμματος. Κενό: ο σύνδεσμος του στοιχείου που αντικαθιστά η κάρτα, ή η πλατφόρμα βίντεο."
