@@ -8,7 +8,8 @@
  * fixed video / live. Nothing is loaded until the card is visible; the picture
  * stays when the preview fails or the visitor asks to save data.
  *
- * Site settings (Appearance → Theme settings): option otv_stream_status_url.
+ * Site settings (Appearance → Theme settings): options otv_stream_status_url
+ * and otv_stream_page_url.
  * Filter otv_stream_card_atts changes the settings of a card before it is printed.
  *
  * @package omniatv-theme
@@ -28,11 +29,26 @@ function otv_stream_origin( string $url ): string {
 }
 
 /**
+ * The programme's own page: the setting, or else the Linear TV plugin's /p/tv
+ * on the instance of the status URL.
+ */
+function otv_stream_page_url(): string {
+	$page = (string) get_option( 'otv_stream_page_url', '' );
+	if ( '' !== $page ) {
+		return $page;
+	}
+	$status = (string) get_option( 'otv_stream_status_url', '' );
+	$origin = otv_stream_origin( $status );
+	return '' !== $origin && str_contains( $status, '/plugins/linear-tv/' ) ? $origin . '/p/tv' : '';
+}
+
+/**
  * The card's markup. $atts are the block's attributes. $fallback is trusted
  * markup shown instead of the card until the preview plays, and again when it
- * stops (e.g. the element this card replaces).
+ * stops (e.g. the element this card replaces). $body_html, also trusted markup,
+ * is used as the card's body instead of the title, text and button.
  */
-function otv_stream_card_html( array $atts, string $fallback = '' ): string {
+function otv_stream_card_html( array $atts, string $fallback = '', string $body_html = '' ): string {
 	$atts = (array) apply_filters(
 		'otv_stream_card_atts',
 		wp_parse_args(
@@ -59,7 +75,8 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	if ( '' === $instance ) {
 		$instance = otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) );
 	}
-	$href = esc_url( '' !== (string) $atts['href'] ? (string) $atts['href'] : (string) get_option( 'otv_peertube_url', $instance ) );
+	$page = otv_stream_page_url();
+	$href = esc_url( '' !== (string) $atts['href'] ? (string) $atts['href'] : ( '' !== $page ? $page : (string) get_option( 'otv_peertube_url', $instance ) ) );
 	if ( '' === $href ) {
 		$href = esc_url( $instance );
 	}
@@ -88,6 +105,7 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	$head  = '' !== $title ? '<h3 class="otv-sc__title">' . esc_html( $title ) . '</h3>' : '';
 	$body  = '' !== $text ? '<div class="otv-sc__text">' . wpautop( wp_kses( $text, array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ), 'br' => array(), 'p' => array(), 'strong' => array(), 'em' => array() ) ) ) . '</div>' : '';
 	$label = '' !== $title ? $title : $btn;
+	$link  = $href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( '' !== $body_html ? __( 'Watch the programme', 'omniatv-theme' ) : $label ) . '"></a>' : '';
 
 	$staged = '' !== $fallback && $can_play;
 	// Printed from a shortcode, not rendered as a block: the block's own assets are not queued by core then.
@@ -103,15 +121,20 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	$wrapper = 'omniatv/stream-card' === ( WP_Block_Supports::$block_to_render['blockName'] ?? '' )
 		? get_block_wrapper_attributes( array( 'class' => $class ) )
 		: 'class="' . esc_attr( $class ) . '"';
+	// With a body of its own links, only the video is the card's link; otherwise the whole card.
+	if ( '' !== $body_html ) {
+		$media .= $link;
+		$link   = '';
+	}
 	$card = sprintf(
 		'<div %1$s%2$s><div class="otv-sc__media">%3$s</div>%4$s<div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
 		$wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
-		$href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '',
-		$head, // phpcs:ignore WordPress.Security.EscapeOutput
-		$body, // phpcs:ignore WordPress.Security.EscapeOutput
-		'' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
+		$link, // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above.
+		'' !== $body_html ? $body_html : $head, // phpcs:ignore WordPress.Security.EscapeOutput
+		'' !== $body_html ? '' : $body, // phpcs:ignore WordPress.Security.EscapeOutput
+		'' === $body_html && '' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
 	);
 	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
 }
@@ -147,14 +170,15 @@ function otv_stream_promo_card( string $html ): string {
 		return $html;
 	}
 	$img = new WP_HTML_Tag_Processor( $html );
-	preg_match_all( '~<p\b[^>]*>(.*?)</p>~s', $html, $paragraphs );
 	return otv_stream_card_html(
 		array(
-			'text'       => implode( "\n\n", $paragraphs[1] ),
 			'buttonText' => trim( html_entity_decode( wp_strip_all_tags( $button[1] ), ENT_QUOTES, 'UTF-8' ) ),
-			'href'       => $url,
+			// The video leads to the programme's page; the button keeps its own link.
+			'href'       => otv_stream_page_url() ? otv_stream_page_url() : $url,
 			'imageUrl'   => $img->next_tag( 'img' ) ? (string) $img->get_attribute( 'src' ) : '',
 		),
-		$html
+		$html,
+		// The group itself without its picture, so the card's text and button look as they did.
+		(string) preg_replace( '~<figure\b[^>]*>.*?</figure>~s', '', $html, 1 )
 	);
 }

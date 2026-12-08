@@ -31,6 +31,15 @@ add_action(
 		);
 		register_setting(
 			'otv_settings',
+			'otv_stream_page_url',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'esc_url_raw',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
 			'otv_feed_media',
 			array(
 				'type'              => 'boolean',
@@ -74,6 +83,13 @@ function otv_settings_page(): void {
 					<td>
 						<input id="otv-stream-status" type="url" name="otv_stream_status_url" class="regular-text" placeholder="https://peertube.example/plugins/linear-tv/router/status" value="<?php echo esc_attr( (string) get_option( 'otv_stream_status_url', '' ) ); ?>">
 						<p class="description"><?php esc_html_e( 'Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (setting otv_peertube_url) then plays a muted preview of the programme, and so does the “Live programme card” block.', 'omniatv-theme' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="otv-stream-page"><?php esc_html_e( 'Live programme page', 'omniatv-theme' ); ?></label></th>
+					<td>
+						<input id="otv-stream-page" type="url" name="otv_stream_page_url" class="regular-text" placeholder="https://peertube.example/p/tv" value="<?php echo esc_attr( (string) get_option( 'otv_stream_page_url', '' ) ); ?>">
+						<p class="description"><?php esc_html_e( 'Where a click on the video preview leads. Empty: the /p/tv page of the status address above.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
 				<tr>
