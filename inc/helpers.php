@@ -52,7 +52,8 @@ function otv_context_post_id( $block = null ): int {
 function otv_author_links( int $post_id, bool $linked = true ): string {
 	$html = '';
 	if ( function_exists( 'molongui_get_the_author_posts_link' ) ) {
-		$html = $linked ? molongui_get_the_author_posts_link( $post_id, ', ', ' ' . __( 'and', 'omniatv-theme' ) . ' ' ) : molongui_get_the_author( $post_id, ', ', ' ' . __( 'and', 'omniatv-theme' ) . ' ' );
+		// Molongui adds the spaces around the separators itself.
+		$html = $linked ? molongui_get_the_author_posts_link( $post_id, ',', __( 'and', 'omniatv-theme' ) ) : molongui_get_the_author( $post_id, ',', __( 'and', 'omniatv-theme' ) );
 	} elseif ( function_exists( 'coauthors_posts_links' ) && $linked ) {
 		$html = coauthors_posts_links( ', ', ' ' . __( 'and', 'omniatv-theme' ) . ' ', null, null, false );
 	}
@@ -62,4 +63,64 @@ function otv_author_links( int $post_id, bool $linked = true ): string {
 		$html      = $linked ? '<a href="' . esc_url( get_author_posts_url( $author_id ) ) . '">' . $name . '</a>' : $name;
 	}
 	return (string) apply_filters( 'otv_author_links', $html, $post_id, $linked );
+}
+
+/**
+ * Avatar of one author of a Molongui byline (a user or a guest author):
+ * the author's own picture, else Gravatar, else the default avatar.
+ *
+ * @param object $author Molongui author reference (id, type).
+ * @param int    $size   Width and height in pixels.
+ */
+function otv_molongui_avatar( object $author, int $size ): string {
+	$class = 'otv-byline__avatar';
+	$html  = '';
+	if ( class_exists( '\Molongui\Authorship\Author' ) ) {
+		$profile = new \Molongui\Authorship\Author( $author->id, $author->type );
+		$html    = (string) $profile->get_avatar( array( $size, $size ), 'screen' );
+	}
+	// A guest without picture or email has none. Never ask by user ID here.
+	return '' !== $html ? $html : (string) get_avatar( 0, $size, '', '', array( 'class' => $class ) );
+}
+
+/**
+ * The byline of a post, with an avatar before each author's name.
+ *
+ * With Molongui, its byline is kept as it is (authors, order, links) and an
+ * avatar is put before each author link: the nth link is the nth author of the
+ * post. Do not create avatars inside Molongui's byline filters: it rebuilds
+ * the byline from get_user_by(), which an avatar calls, and recurses.
+ * Without Molongui, one avatar of the post author goes before the names.
+ */
+function otv_byline_html( int $post_id, int $size ): string {
+	$names  = otv_author_links( $post_id );
+	$show   = (bool) get_option( 'show_avatars' );
+	$filter = static function ( $avatar, $author = null ) use ( $post_id, $size ) {
+		return (string) apply_filters( 'otv_byline_avatar', $avatar, $post_id, $size, $author );
+	};
+
+	$found   = 0;
+	$authors = class_exists( '\Molongui\Authorship\Post' ) ? \Molongui\Authorship\Post::get_authors( $post_id ) : false;
+	if ( $authors ) {
+		$names = (string) preg_replace_callback(
+			'~<a\b[^>]*\bmolongui-author-link\b[^>]*>.*?</a>~s',
+			static function ( $link ) use ( $authors, &$found, $show, $filter, $size ) {
+				$author = $authors[ $found++ ] ?? null;
+				if ( ! $author ) {
+					return $link[0];
+				}
+				$avatar = $show ? $filter( otv_molongui_avatar( $author, $size ), $author ) : '';
+				return '<span class="otv-byline__author">' . $avatar . $link[0] . '</span>';
+			},
+			$names
+		);
+	}
+
+	$lead = '';
+	if ( ! $found ) {
+		$author_id = (int) get_post_field( 'post_author', $post_id );
+		$lead      = $filter( $show ? (string) get_avatar( $author_id, $size, '', '', array( 'class' => 'otv-byline__avatar' ) ) : '' );
+	}
+
+	return $lead . '<span class="otv-byline__names">' . $names . '</span>';
 }

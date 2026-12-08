@@ -482,7 +482,9 @@ html.otv-offcanvas-open { overflow: hidden; }
 .otv-single-meta > * { margin: 0 !important; }
 .otv-single-date { font-size: 16px; color: var(--otv-ink); }
 .otv-byline { display: flex; align-items: center; gap: 10px; font-size: 18px; }
-.otv-byline__avatar, .otv-byline img { border-radius: 50%; }
+.otv-byline__avatar, .otv-byline img { border-radius: 50%; object-fit: cover; }
+.otv-byline__author { display: inline-flex; align-items: center; gap: 10px; margin-block: 2px; vertical-align: middle; }
+.otv-byline__author img { flex: none; }
 .otv-byline a { color: var(--wp--preset--color--accent); text-decoration: none; }
 .otv-single-cats .otv-badge, .otv-single-cats a { font-size: 14px; }
 .otv-single-tags { font-family: var(--otv-font-light); font-size: 14px; font-weight: 600; color: var(--otv-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
