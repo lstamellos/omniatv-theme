@@ -178,6 +178,31 @@ function otv_np_button( array $atts ): string {
 }
 
 /**
+ * Live programme card in place of a text + image + button element whose button
+ * goes to the video platform (option otv_peertube_url) when the site has a
+ * programme status URL (option otv_stream_status_url). Otherwise (and while the
+ * preview is not playing) the original element, $fallback.
+ */
+function otv_np_stream_card( array $atts, string $title_html, string $desc, string $fallback ): string {
+	$platform = otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) );
+	$status   = (string) get_option( 'otv_stream_status_url', '' );
+	$url      = (string) ( $atts['button_url'] ?? '' );
+	if ( '' === $platform || '' === $status || '' === $url || otv_stream_origin( $url ) !== $platform ) {
+		return $fallback;
+	}
+	return otv_stream_card_html(
+		array(
+			'title'      => trim( wp_strip_all_tags( str_replace( '</span><span', ' </span><span', $title_html ) ) ),
+			'text'       => trim( $desc ),
+			'buttonText' => trim( (string) otv_np_decode( (string) ( $atts['button_text'] ?? '' ) ) ),
+			'href'       => $url,
+			'imageUrl'   => (string) wp_get_attachment_image_url( (int) ( $atts['image'] ?? 0 ), 'large' ),
+		),
+		$fallback
+	);
+}
+
+/**
  * Whether a tagDiv element is centered.
  */
 function otv_np_centered( array $atts ): bool {
@@ -476,13 +501,16 @@ function otv_np_shortcodes(): array {
 				}
 				$title .= '<span class="otv-np-fancy__line"' . ( $css ? ' style="' . esc_attr( implode( ';', $css ) ) . '"' : '' ) . '>' . esc_html( $text ) . '</span>';
 			}
+			// An image + text + button that links to the site's video platform becomes a live preview card when a programme is set up.
 			$tag  = in_array( $atts['title_tag'] ?? '', array( 'h1', 'h2', 'h3', 'h4' ), true ) ? $atts['title_tag'] : 'h3';
 			$out  = '<div class="otv-np-fancy"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . ( $img ? '<figure class="otv-np-image">' . $img . '</figure>' : '' ) . '<div class="otv-np-fancy__text">';
 			$out .= $title ? '<' . $tag . ' class="otv-np-fancy__title">' . $title . '</' . $tag . '>' : '';
 			$out .= $desc ? '<div class="otv-np-fancy__desc">' . wpautop( wp_kses_post( $desc ) ) . '</div>' : '';
 			$btn  = otv_np_button( $atts );
 			$out .= $btn ? '<p class="otv-np-button">' . $btn . '</p>' : '';
-			return $out . '</div></div>';
+			$out .= '</div></div>';
+			// Live preview card when the button goes to the video platform; the element above stays as the fallback.
+			return otv_np_stream_card( $atts, $title, $desc, $out );
 		},
 		'tdm_block_hero'             => static function ( $atts ) {
 			$atts  = (array) $atts;

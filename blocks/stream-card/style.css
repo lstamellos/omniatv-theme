@@ -1,0 +1,26 @@
+/* Live programme card: same size and look as an article card. */
+.otv-sc { position: relative; display: flex; flex-direction: column; height: 100%; min-width: 0; margin: 0 0 20px; background: var(--otv-surface); border-radius: var(--otv-radius); overflow: hidden; }
+.otv-sc__media { position: relative; aspect-ratio: 20 / 13; background: #000; overflow: hidden; container-type: size; }
+.otv-sc__img, .otv-sc__frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.otv-sc__img { object-fit: cover; }
+.otv-sc__frame { inset: auto; left: 50%; top: 50%; width: max(100%, 177.78cqh); height: max(100%, 56.25cqw); transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity .3s; }
+.otv-sc.is-playing .otv-sc__frame { opacity: 1; }
+.otv-sc__play { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border: 3px solid #fff; border-radius: 50%; background: rgba(0, 0, 0, .35); pointer-events: none; transition: opacity .3s; }
+.otv-sc__play::after { content: ""; position: absolute; left: 24px; top: 17px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
+.otv-sc.is-playing .otv-sc__play { opacity: 0; }
+/* The whole card is the link, over the (non-interactive) preview. */
+.otv-sc__link { position: absolute; inset: 0; z-index: 2; }
+.otv-sc__body { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 23px 20px 20px; text-align: center; }
+.otv-sc__title { margin: 0; font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); font-size: 24px; line-height: 1.1; color: var(--otv-ink); }
+.otv-sc__text { font-size: 14px; line-height: 1.6; color: var(--otv-muted, inherit); }
+.otv-sc__text p { margin: 0 0 .6em; }
+.otv-sc__text p:last-child { margin: 0; }
+.otv-sc__text a { position: relative; z-index: 3; color: var(--wp--preset--color--accent); }
+.otv-sc__btn { margin-top: auto; }
+.otv-sc:hover .otv-sc__btn { border-color: var(--otv-ink); color: var(--otv-ink) !important; }
+
+/* Replacing an existing element: the card waits invisibly over it until the preview plays. */
+.otv-sc-wrap { position: relative; }
+.otv-sc--staged { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; pointer-events: none; margin: 0; }
+.otv-sc-wrap.is-live > .otv-sc-old { display: none; }
+.otv-sc-wrap.is-live > .otv-sc--staged { position: relative; visibility: visible; pointer-events: auto; }
