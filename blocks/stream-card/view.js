@@ -25,9 +25,35 @@
 			live( false );
 		}
 
+		// The PeerTube embed API (served next to the status URL by the Linear TV plugin) tells when the video really plays.
+		var sdkUrl = /\/status$/.test( status || '' ) ? status.replace( /\/status$/, '/embed-api/player.min.js' ) : '';
+		function sdk() {
+			if ( ! sdkUrl ) { return Promise.resolve( null ); }
+			if ( window.PeerTubePlayer ) { return Promise.resolve( window.PeerTubePlayer ); }
+			if ( ! sdk.p ) {
+				sdk.p = new Promise( function ( ok ) {
+					var sc = document.createElement( 'script' );
+					sc.src = sdkUrl;
+					sc.onload = function () { ok( window.PeerTubePlayer || null ); };
+					sc.onerror = function () { ok( null ); };
+					document.head.appendChild( sc );
+				} );
+			}
+			return sdk.p;
+		}
+		function watch( f ) {
+			sdk().then( function ( P ) {
+				if ( ! P || f !== frame ) { return; }
+				var pl = new P( f );
+				var playing = function () { if ( f === frame ) { clearTimeout( giveUp ); card.classList.add( 'is-playing' ); live( true ); } };
+				pl.addEventListener( 'playbackStatusChange', function ( st ) { if ( st === 'playing' ) { playing(); } } );
+				pl.ready.then( function () { return pl.isPlaying(); } ).then( function ( on ) { if ( on ) { playing(); } } ).catch( function () {} );
+			} );
+		}
+
 		function embed( uuid, offset ) {
 			var u = instance + '/videos/embed/' + encodeURIComponent( uuid ) +
-				'?autoplay=1&muted=1&controls=0&title=0&warningTitle=0&peertubeLink=0&p2p=0&loop=0&api=0';
+				'?autoplay=1&muted=1&controls=0&title=0&warningTitle=0&peertubeLink=0&p2p=0&loop=0&api=1';
 			if ( offset > 0 ) { u += '&start=' + Math.floor( offset ); }
 			var f = document.createElement( 'iframe' );
 			f.className = 'otv-sc__frame';
@@ -37,13 +63,15 @@
 			f.setAttribute( 'aria-hidden', 'true' );
 			f.allow = 'autoplay; encrypted-media; picture-in-picture';
 			f.referrerPolicy = 'strict-origin-when-cross-origin';
-			f.addEventListener( 'load', function () { if ( f === frame ) { clearTimeout( giveUp ); card.classList.add( 'is-playing' ); live( true ); } } );
+			// Without the embed API there is no way to know: the loaded player counts.
+			f.addEventListener( 'load', function () { if ( f === frame && ! sdkUrl ) { clearTimeout( giveUp ); card.classList.add( 'is-playing' ); live( true ); } } );
 			if ( frame ) { frame.remove(); }
 			card.classList.remove( 'is-playing' );
 			frame = f;
 			media.appendChild( f );
 			clearTimeout( giveUp );
-			giveUp = setTimeout( drop, 12000 );
+			giveUp = setTimeout( drop, 15000 );
+			watch( f );
 		}
 
 		function tick() {
