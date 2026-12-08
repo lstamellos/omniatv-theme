@@ -104,7 +104,7 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 		? get_block_wrapper_attributes( array( 'class' => $class ) )
 		: 'class="' . esc_attr( $class ) . '"';
 	$card = sprintf(
-		'<div %1$s%2$s><div class="otv-sc__media">%3$s%4$s</div><div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
+		'<div %1$s%2$s><div class="otv-sc__media">%3$s</div>%4$s<div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
 		$wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
