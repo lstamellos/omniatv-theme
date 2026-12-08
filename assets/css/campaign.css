@@ -36,6 +36,7 @@ html[data-otv-resolved="dark"] .otv-campaign div.product { --otv-cf-link: color-
 .otv-campaign.woocommerce div.product div.images .woocommerce-product-gallery__image img { display: block; width: 100%; height: auto; }
 
 .otv-campaign.woocommerce div.product > div.summary {
+	box-sizing: border-box;
 	float: none;
 	width: 100%;
 	margin: 0;
