@@ -1,0 +1,242 @@
+/*
+ * Campaign (crowdfunding) product page, see inc/campaign.php.
+ * Image beside the introduction, then the contribution form, the progress
+ * figures and the long text, each across the page.
+ * Grid items are ordered with `order`, so the progress figures land in the
+ * same place whichever product hook the plugin prints them on.
+ */
+
+.otv-campaign div.product {
+	--otv-cf-accent: var(--wp--preset--color--accent);
+	--otv-cf-link: var(--wp--preset--color--accent-dark);
+	--otv-cf-soft: color-mix(in srgb, var(--otv-ink) 5%, transparent);
+	--otv-cf-line: color-mix(in srgb, var(--otv-ink) 14%, transparent);
+	--otv-cf-field-line: color-mix(in srgb, var(--otv-ink) 35%, transparent);
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	align-content: start;
+	color: var(--otv-ink);
+}
+html[data-otv-resolved="dark"] .otv-campaign div.product { --otv-cf-link: color-mix(in srgb, var(--wp--preset--color--accent) 75%, #fff); }
+
+.otv-campaign div.product::before,
+.otv-campaign div.product::after,
+.otv-campaign.woocommerce div.product > form.cart::before,
+.otv-campaign.woocommerce div.product > form.cart::after { display: none; } /* WooCommerce clearfixes would be grid items. */
+.otv-campaign div.product > * { grid-column: 1 / -1; order: 3; min-width: 0; }
+.otv-campaign div.product > :is(.woocommerce-product-gallery, .summary) { order: 1; }
+.otv-campaign div.product > form.cart { order: 2; }
+.otv-campaign div.product > :is(.woocommerce-tabs, .upsells, .related) { order: 4; }
+
+/* ---------- Image and introduction ---------- */
+.otv-campaign.woocommerce div.product > div.images { float: none; width: 100%; margin: 0 0 26px; }
+.otv-campaign div.product .woocommerce-product-gallery__wrapper,
+.otv-campaign div.product .woocommerce-product-gallery__image { margin: 0; }
+.otv-campaign div.product .woocommerce-product-gallery__image > a { display: block; }
+.otv-campaign.woocommerce div.product div.images .woocommerce-product-gallery__image img { display: block; width: 100%; height: auto; }
+
+.otv-campaign.woocommerce div.product > div.summary {
+	float: none;
+	width: 100%;
+	margin: 0;
+	padding-top: 20px;
+	border-top: 4px solid var(--otv-cf-accent);
+}
+.otv-campaign.woocommerce div.product .product_title {
+	margin: 0 0 18px;
+	color: var(--otv-ink);
+	font-size: clamp(2.3rem, 9vw, 3.7rem);
+	font-weight: 800;
+	line-height: .98;
+	letter-spacing: -.035em;
+	text-wrap: balance;
+}
+.otv-campaign div.product .summary > :is(p.price:empty, .product_meta) { display: none; }
+.otv-campaign div.product .woocommerce-product-details__short-description { margin: 0 0 8px; font-size: 1.06rem; line-height: 1.58; }
+.otv-campaign div.product .woocommerce-product-details__short-description p { margin: 0 0 12px; }
+.otv-campaign div.product :is(.woocommerce-product-details__short-description, .woocommerce-Tabs-panel) a {
+	color: var(--otv-cf-link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+/* ---------- Contribution form ---------- */
+.otv-campaign.woocommerce div.product > form.cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 25px 0 0;
+	padding: 17px;
+	background: var(--otv-cf-soft);
+	border: 1px solid var(--otv-cf-line);
+}
+.otv-campaign.woocommerce div.product > form.cart .single_add_to_cart_button {
+	flex: 1 1 14em;
+	box-sizing: border-box;
+	min-height: 52px;
+	margin: 0;
+	padding: 12px 22px;
+	color: #fff;
+	background: var(--otv-cf-accent);
+	border: 1px solid var(--otv-cf-accent);
+	border-radius: 0;
+	font-size: 1rem;
+	font-weight: 800;
+	line-height: 1.15;
+	text-transform: none;
+	transition: background-color .16s ease, border-color .16s ease;
+}
+.otv-campaign.woocommerce div.product > form.cart .single_add_to_cart_button:hover {
+	color: #fff;
+	background: var(--wp--preset--color--accent-dark);
+	border-color: var(--wp--preset--color--accent-dark);
+}
+.otv-campaign.woocommerce div.product > form.cart .single_add_to_cart_button:focus-visible { outline: 3px solid color-mix(in srgb, var(--otv-cf-accent) 35%, transparent); outline-offset: 3px; }
+
+/*
+ * Open price. The plugin prints: label, field, currency sign as bare text,
+ * hidden quantity, button. The bare text is its own (unaddressable) grid item
+ * and falls into the free middle column.
+ */
+.otv-campaign.woocommerce div.product > form.cart:has(> #alg_crowdfunding_open_price) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 30px;
+	column-gap: 0;
+	text-align: center;
+}
+.otv-campaign div.product > form.cart > label[for="alg_crowdfunding_open_price"] { grid-column: 1 / -1; grid-row: 1; font-size: .88rem; font-weight: 700; line-height: 1.35; text-align: left; }
+.otv-campaign.woocommerce div.product > form.cart > #alg_crowdfunding_open_price {
+	grid-column: 1;
+	grid-row: 2;
+	box-sizing: border-box;
+	width: 100% !important; /* The plugin sets an inline width. */
+	min-height: 52px;
+	margin: 0;
+	padding: 10px 12px;
+	color: var(--otv-ink);
+	background: var(--otv-surface);
+	border: 1px solid var(--otv-cf-field-line);
+	border-radius: 0;
+	font: inherit;
+	font-size: 1.08rem;
+	font-variant-numeric: tabular-nums;
+	text-align: right !important; /* Also inline. */
+}
+.otv-campaign div.product > form.cart > #alg_crowdfunding_open_price:focus-visible { outline: 3px solid color-mix(in srgb, var(--otv-cf-accent) 30%, transparent); outline-offset: 2px; }
+.otv-campaign.woocommerce div.product > form.cart:has(> #alg_crowdfunding_open_price) > .quantity { display: none; }
+.otv-campaign.woocommerce div.product > form.cart:has(> #alg_crowdfunding_open_price) > .single_add_to_cart_button { grid-column: 1 / -1; grid-row: 3; }
+
+/* ---------- Progress and figures ---------- */
+.otv-campaign div.product > progress {
+	display: block;
+	width: 100%;
+	height: 24px;
+	overflow: hidden;
+	margin: 32px 0 0;
+	border: 0;
+	border-radius: 15px;
+	background: var(--otv-cf-line);
+	accent-color: var(--otv-cf-accent);
+	appearance: none;
+}
+.otv-campaign div.product > progress::-webkit-progress-bar { background: var(--otv-cf-line); border-radius: 15px; }
+.otv-campaign div.product > progress::-webkit-progress-value { background: var(--otv-cf-accent); border-radius: 15px; }
+.otv-campaign div.product > progress::-moz-progress-bar { background: var(--otv-cf-accent); border-radius: 15px; }
+
+.otv-campaign.woocommerce div.product > p {
+	margin: 0;
+	padding: 13px 0;
+	border-bottom: 1px solid var(--otv-cf-line);
+	font-size: .88rem;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+}
+.otv-campaign.woocommerce div.product > p:last-of-type { border-bottom: 0; }
+/* Amounts and counts stand out. */
+.otv-campaign div.product > p > :is(span, strong, b) { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.otv-campaign.woocommerce div.product > p .amount { color: inherit; font-size: inherit; }
+
+/* ---------- Long text ---------- */
+.otv-campaign.woocommerce div.product > .woocommerce-tabs { justify-self: center; width: min(100%, 46rem); margin: 46px 0 0; }
+/* A lone "Description" tab and its repeated heading add nothing. */
+.otv-campaign.woocommerce div.product .woocommerce-tabs:has(ul.tabs > li:only-child) ul.tabs,
+.otv-campaign div.product .woocommerce-tabs:has(ul.tabs > li:only-child) .woocommerce-Tabs-panel--description > h2:first-child { display: none; }
+.otv-campaign.woocommerce div.product .woocommerce-Tabs-panel { margin: 0; padding: 0; font-size: 1.04rem; line-height: 1.72; }
+.otv-campaign div.product .woocommerce-Tabs-panel p { margin: 0 0 1.18em; }
+.otv-campaign div.product .woocommerce-Tabs-panel h1 {
+	margin: 48px 0 20px;
+	padding-left: 14px;
+	border-left: 3px solid var(--otv-cf-accent);
+	color: var(--otv-ink);
+	font-size: clamp(1.72rem, 7vw, 2.15rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -.02em;
+	text-wrap: balance;
+}
+.otv-campaign div.product .woocommerce-Tabs-panel h1:first-of-type { margin-top: 0; }
+.otv-campaign div.product .woocommerce-Tabs-panel h2 {
+	margin: 30px 0 12px;
+	color: var(--otv-ink);
+	font-size: clamp(1.26rem, 5.5vw, 1.55rem);
+	font-weight: 800;
+	line-height: 1.24;
+	letter-spacing: -.012em;
+}
+.otv-campaign div.product .woocommerce-Tabs-panel hr { height: 1px; margin: 34px 0; border: 0; background: var(--otv-cf-line); }
+
+/* ---------- Phones: the image bleeds to the edges of the text column ---------- */
+@media (max-width: 699px) {
+	.otv-campaign div.product > :not(.woocommerce-product-gallery, .onsale) { margin-inline: 16px; }
+	.otv-campaign.woocommerce div.product > :is(form.cart, .woocommerce-tabs) { width: auto; justify-self: stretch; }
+	.otv-campaign div.product > progress { width: auto; }
+}
+
+/* ---------- Tablets: figures two by two ---------- */
+@media (min-width: 700px) and (max-width: 1023px) {
+	.otv-campaign div.product { column-gap: 28px; }
+	.otv-campaign.woocommerce div.product > p { grid-column: span 6; border-bottom: 1px solid var(--otv-cf-line); }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+	.otv-campaign div.product { padding-top: 18px; }
+
+	/* Image beside title and introduction, filling their height. */
+	.otv-campaign.woocommerce div.product > div.images { grid-column: 1 / 6; margin: 0; }
+	.otv-campaign.woocommerce div.product > div.summary { grid-column: 6 / -1; padding: 25px 0 0 42px; border: 0; position: relative; }
+	.otv-campaign div.product > div.summary::before { content: ""; position: absolute; top: 0; right: 0; left: 42px; border-top: 4px solid var(--otv-cf-accent); }
+	.otv-campaign div.product > .woocommerce-product-gallery:has(.woocommerce-product-gallery__image:only-child) :is(.woocommerce-product-gallery__wrapper, .woocommerce-product-gallery__image, .woocommerce-product-gallery__image > a) { height: 100%; }
+	.otv-campaign.woocommerce div.product div.images .woocommerce-product-gallery__image:only-child img { height: 100%; object-fit: cover; }
+	.otv-campaign.woocommerce div.product .product_title { font-size: clamp(3rem, 4.1vw, 4.05rem); margin-bottom: 20px; }
+
+	.otv-campaign.woocommerce div.product > form.cart { margin-top: 30px; }
+	.otv-campaign.woocommerce div.product > form.cart:has(> #alg_crowdfunding_open_price) { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 2fr); }
+	.otv-campaign.woocommerce div.product > form.cart:has(> #alg_crowdfunding_open_price) > .single_add_to_cart_button { grid-column: 3; grid-row: 2; }
+
+	.otv-campaign div.product > progress { margin-top: 42px; }
+
+	/* Figures in one row of up to four. */
+	.otv-campaign.woocommerce div.product > p {
+		grid-column: span 3;
+		min-height: 76px;
+		padding: 18px 22px 10px;
+		border: 0;
+		border-right: 1px solid var(--otv-cf-line);
+		font-size: .92rem;
+		text-align: center;
+	}
+	.otv-campaign.woocommerce div.product > p:last-of-type { border: 0; }
+
+	.otv-campaign.woocommerce div.product > .woocommerce-tabs { margin-top: 76px; }
+	.otv-campaign div.product .woocommerce-Tabs-panel { font-size: 1.075rem; line-height: 1.74; }
+	.otv-campaign div.product .woocommerce-Tabs-panel h1 { margin-top: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.otv-campaign div.product * { transition-duration: .01ms !important; }
+}

@@ -27,6 +27,10 @@ works on any WordPress site.
   subtitle, share buttons, menu by location (incl. off-canvas mobile menu),
   account (login / user menu), light/dark toggle, back to top, sub-categories,
   WooCommerce contribution banner.
+- **Campaign pages**: WooCommerce products with crowdfunding enabled
+  (Crowdfunding for WooCommerce) get a landing-page layout automatically:
+  image beside the introduction, full-width contribution form, progress and
+  long text. The `otv_is_campaign_product` filter changes which products qualify.
 - Light/dark color scheme: automatic, with a per-browser override.
 - Classic menu locations, so existing menus keep working.
 - Template part slots for site-specific content: `post-before`, `post-after`.
