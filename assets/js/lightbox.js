@@ -9,7 +9,8 @@
 	var AREAS = '.otv-featured-image img, .wp-block-post-content img, .liveblog-entry-content img';
 	var SKIP = '.otv-thumb__bg, .emoji, .wp-smiley, .avatar, .otv-video *, .wp-block-embed *, .wp-block-post-template *, button *, form *';
 	var FILE = /\.(?:jpe?g|png|gif|webp|avif)(?:[?#].*)?$/i;
-	var box, big, caption, counter, items = [], current = 0, touch = null, drag = null, dragged = false;
+	var box, big, caption, counter, items = [], current = 0, touch = null, drag = null, dragged = false, turn = 0;
+	var still = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 
 	if ( ! window.HTMLDialogElement ) {
 		return;
@@ -53,15 +54,53 @@
 		return el ? el.textContent.trim() : '';
 	}
 
-	function show( index ) {
+	/* A copy of the picture on screen, left in its place so that it can slide away. */
+	function leaving() {
+		var at = big.getBoundingClientRect();
+		if ( still.matches || ! big.getAttribute( 'src' ) || ! at.width ) {
+			return null;
+		}
+		var copy = big.cloneNode();
+		copy.className = 'otv-lightbox__leaving';
+		copy.alt = '';
+		copy.style.cssText = 'left:' + at.left + 'px;top:' + at.top + 'px;width:' + at.width + 'px;height:' + at.height + 'px';
+		return box.appendChild( copy );
+	}
+
+	function tidy() {
+		box.querySelectorAll( '.otv-lightbox__leaving' ).forEach( function ( el ) { el.remove(); } );
+		big.style.visibility = '';
+	}
+
+	/* step: 1 slides the new picture in from the right, -1 from the left, 0 just shows it. */
+	function show( index, step ) {
 		current = ( index + items.length ) % items.length;
 		var item = items[ current ];
+		var mine = ++turn;
+		tidy();
+		var old = step ? leaving() : null;
 		big.removeAttribute( 'src' );
 		big.src = item.url;
 		big.alt = item.img.alt || '';
 		caption.textContent = captionOf( item.img );
 		caption.scrollTop = 0;
 		counter.textContent = items.length > 1 ? ( current + 1 ) + ' / ' + items.length : '';
+		if ( ! old ) {
+			return;
+		}
+		/* Slide once the new picture is ready, so it does not pop in half way. */
+		big.style.visibility = 'hidden';
+		var slide = function () {
+			if ( mine !== turn ) {
+				return;
+			}
+			var timing = { duration: 280, easing: 'ease-out', fill: 'backwards' };
+			big.style.visibility = '';
+			big.animate( [ { transform: 'translateX(' + ( step * 100 ) + 'vw)' }, { transform: 'none' } ], timing );
+			timing.fill = 'forwards';
+			old.animate( [ { transform: 'none' }, { transform: 'translateX(' + ( step * -100 ) + 'vw)' } ], timing ).onfinish = function () { old.remove(); };
+		};
+		big.decode().then( slide, slide );
 	}
 
 	/* Left for the next picture, right for the previous one. */
@@ -69,7 +108,8 @@
 		if ( Math.abs( x ) <= 50 || Math.abs( x ) <= Math.abs( y ) ) {
 			return false;
 		}
-		show( current + ( x < 0 ? 1 : -1 ) );
+		var step = x < 0 ? 1 : -1;
+		show( current + step, step );
 		return true;
 	}
 
@@ -102,15 +142,16 @@
 			if ( e.target === box || e.target.closest( '.otv-lightbox__close' ) ) {
 				box.close();
 			} else if ( e.target.closest( '.otv-lightbox__prev' ) ) {
-				show( current - 1 );
+				show( current - 1, -1 );
 			} else if ( items.length > 1 && ( e.target === big || e.target.closest( '.otv-lightbox__next' ) ) ) {
-				show( current + 1 );
+				show( current + 1, 1 );
 			}
 		} );
 		box.addEventListener( 'keydown', function ( e ) {
 			if ( items.length > 1 && ( e.key === 'ArrowLeft' || e.key === 'ArrowRight' ) ) {
 				e.preventDefault();
-				show( current + ( e.key === 'ArrowLeft' ? -1 : 1 ) );
+				var step = e.key === 'ArrowLeft' ? -1 : 1;
+				show( current + step, step );
 			}
 		} );
 		/* Dragging with the mouse works like a swipe. */
@@ -140,7 +181,11 @@
 				e.preventDefault();
 			}
 		} );
-		box.addEventListener( 'close', function () { big.removeAttribute( 'src' ); } );
+		box.addEventListener( 'close', function () {
+			turn++;
+			tidy();
+			big.removeAttribute( 'src' );
+		} );
 		doc.body.appendChild( box );
 	}
 
@@ -163,7 +208,7 @@
 			build();
 		}
 		box.classList.toggle( 'has-gallery', items.length > 1 );
-		show( index );
+		show( index, 0 );
 		box.showModal();
 	}
 
