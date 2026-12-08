@@ -22,7 +22,8 @@ if ( '' === $otv_html && has_post_thumbnail( $otv_post_id ) ) {
 		array(
 			'loading'       => 'eager',
 			'fetchpriority' => 'high',
-			'sizes'         => sprintf( '(max-width: 1440px) %dvw, %dpx', ceil( 100 * $otv_share ), ceil( 1392 * $otv_share ) ),
+			// No pixel width: the container's can change, and it is never wider than the screen.
+			'sizes'         => sprintf( '%dvw', ceil( 100 * $otv_share ) ),
 		)
 	);
 	// Other shapes get a blurred copy behind them, like list thumbnails (inc/blocks.php).
