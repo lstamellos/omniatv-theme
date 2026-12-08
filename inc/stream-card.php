@@ -30,9 +30,10 @@ function otv_stream_origin( string $url ): string {
 /**
  * The card's markup. $atts are the block's attributes. $fallback is trusted
  * markup shown instead of the card until the preview plays, and again when it
- * stops (e.g. the element this card replaces).
+ * stops (e.g. the element this card replaces). $body_html, also trusted markup,
+ * is used as the card's body instead of the title, text and button.
  */
-function otv_stream_card_html( array $atts, string $fallback = '' ): string {
+function otv_stream_card_html( array $atts, string $fallback = '', string $body_html = '' ): string {
 	$atts = (array) apply_filters(
 		'otv_stream_card_atts',
 		wp_parse_args(
@@ -109,9 +110,9 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
 		$href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '',
-		$head, // phpcs:ignore WordPress.Security.EscapeOutput
-		$body, // phpcs:ignore WordPress.Security.EscapeOutput
-		'' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
+		'' !== $body_html ? $body_html : $head, // phpcs:ignore WordPress.Security.EscapeOutput
+		'' !== $body_html ? '' : $body, // phpcs:ignore WordPress.Security.EscapeOutput
+		'' === $body_html && '' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
 	);
 	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
 }
@@ -147,14 +148,14 @@ function otv_stream_promo_card( string $html ): string {
 		return $html;
 	}
 	$img = new WP_HTML_Tag_Processor( $html );
-	preg_match_all( '~<p\b[^>]*>(.*?)</p>~s', $html, $paragraphs );
 	return otv_stream_card_html(
 		array(
-			'text'       => implode( "\n\n", $paragraphs[1] ),
 			'buttonText' => trim( html_entity_decode( wp_strip_all_tags( $button[1] ), ENT_QUOTES, 'UTF-8' ) ),
 			'href'       => $url,
 			'imageUrl'   => $img->next_tag( 'img' ) ? (string) $img->get_attribute( 'src' ) : '',
 		),
-		$html
+		$html,
+		// The group itself without its picture, so the card's text and button look as they did.
+		(string) preg_replace( '~<figure\b[^>]*>.*?</figure>~s', '', $html, 1 )
 	);
 }

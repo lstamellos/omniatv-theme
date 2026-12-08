@@ -1007,3 +1007,12 @@ img.otv-zoom { cursor: zoom-in; }
 .otv-sc-wrap > .otv-sc--staged { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; pointer-events: none; margin: 0; }
 .otv-sc-wrap.is-live > .otv-sc-old { display: none; }
 .otv-sc-wrap.is-live > .otv-sc--staged { position: relative; visibility: visible; pointer-events: auto; }
+
+/* While the preview plays beside a three-column list (Columns block), the card and the article cards share one grid: same width and height. */
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) > .wp-block-column:not(:has(> .otv-sc-wrap)),
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) > .wp-block-column > .wp-block-query,
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live) .wp-block-post-template.otv-cols-3 { display: contents; }
+.otv-sc-wrap.is-live, .otv-sc-wrap.is-live > .otv-sc--staged { height: 100%; }
+@media (max-width: 1140px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) { grid-template-columns: minmax(0, 1fr); } }
