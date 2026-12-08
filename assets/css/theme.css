@@ -982,6 +982,14 @@ body.woocommerce-page:not(:has(.otv-main)) .content-area { max-width: 1068px; ma
 .otv-lightbox::backdrop { background: rgba(0, 0, 0, .88); }
 .otv-lightbox figure { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; margin: 0; padding: 48px 16px 16px; pointer-events: none; }
 .otv-lightbox img { max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); width: auto; height: auto; object-fit: contain; pointer-events: auto; }
-.otv-lightbox figcaption { color: #ddd; font-size: 14px; text-align: center; }
+.otv-lightbox figcaption { max-width: 900px; max-height: 20vh; overflow: auto; color: #ddd; font-size: 14px; text-align: center; pointer-events: auto; }
 .otv-lightbox figcaption:empty { display: none; }
 .otv-lightbox__close { position: fixed; top: 8px; right: 12px; width: 40px; height: 40px; border: 0; background: transparent; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+.otv-lightbox__prev, .otv-lightbox__next { position: fixed; top: 50%; width: 44px; height: 64px; margin-top: -32px; border: 0; border-radius: var(--otv-radius); background: rgba(0, 0, 0, .5); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+.otv-lightbox__prev { left: 8px; }
+.otv-lightbox__next { right: 8px; }
+.otv-lightbox__count { position: fixed; top: 16px; left: 16px; margin: 0; color: #ddd; font-size: 14px; }
+.otv-lightbox:not(.has-gallery) :is(.otv-lightbox__prev, .otv-lightbox__next) { display: none; }
+.otv-lightbox.has-gallery img { cursor: pointer; }
+@media (min-width: 768px) { .otv-lightbox.has-gallery figure { padding-inline: 68px; } .otv-lightbox.has-gallery img { max-width: calc(100vw - 136px); } }
+img.otv-zoom { cursor: zoom-in; }

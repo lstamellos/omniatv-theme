@@ -996,3 +996,15 @@ msgstr ""
 #: inc/settings.php
 msgid "Applies to feeds that carry the full text of articles."
 msgstr ""
+
+#: inc/lightbox.php
+msgid "Open image"
+msgstr ""
+
+#: inc/lightbox.php
+msgid "Previous image"
+msgstr ""
+
+#: inc/lightbox.php
+msgid "Next image"
+msgstr ""
