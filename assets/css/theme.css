@@ -1019,7 +1019,7 @@ img.otv-zoom { cursor: zoom-in; }
 /* The original promo dressed like the card: same background, picture crop and text inset. */
 .otv-sc-old > * { display: flex; flex-direction: column; height: 100%; margin: 0; box-sizing: border-box; overflow: hidden; background: var(--otv-surface); border-radius: var(--otv-radius); }
 .otv-sc-old figure { flex: none; aspect-ratio: 20 / 13; margin: 0; background: #000; overflow: hidden; }
-.otv-sc-old figure :is(a, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.otv-sc-old figure :is(a, img) { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--otv-surface); }
 .otv-sc-old > * > :not(figure) { margin-inline: 20px; }
 .otv-sc-old figure + * { margin-top: 23px; }
 .otv-sc-old .wp-block-buttons { margin-top: auto; padding: 20px 0; }
