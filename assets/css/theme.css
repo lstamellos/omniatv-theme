@@ -464,7 +464,7 @@ html.otv-offcanvas-open { overflow: hidden; }
 .otv-subtitle { margin: 12px 0 0; color: var(--wp--preset--color--subtitle); font-family: var(--otv-font-light); font-size: 24px; line-height: 1.3; font-style: italic; }
 .otv-featured-media { margin-top: 15px; }
 .otv-featured-image { margin: 0; }
-.otv-featured-image__box { display: block; aspect-ratio: 16 / 9; max-width: 1192px; border-radius: var(--otv-radius); cursor: zoom-in; }
+.otv-featured-image__box { display: block; aspect-ratio: 16 / 9; border-radius: var(--otv-radius); cursor: zoom-in; }
 .otv-featured-image img { display: block; width: 100%; height: 100%; }
 .otv-featured-image .otv-thumb.otv-thumb img.otv-thumb__bg { filter: blur(24px); }
 .otv-featured-image figcaption { margin-top: 6px; color: var(--otv-muted); font-size: 13px; }

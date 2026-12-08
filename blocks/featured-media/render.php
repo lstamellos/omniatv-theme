@@ -11,7 +11,7 @@ $otv_post_id = otv_context_post_id( $block );
 $otv_html    = otv_render_featured_video( $otv_post_id );
 
 if ( '' === $otv_html && has_post_thumbnail( $otv_post_id ) ) {
-	// The picture sits whole in a 16:9 box (at most 1192x670) and opens full size on click.
+	// The picture sits whole in a 16:9 box as wide as its container and opens full size on click.
 	$otv_id    = get_post_thumbnail_id( $otv_post_id );
 	$otv_full  = wp_get_attachment_image_src( $otv_id, 'full' );
 	$otv_shape = $otv_full && $otv_full[1] && $otv_full[2] ? ( $otv_full[1] / $otv_full[2] ) / ( 16 / 9 ) : 1; // 1 = exactly 16:9.
@@ -22,7 +22,7 @@ if ( '' === $otv_html && has_post_thumbnail( $otv_post_id ) ) {
 		array(
 			'loading'       => 'eager',
 			'fetchpriority' => 'high',
-			'sizes'         => sprintf( '(max-width: 1240px) %dvw, %dpx', ceil( 100 * $otv_share ), ceil( 1192 * $otv_share ) ),
+			'sizes'         => sprintf( '(max-width: 1440px) %dvw, %dpx', ceil( 100 * $otv_share ), ceil( 1392 * $otv_share ) ),
 		)
 	);
 	// Other shapes get a blurred copy behind them, like list thumbnails (inc/blocks.php).
