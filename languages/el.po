@@ -1031,3 +1031,21 @@ msgstr ""
 msgctxt "Space size name"
 msgid "40"
 msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block title"
+msgid "Live programme card"
+msgstr "Κάρτα ζωντανού προγράμματος"
+
+#: blocks/stream-card/block.json
+msgctxt "block description"
+msgid "Card, the size of an article card, that plays a muted preview of a PeerTube programme (Linear TV plugin status URL, or a fixed video or live) and links to the platform. The picture is shown until the preview is visible and ready, and when the visitor asks to save data."
+msgstr "Κάρτα στο μέγεθος των καρτών άρθρων που παίζει σιωπηλή προεπισκόπηση ενός προγράμματος PeerTube (διεύθυνση status του plugin Linear TV, ή σταθερό βίντεο ή live) και οδηγεί στην πλατφόρμα. Η εικόνα φαίνεται μέχρι να είναι ορατή και έτοιμη η προεπισκόπηση, και όταν ο επισκέπτης ζητά εξοικονόμηση δεδομένων."
+
+#: inc/settings.php
+msgid "Live programme status URL"
+msgstr "Διεύθυνση status ζωντανού προγράμματος"
+
+#: inc/settings.php
+msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (setting otv_peertube_url) then plays a muted preview of the programme, and so does the “Live programme card” block."
+msgstr "Η δημόσια διεύθυνση status του plugin Linear TV του PeerTube. Μια κάρτα που οδηγεί στην πλατφόρμα βίντεο (ρύθμιση otv_peertube_url) παίζει τότε σιωπηλή προεπισκόπηση του προγράμματος, όπως και το μπλοκ «Κάρτα ζωντανού προγράμματος»."

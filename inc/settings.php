@@ -22,6 +22,15 @@ add_action(
 		);
 		register_setting(
 			'otv_settings',
+			'otv_stream_status_url',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'esc_url_raw',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
 			'otv_feed_media',
 			array(
 				'type'              => 'boolean',
@@ -58,6 +67,13 @@ function otv_settings_page(): void {
 					<td>
 						<textarea id="otv-oembed-instances" name="otv_oembed_instances" rows="5" class="regular-text" placeholder="peertube.example"><?php echo esc_textarea( (string) get_option( 'otv_oembed_instances', '' ) ); ?></textarea>
 						<p class="description"><?php esc_html_e( 'One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust.', 'omniatv-theme' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="otv-stream-status"><?php esc_html_e( 'Live programme status URL', 'omniatv-theme' ); ?></label></th>
+					<td>
+						<input id="otv-stream-status" type="url" name="otv_stream_status_url" class="regular-text" placeholder="https://peertube.example/plugins/linear-tv/router/status" value="<?php echo esc_attr( (string) get_option( 'otv_stream_status_url', '' ) ); ?>">
+						<p class="description"><?php esc_html_e( 'Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (setting otv_peertube_url) then plays a muted preview of the programme, and so does the “Live programme card” block.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
 				<tr>

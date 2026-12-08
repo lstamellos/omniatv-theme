@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/stream-card",
+	"title": "Live programme card",
+	"category": "theme",
+	"icon": "format-video",
+	"description": "Card, the size of an article card, that plays a muted preview of a PeerTube programme (Linear TV plugin status URL, or a fixed video or live) and links to the platform. The picture is shown until the preview is visible and ready, and when the visitor asks to save data.",
+	"attributes": {
+		"statusUrl": { "type": "string", "default": "", "label": "Programme status URL (Linear TV plugin; empty = Theme settings)" },
+		"videoId": { "type": "string", "default": "", "label": "Or a fixed video / live ID (used when there is no status URL)" },
+		"instanceUrl": { "type": "string", "default": "", "label": "PeerTube address (empty = from the status URL or the video platform setting)" },
+		"href": { "type": "string", "default": "", "label": "Link (empty = the PeerTube address)" },
+		"title": { "type": "string", "default": "", "label": "Title" },
+		"text": { "type": "string", "default": "", "label": "Text under the title" },
+		"buttonText": { "type": "string", "default": "", "label": "Button text" },
+		"imageUrl": { "type": "string", "default": "", "label": "Picture (shown first and as fallback)" }
+	},
+	"supports": { "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
