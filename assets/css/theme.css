@@ -258,7 +258,7 @@ img { max-width: 100%; height: auto; }
 .otv-account__links .otv-account__icon { flex: 0 0 auto; width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
 .otv-account__services { border-top: 1px solid var(--otv-line); margin-top: 4px; padding-top: 4px; }
 .otv-account__logout { border-top: 1px solid var(--otv-line); margin-top: 4px; }
-.otv-badge { margin-left: auto; min-width: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #c4232b; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+[data-otv-badge] .otv-badge { margin-left: auto; min-width: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #c4232b; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .otv-account__menu.has-unread summary { position: relative; }
 .otv-account__menu.has-unread summary::after { content: ""; position: absolute; left: 18px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #c4232b; box-shadow: 0 0 0 2px #fff; }
 
@@ -482,7 +482,9 @@ html.otv-offcanvas-open { overflow: hidden; }
 .otv-single-meta > * { margin: 0 !important; }
 .otv-single-date { font-size: 16px; color: var(--otv-ink); }
 .otv-byline { display: flex; align-items: center; gap: 10px; font-size: 18px; }
-.otv-byline__avatar, .otv-byline img { border-radius: 50%; }
+.otv-byline__avatar, .otv-byline img { border-radius: 50%; object-fit: cover; }
+.otv-byline__author { display: inline-flex; align-items: center; gap: 10px; margin-block: 2px; vertical-align: middle; }
+.otv-byline__author img { flex: none; }
 .otv-byline a { color: var(--wp--preset--color--accent); text-decoration: none; }
 .otv-single-cats .otv-badge, .otv-single-cats a { font-size: 14px; }
 .otv-single-tags { font-family: var(--otv-font-light); font-size: 14px; font-weight: 600; color: var(--otv-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
