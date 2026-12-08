@@ -210,6 +210,7 @@ def build():
                 block('omniatv/byline'),
                 block('omniatv/post-category', {'all': True, 'className': 'otv-single-cats'}),
                 block('post-terms', {'term': 'post_tag', 'prefix': t('Topics:') + ' ', 'className': 'otv-single-tags'}),
+                block('omniatv/post-source', {'className': 'otv-single-source'}),
             ]), 'otv-single-meta is-style-box'),
             block('omniatv/share', {'position': 'top', 'className': 'otv-share--boxed'}),
             block('omniatv/sidebar', {'sidebar': 'otv-article-before', 'style': {'spacing': {'margin': {'top': '20px'}}}}),

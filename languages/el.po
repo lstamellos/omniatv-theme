@@ -1,34 +1,31 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OmniaTV theme\n"
-"Language: el\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: omniatv-theme\n"
-
-"Project-Id-Version: OmniaTV theme\n"
+"POT-Creation-Date: 2026-12-08T02:54:23+00:00\n"
+"PO-Revision-Date: 2026-12-08T02:54:23+00:00\n"
 "Language: el\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: omniatv-theme\n"
 
-#: blocks/account/render.php:19
+#: blocks/account/render.php:20
 msgid "Sign in / Register"
 msgstr "Σύνδεση / Εγγραφή"
 
-#: blocks/account/render.php:45
+#: blocks/account/render.php:46
 msgid "My account"
 msgstr "Ο λογαριασμός μου"
 
-#: blocks/account/render.php:47
+#: blocks/account/render.php:70
 msgid "Sign out"
 msgstr "Αποσύνδεση"
 
-#: blocks/account/render.php:55
+#: blocks/account/render.php:78
 msgid "Account"
 msgstr "Λογαριασμός"
 
@@ -60,44 +57,45 @@ msgstr "Ορίστε το ID ενός προϊόντος WooCommerce που αγ
 msgid "Assign a menu to this location under Appearance > Menus."
 msgstr "Ορίστε μενού για αυτή τη θέση στο Εμφάνιση > Μενού."
 
-#: blocks/menu/render.php:46
+#: blocks/menu/render.php:45
 msgid "Menu"
 msgstr "Μενού"
 
-#: blocks/menu/render.php:48
+#: blocks/menu/render.php:47
 msgid "Close menu"
 msgstr "Κλείσιμο μενού"
 
-#: blocks/share/render.php:15
+#: inc/share.php:20
 msgid "Copy URL"
 msgstr "Αντιγραφή συνδέσμου"
 
-#: blocks/share/render.php:16
+#: inc/share.php:21
 msgid "Email"
 msgstr "Email"
 
-#: blocks/share/render.php:29
+#: blocks/share/render.php:46
+#: blocks/share/render.php:81
 msgid "Share"
 msgstr "Κοινοποίηση"
 
-#: blocks/share/render.php:37
+#: blocks/share/render.php:56
 msgid "Copied"
 msgstr "Αντιγράφηκε"
 
-#: inc/blocks.php:73
+#: inc/blocks.php:152
 msgid "Topic:"
 msgstr "Θέμα:"
 
-#: inc/blocks.php:73
+#: inc/blocks.php:152
 msgid "Category:"
 msgstr "Κατηγορία:"
 
-#: inc/blocks.php:79
+#: inc/blocks.php:158
 msgid "Search:"
 msgstr "Αναζήτηση:"
 
 #. translators: %d: page number.
-#: inc/blocks.php:82
+#: inc/blocks.php:161
 #, php-format
 msgid "Page %d"
 msgstr "Σελίδα %d"
@@ -112,16 +110,16 @@ msgstr "Αναπαραγωγή βίντεο: %s"
 msgid "Watch the video"
 msgstr "Δείτε το βίντεο"
 
-#: inc/helpers.php:55
-#: inc/helpers.php:57
+#: inc/helpers.php:59
+#: inc/helpers.php:61
 msgid "and"
 msgstr "και"
 
-#: inc/newspaper-compat.php:99
+#: inc/newspaper-compat.php:113
 msgid "Article data"
 msgstr "Στοιχεία άρθρου"
 
-#: inc/newspaper-shortcodes.php:262
+#: inc/newspaper-shortcodes.php:293
 msgid "Load more"
 msgstr "Φόρτωση περισσότερων"
 
@@ -149,27 +147,27 @@ msgstr "Υποσέλιδο: ενότητες"
 msgid "Account dropdown (logged-in users)"
 msgstr "Μενού λογαριασμού (συνδεδεμένοι χρήστες)"
 
-#: inc/setup.php:57
+#: inc/setup.php:64
 msgid "OmniaTV: home sections"
 msgstr "OmniaTV: ενότητες αρχικής"
 
-#: inc/setup.php:67
+#: inc/setup.php:74
 msgid "Badge title"
 msgstr "Τίτλος ετικέτα"
 
-#: inc/setup.php:68
+#: inc/setup.php:75
 msgid "Section frame"
 msgstr "Πλαίσιο ενότητας"
 
-#: inc/setup.php:69
+#: inc/setup.php:76
 msgid "White box"
 msgstr "Λευκό κουτί"
 
-#: inc/setup.php:70
+#: inc/setup.php:77
 msgid "Cards"
 msgstr "Κάρτες"
 
-#: inc/setup.php:71
+#: inc/setup.php:78
 msgid "Rows (image left)"
 msgstr "Γραμμές (εικόνα αριστερά)"
 
@@ -280,15 +278,15 @@ msgstr "Άρθρο"
 msgid "Topics:"
 msgstr "Θέματα:"
 
-#: patterns/single.php:29
+#: patterns/single.php:33
 msgid "Related"
 msgstr "Σχετικά"
 
-#: patterns/single.php:65
+#: patterns/single.php:69
 msgid "Previous article"
 msgstr "Προηγούμενο άρθρο"
 
-#: patterns/single.php:66
+#: patterns/single.php:70
 msgid "Next article"
 msgstr "Επόμενο άρθρο"
 
@@ -310,6 +308,8 @@ msgid "Subtitle & source"
 msgstr "Υπότιτλος & πηγή"
 
 #: assets/js/editor-video.js:59
+#: assets/js/editor-video.js:98
+#: assets/js/editor-video.js:99
 msgid "Subtitle"
 msgstr "Υπότιτλος"
 
@@ -391,11 +391,6 @@ msgctxt "block title"
 msgid "Share buttons"
 msgstr "Κουμπιά κοινοποίησης"
 
-#: blocks/share/block.json
-msgctxt "block description"
-msgid "Share the current post: copy link, email and social networks."
-msgstr "Κοινοποίηση του άρθρου: αντιγραφή συνδέσμου, email και κοινωνικά δίκτυα."
-
 #: blocks/subtitle/block.json
 msgctxt "block title"
 msgid "Subtitle"
@@ -420,11 +415,6 @@ msgstr "Κύριο χρώμα σκούρο"
 msgctxt "Color name"
 msgid "Ink"
 msgstr "Μελάνι"
-
-#: theme.json
-msgctxt "Color name"
-msgid "Text"
-msgstr "Κείμενο"
 
 #: theme.json
 msgctxt "Color name"
@@ -526,192 +516,257 @@ msgctxt "Custom template name"
 msgid "Page (full width, no title)"
 msgstr "Σελίδα (πλήρες πλάτος, χωρίς τίτλο)"
 
+#: inc/share.php:33
 msgid "More"
 msgstr "Περισσότερα"
 
+#: inc/share.php:22
 msgid "Fediverse"
 msgstr "Fediverse"
 
+#: inc/share.php:92
 msgid "The account to mention must look like @name@instance.social."
 msgstr "Ο λογαριασμός προς αναφορά πρέπει να έχει τη μορφή @όνομα@instance.social."
 
+#: inc/share.php:143
 msgid "The buttons shown on articles. Tick the ones to show and use the arrows to set their order."
 msgstr "Τα κουμπιά που εμφανίζονται στα άρθρα. Επιλέξτε όσα θέλετε και ορίστε τη σειρά τους με τα βελάκια."
 
+#: inc/share.php:149
 msgid "Buttons"
 msgstr "Κουμπιά"
 
+#: inc/share.php:158
 msgid "Move up"
 msgstr "Μετακίνηση πάνω"
 
+#: inc/share.php:159
 msgid "Move down"
 msgstr "Μετακίνηση κάτω"
 
+#: inc/share.php:164
 msgid "\"More\" opens the device's own share menu and only appears on devices that have one (mostly phones)."
 msgstr "Το «Περισσότερα» ανοίγει το μενού κοινοποίησης της συσκευής και εμφανίζεται μόνο όπου υπάρχει (κυρίως σε κινητά)."
 
+#: inc/share.php:168
 msgid "Position"
 msgstr "Θέση"
 
+#: inc/share.php:170
 msgid "Above the article"
 msgstr "Πάνω από το άρθρο"
 
+#: inc/share.php:171
 msgid "Below the article"
 msgstr "Κάτω από το άρθρο"
 
+#: inc/share.php:175
 msgid "Labels"
 msgstr "Ετικέτες"
 
+#: inc/share.php:177
 msgid "Show the \"Share\" label"
 msgstr "Εμφάνιση της ετικέτας «Κοινοποίηση»"
 
+#: inc/share.php:178
 msgid "Show the service names next to the icons (on wide screens)"
 msgstr "Εμφάνιση των ονομάτων δίπλα στα εικονίδια (σε μεγάλες οθόνες)"
 
+#: inc/share.php:182
 msgid "Suggested Fediverse instances"
 msgstr "Προτεινόμενα instances του Fediverse"
 
+#: inc/share.php:185
 msgid "One per line. Readers can type any instance; these are offered as suggestions. The reader's own choice is remembered in their browser."
 msgstr "Ένα ανά γραμμή. Ο αναγνώστης μπορεί να γράψει οποιοδήποτε instance· αυτά προτείνονται. Η επιλογή του αναγνώστη αποθηκεύεται στον browser του."
 
+#: inc/share.php:189
 msgid "Fediverse account to mention"
 msgstr "Λογαριασμός Fediverse προς αναφορά"
 
+#: inc/share.php:192
 msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr "Προαιρετικό. Προστίθεται ως «via @λογαριασμός» στις κοινοποιήσεις στο Fediverse."
 
+#: blocks/share/render.php:78
 msgid "Share on the Fediverse"
 msgstr "Κοινοποίηση στο Fediverse"
 
+#: blocks/share/render.php:79
 msgid "Your instance"
 msgstr "Το instance σας"
 
+#: blocks/share/render.php:80
 msgid "Mastodon, Misskey, Friendica, Lemmy and other Fediverse services. Your instance is remembered on this device only."
 msgstr "Mastodon, Misskey, Friendica, Lemmy και άλλες υπηρεσίες του Fediverse. Το instance σας αποθηκεύεται μόνο σε αυτή τη συσκευή."
 
+#: blocks/share/render.php:82
 msgid "Cancel"
 msgstr "Άκυρο"
 
+#: blocks/share/render.php:83
 msgid "Type an instance address, like mastodon.social"
 msgstr "Γράψτε τη διεύθυνση ενός instance, π.χ. mastodon.social"
 
+#: inc/share.php:32
 msgid "QR code"
 msgstr "Κωδικός QR"
 
+#: inc/share.php:163
 msgid "\"QR code\" shows a code of the article link, made on the reader's device, to scan with a phone or download."
 msgstr "Ο «Κωδικός QR» δείχνει έναν κωδικό με τον σύνδεσμο του άρθρου, που δημιουργείται στη συσκευή του αναγνώστη, για σάρωση με κινητό ή αποθήκευση."
 
+#: blocks/share/render.php:65
 msgid "Scan to open the article"
 msgstr "Σαρώστε για να ανοίξει το άρθρο"
 
+#: blocks/share/render.php:66
 msgid "Download"
 msgstr "Λήψη"
 
+#: blocks/share/render.php:67
+#: inc/lightbox.php:27
 msgid "Close"
 msgstr "Κλείσιμο"
 
+#: blocks/liveblog/render.php:16
 msgid "Liveblog: the live coverage appears here on posts with a liveblog."
 msgstr "Liveblog: η ζωντανή κάλυψη εμφανίζεται εδώ, στα άρθρα με liveblog."
 
+#: blocks/liveblog/render.php:27
 msgid "Live updates"
 msgstr "Άμεσες ενημερώσεις"
 
+#: blocks/liveblog/render.php:28
 msgid "This live coverage has ended"
 msgstr "Η ανταπόκριση έχει ολοκληρωθεί"
 
+#: blocks/liveblog/render.php:29
 msgid "Key points"
 msgstr "Κύρια σημεία"
 
+#: blocks/liveblog/render.php:30
 msgid "Key point"
 msgstr "Κύριο σημείο"
 
+#: blocks/liveblog/render.php:96
 msgid "End this live coverage? Readers will no longer get new entries."
 msgstr "Να ολοκληρωθεί η ζωντανή κάλυψη; Οι αναγνώστες δεν θα λαμβάνουν πλέον νέες ενημερώσεις."
 
+#: blocks/liveblog/render.php:97
 msgid "Updating…"
 msgstr "Ενημέρωση…"
 
+#: blocks/liveblog/render.php:98
 msgid "The liveblog could not be updated. Please try again."
 msgstr "Δεν ήταν δυνατή η ενημέρωση του liveblog. Δοκιμάστε ξανά."
 
+#: blocks/liveblog/render.php:103
 msgid "This liveblog is live."
 msgstr "Το liveblog είναι ενεργό."
 
+#: blocks/liveblog/render.php:103
 msgid "This liveblog has ended."
 msgstr "Το liveblog έχει ολοκληρωθεί."
 
+#: blocks/liveblog/render.php:104
 msgid "Archive"
 msgstr "Αρχειοθέτηση"
 
+#: blocks/liveblog/render.php:104
 msgid "Reopen"
 msgstr "Επαναφορά"
 
+#: inc/widgets.php:22
 msgid "Before the article text"
 msgstr "Πριν από το κείμενο του άρθρου"
 
+#: inc/widgets.php:23
 msgid "After the article text"
 msgstr "Μετά το κείμενο του άρθρου"
 
+#: inc/widgets.php:22
 msgid "Shown on articles, between the share buttons and the text."
 msgstr "Εμφανίζεται στα άρθρα, ανάμεσα στα κουμπιά κοινοποίησης και στο κείμενο."
 
+#: inc/widgets.php:23
 msgid "Shown on articles, after the text and before the share buttons."
 msgstr "Εμφανίζεται στα άρθρα, μετά το κείμενο και πριν από τα κουμπιά κοινοποίησης."
 
+#: inc/widgets.php:53
 msgid "Kept from the previous theme. Rename or remove it under Appearance → Sidebars."
 msgstr "Από το προηγούμενο θέμα. Μετονομάζεται ή αφαιρείται στο Εμφάνιση → Sidebars."
 
+#: inc/widgets.php:82
 msgid "— Choose —"
 msgstr "— Επιλέξτε —"
 
+#: inc/widgets.php:99
+#: inc/widgets.php:162
 msgid "Sidebars"
 msgstr "Sidebars"
 
+#: inc/widgets.php:107
 msgid "Sorry, you are not allowed to do that."
 msgstr "Δεν έχετε δικαίωμα για αυτή την ενέργεια."
 
+#: inc/widgets.php:163
 msgid "Sidebars are areas that hold widgets. Fill them under Appearance → Widgets and place them on pages and templates with the Sidebar block in the site editor."
 msgstr "Οι sidebars είναι περιοχές για widgets. Τα widgets προστίθενται στο Εμφάνιση → Μικροεφαρμογές και οι sidebars τοποθετούνται σε σελίδες και templates με το block «Sidebar» στον επεξεργαστή ιστότοπου."
 
+#: inc/widgets.php:165
 msgid "Sidebars saved."
 msgstr "Οι sidebars αποθηκεύτηκαν."
 
+#: inc/widgets.php:172
 msgid "Name"
 msgstr "Όνομα"
 
+#: inc/widgets.php:173
 msgid "Description"
 msgstr "Περιγραφή"
 
+#: inc/widgets.php:174
 msgid "ID"
 msgstr "ID"
 
+#: inc/widgets.php:175
 msgid "Widgets"
 msgstr "Widgets"
 
+#: inc/widgets.php:176
 msgid "Remove"
 msgstr "Αφαίρεση"
 
 #. translators: %s: sidebar name
+#: inc/widgets.php:191
+#, php-format
 msgid "Remove %s"
 msgstr "Αφαίρεση: %s"
 
+#: inc/widgets.php:196
 msgid "New sidebar name"
 msgstr "Όνομα νέας sidebar"
 
+#: inc/widgets.php:197
 msgid "Description (optional)"
 msgstr "Περιγραφή (προαιρετικά)"
 
+#: inc/widgets.php:202
 msgid "The widgets of a removed sidebar are kept under \"Inactive widgets\". Sidebars of the theme cannot be removed."
 msgstr "Τα widgets μιας sidebar που αφαιρείται κρατιούνται στις «Ανενεργές μικροεφαρμογές». Οι sidebars του θέματος δεν αφαιρούνται."
 
+#: blocks/sidebar/render.php:17
 msgid "Sidebar: choose one in the block settings."
 msgstr "Sidebar: επιλέξτε μία στις ρυθμίσεις του block."
 
 #. translators: %s: sidebar name
+#: blocks/sidebar/render.php:19
+#, php-format
 msgid "Sidebar \"%s\" has no widgets yet. Add them under Appearance → Widgets."
 msgstr "Η sidebar «%s» δεν έχει ακόμη widgets. Προσθέστε τα στο Εμφάνιση → Μικροεφαρμογές."
 
-#: blocks/post-source/render.php
+#: blocks/post-source/render.php:14
 msgid "Source:"
 msgstr "Πηγή:"
 
@@ -725,72 +780,254 @@ msgctxt "block description"
 msgid "“Source: name” line with a link that opens in a new tab. Renders nothing when the post has no source."
 msgstr "Γραμμή «Πηγή: όνομα» με σύνδεσμο που ανοίγει σε νέα καρτέλα. Δεν εμφανίζει τίποτα όταν το άρθρο δεν έχει πηγή."
 
-#: inc/badges.php
+#: inc/badges.php:57
 msgid "Unread notifications"
 msgstr "Αδιάβαστες ειδοποιήσεις"
 
-#: inc/integrations.php
+#: inc/integrations.php:199
 msgid "Community forum"
 msgstr "Κοινότητα (forum)"
 
-#: inc/integrations.php
+#: inc/integrations.php:208
 msgid "Video platform"
 msgstr "Πλατφόρμα βίντεο"
 
-#: inc/settings.php
+#: inc/settings.php:41
+#: inc/settings.php:51
 msgid "Theme settings"
 msgstr "Ρυθμίσεις θέματος"
 
-#: inc/settings.php
+#: inc/settings.php:57
 msgid "Fediverse instances to embed"
 msgstr "Instances του Fediverse για ενσωμάτωση"
 
-#: inc/settings.php
+#: inc/settings.php:60
 msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
 msgstr "Ένα ανά γραμμή (PeerTube, Mastodon και άλλα). Ένας σύνδεσμος προς βίντεο ή ανάρτηση αυτών των instances, σε δική του γραμμή μέσα στο άρθρο, εμφανίζεται ως player ή κάρτα. Προσθέστε μόνο instances που εμπιστεύεστε."
 
-#: inc/settings.php
+#: inc/settings.php:64
 msgid "Feeds"
 msgstr "Ροές (feeds)"
 
-#: inc/settings.php
+#: inc/settings.php:66
 msgid "Show the featured image and the subtitle above the text"
 msgstr "Εμφάνιση της κύριας εικόνας και του υπότιτλου πάνω από το κείμενο"
 
-#: inc/settings.php
+#: inc/settings.php:67
 msgid "Applies to feeds that carry the full text of articles."
 msgstr "Ισχύει για ροές που περιέχουν ολόκληρο το κείμενο των άρθρων."
 
-#: inc/lightbox.php
+#: inc/lightbox.php:26
 msgid "Open image"
 msgstr "Άνοιγμα εικόνας"
 
-#: inc/lightbox.php
+#: inc/lightbox.php:28
 msgid "Previous image"
 msgstr "Προηγούμενη εικόνα"
 
-#: inc/lightbox.php
+#: inc/lightbox.php:29
 msgid "Next image"
 msgstr "Επόμενη εικόνα"
 
-#: inc/live-search.php
+#: inc/live-search.php:50
 msgid "Suggestions"
 msgstr "Προτάσεις"
 
-#: inc/live-search.php
+#: inc/live-search.php:51
 msgid "Searching…"
 msgstr "Αναζήτηση…"
 
-#: inc/live-search.php
+#: inc/live-search.php:52
 msgid "No results"
 msgstr "Κανένα αποτέλεσμα"
 
 #. translators: %d: number of suggestions.
-#: inc/live-search.php
+#: inc/live-search.php:54
 #, php-format
 msgid "Suggestions: %d"
 msgstr "Προτάσεις: %d"
 
-#: inc/live-search.php
+#: inc/live-search.php:55
 msgid "All results"
 msgstr "Όλα τα αποτελέσματα"
+
+#. Theme Name of the theme
+#. Author of the theme
+#: style.css
+#: inc/setup.php:63
+msgid "OmniaTV"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/lstamellos/omniatv-theme"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Lightweight news & video block theme for the WordPress site editor. Featured videos (YouTube, Vimeo, Dailymotion, PeerTube, self-hosted), card layouts, light/dark scheme, and a compatibility layer that reads content created with the tagDiv Newspaper theme as is."
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://github.com/lstamellos"
+msgstr ""
+
+#: inc/share.php:126
+#: inc/share.php:142
+msgid "Share buttons"
+msgstr "Κουμπιά κοινοποίησης"
+
+#: assets/js/editor-video.js:28
+msgid "YouTube, Vimeo, Dailymotion, PeerTube or a video file. Shown in place of the featured image. If the post has no featured image, the video thumbnail is used."
+msgstr "YouTube, Vimeo, Dailymotion, PeerTube ή αρχείο βίντεο. Εμφανίζεται στη θέση της επιλεγμένης εικόνας. Αν το άρθρο δεν έχει επιλεγμένη εικόνα, χρησιμοποιείται η μικρογραφία του βίντεο."
+
+#: blocks/account/block.json
+msgctxt "block description"
+msgid "Sign-in button for visitors, account dropdown for signed-in users (links from the Account menu location)."
+msgstr "Κουμπί σύνδεσης για τους επισκέπτες και μενού λογαριασμού για τους συνδεδεμένους χρήστες (σύνδεσμοι από τη θέση μενού «Λογαριασμός»)."
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block description"
+msgid "Lets visitors choose automatic, light or dark colors. The choice is stored in the browser only."
+msgstr "Οι επισκέπτες επιλέγουν αυτόματα, φωτεινά ή σκούρα χρώματα. Η επιλογή αποθηκεύεται μόνο στον περιηγητή."
+
+#: blocks/contribution-banner/block.json
+msgctxt "block description"
+msgid "Banner with an amount field and button that adds a WooCommerce contribution product (open pricing / crowdfunding) to the cart, with an optional progress bar."
+msgstr "Πλαίσιο με πεδίο ποσού και κουμπί που προσθέτει στο καλάθι ένα προϊόν συνεισφοράς του WooCommerce (ελεύθερη τιμή / crowdfunding), με προαιρετική μπάρα προόδου."
+
+#: blocks/liveblog/block.json
+msgctxt "block title"
+msgid "Liveblog"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block description"
+msgid "Shows the live coverage of the Liveblog plugin (Automattic) with the theme's look: key points, timeline, entries per page, a notice when the coverage has ended and Archive / Reopen buttons for editors. Shows nothing on posts without a liveblog."
+msgstr "Εμφανίζει τη ζωντανή κάλυψη του πρόσθετου Liveblog (Automattic) με την εμφάνιση του θέματος: βασικά σημεία, χρονολόγιο, καταχωρίσεις ανά σελίδα, ειδοποίηση όταν τελειώσει η κάλυψη και κουμπιά αρχειοθέτησης ή επανεκκίνησης για τους συντάκτες. Δεν εμφανίζει τίποτα σε άρθρα χωρίς liveblog."
+
+#: blocks/post-category/block.json
+msgctxt "block description"
+msgid "The post's primary category (or all categories) as dark badges."
+msgstr "Η κύρια κατηγορία του άρθρου (ή όλες οι κατηγορίες) ως σκούρες ετικέτες."
+
+#: blocks/post-meta/block.json
+msgctxt "block description"
+msgid "Author name(s) and publish date, as on article cards."
+msgstr "Όνομα συντάκτη ή συντακτών και ημερομηνία δημοσίευσης, όπως στις κάρτες άρθρων."
+
+#: blocks/share/block.json
+msgctxt "block description"
+msgid "Share the current post: copy link, email, the Fediverse and social networks. Set up under Appearance → Share buttons."
+msgstr "Κοινοποίηση του άρθρου: αντιγραφή συνδέσμου, email, Fediverse και κοινωνικά δίκτυα. Ρυθμίζεται από Εμφάνιση → Κουμπιά κοινοποίησης."
+
+#: blocks/sidebar/block.json
+msgctxt "block title"
+msgid "Sidebar"
+msgstr ""
+
+#: blocks/sidebar/block.json
+msgctxt "block description"
+msgid "Shows the widgets of a sidebar. Make sidebars under Appearance → Sidebars and fill them under Appearance → Widgets."
+msgstr "Εμφανίζει τα widgets μιας sidebar. Οι sidebars δημιουργούνται στο Εμφάνιση → Sidebars και γεμίζουν στο Εμφάνιση → Μικροεφαρμογές."
+
+#: blocks/subtitle/block.json
+msgctxt "block description"
+msgid "The article subtitle (Subtitle & source panel in the editor). Hidden when empty."
+msgstr "Ο υπότιτλος του άρθρου (πλαίσιο «Υπότιτλος & πηγή» στον επεξεργαστή). Κρύβεται όταν είναι κενός."
+
+#: blocks/term-children/block.json
+msgctxt "block description"
+msgid "On a category archive: its sub-categories, or its sibling categories when it has none, as badges."
+msgstr "Στη σελίδα μιας κατηγορίας: οι υποκατηγορίες της ή, αν δεν έχει, οι αδελφές κατηγορίες, ως ετικέτες."
+
+#: theme.json
+msgctxt "Color name"
+msgid "Body text"
+msgstr "Κείμενο"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Body (system sans)"
+msgstr "Κείμενο (sans συστήματος)"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Heading (system sans)"
+msgstr "Επικεφαλίδες (sans συστήματος)"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Light (system sans)"
+msgstr "Λεπτή (sans συστήματος)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XX small (11)"
+msgstr "Πολύ πολύ μικρό (11)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "X small (13)"
+msgstr "Πολύ μικρό (13)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small (14)"
+msgstr "Μικρό (14)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Base (16)"
+msgstr "Βασικό (16)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium (18)"
+msgstr "Μεσαίο (18)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Card title (24)"
+msgstr "Τίτλος κάρτας (24)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large (27)"
+msgstr "Μεγάλο (27)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "X large (34)"
+msgstr "Πολύ μεγάλο (34)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge (42)"
+msgstr "Τεράστιο (42)"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "10"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "20"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "24"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "40"
+msgstr ""

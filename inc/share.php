@@ -54,14 +54,13 @@ function otv_share_settings(): array {
 }
 
 /**
- * A comma list of keys → known, unique keys ("mastodon" is the old name of "fediverse").
+ * A comma list of keys → known, unique keys.
  */
 function otv_share_keys( $list ): array {
 	$list = is_array( $list ) ? $list : explode( ',', (string) $list );
 	$keys = array();
 	foreach ( $list as $key ) {
 		$key = sanitize_key( trim( (string) $key ) );
-		$key = 'mastodon' === $key ? 'fediverse' : $key;
 		if ( isset( otv_share_services()[ $key ] ) ) {
 			$keys[ $key ] = $key;
 		}
