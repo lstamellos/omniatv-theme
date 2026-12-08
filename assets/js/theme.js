@@ -210,12 +210,12 @@
 	}
 
 	/*
-	 * Images in the article text that link to their own file open in a lightbox,
-	 * as on the previous theme. Ctrl/Cmd-click still opens the file.
+	 * The article image, and images in the text that link to their own file,
+	 * open in a lightbox, as on the previous theme. Ctrl/Cmd-click still opens the file.
 	 */
 	var lightbox = null;
 	doc.addEventListener( 'click', function ( e ) {
-		var a = e.target.closest( '.wp-block-post-content a[href]' );
+		var a = e.target.closest( '.wp-block-post-content a[href], a.otv-featured-image__box' );
 		if ( ! a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank' ) {
 			return;
 		}
