@@ -90,6 +90,11 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	$label = '' !== $title ? $title : $btn;
 
 	$staged = '' !== $fallback && $can_play;
+	// Printed from a shortcode, not rendered as a block: the block's own assets are not queued by core then.
+	if ( $can_play ) {
+		wp_enqueue_style( 'omniatv-stream-card-style' );
+		wp_enqueue_script( 'omniatv-stream-card-view-script' );
+	}
 	if ( '' !== $fallback && ! $can_play ) {
 		return $fallback;
 	}

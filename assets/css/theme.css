@@ -1001,3 +1001,9 @@ body.woocommerce-page:not(:has(.otv-main)) .content-area { max-width: 1068px; ma
 .otv-lightbox.has-gallery img { cursor: pointer; }
 @media (min-width: 768px) { .otv-lightbox.has-gallery figure { padding-inline: 68px; } .otv-lightbox.has-gallery img { max-width: calc(100vw - 136px); } }
 img.otv-zoom { cursor: zoom-in; }
+
+/* Live programme card (blocks/stream-card) replacing an existing element: it waits invisibly over it until the preview plays. Here, not in the block's own style, so it applies before that loads. */
+.otv-sc-wrap { position: relative; }
+.otv-sc--staged { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; pointer-events: none; margin: 0; }
+.otv-sc-wrap.is-live > .otv-sc-old { display: none; }
+.otv-sc-wrap.is-live > .otv-sc--staged { position: relative; visibility: visible; pointer-events: auto; }
