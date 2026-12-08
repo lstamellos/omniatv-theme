@@ -43,7 +43,7 @@ if ( has_nav_menu( 'account' ) ) {
 	);
 } else {
 	$otv_profile = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : get_edit_profile_url();
-	$otv_links   = '<ul class="otv-account__list"><li><a href="' . esc_url( $otv_profile ) . '">' . esc_html__( 'My account', 'omniatv-theme' ) . '</a></li></ul>';
+	$otv_links   = '<ul class="otv-account__list"><li><a href="' . esc_url( $otv_profile ) . '">' . otv_icon( 'user', 'otv-account__icon' ) . '<span>' . esc_html__( 'My account', 'omniatv-theme' ) . '</span></a></li></ul>';
 }
 /* Community services (forum, video platform) of the site, when known. */
 $otv_services = '';
@@ -51,12 +51,15 @@ foreach ( otv_account_service_links() as $otv_service ) {
 	if ( false !== strpos( $otv_links, esc_url( $otv_service['url'] ) ) ) {
 		continue; // Already in the Account menu.
 	}
-	$otv_services .= '<li><a href="' . esc_url( $otv_service['url'] ) . '" rel="noopener">' . esc_html( $otv_service['label'] ) . '</a></li>';
+	$otv_icon = '' !== $otv_service['icon']
+		? '<img class="otv-account__icon" src="' . esc_url( $otv_service['icon'] ) . '" width="18" height="18" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+		: otv_icon( $otv_service['fallback'], 'otv-account__icon' );
+	$otv_services .= '<li><a href="' . esc_url( $otv_service['url'] ) . '" rel="noopener">' . $otv_icon . '<span>' . esc_html( $otv_service['label'] ) . '</span></a></li>';
 }
 if ( '' !== $otv_services ) {
 	$otv_links .= '<ul class="otv-account__services">' . $otv_services . '</ul>';
 }
-$otv_links .= '<a class="otv-account__logout" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . esc_html__( 'Sign out', 'omniatv-theme' ) . '</a>';
+$otv_links .= '<a class="otv-account__logout" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . otv_icon( 'log-out', 'otv-account__icon' ) . '<span>' . esc_html__( 'Sign out', 'omniatv-theme' ) . '</span></a>';
 
 printf(
 	'<div %1$s><details class="otv-account__menu"><summary>%2$s<span class="otv-account__name">%3$s</span>%4$s</summary><nav class="otv-account__links" aria-label="%5$s">%6$s</nav></details></div>',

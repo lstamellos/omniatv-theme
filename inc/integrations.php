@@ -177,7 +177,8 @@ add_filter(
  *
  * Discourse: the forum address configured in the WP Discourse plugin.
  * PeerTube: the `otv_peertube_url` option. Both can be changed or extended
- * with the `otv_account_service_links` filter (array of label + url pairs;
+ * with the `otv_account_service_links` filter (array of label + url pairs,
+ * optionally `icon` (image URL) and `fallback` (theme icon name);
  * return an empty array to hide them).
  *
  * @return array<int,array{label:string,url:string}>
@@ -195,16 +196,18 @@ function otv_account_service_links(): array {
 	}
 	if ( '' !== $discourse ) {
 		$links[] = array(
-			'label' => __( 'Community forum', 'omniatv-theme' ),
-			'url'   => $discourse,
+			'label'    => __( 'Community forum', 'omniatv-theme' ),
+			'url'      => $discourse,
+			'fallback' => 'link',
 		);
 	}
 
 	$peertube = get_option( 'otv_peertube_url' );
 	if ( is_string( $peertube ) && '' !== $peertube ) {
 		$links[] = array(
-			'label' => __( 'Video platform', 'omniatv-theme' ),
-			'url'   => $peertube,
+			'label'    => __( 'Video platform', 'omniatv-theme' ),
+			'url'      => $peertube,
+			'fallback' => 'peertube',
 		);
 	}
 
@@ -213,11 +216,75 @@ function otv_account_service_links(): array {
 	foreach ( $links as $link ) {
 		$url = isset( $link['url'] ) ? esc_url_raw( (string) $link['url'], array( 'http', 'https' ) ) : '';
 		if ( '' !== $url && ! empty( $link['label'] ) ) {
+			$icon  = isset( $link['icon'] ) ? esc_url_raw( (string) $link['icon'], array( 'http', 'https' ) ) : otv_site_icon_url( $url );
 			$out[] = array(
-				'label' => (string) $link['label'],
-				'url'   => $url,
+				'label'    => (string) $link['label'],
+				'url'      => $url,
+				'icon'     => $icon,
+				'fallback' => isset( $link['fallback'] ) ? (string) $link['fallback'] : 'link',
 			);
 		}
 	}
 	return $out;
+}
+
+/**
+ * The icon a site announces for itself (<link rel="icon"> of its home page).
+ *
+ * Looked up once and kept for a week (an hour when the site did not answer),
+ * only while a signed-in user's menu is rendered. Only the URL is stored: the
+ * browser loads the image itself, and only when the menu is opened.
+ *
+ * @param string $site_url Address of the site.
+ * @return string Icon URL, or '' when there is none.
+ */
+function otv_site_icon_url( string $site_url ): string {
+	$key    = 'otv_icon_' . md5( $site_url );
+	$cached = get_transient( $key );
+	if ( false !== $cached ) {
+		return (string) $cached;
+	}
+
+	$icon     = '';
+	$response = wp_safe_remote_get(
+		$site_url,
+		array(
+			'timeout'             => 3,
+			'redirection'         => 3,
+			'limit_response_size' => 200 * KB_IN_BYTES,
+		)
+	);
+	if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
+		$html = (string) wp_remote_retrieve_body( $response );
+		$best = '';
+		if ( preg_match_all( '~<link\b[^>]*>~i', $html, $tags ) ) {
+			foreach ( $tags[0] as $tag ) {
+				if ( ! preg_match( '~\brel=(["\'])(.*?)\1~i', $tag, $rel ) || ! preg_match( '~\bhref=(["\'])(.*?)\1~i', $tag, $href ) ) {
+					continue;
+				}
+				$rels = preg_split( '~\s+~', strtolower( trim( $rel[2] ) ) );
+				if ( in_array( 'icon', $rels, true ) ) {
+					$best = $href[2];
+					break; // A plain icon wins.
+				}
+				if ( '' === $best && in_array( 'apple-touch-icon', $rels, true ) ) {
+					$best = $href[2];
+				}
+			}
+		}
+		if ( '' !== $best ) {
+			$best = html_entity_decode( $best, ENT_QUOTES );
+			if ( str_starts_with( $best, '//' ) ) {
+				$best = 'https:' . $best;
+			} elseif ( ! preg_match( '~^https?://~i', $best ) ) {
+				$parts = wp_parse_url( $site_url );
+				$base  = ( $parts['scheme'] ?? 'https' ) . '://' . ( $parts['host'] ?? '' ) . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
+				$best  = $base . ( str_starts_with( $best, '/' ) ? '' : '/' ) . $best;
+			}
+			$icon = esc_url_raw( $best, array( 'http', 'https' ) );
+		}
+	}
+
+	set_transient( $key, $icon, '' === $icon ? HOUR_IN_SECONDS : WEEK_IN_SECONDS );
+	return $icon;
 }
