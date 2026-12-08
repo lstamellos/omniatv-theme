@@ -178,8 +178,8 @@ add_filter(
  * Discourse: the forum address configured in the WP Discourse plugin.
  * PeerTube: the `otv_peertube_url` option. Both can be changed or extended
  * with the `otv_account_service_links` filter (array of label + url pairs,
- * optionally `icon` (image URL) and `fallback` (theme icon name);
- * return an empty array to hide them).
+ * optionally `icon` (image URL), `fallback` (theme icon name) and `key` (for
+ * the unread count, see inc/badges.php); return an empty array to hide them).
  *
  * @return array<int,array{label:string,url:string}>
  */
@@ -222,6 +222,7 @@ function otv_account_service_links(): array {
 				'url'      => $url,
 				'icon'     => $icon,
 				'fallback' => isset( $link['fallback'] ) ? (string) $link['fallback'] : 'link',
+				'key'      => isset( $link['key'] ) ? sanitize_key( (string) $link['key'] ) : '',
 			);
 		}
 	}
