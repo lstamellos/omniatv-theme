@@ -32,6 +32,10 @@ works on any WordPress site.
   image beside the introduction, full-width contribution form, progress and
   long text. The `otv_is_campaign_product` filter changes which products qualify.
 - Light/dark color scheme: automatic, with a per-browser override.
+- Live search: a search block with the class `otv-header-search` lists
+  matching articles from the third character on (keyboard and screen reader
+  friendly, loaded only when used; uses ElasticPress when active). Turn it off
+  with the `otv_live_search` filter.
 - Classic menu locations, so existing menus keep working.
 - Template part slots for site-specific content: `post-before`, `post-after`.
 

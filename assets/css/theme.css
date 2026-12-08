@@ -862,6 +862,10 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 }
 @media (max-width: 767px) {
 	.otv-header__top .otv-offcanvas__open, .otv-header__top .otv-header-search .wp-block-search__button { color: var(--wp--preset--color--accent); }
+	/* The open search field takes the whole top bar. */
+	.otv-header__top > .otv-header-search:not(.wp-block-search__searchfield-hidden) { position: absolute; inset: 0 12px; z-index: 2; margin: 0; align-items: center; background: var(--wp--preset--color--header); }
+	.otv-header__top > .otv-header-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__inside-wrapper { width: 100% !important; flex: 1 1 auto; }
+	.otv-header__top > .otv-header-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input { flex: 1 1 0; min-width: 0; }
 }
 
 /* Badge titles can sit on the left (heading alignment "left"): no caret. */
