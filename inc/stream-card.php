@@ -90,12 +90,22 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	$label = '' !== $title ? $title : $btn;
 
 	$staged = '' !== $fallback && $can_play;
+	// Printed from a shortcode, not rendered as a block: the block's own assets are not queued by core then.
+	if ( $can_play ) {
+		wp_enqueue_style( 'omniatv-stream-card-style' );
+		wp_enqueue_script( 'omniatv-stream-card-view-script' );
+	}
 	if ( '' !== $fallback && ! $can_play ) {
 		return $fallback;
 	}
+	// Block wrapper attributes only when this block is what is being rendered: elsewhere they would be those of the surrounding block.
+	$class   = 'otv-sc' . ( $staged ? ' otv-sc--staged' : '' );
+	$wrapper = 'omniatv/stream-card' === ( WP_Block_Supports::$block_to_render['blockName'] ?? '' )
+		? get_block_wrapper_attributes( array( 'class' => $class ) )
+		: 'class="' . esc_attr( $class ) . '"';
 	$card = sprintf(
 		'<div %1$s%2$s><div class="otv-sc__media">%3$s%4$s</div><div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
-		get_block_wrapper_attributes( array( 'class' => 'otv-sc' . ( $staged ? ' otv-sc--staged' : '' ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput
+		$wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
 		$href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '',
@@ -104,4 +114,47 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 		'' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
 	);
 	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
+}
+
+/**
+ * The same card in place of a promo for the video platform made of core blocks:
+ * a Group with the class "otv-peertube-promo" holding an image, text and a
+ * button to the platform. The group stays as the fallback.
+ */
+add_filter(
+	'render_block_core/group',
+	static function ( $html, $block ) {
+		$classes = explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) );
+		return in_array( 'otv-peertube-promo', $classes, true ) ? otv_stream_promo_card( (string) $html ) : $html;
+	},
+	10,
+	2
+);
+
+/**
+ * The promo group's markup as a live programme card, or unchanged when no
+ * programme is set up or its button leads elsewhere.
+ */
+function otv_stream_promo_card( string $html ): string {
+	$status = otv_stream_origin( (string) get_option( 'otv_stream_status_url', '' ) );
+	if ( '' === $status || ! preg_match( '~<a\b[^>]*\bwp-block-button__link\b[^>]*>(.*?)</a>~s', $html, $button ) ) {
+		return $html;
+	}
+	$link = new WP_HTML_Tag_Processor( $button[0] );
+	$url  = $link->next_tag( 'a' ) ? (string) $link->get_attribute( 'href' ) : '';
+	$to   = otv_stream_origin( $url );
+	if ( '' === $to || ! in_array( $to, array( $status, otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) ) ), true ) ) {
+		return $html;
+	}
+	$img = new WP_HTML_Tag_Processor( $html );
+	preg_match_all( '~<p\b[^>]*>(.*?)</p>~s', $html, $paragraphs );
+	return otv_stream_card_html(
+		array(
+			'text'       => implode( "\n\n", $paragraphs[1] ),
+			'buttonText' => trim( html_entity_decode( wp_strip_all_tags( $button[1] ), ENT_QUOTES, 'UTF-8' ) ),
+			'href'       => $url,
+			'imageUrl'   => $img->next_tag( 'img' ) ? (string) $img->get_attribute( 'src' ) : '',
+		),
+		$html
+	);
 }
