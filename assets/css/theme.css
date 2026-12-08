@@ -990,6 +990,7 @@ body.woocommerce-page:not(:has(.otv-main)) .content-area { max-width: 1068px; ma
 .otv-lightbox__next { right: 8px; }
 .otv-lightbox__count { position: fixed; top: 16px; left: 16px; margin: 0; color: #ddd; font-size: 14px; }
 .otv-lightbox:not(.has-gallery) :is(.otv-lightbox__prev, .otv-lightbox__next) { display: none; }
+.otv-lightbox.has-gallery { user-select: none; }
 .otv-lightbox.has-gallery img { cursor: pointer; }
 @media (min-width: 768px) { .otv-lightbox.has-gallery figure { padding-inline: 68px; } .otv-lightbox.has-gallery img { max-width: calc(100vw - 136px); } }
 img.otv-zoom { cursor: zoom-in; }

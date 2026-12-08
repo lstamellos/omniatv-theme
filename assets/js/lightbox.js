@@ -9,7 +9,7 @@
 	var AREAS = '.otv-featured-image img, .wp-block-post-content img, .liveblog-entry-content img';
 	var SKIP = '.otv-thumb__bg, .emoji, .wp-smiley, .avatar, .otv-video *, .wp-block-embed *, .wp-block-post-template *, button *, form *';
 	var FILE = /\.(?:jpe?g|png|gif|webp|avif)(?:[?#].*)?$/i;
-	var box, big, caption, counter, items = [], current = 0, touch = null;
+	var box, big, caption, counter, items = [], current = 0, touch = null, drag = null, dragged = false;
 
 	if ( ! window.HTMLDialogElement ) {
 		return;
@@ -64,6 +64,15 @@
 		counter.textContent = items.length > 1 ? ( current + 1 ) + ' / ' + items.length : '';
 	}
 
+	/* Left for the next picture, right for the previous one. */
+	function swipe( x, y ) {
+		if ( Math.abs( x ) <= 50 || Math.abs( x ) <= Math.abs( y ) ) {
+			return false;
+		}
+		show( current + ( x < 0 ? 1 : -1 ) );
+		return true;
+	}
+
 	function button( name, text, label ) {
 		var el = doc.createElement( 'button' );
 		el.type = 'button';
@@ -78,12 +87,18 @@
 		box.className = 'otv-lightbox';
 		box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><p class="otv-lightbox__count" aria-live="polite"></p>';
 		big = box.querySelector( 'img' );
+		big.draggable = false;
 		caption = box.querySelector( 'figcaption' );
 		counter = box.querySelector( 'p' );
 		box.prepend( button( 'close', '×', t.close || 'Close' ) );
 		box.append( button( 'prev', '‹', t.prev || 'Previous image' ), button( 'next', '›', t.next || 'Next image' ) );
 
 		box.addEventListener( 'click', function ( e ) {
+			/* The click that ends a mouse drag has already been used. */
+			if ( dragged ) {
+				dragged = false;
+				return;
+			}
 			if ( e.target === box || e.target.closest( '.otv-lightbox__close' ) ) {
 				box.close();
 			} else if ( e.target.closest( '.otv-lightbox__prev' ) ) {
@@ -98,6 +113,17 @@
 				show( current + ( e.key === 'ArrowLeft' ? -1 : 1 ) );
 			}
 		} );
+		/* Dragging with the mouse works like a swipe. */
+		box.addEventListener( 'pointerdown', function ( e ) {
+			dragged = false;
+			drag = e.pointerType === 'mouse' && e.button === 0 && ! e.target.closest( 'button, figcaption' ) ? e : null;
+		} );
+		box.addEventListener( 'pointerup', function ( e ) {
+			if ( drag && items.length > 1 && swipe( e.clientX - drag.clientX, e.clientY - drag.clientY ) ) {
+				dragged = true;
+			}
+			drag = null;
+		} );
 		/* Swipe left or right. Two fingers (or a zoomed page) are left to the browser. */
 		box.addEventListener( 'touchstart', function ( e ) {
 			var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
@@ -110,9 +136,8 @@
 			var x = e.changedTouches[0].clientX - touch.clientX;
 			var y = e.changedTouches[0].clientY - touch.clientY;
 			touch = null;
-			if ( Math.abs( x ) > 50 && Math.abs( x ) > Math.abs( y ) ) {
+			if ( swipe( x, y ) ) {
 				e.preventDefault();
-				show( current + ( x < 0 ? 1 : -1 ) );
 			}
 		} );
 		box.addEventListener( 'close', function () { big.removeAttribute( 'src' ); } );
