@@ -760,3 +760,15 @@ msgstr "Εμφάνιση της κύριας εικόνας και του υπό
 #: inc/settings.php
 msgid "Applies to feeds that carry the full text of articles."
 msgstr "Ισχύει για ροές που περιέχουν ολόκληρο το κείμενο των άρθρων."
+
+#: inc/lightbox.php
+msgid "Open image"
+msgstr "Άνοιγμα εικόνας"
+
+#: inc/lightbox.php
+msgid "Previous image"
+msgstr "Προηγούμενη εικόνα"
+
+#: inc/lightbox.php
+msgid "Next image"
+msgstr "Επόμενη εικόνα"

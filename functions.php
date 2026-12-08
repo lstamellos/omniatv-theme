@@ -17,6 +17,7 @@ require_once OTV_DIR . '/inc/featured-video.php';
 require_once OTV_DIR . '/inc/newspaper-compat.php';
 require_once OTV_DIR . '/inc/newspaper-shortcodes.php';
 require_once OTV_DIR . '/inc/blocks.php';
+require_once OTV_DIR . '/inc/lightbox.php';
 require_once OTV_DIR . '/inc/custom-css.php';
 require_once OTV_DIR . '/inc/share.php';
 require_once OTV_DIR . '/inc/embeds.php';
