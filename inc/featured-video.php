@@ -307,6 +307,10 @@ add_action(
 		if ( has_post_thumbnail( $post_id ) || get_post_meta( $post_id, 'td_last_set_video', true ) === $url ) {
 			return;
 		}
+		// Contributors cannot add files: it happens when someone who can saves the post.
+		if ( is_user_logged_in() && ! current_user_can( 'upload_files' ) ) {
+			return;
+		}
 		if ( ! apply_filters( 'otv_video_fetch_thumbnail', true, $post_id, $url ) ) {
 			return;
 		}
@@ -339,23 +343,24 @@ function otv_fetch_video_thumbnail_url( string $url ): string {
 		case 'youtube':
 			foreach ( array( 'maxresdefault', 'sddefault', 'hqdefault' ) as $size ) {
 				$candidate = 'https://i.ytimg.com/vi/' . $video['id'] . '/' . $size . '.jpg';
-				$res       = wp_remote_head( $candidate, array( 'timeout' => 8 ) );
+				$res       = wp_safe_remote_head( $candidate, array( 'timeout' => 8 ) );
 				if ( 200 === wp_remote_retrieve_response_code( $res ) ) {
 					return $candidate;
 				}
 			}
 			return '';
 		case 'peertube':
-			$res  = wp_remote_get( $video['host'] . '/api/v1/videos/' . rawurlencode( $video['id'] ), array( 'timeout' => 10 ) );
+			$res  = wp_safe_remote_get( $video['host'] . '/api/v1/videos/' . rawurlencode( $video['id'] ), array( 'timeout' => 10 ) );
 			$data = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 			$path = is_array( $data ) ? ( $data['previewPath'] ?? $data['thumbnailPath'] ?? '' ) : '';
-			return $path ? $video['host'] . $path : '';
+			// A path on that instance, nothing that could name another host.
+			return is_string( $path ) && str_starts_with( $path, '/' ) ? $video['host'] . $path : '';
 		case 'vimeo':
 		case 'dailymotion':
 			$endpoint = 'vimeo' === $video['provider']
 				? 'https://vimeo.com/api/oembed.json?width=1280&url=' . rawurlencode( $url )
 				: 'https://www.dailymotion.com/services/oembed?url=' . rawurlencode( $url );
-			$res      = wp_remote_get( $endpoint, array( 'timeout' => 10 ) );
+			$res      = wp_safe_remote_get( $endpoint, array( 'timeout' => 10 ) );
 			$data     = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 			return is_array( $data ) ? (string) ( $data['thumbnail_url'] ?? '' ) : '';
 	}

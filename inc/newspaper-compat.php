@@ -132,6 +132,24 @@ add_action(
 );
 
 /**
+ * preg_replace_callback() on the text between HTML tags only.
+ *
+ * Post HTML was filtered on save with the shortcode tags still in it. Taking
+ * one out of a tag's attributes afterwards could turn harmless markup into
+ * script, so tags (and comments) are left exactly as they are.
+ */
+function otv_np_replace_in_text( string $pattern, callable $callback, string $content ): string {
+	$parts = wp_html_split( $content );
+	// Even offsets are text, odd ones are HTML elements.
+	for ( $i = 0, $n = count( $parts ); $i < $n; $i += 2 ) {
+		if ( str_contains( $parts[ $i ], '[' ) ) {
+			$parts[ $i ] = (string) preg_replace_callback( $pattern, $callback, $parts[ $i ] );
+		}
+	}
+	return implode( '', $parts );
+}
+
+/**
  * Unwrap tagDiv Composer / WPBakery shortcodes when their plugins are gone.
  */
 add_filter(
@@ -148,7 +166,7 @@ add_filter(
 		}
 		// Raw HTML blocks hold base64 + urlencoded markup.
 		if ( ! shortcode_exists( 'vc_raw_html' ) ) {
-			$content = preg_replace_callback(
+			$content = otv_np_replace_in_text(
 				'/\[vc_raw_html[^\]]*\](.*?)\[\/vc_raw_html\]/s',
 				static fn( $m ) => otv_np_raw_html( $m[1] ),
 				$content
@@ -166,7 +184,7 @@ add_filter(
 			add_filter( 'the_content', $restore, 999 );
 		}
 		// Drop the tags nobody renders (see newspaper-shortcodes.php), keep what they enclosed.
-		return preg_replace_callback(
+		return otv_np_replace_in_text(
 			'/\[\/?((?:vc_|tdc_|tdm_|td_|tdb_)[a-z0-9_]*)(?:\s[^\]]*)?\]/i',
 			static fn( $m ) => shortcode_exists( $m[1] ) ? $m[0] : '',
 			$content

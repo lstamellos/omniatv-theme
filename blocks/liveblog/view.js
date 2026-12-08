@@ -134,7 +134,8 @@
 		/* Editors: end or reopen the coverage, with the plugin's own request. */
 		var b = t.closest( '.otv-lb__btn' );
 		var wrap = b && b.closest( '[data-otv-lb-manage]' );
-		if ( ! wrap ) {
+		/* Only the block's own buttons, not look-alikes in the article text. */
+		if ( ! wrap || ! slot.contains( wrap ) ) {
 			return;
 		}
 		var m = JSON.parse( wrap.getAttribute( 'data-otv-lb-manage' ) );

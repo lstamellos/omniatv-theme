@@ -64,10 +64,15 @@ function otv_updater_latest_release( bool $force = false ): ?array {
 		$slug = get_template();
 		foreach ( (array) ( $data['assets'] ?? array() ) as $asset ) {
 			if ( ( $asset['name'] ?? '' ) === $slug . '.zip' ) {
+				$package = ( defined( 'OTV_GITHUB_TOKEN' ) && OTV_GITHUB_TOKEN ) ? (string) $asset['url'] : (string) $asset['browser_download_url'];
+				// Install only from this repository's release downloads.
+				if ( 0 !== stripos( $package, 'https://github.com/' . $repo . '/releases/download/' ) && 0 !== stripos( $package, 'https://api.github.com/repos/' . $repo . '/releases/assets/' ) ) {
+					break;
+				}
 				$release = array(
 					'version'   => ltrim( (string) $data['tag_name'], 'vV' ),
 					'url'       => (string) $data['html_url'],
-					'package'   => ( defined( 'OTV_GITHUB_TOKEN' ) && OTV_GITHUB_TOKEN ) ? (string) $asset['url'] : (string) $asset['browser_download_url'],
+					'package'   => $package,
 					'published' => (string) ( $data['published_at'] ?? '' ),
 				);
 				break;
@@ -129,7 +134,8 @@ add_filter(
 add_action(
 	'load-update-core.php',
 	static function () {
-		if ( isset( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		// This runs before the screen's own permission check.
+		if ( isset( $_GET['force-check'] ) && current_user_can( 'update_themes' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			otv_updater_latest_release( true );
 		}
 	}

@@ -160,10 +160,11 @@
 
 	/* QR code of the article link, drawn on the device by qr.js (loaded on first use). */
 	var qrDialog;
-	function loadQR( src, done ) {
-		if ( window.otvQR ) { done(); return; }
+	function loadQR( done ) {
+		if ( 'function' === typeof window.otvQR ) { done(); return; }
+		if ( 'string' !== typeof window.otvQRFile ) { return; }
 		var sc = doc.createElement( 'script' );
-		sc.src = src;
+		sc.src = window.otvQRFile;
 		sc.onload = done;
 		doc.head.appendChild( sc );
 	}
@@ -201,7 +202,7 @@
 		e.preventDefault();
 		var d;
 		try { d = JSON.parse( b.getAttribute( 'data-otv-qr' ) ); } catch ( err ) { return; }
-		loadQR( d.src, function () {
+		loadQR( function () {
 			if ( window.HTMLDialogElement ) { showQR( d ); } else { window.open( 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent( window.otvQR( d.url ) ) ); }
 		} );
 	} );
