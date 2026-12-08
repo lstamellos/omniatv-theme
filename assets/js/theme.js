@@ -45,9 +45,13 @@
 		var txt = a.querySelector( '.otv-share__txt' );
 		var done = function () {
 			if ( txt ) {
-				var old = txt.textContent;
+				var old = txt.otvText || ( txt.otvText = txt.textContent );
 				txt.textContent = a.getAttribute( 'data-copied' ) || 'OK';
-				setTimeout( function () { txt.textContent = old; }, 1600 );
+				txt.classList.add( 'is-done' );
+				setTimeout( function () {
+					txt.textContent = old;
+					txt.classList.remove( 'is-done' );
+				}, 1600 );
 			}
 		};
 		if ( navigator.clipboard ) {
@@ -109,12 +113,27 @@
 			closePanel( close.closest( '.otv-offcanvas__panel' ) );
 		}
 	} );
+	function closeScheme( menu ) {
+		menu.hidden = true;
+		menu.previousElementSibling.setAttribute( 'aria-expanded', 'false' );
+	}
 	doc.addEventListener( 'keydown', function ( e ) {
+		/* The open off-canvas menu covers the page: Tab stays inside it. */
+		var panel = 'Tab' === e.key && doc.querySelector( '.otv-offcanvas__panel:not([hidden])' );
+		if ( panel ) {
+			var items = panel.querySelectorAll( 'a[href], button' );
+			var edge = items[ e.shiftKey ? 0 : items.length - 1 ];
+			if ( doc.activeElement === edge || ! panel.contains( doc.activeElement ) ) {
+				e.preventDefault();
+				items[ e.shiftKey ? items.length - 1 : 0 ].focus();
+			}
+			return;
+		}
 		if ( e.key !== 'Escape' ) {
 			return;
 		}
 		doc.querySelectorAll( '.otv-offcanvas__panel:not([hidden])' ).forEach( closePanel );
-		doc.querySelectorAll( '.otv-scheme__menu:not([hidden])' ).forEach( function ( m ) { m.hidden = true; } );
+		doc.querySelectorAll( '.otv-scheme__menu:not([hidden])' ).forEach( closeScheme );
 		doc.querySelectorAll( 'details.otv-account__menu[open]' ).forEach( function ( d ) { d.open = false; } );
 	} );
 
@@ -152,12 +171,14 @@
 				}
 			} catch ( err ) {}
 			apply( pref );
-			b.closest( '.otv-scheme__menu' ).hidden = true;
+			var open = b.closest( '.otv-scheme__menu' );
+			closeScheme( open );
+			open.previousElementSibling.focus();
 			return;
 		}
 		doc.querySelectorAll( '.otv-scheme__menu:not([hidden])' ).forEach( function ( m ) {
 			if ( ! m.parentNode.contains( e.target ) ) {
-				m.hidden = true;
+				closeScheme( m );
 			}
 		} );
 		doc.querySelectorAll( 'details.otv-account__menu[open]' ).forEach( function ( d ) {
@@ -236,7 +257,8 @@
 	if ( totop ) {
 		totop.addEventListener( 'click', function ( e ) {
 			e.preventDefault();
-			window.scrollTo( { top: 0, behavior: 'smooth' } );
+			var still = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+			window.scrollTo( { top: 0, behavior: still ? 'auto' : 'smooth' } );
 		} );
 	}
 

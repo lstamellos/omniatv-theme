@@ -26,7 +26,6 @@ $otv_menu = wp_nav_menu(
 		'depth'          => (int) ( $attributes['depth'] ?? 0 ),
 		'echo'           => false,
 		'fallback_cb'    => false,
-		'link_after'     => '',
 	)
 );
 if ( ! $otv_menu ) {
@@ -40,7 +39,7 @@ if ( 'horizontal' === $otv_variant ) {
 if ( 'offcanvas' === $otv_variant ) {
 	$otv_id = wp_unique_id( 'otv-offcanvas-' );
 	printf(
-		'<div %1$s><button type="button" class="otv-offcanvas__open" aria-controls="%2$s" aria-expanded="false" aria-label="%3$s">%4$s</button><div class="otv-offcanvas__panel" id="%2$s" hidden><button type="button" class="otv-offcanvas__close" aria-label="%5$s">%6$s</button><nav aria-label="%3$s">%7$s</nav></div></div>',
+		'<div %1$s><button type="button" class="otv-offcanvas__open" aria-controls="%2$s" aria-expanded="false" aria-label="%3$s">%4$s</button><div class="otv-offcanvas__panel" id="%2$s" role="dialog" aria-modal="true" aria-label="%3$s" hidden><button type="button" class="otv-offcanvas__close" aria-label="%5$s">%6$s</button><nav aria-label="%3$s">%7$s</nav></div></div>',
 		get_block_wrapper_attributes( array( 'class' => 'otv-menu otv-offcanvas' ) ), // phpcs:ignore WordPress.Security.EscapeOutput
 		esc_attr( $otv_id ),
 		esc_attr__( 'Menu', 'omniatv-theme' ),

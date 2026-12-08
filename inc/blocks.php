@@ -130,6 +130,14 @@ add_filter(
 	}
 );
 
+/**
+ * Replace what a heading holds. A callback, so that "$1" or a backslash in a
+ * search term or term name is text, not a reference.
+ */
+function otv_heading_content( string $html, string $inner ): string {
+	return (string) preg_replace_callback( '~(<h[1-6][^>]*>).*?(</h[1-6]>)~s', static fn( $m ) => $m[1] . $inner . $m[2], $html, 1 );
+}
+
 /*
  * Archive titles in the Newspaper style:
  * - topic (tag) archives: tag icon, light "Topic:" prefix, bold name;
@@ -143,7 +151,7 @@ add_filter(
 			$inner = otv_icon( 'tag', 'otv-topic-title__icon' )
 				. '<span class="otv-topic-title__prefix">' . esc_html( is_tag() ? __( 'Topic:', 'omniatv-theme' ) : __( 'Category:', 'omniatv-theme' ) ) . '</span> '
 				. '<strong>' . esc_html( single_term_title( '', false ) ) . '</strong>';
-			return (string) preg_replace( '~(<h[1-6][^>]*>).*?(</h[1-6]>)~s', '$1' . $inner . '$2', $html, 1 );
+			return otv_heading_content( $html, $inner );
 		}
 		if ( str_contains( $class, 'otv-search-title' ) && is_search() ) {
 			$paged = max( 1, (int) get_query_var( 'paged' ) );
@@ -151,7 +159,7 @@ add_filter(
 				. esc_html( get_search_query() )
 				/* translators: %d: page number. */
 				. ' <span class="otv-search-title__page">– ' . esc_html( sprintf( __( 'Page %d', 'omniatv-theme' ), $paged ) ) . '</span>';
-			return (string) preg_replace( '~(<h[1-6][^>]*>).*?(</h[1-6]>)~s', '$1' . $inner . '$2', $html, 1 );
+			return otv_heading_content( $html, $inner );
 		}
 		return $html;
 	},
@@ -188,7 +196,7 @@ add_filter(
 		}
 		$p = new WP_HTML_Tag_Processor( $html );
 		if ( $p->next_tag( 'a' ) ) {
-			$p->set_attribute( 'href', esc_url( home_url( $url ) ) );
+			$p->set_attribute( 'href', esc_url_raw( home_url( $url ) ) ); // set_attribute() escapes.
 		}
 		return $p->get_updated_html();
 	},
