@@ -17,6 +17,11 @@
 			return;
 		}
 		e.preventDefault();
+		/* The address is in the page's markup, which post authors can write: only another site's player. */
+		var url = new URL( src, window.location.href );
+		if ( ! /^https?:$/.test( url.protocol ) || url.origin === window.location.origin ) {
+			return;
+		}
 		var iframe = doc.createElement( 'iframe' );
 		iframe.src = src + ( src.indexOf( '?' ) > -1 ? '&' : '?' ) + 'autoplay=1';
 		iframe.title = fig.getAttribute( 'data-title' ) || '';
@@ -54,12 +59,12 @@
 	var liveReady;
 	doc.addEventListener( 'focusin', function ( e ) {
 		var form = e.target.closest( 'form[data-otv-live]' );
-		if ( ! form || form.otvLive ) {
+		var files = window.otvLiveFiles;
+		if ( ! form || form.otvLive || ! files ) {
 			return;
 		}
 		form.otvLive = true;
-		var cfg = JSON.parse( form.getAttribute( 'data-otv-live' ) );
-		liveReady = liveReady || Promise.all( [ [ 'link', cfg.css ], [ 'script', cfg.js ] ].map( function ( file ) {
+		liveReady = liveReady || Promise.all( [ [ 'link', files.css ], [ 'script', files.js ] ].map( function ( file ) {
 			return new Promise( function ( resolve, reject ) {
 				var node = doc.createElement( file[ 0 ] );
 				node.onload = resolve;

@@ -46,8 +46,6 @@ add_filter(
 			wp_json_encode(
 				array(
 					'url'     => rest_url( 'otv/v1/search' ),
-					'js'      => OTV_URI . '/assets/js/live-search.js?ver=' . otv_asset_version( 'assets/js/live-search.js' ),
-					'css'     => OTV_URI . '/assets/css/live-search.css?ver=' . otv_asset_version( 'assets/css/live-search.css' ),
 					'min'     => OTV_LIVE_SEARCH_MIN,
 					'label'   => __( 'Suggestions', 'omniatv-theme' ),
 					'loading' => __( 'Searching…', 'omniatv-theme' ),

@@ -40,7 +40,10 @@ function otv_context_post_id( $block = null ): int {
 		return (int) $block->context['postId'];
 	}
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST && ! empty( $_GET['post_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		return absint( $_GET['post_id'] ); // Editor preview (ServerSideRender).
+		$post_id = absint( $_GET['post_id'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( current_user_can( 'edit_post', $post_id ) ) {
+			return $post_id; // Editor preview (ServerSideRender).
+		}
 	}
 	return (int) get_the_ID();
 }
