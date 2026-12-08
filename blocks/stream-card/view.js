@@ -11,6 +11,7 @@
 	function start( card ) {
 		var instance = card.dataset.instance, status = card.dataset.status, fixed = card.dataset.video;
 		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true, giveUp = 0;
+		var origin = new URL( instance, location.href ).origin, position = 0, failed = '', failures = 0;
 		var wrap = card.parentNode.classList.contains( 'otv-sc-wrap' ) ? card.parentNode : null;
 
 		// With an original element underneath, show the card only while the preview plays.
@@ -25,33 +26,42 @@
 			live( false );
 		}
 
-		// The PeerTube embed API (served next to the status URL by the Linear TV plugin) tells when the video really plays.
-		var sdkUrl = /\/status$/.test( status || '' ) ? status.replace( /\/status$/, '/embed-api/player.min.js' ) : '';
-		function sdk() {
-			if ( ! sdkUrl ) { return Promise.resolve( null ); }
-			if ( window.PeerTubePlayer ) { return Promise.resolve( window.PeerTubePlayer ); }
-			if ( ! sdk.p ) {
-				sdk.p = new Promise( function ( ok ) {
-					var sc = document.createElement( 'script' );
-					sc.src = sdkUrl;
-					sc.onload = function () { ok( window.PeerTubePlayer || null ); };
-					sc.onerror = function () { ok( null ); };
-					document.head.appendChild( sc );
-				} );
+		// The preview did not start, or stopped moving. Give up on a video after three tries.
+		function fail() {
+			if ( ! document.hidden ) {
+				failures = current === failed ? failures + 1 : 1;
+				failed = current;
 			}
-			return sdk.p;
-		}
-		function watch( f ) {
-			sdk().then( function ( P ) {
-				if ( ! P || f !== frame ) { return; }
-				var pl = new P( f );
-				var playing = function () { if ( f === frame ) { clearTimeout( giveUp ); card.classList.add( 'is-playing' ); live( true ); } };
-				pl.addEventListener( 'playbackStatusChange', function ( st ) { if ( st === 'playing' ) { playing(); } } );
-				pl.ready.then( function () { return pl.isPlaying(); } ).then( function ( on ) { if ( on ) { playing(); } } ).catch( function () {} );
-			} );
+			drop();
 		}
 
+		// The player's API (jschannel messages). Only an advancing position counts as playing:
+		// the player page also loads, and even reports "playing", when no video comes.
+		window.addEventListener( 'message', function ( e ) {
+			if ( ! frame || e.source !== frame.contentWindow || e.origin !== origin ) { return; }
+			var m;
+			try { m = JSON.parse( e.data ); } catch ( x ) { return; }
+			if ( ! m || ! m.params ) { return; }
+			if ( m.method === 'peertube::__ready' && m.params.type === 'publish-request' ) {
+				e.source.postMessage( JSON.stringify( { method: 'peertube::__ready', params: { type: 'publish-reply', publish: [] } } ), origin );
+			}
+			if ( m.method !== 'peertube::playbackStatusUpdate' || m.params.playbackState !== 'playing' ) { return; }
+			var now = Number( m.params.position ) || 0;
+			// The first positions are 0 and then the start offset; neither shows movement.
+			if ( position > 0 && now > position ) {
+				failures = 0;
+				card.classList.add( 'is-playing' );
+				live( true );
+				clearTimeout( giveUp );
+				giveUp = setTimeout( fail, 8000 );
+			}
+			position = now;
+		} );
+
 		function embed( uuid, offset ) {
+			if ( uuid === failed && failures >= 3 ) { drop(); return; }
+			current = uuid;
+			position = 0;
 			var u = instance + '/videos/embed/' + encodeURIComponent( uuid ) +
 				'?autoplay=1&muted=1&controls=0&title=0&warningTitle=0&peertubeLink=0&p2p=0&loop=0&api=1';
 			if ( offset > 0 ) { u += '&start=' + Math.floor( offset ); }
@@ -63,22 +73,19 @@
 			f.setAttribute( 'aria-hidden', 'true' );
 			f.allow = 'autoplay; encrypted-media; picture-in-picture';
 			f.referrerPolicy = 'strict-origin-when-cross-origin';
-			// Without the embed API there is no way to know: the loaded player counts.
-			f.addEventListener( 'load', function () { if ( f === frame && ! sdkUrl ) { clearTimeout( giveUp ); card.classList.add( 'is-playing' ); live( true ); } } );
 			if ( frame ) { frame.remove(); }
 			card.classList.remove( 'is-playing' );
 			frame = f;
 			media.appendChild( f );
 			clearTimeout( giveUp );
-			giveUp = setTimeout( drop, 15000 );
-			watch( f );
+			giveUp = setTimeout( fail, 20000 );
 		}
 
 		function tick() {
 			timer = 0;
 			if ( ! visible || document.hidden ) { return; }
 			if ( ! status ) {
-				if ( ! frame ) { current = fixed; embed( fixed, 0 ); }
+				if ( ! frame ) { embed( fixed, 0 ); }
 				return;
 			}
 			fetch( status, { cache: 'no-store', credentials: 'omit' } ).then( function ( r ) {
@@ -88,11 +95,10 @@
 				var uuid = s && s.current && s.current.uuid;
 				if ( ! uuid || ! /^[A-Za-z0-9-]{1,64}$/.test( uuid ) ) { throw 0; }
 				if ( uuid !== current ) {
-					current = uuid;
 					embed( uuid, s.mode === 'vod' ? Number( s.elapsedSeconds ) || 0 : 0 );
 				}
 			} ).catch( function () {
-				if ( fixed ) { if ( ! frame ) { current = fixed; embed( fixed, 0 ); } } else { drop(); }
+				if ( fixed ) { if ( ! frame ) { embed( fixed, 0 ); } } else { drop(); }
 			} ).then( function () {
 				if ( visible && ! timer ) { timer = setTimeout( tick, 30000 ); }
 			} );
