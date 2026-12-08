@@ -28,6 +28,10 @@ works on any WordPress site.
   account (login / user menu), light/dark toggle, back to top, sub-categories,
   WooCommerce contribution banner.
 - Light/dark color scheme: automatic, with a per-browser override.
+- Live search: a search block with the class `otv-header-search` lists
+  matching articles from the third character on (keyboard and screen reader
+  friendly, loaded only when used; uses ElasticPress when active). Turn it off
+  with the `otv_live_search` filter.
 - Classic menu locations, so existing menus keep working.
 - Template part slots for site-specific content: `post-before`, `post-after`.
 

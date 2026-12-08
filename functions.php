@@ -29,4 +29,5 @@ require_once OTV_DIR . '/inc/query.php';
 require_once OTV_DIR . '/inc/color-scheme.php';
 require_once OTV_DIR . '/inc/integrations.php';
 require_once OTV_DIR . '/inc/badges.php';
+require_once OTV_DIR . '/inc/live-search.php';
 require_once OTV_DIR . '/inc/updater.php';

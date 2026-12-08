@@ -772,3 +772,25 @@ msgstr "Προηγούμενη εικόνα"
 #: inc/lightbox.php
 msgid "Next image"
 msgstr "Επόμενη εικόνα"
+
+#: inc/live-search.php
+msgid "Suggestions"
+msgstr "Προτάσεις"
+
+#: inc/live-search.php
+msgid "Searching…"
+msgstr "Αναζήτηση…"
+
+#: inc/live-search.php
+msgid "No results"
+msgstr "Κανένα αποτέλεσμα"
+
+#. translators: %d: number of suggestions.
+#: inc/live-search.php
+#, php-format
+msgid "Suggestions: %d"
+msgstr "Προτάσεις: %d"
+
+#: inc/live-search.php
+msgid "All results"
+msgstr "Όλα τα αποτελέσματα"

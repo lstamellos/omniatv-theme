@@ -1008,3 +1008,25 @@ msgstr ""
 #: inc/lightbox.php
 msgid "Next image"
 msgstr ""
+
+#: inc/live-search.php
+msgid "Suggestions"
+msgstr ""
+
+#: inc/live-search.php
+msgid "Searching…"
+msgstr ""
+
+#: inc/live-search.php
+msgid "No results"
+msgstr ""
+
+#. translators: %d: number of suggestions.
+#: inc/live-search.php
+#, php-format
+msgid "Suggestions: %d"
+msgstr ""
+
+#: inc/live-search.php
+msgid "All results"
+msgstr ""
