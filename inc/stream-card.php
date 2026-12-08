@@ -28,9 +28,11 @@ function otv_stream_origin( string $url ): string {
 }
 
 /**
- * The card's markup. $atts are the block's attributes.
+ * The card's markup. $atts are the block's attributes. $fallback is trusted
+ * markup shown instead of the card until the preview plays, and again when it
+ * stops (e.g. the element this card replaces).
  */
-function otv_stream_card_html( array $atts ): string {
+function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	$atts = (array) apply_filters(
 		'otv_stream_card_atts',
 		wp_parse_args(
@@ -87,9 +89,13 @@ function otv_stream_card_html( array $atts ): string {
 	$body  = '' !== $text ? '<div class="otv-sc__text">' . wpautop( wp_kses( $text, array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ), 'br' => array(), 'p' => array(), 'strong' => array(), 'em' => array() ) ) ) . '</div>' : '';
 	$label = '' !== $title ? $title : $btn;
 
-	return sprintf(
+	$staged = '' !== $fallback && $can_play;
+	if ( '' !== $fallback && ! $can_play ) {
+		return $fallback;
+	}
+	$card = sprintf(
 		'<div %1$s%2$s><div class="otv-sc__media">%3$s%4$s</div><div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
-		get_block_wrapper_attributes( array( 'class' => 'otv-sc' ) ), // phpcs:ignore WordPress.Security.EscapeOutput
+		get_block_wrapper_attributes( array( 'class' => 'otv-sc' . ( $staged ? ' otv-sc--staged' : '' ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
 		$href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '',
@@ -97,4 +103,5 @@ function otv_stream_card_html( array $atts ): string {
 		$body, // phpcs:ignore WordPress.Security.EscapeOutput
 		'' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
 	);
+	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
 }

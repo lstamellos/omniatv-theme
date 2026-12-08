@@ -10,7 +10,20 @@
 
 	function start( card ) {
 		var instance = card.dataset.instance, status = card.dataset.status, fixed = card.dataset.video;
-		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true;
+		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true, giveUp = 0;
+		var wrap = card.parentNode.classList.contains( 'otv-sc-wrap' ) ? card.parentNode : null;
+
+		// With an original element underneath, show the card only while the preview plays.
+		function live( on ) {
+			if ( wrap ) { wrap.classList.toggle( 'is-live', on ); }
+		}
+		function drop() {
+			clearTimeout( giveUp );
+			if ( frame ) { frame.remove(); frame = null; }
+			current = '';
+			card.classList.remove( 'is-playing' );
+			live( false );
+		}
 
 		function embed( uuid, offset ) {
 			var u = instance + '/videos/embed/' + encodeURIComponent( uuid ) +
@@ -24,11 +37,13 @@
 			f.setAttribute( 'aria-hidden', 'true' );
 			f.allow = 'autoplay; encrypted-media; picture-in-picture';
 			f.referrerPolicy = 'strict-origin-when-cross-origin';
-			f.addEventListener( 'load', function () { if ( f === frame ) { card.classList.add( 'is-playing' ); } } );
+			f.addEventListener( 'load', function () { if ( f === frame ) { clearTimeout( giveUp ); card.classList.add( 'is-playing' ); live( true ); } } );
 			if ( frame ) { frame.remove(); }
 			card.classList.remove( 'is-playing' );
 			frame = f;
 			media.appendChild( f );
+			clearTimeout( giveUp );
+			giveUp = setTimeout( drop, 12000 );
 		}
 
 		function tick() {
@@ -49,7 +64,7 @@
 					embed( uuid, s.mode === 'vod' ? Number( s.elapsedSeconds ) || 0 : 0 );
 				}
 			} ).catch( function () {
-				if ( fixed && ! frame ) { current = fixed; embed( fixed, 0 ); }
+				if ( fixed ) { if ( ! frame ) { current = fixed; embed( fixed, 0 ); } } else { drop(); }
 			} ).then( function () {
 				if ( visible && ! timer ) { timer = setTimeout( tick, 30000 ); }
 			} );
@@ -59,7 +74,7 @@
 		new IntersectionObserver( function ( e ) {
 			visible = e[ 0 ].isIntersecting;
 			if ( visible && ! timer ) { tick(); }
-			if ( ! visible && frame ) { frame.remove(); frame = null; current = ''; card.classList.remove( 'is-playing' ); }
+			if ( ! visible && frame ) { drop(); }
 		}, { rootMargin: '100px' } ).observe( card );
 		document.addEventListener( 'visibilitychange', function () { if ( ! document.hidden && visible && ! timer ) { tick(); } } );
 		tick();
