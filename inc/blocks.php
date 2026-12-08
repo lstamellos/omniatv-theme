@@ -21,7 +21,24 @@ add_action(
 			true
 		);
 		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
-			register_block_type( dirname( $file ) );
+			$type = register_block_type( dirname( $file ) );
+			// Files of a block served with the theme's version, not WordPress's: a changed file is fetched again after an update.
+			if ( $type instanceof WP_Block_Type ) {
+				foreach ( array( 'view_script_handles', 'script_handles' ) as $prop ) {
+					foreach ( (array) $type->$prop as $handle ) {
+						$script = wp_scripts()->query( $handle, 'registered' );
+						if ( $script ) {
+							$script->ver = OTV_VERSION;
+						}
+					}
+				}
+				foreach ( (array) $type->style_handles as $handle ) {
+					$style = wp_styles()->query( $handle, 'registered' );
+					if ( $style ) {
+						$style->ver = OTV_VERSION;
+					}
+				}
+			}
 		}
 	}
 );

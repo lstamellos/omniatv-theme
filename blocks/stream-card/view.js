@@ -10,7 +10,7 @@
 
 	function start( card ) {
 		var instance = card.dataset.instance, status = card.dataset.status, fixed = card.dataset.video;
-		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true, giveUp = 0;
+		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true, giveUp = 0, away = 0;
 		var origin = new URL( instance, location.href ).origin, position = 0, failed = '', failures = 0;
 		var wrap = card.parentNode.classList.contains( 'otv-sc-wrap' ) ? card.parentNode : null;
 
@@ -104,11 +104,13 @@
 			} );
 		}
 
-		// Pause everything while off screen or in a background tab.
+		// Stop everything after a minute off screen or in a background tab.
 		new IntersectionObserver( function ( e ) {
 			visible = e[ 0 ].isIntersecting;
+			clearTimeout( away );
 			if ( visible && ! timer ) { tick(); }
-			if ( ! visible && frame ) { drop(); }
+			// A short scroll away keeps the preview playing; only a longer one stops it.
+			if ( ! visible && frame ) { away = setTimeout( drop, 60000 ); }
 		}, { rootMargin: '100px' } ).observe( card );
 		document.addEventListener( 'visibilitychange', function () { if ( ! document.hidden && visible && ! timer ) { tick(); } } );
 		tick();

@@ -1004,15 +1004,24 @@ img.otv-zoom { cursor: zoom-in; }
 
 /* Live programme card (blocks/stream-card) replacing an existing element: it waits invisibly over it until the preview plays. Here, not in the block's own style, so it applies before that loads. */
 .otv-sc-wrap { position: relative; }
-.otv-sc-wrap > .otv-sc--staged { position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden; pointer-events: none; margin: 0; }
+.otv-sc-wrap > .otv-sc--staged { position: relative; width: 100%; visibility: hidden; pointer-events: none; margin: 0; }
+/* The original element lies over the card, which sizes the wrapper in both states, so the two always have the same box. */
+.otv-sc-old { position: absolute; inset: 0; }
 .otv-sc-wrap.is-live > .otv-sc-old { display: none; }
-.otv-sc-wrap.is-live > .otv-sc--staged { position: relative; visibility: visible; pointer-events: auto; }
+.otv-sc-wrap.is-live > .otv-sc--staged { visibility: visible; pointer-events: auto; }
 
-/* While the preview plays beside a three-column list (Columns block), the card and the article cards share one grid: same width and height. */
-.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) > .wp-block-column:not(:has(> .otv-sc-wrap)),
-.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) > .wp-block-column > .wp-block-query,
-.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live) .wp-block-post-template.otv-cols-3 { display: contents; }
-.otv-sc-wrap.is-live, .otv-sc-wrap.is-live > .otv-sc--staged { height: 100%; }
-@media (max-width: 1140px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap.is-live):has(.otv-cols-3) { grid-template-columns: minmax(0, 1fr); } }
+/* Whether the preview plays or the original element shows, beside a three-column list (Columns block), the card and the article cards share one grid: same width and height. */
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) > .wp-block-column:not(:has(> .otv-sc-wrap)),
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) > .wp-block-column > .wp-block-query,
+.wp-block-columns:has(> .wp-block-column > .otv-sc-wrap) .wp-block-post-template.otv-cols-3 { display: contents; }
+.otv-sc-wrap, .otv-sc-wrap > .otv-sc--staged { height: 100%; }
+/* The original promo dressed like the card: same background, picture crop and text inset. */
+.otv-sc-old > * { display: flex; flex-direction: column; height: 100%; margin: 0; box-sizing: border-box; overflow: hidden; background: var(--otv-surface); border-radius: var(--otv-radius); }
+.otv-sc-old figure { flex: none; aspect-ratio: 20 / 13; margin: 0; background: #000; overflow: hidden; }
+.otv-sc-old figure :is(a, img) { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--otv-surface); }
+.otv-sc-old > * > :not(figure) { margin-inline: 20px; }
+.otv-sc-old figure + * { margin-top: 23px; }
+.otv-sc-old .wp-block-buttons { margin-top: auto; padding: 20px 0; }
+@media (max-width: 1140px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) { grid-template-columns: minmax(0, 1fr); } }
