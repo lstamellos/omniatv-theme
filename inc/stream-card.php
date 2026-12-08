@@ -46,6 +46,7 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 				'text'        => '',
 				'buttonText'  => '',
 				'imageUrl'    => '',
+				'bodyHtml'    => '',
 			)
 		)
 	);
@@ -88,6 +89,8 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 	$head  = '' !== $title ? '<h3 class="otv-sc__title">' . esc_html( $title ) . '</h3>' : '';
 	$body  = '' !== $text ? '<div class="otv-sc__text">' . wpautop( wp_kses( $text, array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ), 'br' => array(), 'p' => array(), 'strong' => array(), 'em' => array() ) ) ) . '</div>' : '';
 	$label = '' !== $title ? $title : $btn;
+	// Markup already rendered by core for the element this card replaces (its text and button keep their own styles).
+	$rich = (string) $atts['bodyHtml'];
 
 	$staged = '' !== $fallback && $can_play;
 	// Printed from a shortcode, not rendered as a block: the block's own assets are not queued by core then.
@@ -104,14 +107,15 @@ function otv_stream_card_html( array $atts, string $fallback = '' ): string {
 		? get_block_wrapper_attributes( array( 'class' => $class ) )
 		: 'class="' . esc_attr( $class ) . '"';
 	$card = sprintf(
-		'<div %1$s%2$s><div class="otv-sc__media">%3$s</div>%4$s<div class="otv-sc__body">%5$s%6$s%7$s</div></div>',
+		'<div %1$s%2$s><div class="otv-sc__media">%3$s</div>%4$s<div class="otv-sc__body%8$s">%5$s%6$s%7$s</div></div>',
 		$wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
 		$data, // phpcs:ignore WordPress.Security.EscapeOutput -- Attributes escaped above.
 		$media, // phpcs:ignore WordPress.Security.EscapeOutput
 		$href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( $label ) . '"></a>' : '',
-		$head, // phpcs:ignore WordPress.Security.EscapeOutput
-		$body, // phpcs:ignore WordPress.Security.EscapeOutput
-		'' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
+		'' !== $rich ? $rich : $head, // phpcs:ignore WordPress.Security.EscapeOutput -- $rich is core's own rendering of the replaced blocks.
+		'' !== $rich ? '' : $body, // phpcs:ignore WordPress.Security.EscapeOutput
+		'' === $rich && '' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : '',
+		'' !== $rich ? ' otv-sc__body--rich' : ''
 	);
 	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
 }
@@ -147,6 +151,10 @@ function otv_stream_promo_card( string $html ): string {
 		return $html;
 	}
 	$img = new WP_HTML_Tag_Processor( $html );
+	// The group's content without its wrapper and picture (the picture becomes the preview's poster).
+	$inner = (string) preg_replace( '~^\s*<div\b[^>]*>~', '', $html, 1 );
+	$inner = (string) preg_replace( '~</div>\s*$~', '', $inner, 1 );
+	$inner = (string) preg_replace( '~<figure\b.*?</figure>\s*~s', '', $inner, 1 );
 	preg_match_all( '~<p\b[^>]*>(.*?)</p>~s', $html, $paragraphs );
 	return otv_stream_card_html(
 		array(
@@ -154,6 +162,7 @@ function otv_stream_promo_card( string $html ): string {
 			'buttonText' => trim( html_entity_decode( wp_strip_all_tags( $button[1] ), ENT_QUOTES, 'UTF-8' ) ),
 			'href'       => $url,
 			'imageUrl'   => $img->next_tag( 'img' ) ? (string) $img->get_attribute( 'src' ) : '',
+			'bodyHtml'   => $inner,
 		),
 		$html
 	);
