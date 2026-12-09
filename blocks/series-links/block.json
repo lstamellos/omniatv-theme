@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/series-links",
+	"title": "Series links",
+	"category": "theme",
+	"icon": "rss",
+	"description": "Buttons to follow a series: Spotify, YouTube, PeerTube and podcast RSS, from the fields of its category. Renders nothing when the category is not a series or has no links.",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"label": { "type": "string", "default": "", "label": "Label (empty = “Follow the series:”)" }
+	},
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

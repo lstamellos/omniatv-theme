@@ -1061,3 +1061,39 @@ msgstr "Σελίδα ζωντανού προγράμματος"
 #: inc/settings.php
 msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
 msgstr "Πού οδηγεί το κλικ στην προεπισκόπηση του βίντεο. Αν μείνει κενό: η σελίδα /p/tv της παραπάνω διεύθυνσης status."
+
+#: inc/series-links.php
+msgid "Podcast RSS"
+msgstr "RSS podcast"
+
+#: inc/series-links.php
+msgid "Series / podcast"
+msgstr "Σειρά / podcast"
+
+#: inc/series-links.php
+msgid "This category is a series / podcast"
+msgstr "Αυτή η κατηγορία είναι σειρά / podcast"
+
+#: inc/series-links.php
+msgid "Shows buttons with the links below on the category page and on each of its articles."
+msgstr "Εμφανίζει κουμπιά με τα παρακάτω λινκ στη σελίδα της κατηγορίας και σε κάθε άρθρο της."
+
+#: inc/series-links.php
+msgid "Link of the podcast on Spotify."
+msgstr "Λινκ του podcast στο Spotify."
+
+#: inc/series-links.php
+msgid "Link of the playlist or the channel of the series."
+msgstr "Λινκ της playlist ή του καναλιού της σειράς."
+
+#: inc/series-links.php
+msgid "Link of the channel or the playlist. For a channel the podcast RSS link is made automatically when the category is saved."
+msgstr "Λινκ του καναλιού ή της playlist. Για κανάλι, το λινκ RSS podcast φτιάχνεται αυτόματα."
+
+#: inc/series-links.php
+msgid "Optional. Full link of a podcast feed; overrides the automatic one."
+msgstr "Προαιρετικό. Πλήρες λινκ feed podcast· υπερισχύει του αυτόματου."
+
+#: inc/series-links.php
+msgid "Follow the series:"
+msgstr "Παρακολούθησε τη σειρά:"

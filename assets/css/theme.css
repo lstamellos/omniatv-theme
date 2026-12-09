@@ -1025,3 +1025,16 @@ img.otv-zoom { cursor: zoom-in; }
 .otv-sc-old .wp-block-buttons { margin-top: auto; padding: 20px 0; }
 @media (max-width: 1140px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .wp-block-columns:has(> .wp-block-column > .otv-sc-wrap):has(.otv-cols-3) { grid-template-columns: minmax(0, 1fr); } }
+
+/* Series links (omniatv/series-links) */
+.otv-series-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin: 16px 0; }
+.otv-series-links__label { font-weight: 700; font-size: 14px; }
+.otv-series-links__btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px 0 14px; border-radius: 100px; background: #000; color: #fff !important; font-size: 13px; line-height: 1; text-decoration: none; }
+.otv-series-links__btn:hover { opacity: .85; }
+.otv-series-links__ico { display: flex; }
+.otv-series-links__ico svg { width: 16px; height: 16px; }
+.otv-series-links__btn--spotify { background: #178a3b; }
+.otv-series-links__btn--youtube { background: #cc0000; }
+.otv-series-links__btn--peertube { background: #c24d08; }
+.otv-series-links__btn--rss { background: #8a5a00; }
+.otv-main--single .otv-series-links { justify-content: flex-start; }
