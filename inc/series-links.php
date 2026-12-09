@@ -11,7 +11,7 @@
  * otv_series_peertube, otv_series_rss. Empty links are never shown. A category
  * without links of its own uses the nearest parent that has some. When a
  * PeerTube channel link is given and no RSS link, the channel's podcast feed is
- * derived from it.
+ * looked up on the PeerTube instance when the category is saved.
  * Filter otv_series_links changes the final list ( key => url ).
  *
  * @package omniatv-theme
@@ -72,6 +72,9 @@ add_action(
 
 /**
  * Podcast feed of a PeerTube channel link (/c/name or /video-channels/name), or ''.
+ *
+ * PeerTube's feed wants the channel's numeric id, so the id is asked from the
+ * instance's API. Done once, when the category is saved (not on page views).
  */
 function otv_series_peertube_feed( string $url ): string {
 	$parts = wp_parse_url( $url );
@@ -81,7 +84,14 @@ function otv_series_peertube_feed( string $url ): string {
 	if ( ! preg_match( '~^/(?:c|video-channels)/([^/?#]+)~', $parts['path'] ?? '', $m ) ) {
 		return '';
 	}
-	return $parts['scheme'] . '://' . $parts['host'] . ( ! empty( $parts['port'] ) ? ':' . $parts['port'] : '' ) . '/feeds/podcast/videos.xml?videoChannelName=' . rawurlencode( rawurldecode( $m[1] ) );
+	$origin = $parts['scheme'] . '://' . $parts['host'] . ( ! empty( $parts['port'] ) ? ':' . $parts['port'] : '' );
+	$reply  = wp_safe_remote_get( $origin . '/api/v1/video-channels/' . rawurlencode( rawurldecode( $m[1] ) ), array( 'timeout' => 5 ) );
+	if ( is_wp_error( $reply ) || 200 !== wp_remote_retrieve_response_code( $reply ) ) {
+		return '';
+	}
+	$data = json_decode( wp_remote_retrieve_body( $reply ), true );
+	$id   = is_array( $data ) ? (int) ( $data['id'] ?? 0 ) : 0;
+	return $id > 0 ? $origin . '/feeds/podcast/videos.xml?videoChannelId=' . $id : '';
 }
 
 /**
@@ -100,8 +110,9 @@ function otv_series_own_links( int $term_id ): array {
 		}
 	}
 	if ( empty( $links['rss'] ) && ! empty( $links['peertube'] ) ) {
-		$feed = otv_series_peertube_feed( $links['peertube'] );
-		if ( '' !== $feed ) {
+		// Made when the category was saved; only valid for the PeerTube link it was made from.
+		$feed = (string) get_term_meta( $term_id, '_otv_series_rss_auto', true );
+		if ( '' !== $feed && get_term_meta( $term_id, '_otv_series_rss_src', true ) === $links['peertube'] ) {
 			$links['rss'] = $feed;
 		}
 	}
@@ -192,7 +203,7 @@ function otv_series_fields_html( ?WP_Term $term ): void {
 	$hints = array(
 		'spotify'  => __( 'Link of the podcast on Spotify.', 'omniatv-theme' ),
 		'youtube'  => __( 'Link of the playlist or the channel of the series.', 'omniatv-theme' ),
-		'peertube' => __( 'Link of the channel or the playlist. For a channel the podcast RSS link is made automatically.', 'omniatv-theme' ),
+		'peertube' => __( 'Link of the channel or the playlist. For a channel the podcast RSS link is made automatically when the category is saved.', 'omniatv-theme' ),
 		'rss'      => __( 'Optional. Full link of a podcast feed; overrides the automatic one.', 'omniatv-theme' ),
 	);
 	foreach ( otv_series_services() as $key => $service ) {
@@ -227,6 +238,16 @@ function otv_series_save( int $term_id ): void {
 		} else {
 			update_term_meta( $term_id, 'otv_series_' . $key, $url );
 		}
+	}
+	// Podcast feed of a PeerTube channel, kept for the shown links.
+	$peertube = (string) get_term_meta( $term_id, 'otv_series_peertube', true );
+	$feed     = '' !== $peertube && '' === (string) get_term_meta( $term_id, 'otv_series_rss', true ) ? otv_series_peertube_feed( $peertube ) : '';
+	if ( '' !== $feed ) {
+		update_term_meta( $term_id, '_otv_series_rss_auto', $feed );
+		update_term_meta( $term_id, '_otv_series_rss_src', $peertube );
+	} else {
+		delete_term_meta( $term_id, '_otv_series_rss_auto' );
+		delete_term_meta( $term_id, '_otv_series_rss_src' );
 	}
 }
 add_action( 'created_category', 'otv_series_save' );

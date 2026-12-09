@@ -1087,7 +1087,7 @@ msgid "Link of the playlist or the channel of the series."
 msgstr "Λινκ της playlist ή του καναλιού της σειράς."
 
 #: inc/series-links.php
-msgid "Link of the channel or the playlist. For a channel the podcast RSS link is made automatically."
+msgid "Link of the channel or the playlist. For a channel the podcast RSS link is made automatically when the category is saved."
 msgstr "Λινκ του καναλιού ή της playlist. Για κανάλι, το λινκ RSS podcast φτιάχνεται αυτόματα."
 
 #: inc/series-links.php
