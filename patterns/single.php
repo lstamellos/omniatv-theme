@@ -21,6 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:omniatv/post-source {"className":"otv-single-source"} /-->
 </div>
 <!-- /wp:group -->
+<!-- wp:omniatv/series-links /-->
 <!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->
 <!-- wp:omniatv/sidebar {"sidebar":"otv-article-before","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1192px"},"className":"otv-content-box"} /-->
