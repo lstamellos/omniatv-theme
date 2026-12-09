@@ -181,6 +181,10 @@ def build():
         'otv-main--blog'))
     write('templates/archive.html', template(
         pattern('omniatv/archive-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
+    # Plugins may register their own `author` template (ActivityPub does);
+    # a theme file of the same slug wins over it, so author pages stay archives.
+    write('templates/author.html', template(
+        pattern('omniatv/archive-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/tag.html', template(
         pattern('omniatv/tag-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/search.html', template(
@@ -212,6 +216,7 @@ def build():
                 block('post-terms', {'term': 'post_tag', 'prefix': t('Topics:') + ' ', 'className': 'otv-single-tags'}),
                 block('omniatv/post-source', {'className': 'otv-single-source'}),
             ]), 'otv-single-meta is-style-box'),
+            block('omniatv/series-links'),
             block('omniatv/share', {'position': 'top', 'className': 'otv-share--boxed'}),
             block('omniatv/sidebar', {'sidebar': 'otv-article-before', 'style': {'spacing': {'margin': {'top': '20px'}}}}),
             block('post-content', {'layout': {'type': 'constrained', 'contentSize': '1192px'}, 'className': 'otv-content-box'}),
@@ -247,6 +252,7 @@ def build():
     write('patterns/archive-header.php', php_pattern('omniatv/archive-header', 'Archive header', '\n'.join([
         block('query-title', {'type': 'archive', 'showPrefix': False, 'textAlign': 'center', 'className': 'is-style-badge otv-archive-title'}),
         block('term-description', {'textAlign': 'center', 'className': 'otv-archive-description'}),
+        block('omniatv/series-links'),
         block('omniatv/term-children', {}),
     ]), inserter='false'))
 
