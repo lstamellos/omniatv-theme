@@ -13,6 +13,7 @@ define( 'OTV_URI', get_template_directory_uri() );
 
 require_once OTV_DIR . '/inc/setup.php';
 require_once OTV_DIR . '/inc/helpers.php';
+require_once OTV_DIR . '/inc/avatar.php';
 require_once OTV_DIR . '/inc/featured-video.php';
 require_once OTV_DIR . '/inc/newspaper-compat.php';
 require_once OTV_DIR . '/inc/newspaper-shortcodes.php';

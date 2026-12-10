@@ -1107,3 +1107,7 @@ msgstr "Προαιρετικό. Πλήρες λινκ feed podcast· υπερι�
 #: inc/series-links.php
 msgid "Follow the series:"
 msgstr "Παρακολούθησε τη σειρά:"
+
+#: inc/avatar.php
+msgid "Generic (theme)"
+msgstr "Γενικό (θέμα)"
