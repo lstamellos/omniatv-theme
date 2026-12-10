@@ -90,11 +90,18 @@ foreach ( $otv_keys as $otv_key ) {
 	}
 }
 
-if ( array_intersect( array( 'fediverse', 'native', 'qr' ), $otv_keys ) ) {
-	wp_enqueue_script( 'omniatv-share', OTV_URI . '/assets/js/share.js', array(), otv_asset_version( 'assets/js/share.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
-	if ( in_array( 'qr', $otv_keys, true ) && ! wp_scripts()->get_data( 'omniatv-share', 'before' ) ) {
-		wp_add_inline_script( 'omniatv-share', 'var otvQRFile=' . wp_json_encode( OTV_URI . '/assets/js/qr.js?ver=' . otv_asset_version( 'assets/js/qr.js' ) ) . ';', 'before' );
-	}
+/* One row: the script moves the buttons that do not fit behind the (+) button. Without it the buttons simply wrap. */
+$otv_more_id = wp_unique_id( 'otv-share-more-' );
+$otv_items  .= sprintf(
+	'<button type="button" class="otv-share__more" aria-expanded="false" aria-controls="%1$s" aria-label="%2$s" hidden>%3$s</button><div class="otv-share__panel" id="%1$s" hidden></div>',
+	esc_attr( $otv_more_id ),
+	esc_attr__( 'More share options', 'omniatv-theme' ),
+	otv_icon( 'plus' )
+);
+
+wp_enqueue_script( 'omniatv-share', OTV_URI . '/assets/js/share.js', array(), otv_asset_version( 'assets/js/share.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+if ( in_array( 'qr', $otv_keys, true ) && ! wp_scripts()->get_data( 'omniatv-share', 'before' ) ) {
+	wp_add_inline_script( 'omniatv-share', 'var otvQRFile=' . wp_json_encode( OTV_URI . '/assets/js/qr.js?ver=' . otv_asset_version( 'assets/js/qr.js' ) ) . ';', 'before' );
 }
 
 $otv_wrap = 'otv-share' . ( $otv_set['text'] ? '' : ' otv-share--icons' );
