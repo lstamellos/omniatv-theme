@@ -157,8 +157,9 @@ function otv_queried_author_profile( int $size ): ?array {
 	if ( class_exists( '\Molongui\Authorship\Author' ) ) {
 		$author = new \Molongui\Authorship\Author( $id, $type );
 		$avatar = get_option( 'show_avatars' ) ? (string) $author->get_avatar( array( $size, $size ), 'screen' ) : '';
-		if ( '' === $avatar && get_option( 'show_avatars' ) && 'user' === $type ) {
-			$avatar = (string) get_avatar( $id, $size, '', '', $attr );
+		if ( '' === $avatar && get_option( 'show_avatars' ) ) {
+			// A guest without picture or email gets the default avatar.
+			$avatar = (string) get_avatar( 'user' === $type ? $id : 0, $size, '', '', $attr );
 		}
 		$profile = array(
 			'name'   => (string) $author->get_display_name(),

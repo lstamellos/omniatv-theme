@@ -1032,3 +1032,7 @@ msgstr ""
 msgctxt "Custom template name"
 msgid "Page (full width, no title)"
 msgstr ""
+
+#: inc/avatar.php
+msgid "Generic (theme)"
+msgstr ""
