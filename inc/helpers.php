@@ -127,3 +127,54 @@ function otv_byline_html( int $post_id, int $size ): string {
 
 	return $lead . '<span class="otv-byline__names">' . $names . '</span>';
 }
+
+/**
+ * Name, picture and biography of the author whose archive is shown: a user,
+ * or a Molongui guest author. In the editor preview (no author archive) the
+ * current user stands in, so the block can be styled in the Site Editor.
+ *
+ * @param int $size Picture width and height in pixels.
+ * @return array{name: string, avatar: string, bio: string}|null
+ */
+function otv_queried_author_profile( int $size ): ?array {
+	global $wp_query;
+	$id   = 0;
+	$type = 'user';
+	if ( ! empty( $wp_query->guest_author_id ) ) {
+		$id   = (int) $wp_query->guest_author_id;
+		$type = 'guest';
+	} elseif ( is_author() ) {
+		$id = (int) get_queried_object_id();
+	} elseif ( defined( 'REST_REQUEST' ) && REST_REQUEST && current_user_can( 'edit_theme_options' ) ) {
+		$id = get_current_user_id();
+	}
+	if ( ! $id ) {
+		return null;
+	}
+
+	$size = max( 16, min( 512, $size ) );
+	$attr = array( 'class' => 'otv-author-profile__img' );
+	if ( class_exists( '\Molongui\Authorship\Author' ) ) {
+		$author = new \Molongui\Authorship\Author( $id, $type );
+		$avatar = get_option( 'show_avatars' ) ? (string) $author->get_avatar( array( $size, $size ), 'screen' ) : '';
+		if ( '' === $avatar && get_option( 'show_avatars' ) && 'user' === $type ) {
+			$avatar = (string) get_avatar( $id, $size, '', '', $attr );
+		}
+		$profile = array(
+			'name'   => (string) $author->get_display_name(),
+			'avatar' => $avatar,
+			'bio'    => (string) $author->get_description(),
+		);
+	} else {
+		$user = get_userdata( $id );
+		if ( ! $user ) {
+			return null;
+		}
+		$profile = array(
+			'name'   => (string) $user->display_name,
+			'avatar' => get_option( 'show_avatars' ) ? (string) get_avatar( $id, $size, '', '', $attr ) : '',
+			'bio'    => (string) get_the_author_meta( 'description', $id ),
+		);
+	}
+	return (array) apply_filters( 'otv_author_profile', $profile, $id, $type, $size );
+}

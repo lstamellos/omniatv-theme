@@ -455,6 +455,15 @@ html.otv-offcanvas-open { overflow: hidden; }
 .otv-archive-description { color: var(--otv-text); }
 .otv-term-children { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
 .otv-term-children .otv-badge { font-size: 11px; padding: 4px 8px 5px; }
+.otv-author-profile { display: flex; gap: 24px; align-items: center; margin-bottom: 24px; padding: 20px; border-radius: var(--otv-radius); background: var(--otv-surface); color: var(--otv-text); }
+.otv-author-profile__avatar { flex: none; }
+.otv-author-profile__avatar img { display: block; border-radius: 50%; object-fit: cover; }
+.otv-author-profile__body { min-width: 0; }
+.otv-author-profile__name { margin: 0 0 8px; font-size: 26px; line-height: 1.25; color: var(--otv-ink); }
+.otv-author-profile__bio > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+	.otv-author-profile { flex-direction: column; text-align: center; }
+}
 .otv-main--archive .is-style-cards .otv-card__body { border-radius: 0 0 var(--otv-radius) var(--otv-radius); padding: 10px 20px 20px; }
 
 /* ---------- Single article ---------- */

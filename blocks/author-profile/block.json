@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/author-profile",
+	"title": "Author profile",
+	"category": "theme",
+	"icon": "admin-users",
+	"description": "On an author archive: the author's picture, name and biography. Aware of Molongui guest authors.",
+	"attributes": {
+		"showAvatar": { "type": "boolean", "default": true, "label": "Show picture" },
+		"avatarSize": { "type": "integer", "default": 144, "label": "Picture size (px)" },
+		"showBio": { "type": "boolean", "default": true, "label": "Show biography" }
+	},
+	"supports": { "interactivity": { "clientNavigation": true }, "spacing": { "margin": true, "padding": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}
