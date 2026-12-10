@@ -5,9 +5,103 @@
 	var doc = document;
 	var KEY = 'otv-fedi';
 
+	/*
+	 * One row of buttons. What does not fit the width moves into a panel opened
+	 * by the (+) button; it is measured again whenever the width changes.
+	 */
+	function fit( box ) {
+		var more = box.querySelector( ':scope > .otv-share__more' );
+		var panel = box.querySelector( ':scope > .otv-share__panel' );
+		var items = box.otvItems;
+		var gap = parseFloat( getComputedStyle( box ).columnGap ) || 0;
+		var used = 0;
+		var shown = [];
+		var i;
+		items.forEach( function ( el ) { box.insertBefore( el, more ); } );
+		more.hidden = true;
+		close( box );
+		panel.hidden = true;
+		box.querySelectorAll( ':scope > *' ).forEach( function ( el ) {
+			if ( el !== more && el !== panel && ! el.hidden ) { shown.push( el.getBoundingClientRect().width ); }
+		} );
+		shown.forEach( function ( w ) { used += w + gap; } );
+		used -= gap;
+		if ( used <= box.clientWidth + 0.5 ) { return; }
+		more.hidden = false;
+		var room = box.clientWidth - more.offsetWidth - gap;
+		var movable = items.filter( function ( el ) { return ! el.hidden; } );
+		/* Keep the label and as many buttons as fit; the rest go to the panel in the same order. */
+		var keep = 0;
+		var width = 0;
+		var label = box.querySelector( ':scope > .otv-share__label' );
+		if ( label ) { width = label.getBoundingClientRect().width + gap; }
+		for ( i = 0; i < movable.length; i++ ) {
+			var w = movable[ i ].getBoundingClientRect().width + gap;
+			if ( width + w > room + 0.5 ) { break; }
+			width += w;
+			keep++;
+		}
+		keep = Math.max( keep, 1 );
+		movable.slice( keep ).forEach( function ( el ) { panel.appendChild( el ); } );
+	}
+	function close( box ) {
+		var more = box.querySelector( ':scope > .otv-share__more' );
+		var panel = box.querySelector( ':scope > .otv-share__panel' );
+		if ( more.getAttribute( 'aria-expanded' ) === 'true' ) {
+			more.setAttribute( 'aria-expanded', 'false' );
+			panel.hidden = true;
+		}
+	}
+	function initFit( box ) {
+		var more = box.querySelector( ':scope > .otv-share__more' );
+		var panel = box.querySelector( ':scope > .otv-share__panel' );
+		if ( ! more || ! panel ) { return; }
+		box.otvItems = [].filter.call( box.children, function ( el ) {
+			return el !== more && el !== panel && el.classList.contains( 'otv-share__btn' );
+		} );
+		box.classList.add( 'is-fit' );
+		var last = 0;
+		var run = function () { last = box.clientWidth; fit( box ); };
+		run();
+		if ( window.ResizeObserver ) {
+			new ResizeObserver( function () { if ( box.clientWidth !== last ) { run(); } } ).observe( box );
+		} else {
+			window.addEventListener( 'resize', run );
+		}
+		if ( doc.fonts && doc.fonts.ready ) { doc.fonts.ready.then( run ); }
+		more.addEventListener( 'click', function () {
+			var open = more.getAttribute( 'aria-expanded' ) !== 'true';
+			more.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			panel.hidden = ! open;
+			if ( open ) {
+				var first = panel.querySelector( 'a, button' );
+				if ( first && more.matches( ':focus-visible' ) ) { first.focus(); }
+			}
+		} );
+		panel.addEventListener( 'click', function ( e ) {
+			if ( ! e.target.closest( '[data-otv-copy]' ) ) { close( box ); }
+		} );
+		box.addEventListener( 'keydown', function ( e ) {
+			if ( 'Escape' === e.key && more.getAttribute( 'aria-expanded' ) === 'true' ) {
+				close( box );
+				more.focus();
+			}
+		} );
+		box.addEventListener( 'focusout', function ( e ) {
+			if ( e.relatedTarget && ! box.contains( e.relatedTarget ) ) { close( box ); }
+		} );
+	}
+	doc.querySelectorAll( '.otv-share' ).forEach( initFit );
+	doc.addEventListener( 'click', function ( e ) {
+		doc.querySelectorAll( '.otv-share__more[aria-expanded="true"]' ).forEach( function ( m ) {
+			if ( ! m.parentNode.contains( e.target ) ) { close( m.parentNode ); }
+		} );
+	} );
+
 	/* Device share sheet, where the browser has one. */
 	if ( navigator.share ) {
 		doc.querySelectorAll( '[data-otv-native]' ).forEach( function ( b ) { b.hidden = false; } );
+		doc.querySelectorAll( '.otv-share.is-fit' ).forEach( function ( box ) { fit( box ); } );
 	}
 	doc.addEventListener( 'click', function ( e ) {
 		var b = e.target.closest( '[data-otv-native]' );

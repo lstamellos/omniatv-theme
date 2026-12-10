@@ -82,6 +82,10 @@ msgstr "Κοινοποίηση"
 msgid "Copied"
 msgstr "Αντιγράφηκε"
 
+#: blocks/share/render.php:60
+msgid "More share options"
+msgstr "Περισσότερες επιλογές κοινοποίησης"
+
 #: inc/blocks.php:152
 msgid "Topic:"
 msgstr "Θέμα:"

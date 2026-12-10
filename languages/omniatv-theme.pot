@@ -149,6 +149,10 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
+#: blocks/share/render.php:60
+msgid "More share options"
+msgstr ""
+
 #: blocks/share/render.php:65
 msgid "Scan to open the article"
 msgstr ""
