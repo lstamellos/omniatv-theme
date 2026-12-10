@@ -184,7 +184,7 @@ def build():
     # Plugins may register their own `author` template (ActivityPub does);
     # a theme file of the same slug wins over it, so author pages stay archives.
     write('templates/author.html', template(
-        pattern('omniatv/archive-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
+        block('omniatv/author-profile') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/tag.html', template(
         pattern('omniatv/tag-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/search.html', template(

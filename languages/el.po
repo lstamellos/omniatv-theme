@@ -401,6 +401,16 @@ msgctxt "block title"
 msgid "Sub-categories"
 msgstr "Υποκατηγορίες"
 
+#: blocks/author-profile/block.json
+msgctxt "block title"
+msgid "Author profile"
+msgstr "Προφίλ συντάκτη"
+
+#: blocks/author-profile/block.json
+msgctxt "block description"
+msgid "On an author archive: the author's picture, name and biography. Aware of Molongui guest authors."
+msgstr "Σε σελίδα συντάκτη: η φωτογραφία, το όνομα και το βιογραφικό του. Υποστηρίζει και τους επισκέπτες συντάκτες του Molongui."
+
 #: theme.json
 msgctxt "Color name"
 msgid "Accent"
