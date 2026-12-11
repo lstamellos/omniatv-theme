@@ -198,7 +198,7 @@ function otv_account_service_links(): array {
 		$links[] = array(
 			'label'    => __( 'Community forum', 'omniatv-theme' ),
 			'url'      => $discourse,
-			'fallback' => 'link',
+			'fallback' => 'forum',
 		);
 	}
 
@@ -216,7 +216,8 @@ function otv_account_service_links(): array {
 	foreach ( $links as $link ) {
 		$url = isset( $link['url'] ) ? esc_url_raw( (string) $link['url'], array( 'http', 'https' ) ) : '';
 		if ( '' !== $url && ! empty( $link['label'] ) ) {
-			$icon  = isset( $link['icon'] ) ? esc_url_raw( (string) $link['icon'], array( 'http', 'https' ) ) : otv_site_icon_url( $url );
+			/* The link's own image, else the site's icon kept on this site (see below); the inline SVG shows until then. */
+			$icon  = isset( $link['icon'] ) ? esc_url_raw( (string) $link['icon'], array( 'http', 'https' ) ) : otv_service_icon_url( $url );
 			$out[] = array(
 				'label'    => (string) $link['label'],
 				'url'      => $url,
@@ -230,22 +231,98 @@ function otv_account_service_links(): array {
 }
 
 /**
- * The icon a site announces for itself (<link rel="icon"> of its home page).
+ * Icons of the services in the account menu, kept on this site.
  *
- * Looked up once and kept for a week (an hour when the site did not answer),
- * only while a signed-in user's menu is rendered. Only the URL is stored: the
- * browser loads the image itself, and only when the menu is opened.
+ * One copy for the whole site (uploads/otv-service-icons), refreshed in the
+ * background every 3 days by WP-Cron, never while a page is built. Readers
+ * load the local file only; until it exists the menu shows an inline SVG.
+ * Option otv_service_icons: service url => array( file name, time fetched ).
+ */
+const OTV_SERVICE_ICONS_EVERY = 3 * DAY_IN_SECONDS;
+
+add_filter(
+	'cron_schedules',
+	static function ( $schedules ) {
+		$schedules['otv_three_days'] = array(
+			'interval' => OTV_SERVICE_ICONS_EVERY,
+			'display'  => __( 'Every 3 days', 'omniatv-theme' ),
+		);
+		return $schedules;
+	}
+);
+add_action( 'otv_refresh_service_icons', 'otv_refresh_service_icons' );
+
+/**
+ * Local URL of the stored icon of a service; remembers new services for the next refresh.
+ *
+ * @param string $site_url Address of the service.
+ * @return string Icon URL, or '' when there is none (yet).
+ */
+function otv_service_icon_url( string $site_url ): string {
+	$icons = get_option( 'otv_service_icons', array() );
+	$icons = is_array( $icons ) ? $icons : array();
+	if ( ! isset( $icons[ $site_url ] ) ) {
+		$icons[ $site_url ] = array( '', 0 );
+		update_option( 'otv_service_icons', $icons, false );
+		if ( ! wp_next_scheduled( 'otv_refresh_service_icons' ) ) {
+			wp_schedule_event( time() + 30, 'otv_three_days', 'otv_refresh_service_icons' );
+		}
+		return '';
+	}
+	$file = (string) $icons[ $site_url ][0];
+	if ( '' === $file ) {
+		return '';
+	}
+	$upload = wp_upload_dir( null, false );
+	return $upload['baseurl'] . '/otv-service-icons/' . $file;
+}
+
+/** Cron: download again the icons older than 3 days (or never fetched). */
+function otv_refresh_service_icons(): void {
+	$icons = get_option( 'otv_service_icons', array() );
+	if ( ! is_array( $icons ) || ! $icons ) {
+		return;
+	}
+	$upload = wp_upload_dir( null, false );
+	$dir    = $upload['basedir'] . '/otv-service-icons';
+	foreach ( $icons as $url => $entry ) {
+		if ( time() - (int) $entry[1] < OTV_SERVICE_ICONS_EVERY - HOUR_IN_SECONDS ) {
+			continue;
+		}
+		$remote = otv_site_icon_url( (string) $url );
+		$file   = '';
+		if ( '' !== $remote ) {
+			$response = wp_safe_remote_get( $remote, array( 'timeout' => 10, 'limit_response_size' => 200 * KB_IN_BYTES ) );
+			$type     = is_wp_error( $response ) ? '' : strtolower( strtok( (string) wp_remote_retrieve_header( $response, 'content-type' ), ';' ) );
+			$exts     = array(
+				'image/png'                => 'png',
+				'image/jpeg'               => 'jpg',
+				'image/gif'                => 'gif',
+				'image/webp'               => 'webp',
+				'image/x-icon'             => 'ico',
+				'image/vnd.microsoft.icon' => 'ico',
+			);
+			$body     = is_wp_error( $response ) ? '' : (string) wp_remote_retrieve_body( $response );
+			if ( isset( $exts[ $type ] ) && '' !== $body && wp_mkdir_p( $dir ) ) {
+				$name = md5( (string) $url ) . '.' . $exts[ $type ];
+				if ( false !== file_put_contents( $dir . '/' . $name, $body ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+					$file = $name;
+				}
+			}
+		}
+		// A failed fetch keeps the previous file and tries again in an hour.
+		$icons[ $url ] = '' !== $file ? array( $file, time() ) : array( (string) $entry[0], time() - OTV_SERVICE_ICONS_EVERY + HOUR_IN_SECONDS );
+	}
+	update_option( 'otv_service_icons', $icons, false );
+}
+
+/**
+ * The icon a site announces for itself (<link rel="icon"> of its home page).
  *
  * @param string $site_url Address of the site.
  * @return string Icon URL, or '' when there is none.
  */
 function otv_site_icon_url( string $site_url ): string {
-	$key    = 'otv_icon_' . md5( $site_url );
-	$cached = get_transient( $key );
-	if ( false !== $cached ) {
-		return (string) $cached;
-	}
-
 	$icon     = '';
 	$response = wp_safe_remote_get(
 		$site_url,
@@ -286,6 +363,5 @@ function otv_site_icon_url( string $site_url ): string {
 		}
 	}
 
-	set_transient( $key, $icon, '' === $icon ? HOUR_IN_SECONDS : WEEK_IN_SECONDS );
 	return $icon;
 }
