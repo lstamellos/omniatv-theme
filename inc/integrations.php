@@ -236,7 +236,7 @@ function otv_account_service_links(): array {
  * One copy for the whole site (uploads/otv-service-icons), refreshed in the
  * background every 3 days by WP-Cron, never while a page is built. Readers
  * load the local file only; until it exists the menu shows an inline SVG.
- * Option otv_service_icons_v2: service url => array( file name, time fetched ).
+ * Option otv_service_icons_v3: service url => array( file name, time fetched ).
  */
 const OTV_SERVICE_ICONS_EVERY = 3 * DAY_IN_SECONDS;
 
@@ -259,14 +259,22 @@ add_action( 'otv_refresh_service_icons', 'otv_refresh_service_icons' );
  * @return string Icon URL, or '' when there is none (yet).
  */
 function otv_service_icon_url( string $site_url ): string {
-	$icons = get_option( 'otv_service_icons_v2', array() );
-	$icons = is_array( $icons ) ? $icons : array();
+	/* One icon per site, whatever the link is (a login address changes, the site stays). */
+	$parts = wp_parse_url( $site_url );
+	if ( empty( $parts['host'] ) ) {
+		return '';
+	}
+	$site_url = ( $parts['scheme'] ?? 'https' ) . '://' . strtolower( $parts['host'] ) . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' ) . '/';
+	$icons    = get_option( 'otv_service_icons_v3', array() );
+	$icons    = is_array( $icons ) ? $icons : array();
 	if ( ! isset( $icons[ $site_url ] ) ) {
 		$icons[ $site_url ] = array( '', 0 );
-		update_option( 'otv_service_icons_v2', $icons, false );
+		update_option( 'otv_service_icons_v3', $icons, false );
 		if ( ! wp_next_scheduled( 'otv_refresh_service_icons' ) ) {
 			wp_schedule_event( time() + 30, 'otv_three_days', 'otv_refresh_service_icons' );
 		}
+		// A new service gets its icon soon, not at the next 3-day run.
+		wp_schedule_single_event( time() + 30, 'otv_refresh_service_icons' );
 		return '';
 	}
 	$file = (string) $icons[ $site_url ][0];
@@ -279,7 +287,7 @@ function otv_service_icon_url( string $site_url ): string {
 
 /** Cron: download again the icons older than 3 days (or never fetched). */
 function otv_refresh_service_icons(): void {
-	$icons = get_option( 'otv_service_icons_v2', array() );
+	$icons = get_option( 'otv_service_icons_v3', array() );
 	if ( ! is_array( $icons ) || ! $icons ) {
 		return;
 	}
@@ -313,7 +321,7 @@ function otv_refresh_service_icons(): void {
 		// A failed fetch keeps the previous file and tries again in an hour.
 		$icons[ $url ] = '' !== $file ? array( $file, time() ) : array( (string) $entry[0], time() - OTV_SERVICE_ICONS_EVERY + HOUR_IN_SECONDS );
 	}
-	update_option( 'otv_service_icons_v2', $icons, false );
+	update_option( 'otv_service_icons_v3', $icons, false );
 }
 
 /**
