@@ -236,7 +236,7 @@ function otv_account_service_links(): array {
  * One copy for the whole site (uploads/otv-service-icons), refreshed in the
  * background every 3 days by WP-Cron, never while a page is built. Readers
  * load the local file only; until it exists the menu shows an inline SVG.
- * Option otv_service_icons: service url => array( file name, time fetched ).
+ * Option otv_service_icons_v2: service url => array( file name, time fetched ).
  */
 const OTV_SERVICE_ICONS_EVERY = 3 * DAY_IN_SECONDS;
 
@@ -259,11 +259,11 @@ add_action( 'otv_refresh_service_icons', 'otv_refresh_service_icons' );
  * @return string Icon URL, or '' when there is none (yet).
  */
 function otv_service_icon_url( string $site_url ): string {
-	$icons = get_option( 'otv_service_icons', array() );
+	$icons = get_option( 'otv_service_icons_v2', array() );
 	$icons = is_array( $icons ) ? $icons : array();
 	if ( ! isset( $icons[ $site_url ] ) ) {
 		$icons[ $site_url ] = array( '', 0 );
-		update_option( 'otv_service_icons', $icons, false );
+		update_option( 'otv_service_icons_v2', $icons, false );
 		if ( ! wp_next_scheduled( 'otv_refresh_service_icons' ) ) {
 			wp_schedule_event( time() + 30, 'otv_three_days', 'otv_refresh_service_icons' );
 		}
@@ -279,7 +279,7 @@ function otv_service_icon_url( string $site_url ): string {
 
 /** Cron: download again the icons older than 3 days (or never fetched). */
 function otv_refresh_service_icons(): void {
-	$icons = get_option( 'otv_service_icons', array() );
+	$icons = get_option( 'otv_service_icons_v2', array() );
 	if ( ! is_array( $icons ) || ! $icons ) {
 		return;
 	}
@@ -289,11 +289,10 @@ function otv_refresh_service_icons(): void {
 		if ( time() - (int) $entry[1] < OTV_SERVICE_ICONS_EVERY - HOUR_IN_SECONDS ) {
 			continue;
 		}
-		$remote = otv_site_icon_url( (string) $url );
-		$file   = '';
-		if ( '' !== $remote ) {
+		$file = '';
+		foreach ( otv_service_icon_candidates( (string) $url ) as $remote ) {
 			$response = wp_safe_remote_get( $remote, array( 'timeout' => 10, 'limit_response_size' => 200 * KB_IN_BYTES ) );
-			$type     = is_wp_error( $response ) ? '' : strtolower( strtok( (string) wp_remote_retrieve_header( $response, 'content-type' ), ';' ) );
+			$type     = is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ? '' : strtolower( strtok( (string) wp_remote_retrieve_header( $response, 'content-type' ), ';' ) );
 			$exts     = array(
 				'image/png'                => 'png',
 				'image/jpeg'               => 'jpg',
@@ -302,66 +301,85 @@ function otv_refresh_service_icons(): void {
 				'image/x-icon'             => 'ico',
 				'image/vnd.microsoft.icon' => 'ico',
 			);
-			$body     = is_wp_error( $response ) ? '' : (string) wp_remote_retrieve_body( $response );
-			if ( isset( $exts[ $type ] ) && '' !== $body && wp_mkdir_p( $dir ) ) {
+			$body     = isset( $exts[ $type ] ) ? (string) wp_remote_retrieve_body( $response ) : '';
+			if ( '' !== $body && wp_mkdir_p( $dir ) ) {
 				$name = md5( (string) $url ) . '.' . $exts[ $type ];
 				if ( false !== file_put_contents( $dir . '/' . $name, $body ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
 					$file = $name;
+					break;
 				}
 			}
 		}
 		// A failed fetch keeps the previous file and tries again in an hour.
 		$icons[ $url ] = '' !== $file ? array( $file, time() ) : array( (string) $entry[0], time() - OTV_SERVICE_ICONS_EVERY + HOUR_IN_SECONDS );
 	}
-	update_option( 'otv_service_icons', $icons, false );
+	update_option( 'otv_service_icons_v2', $icons, false );
 }
 
 /**
- * The icon a site announces for itself (<link rel="icon"> of its home page).
+ * Addresses to try for the icon of a service, best first.
  *
- * @param string $site_url Address of the site.
- * @return string Icon URL, or '' when there is none.
+ * Always starts from the home page of the service's host (a link may be a
+ * login redirect such as /session/sso). An icon on another host, for example
+ * after a redirect to a login server, is ignored.
+ *
+ * @param string $site_url Address of the service.
+ * @return string[]
  */
-function otv_site_icon_url( string $site_url ): string {
-	$icon     = '';
-	$response = wp_safe_remote_get(
-		$site_url,
-		array(
-			'timeout'             => 3,
-			'redirection'         => 3,
-			'limit_response_size' => 200 * KB_IN_BYTES,
-		)
-	);
+function otv_service_icon_candidates( string $site_url ): array {
+	$parts = wp_parse_url( $site_url );
+	$host  = strtolower( (string) ( $parts['host'] ?? '' ) );
+	if ( '' === $host ) {
+		return array();
+	}
+	$root = ( $parts['scheme'] ?? 'https' ) . '://' . $host . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' ) . '/';
+	$list = array();
+
+	$response = wp_safe_remote_get( $root, array( 'timeout' => 5, 'redirection' => 3, 'limit_response_size' => 200 * KB_IN_BYTES ) );
 	if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
-		$html = (string) wp_remote_retrieve_body( $response );
-		$best = '';
-		if ( preg_match_all( '~<link\b[^>]*>~i', $html, $tags ) ) {
-			foreach ( $tags[0] as $tag ) {
-				if ( ! preg_match( '~\brel=(["\'])(.*?)\1~i', $tag, $rel ) || ! preg_match( '~\bhref=(["\'])(.*?)\1~i', $tag, $href ) ) {
-					continue;
-				}
-				$rels = preg_split( '~\s+~', strtolower( trim( $rel[2] ) ) );
-				if ( in_array( 'icon', $rels, true ) ) {
-					$best = $href[2];
-					break; // A plain icon wins.
-				}
-				if ( '' === $best && in_array( 'apple-touch-icon', $rels, true ) ) {
-					$best = $href[2];
-				}
-			}
+		$final = $root;
+		$obj   = $response['http_response'] ?? null;
+		if ( is_object( $obj ) && method_exists( $obj, 'get_response_object' ) && ! empty( $obj->get_response_object()->url ) ) {
+			$final = (string) $obj->get_response_object()->url;
 		}
-		if ( '' !== $best ) {
-			$best = html_entity_decode( $best, ENT_QUOTES );
-			if ( str_starts_with( $best, '//' ) ) {
-				$best = 'https:' . $best;
-			} elseif ( ! preg_match( '~^https?://~i', $best ) ) {
-				$parts = wp_parse_url( $site_url );
-				$base  = ( $parts['scheme'] ?? 'https' ) . '://' . ( $parts['host'] ?? '' ) . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
-				$best  = $base . ( str_starts_with( $best, '/' ) ? '' : '/' ) . $best;
+		if ( strtolower( (string) wp_parse_url( $final, PHP_URL_HOST ) ) === $host ) {
+			$best = '';
+			if ( preg_match_all( '~<link\b[^>]*>~i', (string) wp_remote_retrieve_body( $response ), $tags ) ) {
+				foreach ( $tags[0] as $tag ) {
+					if ( ! preg_match( '~\brel=(["\'])(.*?)\1~i', $tag, $rel ) || ! preg_match( '~\bhref=(["\'])(.*?)\1~i', $tag, $href ) ) {
+						continue;
+					}
+					$rels = preg_split( '~\s+~', strtolower( trim( $rel[2] ) ) );
+					if ( in_array( 'icon', $rels, true ) ) {
+						$best = $href[2];
+						break; // A plain icon wins.
+					}
+					if ( '' === $best && in_array( 'apple-touch-icon', $rels, true ) ) {
+						$best = $href[2];
+					}
+				}
 			}
-			$icon = esc_url_raw( $best, array( 'http', 'https' ) );
+			if ( '' !== $best ) {
+				$best = html_entity_decode( $best, ENT_QUOTES );
+				if ( str_starts_with( $best, '//' ) ) {
+					$best = 'https:' . $best;
+				} elseif ( ! preg_match( '~^https?://~i', $best ) ) {
+					$fp   = wp_parse_url( $final );
+					$base = ( $fp['scheme'] ?? 'https' ) . '://' . $host . ( isset( $fp['port'] ) ? ':' . $fp['port'] : '' );
+					if ( ! str_starts_with( $best, '/' ) ) {
+						$dir  = isset( $fp['path'] ) ? preg_replace( '~[^/]*$~', '', $fp['path'] ) : '/';
+						$best = $dir . $best;
+					}
+					$best = $base . $best;
+				}
+				if ( strtolower( (string) wp_parse_url( $best, PHP_URL_HOST ) ) === $host ) {
+					$list[] = esc_url_raw( $best, array( 'http', 'https' ) );
+				}
+			}
 		}
 	}
-
-	return $icon;
+	// Usual places, the last one is Nextcloud's.
+	$list[] = $root . 'favicon.ico';
+	$list[] = $root . 'core/img/favicon.ico';
+	return array_values( array_unique( array_filter( $list ) ) );
 }
