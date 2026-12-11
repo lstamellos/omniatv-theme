@@ -53,10 +53,20 @@ foreach ( otv_account_service_links() as $otv_service ) {
 		$otv_badge = ' data-otv-badge="' . esc_attr( $otv_service['key'] ) . '"';
 		otv_badges_enqueue();
 	}
-	if ( false !== strpos( $otv_links, esc_url( $otv_service['url'] ) ) ) {
+	if ( false !== strpos( $otv_links, 'href="' . esc_url( $otv_service['url'] ) . '"' ) ) {
 		// Already in the Account menu: the unread count goes on that link.
 		$otv_href  = 'href="' . esc_url( $otv_service['url'] ) . '"';
 		$otv_links = str_replace( $otv_href, $otv_href . $otv_badge, $otv_links );
+		// The menu item gets the service icon too (menu items have none of their own).
+		$otv_menu_icon = '' !== $otv_service['icon']
+			? '<img class="otv-account__icon" src="' . esc_url( $otv_service['icon'] ) . '" width="18" height="18" alt="" loading="lazy" decoding="async">'
+			: otv_icon( $otv_service['fallback'], 'otv-account__icon' );
+		$otv_links     = (string) preg_replace_callback(
+			'~(<a\b[^>]*' . preg_quote( $otv_href, '~' ) . '[^>]*>)(.*?)(</a>)~s',
+			static fn( $m ) => $m[1] . $otv_menu_icon . '<span>' . $m[2] . '</span>' . $m[3],
+			$otv_links,
+			1
+		);
 		continue;
 	}
 	$otv_icon = '' !== $otv_service['icon']
