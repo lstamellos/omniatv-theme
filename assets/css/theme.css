@@ -710,6 +710,29 @@ html[data-otv-resolved="dark"] .otv-content-box .wp-block-quote { background: #2
 .otv-totop.is-visible { opacity: 1; visibility: visible; }
 .otv-totop svg { width: 22px; height: 22px; }
 
+/* Buttons printed by plugins (WooCommerce .button / .woocommerce-button, etc.) get the
+   same look as .wp-element-button; otherwise the global link colour paints their text
+   in the accent colour, on the accent background. */
+:is(a.button, button.button, input.button, input[type="submit"].button, a.woocommerce-button, button.woocommerce-button, #respond input#submit, .wc-block-components-button:not(.is-link)) {
+	display: inline-block;
+	background: var(--wp--preset--color--accent);
+	color: #fff;
+	border: 0;
+	border-radius: 5px;
+	padding: 8px 18px;
+	font-family: var(--wp--custom--font--heading);
+	font-size: 15px;
+	font-weight: var(--wp--custom--font--heading-weight);
+	line-height: 1.4;
+	text-decoration: none;
+	cursor: pointer;
+}
+:is(a.button, button.button, input.button, input[type="submit"].button, a.woocommerce-button, button.woocommerce-button, #respond input#submit, .wc-block-components-button:not(.is-link)):is(:hover, :focus-visible) {
+	background: var(--wp--preset--color--accent-dark);
+	color: #fff;
+}
+:is(.woocommerce, .woocommerce-page) .button:disabled, :is(.woocommerce, .woocommerce-page) .button.disabled { opacity: .5; cursor: not-allowed; }
+
 /* WooCommerce My Account service cards */
 .otv-services { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 0 0 24px; }
 .otv-services__card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--otv-line); border-radius: 10px; background: var(--otv-surface); color: var(--otv-ink); text-decoration: none; }
