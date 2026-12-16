@@ -38,6 +38,10 @@ body { -webkit-font-smoothing: antialiased; }
 /* Pages outside the theme's own templates (WooCommerce) still get readable text. */
 html[data-otv-resolved="dark"] body { color: var(--otv-text); }
 img { max-width: 100%; height: auto; }
+/* Images resized in the editor carry a fixed width and height: keep their proportions on narrow screens. */
+.wp-block-image img[style*="width"][style*="height"]:not([style*="width:auto"], [style*="aspect-ratio"]) { height: auto !important; }
+/* Core stripes tables with a fixed light grey, which hides the light text of the dark scheme. */
+html[data-otv-resolved="dark"] .wp-block-table.is-style-stripes tbody tr:nth-child(odd) { background-color: var(--otv-line); }
 .screen-reader-text { position: absolute !important; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Responsive helpers ---------- */
