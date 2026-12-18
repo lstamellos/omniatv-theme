@@ -1115,3 +1115,21 @@ msgstr "Παρακολούθησε τη σειρά:"
 #: inc/avatar.php
 msgid "Generic (theme)"
 msgstr "Γενικό (θέμα)"
+
+msgid "Views"
+msgstr "Προβολές"
+
+msgid "Matomo: views column"
+msgstr "Matomo: στήλη προβολών"
+
+msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
+msgstr "Το site id αυτού του ιστότοπου στο Matomo. Αν είναι πάνω από 0, η λίστα άρθρων δείχνει ταξινομήσιμη στήλη Προβολών με τις προβολές σελίδας του Matomo. Τα άρθρα αντιστοιχούν με τον αριθμό (id) στην αρχή της διεύθυνσής τους."
+
+msgid "Matomo database"
+msgstr "Βάση δεδομένων Matomo"
+
+msgid "Table prefix"
+msgstr "Πρόθεμα πινάκων"
+
+msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
+msgstr "Κενή βάση: η βάση του WordPress. Ο χρήστης της βάσης του WordPress χρειάζεται δικαίωμα ανάγνωσης σε αυτήν."
