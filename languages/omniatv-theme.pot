@@ -1058,3 +1058,12 @@ msgstr ""
 
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr ""
+
+#: inc/post-views.php
+#, php-format
+msgid "The Views column cannot read Matomo (database “%1$s”, table prefix “%2$s”). Check the %3$s."
+msgstr ""
+
+#: inc/post-views.php
+msgid "theme settings"
+msgstr ""
