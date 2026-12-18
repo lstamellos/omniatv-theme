@@ -115,6 +115,20 @@ function otv_views_query( array $posts ): ?array {
 }
 
 /**
+ * Can Matomo's log tables be read with the current settings?
+ */
+function otv_views_readable(): bool {
+	global $wpdb;
+
+	list( $db, $prefix ) = otv_views_tables();
+	$hide = $wpdb->suppress_errors();
+	$wpdb->query( "SELECT 1 FROM `{$db}`.`{$prefix}log_action` LIMIT 1" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+	$ok = '' === $wpdb->last_error;
+	$wpdb->suppress_errors( $hide );
+	return $ok;
+}
+
+/**
  * Order a post query by views: the totals of all posts are joined to it.
  * Posts with no views (drafts too) count as 0; equal ones keep newest first.
  *
@@ -254,5 +268,30 @@ add_action(
 	'admin_head-edit.php',
 	static function () {
 		echo '<style>.fixed .column-otv_views{width:7em}</style>';
+	}
+);
+
+/* A column that stays empty says why, instead of quietly showing dashes. */
+add_action(
+	'admin_notices',
+	static function () {
+		$screen = get_current_screen();
+		if ( ! $screen || 'edit-post' !== $screen->id || ! otv_views_site_id() || ! current_user_can( 'edit_theme_options' ) || otv_views_readable() ) {
+			return;
+		}
+		list( $db, $prefix ) = otv_views_tables();
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			wp_kses(
+				sprintf(
+					/* translators: 1: database name, 2: table prefix, 3: link to the settings. */
+					__( 'The Views column cannot read Matomo (database “%1$s”, table prefix “%2$s”). Check the %3$s.', 'omniatv-theme' ),
+					esc_html( $db ),
+					esc_html( $prefix ),
+					'<a href="' . esc_url( admin_url( 'themes.php?page=otv-settings' ) ) . '">' . esc_html__( 'theme settings', 'omniatv-theme' ) . '</a>'
+				),
+				array( 'a' => array( 'href' => array() ) )
+			)
+		);
 	}
 );
