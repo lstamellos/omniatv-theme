@@ -134,6 +134,7 @@ function otv_settings_page(): void {
 					</td>
 				</tr>
 				<?php otv_site_options_rows(); ?>
+				<?php otv_inapp_rows(); ?>
 			</table>
 			<?php submit_button(); ?>
 		</form>

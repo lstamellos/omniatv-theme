@@ -37,4 +37,5 @@ require_once OTV_DIR . '/inc/badges.php';
 require_once OTV_DIR . '/inc/live-search.php';
 require_once OTV_DIR . '/inc/post-views.php';
 require_once OTV_DIR . '/inc/site-options.php';
+require_once OTV_DIR . '/inc/inapp-browser.php';
 require_once OTV_DIR . '/inc/updater.php';

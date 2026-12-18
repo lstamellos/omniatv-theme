@@ -1222,3 +1222,87 @@ msgstr "Κείμενο πάνω από το κουμπί"
 #: inc/site-options.php
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr "Απόκρυψη της κενής καρτέλας «Memberships» του Subscriptions For WooCommerce"
+
+#: inc/inapp-browser.php
+msgid "Open in new window"
+msgstr "Άνοιγμα σε νέο παράθυρο"
+
+#: inc/inapp-browser.php
+msgid "Shield"
+msgstr "Ασπίδα"
+
+#: inc/inapp-browser.php
+msgid "Browser window"
+msgstr "Παράθυρο browser"
+
+#: inc/inapp-browser.php
+msgid "Compass"
+msgstr "Πυξίδα"
+
+#: inc/inapp-browser.php
+msgid "Open this page in your browser for safer browsing and sign-in."
+msgstr "Άνοιξε τη σελίδα στον browser σου για πιο ασφαλή περιήγηση και σύνδεση."
+
+#: inc/inapp-browser.php
+msgid "Open in browser"
+msgstr "Άνοιγμα στον browser"
+
+#: inc/inapp-browser.php
+msgid "Tap the ⋯ or share button, then “Open in browser”."
+msgstr "Πάτησε το ⋯ ή το κουμπί κοινοποίησης και μετά «Άνοιγμα στον browser»."
+
+#: inc/inapp-browser.php
+msgid "Copy link"
+msgstr "Αντιγραφή συνδέσμου"
+
+#: inc/inapp-browser.php
+msgid "Link copied"
+msgstr "Ο σύνδεσμος αντιγράφηκε"
+
+#: inc/inapp-browser.php
+msgid "Dismiss"
+msgstr "Κλείσιμο"
+
+#: inc/inapp-browser.php
+msgid "In-app browsers"
+msgstr "Browsers μέσα σε εφαρμογές"
+
+#: inc/inapp-browser.php
+msgid "Offer to open the page in the phone’s browser"
+msgstr "Πρόταση ανοίγματος της σελίδας στον browser του κινητού"
+
+#: inc/inapp-browser.php
+msgid "Readers who arrive from the browser built into Facebook, Instagram, TikTok, X and similar apps see a dismissible bar at the bottom. Nothing opens or redirects until they tap. The app cannot watch what happens in their own browser, and some sign-ins (Google) do not work inside those apps. Detection happens in the browser, so pages stay cacheable."
+msgstr "Οι αναγνώστες που έρχονται από τον browser που είναι ενσωματωμένος στο Facebook, το Instagram, το TikTok, το X και παρόμοιες εφαρμογές βλέπουν μια μπάρα κάτω, που κλείνει. Τίποτα δεν ανοίγει και δεν γίνεται ανακατεύθυνση μέχρι να πατήσουν. Η εφαρμογή δεν μπορεί να παρακολουθήσει τι γίνεται στον δικό τους browser και κάποιες συνδέσεις (Google) δεν δουλεύουν μέσα σε αυτές. Ο εντοπισμός γίνεται στον browser, άρα οι σελίδες παραμένουν cacheable."
+
+#: inc/inapp-browser.php
+msgid "Only on sign-in, account and checkout pages (WooCommerce)"
+msgstr "Μόνο στις σελίδες σύνδεσης, λογαριασμού και ταμείου (WooCommerce)"
+
+#: inc/inapp-browser.php
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: inc/inapp-browser.php
+msgid "Button text"
+msgstr "Κείμενο κουμπιού"
+
+#: inc/inapp-browser.php
+msgid "Hint where no button can work (Facebook, Instagram on iPhone)"
+msgstr "Υπόδειξη όπου δεν μπορεί να δουλέψει κουμπί (Facebook, Instagram σε iPhone)"
+
+#: inc/inapp-browser.php
+msgid "Icon"
+msgstr "Εικονίδιο"
+
+#: inc/inapp-browser.php
+msgid "No icon"
+msgstr "Χωρίς εικονίδιο"
+
+#: inc/inapp-browser.php
+msgid "My own image"
+msgstr "Δική μου εικόνα"
+
+#: inc/inapp-browser.php
+msgid "Choose image"
+msgstr "Επιλογή εικόνας"

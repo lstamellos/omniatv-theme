@@ -15,6 +15,11 @@ works on any WordPress site.
   others) become players and post cards, and YouTube embeds use the
   privacy-enhanced address. Optional featured image and subtitle in feeds.
   Both are set under Appearance > Theme settings.
+- **In-app browser notice** (off by default): readers arriving from the built-in
+  browser of Facebook, Instagram, TikTok, X and similar apps see a dismissible bar
+  offering to open the page in the phone's browser (message, button, hint and icon
+  are settings). Never redirects on its own; detected in the browser, so pages stay
+  cacheable.
 - **Newspaper (tagDiv) compatibility**: reads `td_post_video`,
   `td_post_theme_settings` (subtitle, source, primary category) as they are,
   and unwraps leftover Composer shortcodes. A site can switch from Newspaper
