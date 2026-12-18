@@ -185,7 +185,10 @@ function otv_views_of( WP_Post $post ): ?int {
 add_filter(
 	'manage_post_posts_columns',
 	static function ( $columns ) {
-		$title = 0 === strpos( get_user_locale(), 'el' ) ? 'Προβολές' : 'Views';
+		if ( ! otv_views_site_id() ) {
+			return $columns;
+		}
+		$title = __( 'Views', 'omniatv-theme' );
 		$new   = array();
 		foreach ( $columns as $key => $label ) {
 			if ( 'date' === $key ) {
@@ -217,6 +220,9 @@ add_action(
 add_filter(
 	'manage_edit-post_sortable_columns',
 	static function ( $columns ) {
+		if ( ! otv_views_site_id() ) {
+			return $columns;
+		}
 		$columns['otv_views'] = array( 'otv_views', true );
 		return $columns;
 	}

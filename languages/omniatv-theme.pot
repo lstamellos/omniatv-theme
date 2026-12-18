@@ -1040,3 +1040,21 @@ msgstr ""
 #: inc/avatar.php
 msgid "Generic (theme)"
 msgstr ""
+
+msgid "Views"
+msgstr ""
+
+msgid "Matomo: views column"
+msgstr ""
+
+msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
+msgstr ""
+
+msgid "Matomo database"
+msgstr ""
+
+msgid "Table prefix"
+msgstr ""
+
+msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
+msgstr ""
