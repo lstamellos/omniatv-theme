@@ -109,7 +109,7 @@ add_action(
 			'i'  => $icon_html,
 		);
 
-		$css = '#otv-inapp{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;gap:12px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--wp--preset--color--header,#fff);color:var(--wp--preset--color--body,#222);border-top:3px solid var(--wp--preset--color--accent,#00a1b9);box-shadow:0 -4px 16px rgba(0,0,0,.18);font:15px/1.4 system-ui,sans-serif}'
+		$css = '#otv-inapp{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;gap:12px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--otv-surface,#fff);color:var(--otv-text,#222);border-top:3px solid var(--wp--preset--color--accent,#00a1b9);box-shadow:0 -4px 16px rgba(0,0,0,.18);font:15px/1.4 system-ui,sans-serif}'
 			. '#otv-inapp .i{flex:none;color:var(--wp--preset--color--accent,#00a1b9);display:flex}#otv-inapp img{border-radius:6px}'
 			. '#otv-inapp .t{flex:1;min-width:0}#otv-inapp .a{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}'
 			. '#otv-inapp a,#otv-inapp button{font:inherit;font-weight:600;border-radius:6px;padding:7px 14px;cursor:pointer;text-decoration:none;border:1px solid var(--wp--preset--color--accent,#00a1b9);background:transparent;color:inherit}'
