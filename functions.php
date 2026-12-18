@@ -23,6 +23,7 @@ require_once OTV_DIR . '/inc/series-links.php';
 require_once OTV_DIR . '/inc/lightbox.php';
 require_once OTV_DIR . '/inc/custom-css.php';
 require_once OTV_DIR . '/inc/share.php';
+require_once OTV_DIR . '/inc/rel-me.php';
 require_once OTV_DIR . '/inc/embeds.php';
 require_once OTV_DIR . '/inc/feed.php';
 require_once OTV_DIR . '/inc/settings.php';
