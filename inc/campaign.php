@@ -11,11 +11,15 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Whether a product is a campaign. By default: crowdfunding is enabled for it
- * in the "Crowdfunding for WooCommerce" plugin. Sites with another mechanism
- * (a category, another plugin) use the `otv_is_campaign_product` filter.
+ * in the "Crowdfunding for WooCommerce" plugin, or the product is in the
+ * category set in Theme settings. Sites with another mechanism use the `otv_is_campaign_product` filter.
  */
 function otv_is_campaign_product( int $product_id ): bool {
 	$campaign = 'yes' === get_post_meta( $product_id, '_alg_crowdfunding_enabled', true );
+	$category = (string) get_option( 'otv_campaign_category', '' );
+	if ( ! $campaign && '' !== $category ) {
+		$campaign = has_term( $category, 'product_cat', $product_id );
+	}
 	return (bool) apply_filters( 'otv_is_campaign_product', $campaign, $product_id );
 }
 

@@ -36,6 +36,10 @@ works on any WordPress site.
   matching articles from the third character on (keyboard and screen reader
   friendly, loaded only when used; uses ElasticPress when active). Turn it off
   with the `otv_live_search` filter.
+- Small site switches under Appearance > Theme settings, all off until set:
+  liveblog auto-archive days, WebP for generated image sizes, a campaign
+  product category, the Matomo tracking code, Yoast's Greek word count, and a
+  single sign-in button on the signed-out My Account page.
 - Classic menu locations, so existing menus keep working.
 - Template part slots for site-specific content: `post-before`, `post-after`.
 
