@@ -1133,3 +1133,12 @@ msgstr "Πρόθεμα πινάκων"
 
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr "Κενή βάση: η βάση του WordPress. Ο χρήστης της βάσης του WordPress χρειάζεται δικαίωμα ανάγνωσης σε αυτήν."
+
+#: inc/post-views.php
+#, php-format
+msgid "The Views column cannot read Matomo (database “%1$s”, table prefix “%2$s”). Check the %3$s."
+msgstr "Η στήλη Προβολές δεν μπορεί να διαβάσει το Matomo (βάση «%1$s», πρόθεμα πινάκων «%2$s»). Έλεγξε τις %3$s."
+
+#: inc/post-views.php
+msgid "theme settings"
+msgstr "ρυθμίσεις θέματος"
