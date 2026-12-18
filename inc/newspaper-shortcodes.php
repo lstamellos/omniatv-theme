@@ -654,11 +654,11 @@ function otv_np_shortcodes(): array {
 					continue;
 				}
 				$icon = otv_icon( 'twitter' === $key ? 'x-twitter' : $key );
-				$out .= '<a class="otv-np-social" href="' . esc_url( $atts[ $key ] ) . '" target="_blank" rel="noopener">' . $icon . '<span>' . esc_html( $names[ $key ] ) . '</span></a>';
+				$out .= '<a class="otv-np-social" href="' . esc_url( $atts[ $key ] ) . '" target="_blank" rel="noopener me">' . $icon . '<span>' . esc_html( $names[ $key ] ) . '</span></a>';
 			}
 			if ( ! empty( $atts['extra_social_url'] ) ) {
 				$name = (string) ( $atts['extra_social_name'] ?? '' );
-				$out .= '<a class="otv-np-social" href="' . esc_url( $atts['extra_social_url'] ) . '" target="_blank" rel="noopener">' . otv_icon( 'peertube' === strtolower( $name ) ? 'peertube' : 'play' ) . '<span>' . esc_html( $name ) . '</span></a>';
+				$out .= '<a class="otv-np-social" href="' . esc_url( $atts['extra_social_url'] ) . '" target="_blank" rel="noopener me">' . otv_icon( 'peertube' === strtolower( $name ) ? 'peertube' : 'play' ) . '<span>' . esc_html( $name ) . '</span></a>';
 			}
 			$style = otv_np_style( $atts['tdc_css'] ?? '' );
 			return $out ? '<div class="otv-np-socials"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . $out . '</div>' : '';
