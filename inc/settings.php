@@ -47,6 +47,26 @@ add_action(
 				'default'           => false,
 			)
 		);
+		register_setting(
+			'otv_settings',
+			'otv_matomo_site_id',
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+				'default'           => 0,
+			)
+		);
+		foreach ( array( 'otv_matomo_db', 'otv_matomo_prefix' ) as $name ) {
+			register_setting(
+				'otv_settings',
+				$name,
+				array(
+					'type'              => 'string',
+					'sanitize_callback' => static fn( $text ) => preg_replace( '/[^A-Za-z0-9_$]/', '', (string) $text ),
+					'default'           => '',
+				)
+			);
+		}
 	}
 );
 
@@ -97,6 +117,20 @@ function otv_settings_page(): void {
 					<td>
 						<label><input type="checkbox" name="otv_feed_media" value="1" <?php checked( (bool) get_option( 'otv_feed_media' ) ); ?>> <?php esc_html_e( 'Show the featured image and the subtitle above the text', 'omniatv-theme' ); ?></label>
 						<p class="description"><?php esc_html_e( 'Applies to feeds that carry the full text of articles.', 'omniatv-theme' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="otv-matomo-site"><?php esc_html_e( 'Matomo: views column', 'omniatv-theme' ); ?></label></th>
+					<td>
+						<input id="otv-matomo-site" type="number" min="0" name="otv_matomo_site_id" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_matomo_site_id', 0 ) ); ?>">
+						<p class="description"><?php esc_html_e( 'Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address.', 'omniatv-theme' ); ?></p>
+						<p>
+							<label for="otv-matomo-db"><?php esc_html_e( 'Matomo database', 'omniatv-theme' ); ?></label>
+							<input id="otv-matomo-db" type="text" name="otv_matomo_db" class="regular-text" placeholder="<?php echo esc_attr( DB_NAME ); ?>" value="<?php echo esc_attr( (string) get_option( 'otv_matomo_db', '' ) ); ?>">
+							<label for="otv-matomo-prefix"><?php esc_html_e( 'Table prefix', 'omniatv-theme' ); ?></label>
+							<input id="otv-matomo-prefix" type="text" name="otv_matomo_prefix" class="regular-text" placeholder="matomo_" value="<?php echo esc_attr( (string) get_option( 'otv_matomo_prefix', '' ) ); ?>">
+						</p>
+						<p class="description"><?php esc_html_e( 'Empty database: the WordPress one. The WordPress database user needs read access to it.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
 			</table>
