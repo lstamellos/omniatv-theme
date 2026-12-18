@@ -36,6 +36,9 @@ works on any WordPress site.
   matching articles from the third character on (keyboard and screen reader
   friendly, loaded only when used; uses ElasticPress when active). Turn it off
   with the `otv_live_search` filter.
+- **Post views** (off by default): a sortable "Views" column in the list of
+  posts, read from a Matomo on the same database server. Set up under
+  Appearance > Theme settings.
 - Classic menu locations, so existing menus keep working.
 - Template part slots for site-specific content: `post-before`, `post-after`.
 

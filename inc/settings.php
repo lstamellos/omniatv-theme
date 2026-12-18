@@ -99,6 +99,7 @@ function otv_settings_page(): void {
 						<p class="description"><?php esc_html_e( 'Applies to feeds that carry the full text of articles.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
+				<?php otv_views_settings_rows(); ?>
 			</table>
 			<?php submit_button(); ?>
 		</form>

@@ -1115,3 +1115,27 @@ msgstr "Παρακολούθησε τη σειρά:"
 #: inc/avatar.php
 msgid "Generic (theme)"
 msgstr "Γενικό (θέμα)"
+
+#: inc/post-views.php
+msgid "Views"
+msgstr "Προβολές"
+
+#: inc/post-views.php
+msgid "Post views: Matomo database"
+msgstr "Προβολές άρθρων: βάση του Matomo"
+
+#: inc/post-views.php
+msgid "Adds a sortable “Views” column to the list of posts. Matomo’s database has to be on the same server and readable by the WordPress database user, and permalinks have to start with %post_id%. Empty: no column."
+msgstr "Προσθέτει στη λίστα άρθρων στήλη «Προβολές» με ταξινόμηση. Η βάση του Matomo πρέπει να βρίσκεται στον ίδιο server και να τη διαβάζει ο χρήστης βάσης του WordPress, και οι μόνιμοι σύνδεσμοι να αρχίζουν με %post_id%. Κενό: χωρίς στήλη."
+
+#: inc/post-views.php
+msgid "Matomo table prefix"
+msgstr "Πρόθεμα πινάκων του Matomo"
+
+#: inc/post-views.php
+msgid "Matomo site ID"
+msgstr "ID ιστότοπου στο Matomo"
+
+#: inc/post-views.php
+msgid "The ID of this website in Matomo. 0: no column."
+msgstr "Το ID αυτού του ιστότοπου στο Matomo. 0: χωρίς στήλη."

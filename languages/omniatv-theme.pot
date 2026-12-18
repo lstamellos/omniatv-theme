@@ -1040,3 +1040,27 @@ msgstr ""
 #: inc/avatar.php
 msgid "Generic (theme)"
 msgstr ""
+
+#: inc/post-views.php
+msgid "Views"
+msgstr ""
+
+#: inc/post-views.php
+msgid "Post views: Matomo database"
+msgstr ""
+
+#: inc/post-views.php
+msgid "Adds a sortable “Views” column to the list of posts. Matomo’s database has to be on the same server and readable by the WordPress database user, and permalinks have to start with %post_id%. Empty: no column."
+msgstr ""
+
+#: inc/post-views.php
+msgid "Matomo table prefix"
+msgstr ""
+
+#: inc/post-views.php
+msgid "Matomo site ID"
+msgstr ""
+
+#: inc/post-views.php
+msgid "The ID of this website in Matomo. 0: no column."
+msgstr ""
