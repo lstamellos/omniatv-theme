@@ -133,6 +133,7 @@ function otv_settings_page(): void {
 						<p class="description"><?php esc_html_e( 'Empty database: the WordPress one. The WordPress database user needs read access to it.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
+				<?php otv_site_options_rows(); ?>
 			</table>
 			<?php submit_button(); ?>
 		</form>

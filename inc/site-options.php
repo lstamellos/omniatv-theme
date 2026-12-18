@@ -1,0 +1,224 @@
+<?php
+/**
+ * Small switches for things a site often sets up itself, each off or empty
+ * until it is set in Appearance → Theme settings (each site of a network has
+ * its own): liveblog auto-archive, WebP sizes, a campaign category, the Matomo
+ * tracking code, Yoast's Greek word count, and the signed-out My Account page.
+ *
+ * @package omniatv-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'admin_init',
+	static function () {
+		$fields = array(
+			'otv_liveblog_archive_days' => array( 'integer', 'absint', 0 ),
+			'otv_webp_sizes'            => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
+			'otv_campaign_category'     => array( 'string', 'sanitize_title', '' ),
+			'otv_matomo_tracking'       => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
+			'otv_matomo_url'            => array( 'string', 'esc_url_raw', '' ),
+			'otv_yoast_no_wordcount'    => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
+			'otv_single_signin'         => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
+			'otv_signin_text'           => array( 'string', 'sanitize_text_field', '' ),
+			'otv_hide_memberships'      => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
+		);
+		foreach ( $fields as $name => $field ) {
+			register_setting(
+				'otv_settings',
+				$name,
+				array(
+					'type'              => $field[0],
+					'sanitize_callback' => $field[1],
+					'default'           => $field[2],
+				)
+			);
+		}
+	}
+);
+
+/* Liveblogs end on their own this many days after the last entry. */
+add_filter(
+	'liveblog_auto_archive_days',
+	static function ( $days ) {
+		$set = absint( get_option( 'otv_liveblog_archive_days', 0 ) );
+		return $set > 0 ? $set : $days;
+	}
+);
+
+/*
+ * WebP for the generated sizes of JPEG and PNG uploads. Only the sizes WordPress
+ * saves without naming a file get it: the uploaded file keeps its format, which
+ * sharing previews and newsletter thumbnails are made from.
+ */
+add_filter(
+	'image_editor_output_format',
+	static function ( $formats, $filename ) {
+		if ( get_option( 'otv_webp_sizes' ) && empty( $filename ) ) {
+			$formats['image/jpeg'] = 'image/webp';
+			$formats['image/png']  = 'image/webp';
+		}
+		return $formats;
+	},
+	10,
+	2
+);
+add_filter( 'wp_editor_set_quality', static fn( $quality, $mime ) => get_option( 'otv_webp_sizes' ) && 'image/webp' === $mime ? 80 : $quality, 10, 2 );
+/* The block editor would otherwise make the sizes in the browser, bypassing the above. */
+add_filter( 'wp_client_side_media_processing_enabled', static fn( $on ) => get_option( 'otv_webp_sizes' ) ? false : $on );
+
+/**
+ * The Matomo tracking code, for sites whose cookie plugin does not print it.
+ * Uses the site id of the "views" setting; the tracker is the site's own
+ * /analytics/ unless an address is set.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		$site = absint( get_option( 'otv_matomo_site_id', 0 ) );
+		if ( ! $site || ! get_option( 'otv_matomo_tracking' ) ) {
+			return;
+		}
+		$cmplz = (array) get_option( 'cmplz_options', array() );
+		if ( 'matomo' === ( $cmplz['compile_statistics'] ?? '' ) ) {
+			return; /* Complianz prints it. */
+		}
+		$url = (string) get_option( 'otv_matomo_url', '' );
+		if ( '' === $url ) {
+			$url = preg_replace( '~^(https?://[^/]+).*$~', '$1', home_url( '/' ) ) . '/analytics/';
+		}
+		printf(
+			"<script>var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u=%s;_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','%d']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s)})();</script>\n",
+			wp_json_encode( trailingslashit( $url ), JSON_UNESCAPED_SLASHES ),
+			$site
+		);
+	},
+	20
+);
+
+/* Yoast counts the Article wordCount with str_word_count(), which cannot count Greek: better none than a wrong one. */
+add_filter(
+	'wpseo_schema_article',
+	static function ( $data ) {
+		if ( get_option( 'otv_yoast_no_wordcount' ) && is_array( $data ) ) {
+			unset( $data['wordCount'] );
+		}
+		return $data;
+	},
+	20
+);
+
+/* Hide the empty "Memberships" tab Subscriptions For WooCommerce adds to My Account. */
+add_filter(
+	'woocommerce_account_menu_items',
+	static function ( $items ) {
+		if ( get_option( 'otv_hide_memberships' ) ) {
+			unset( $items['wps_memberships'] );
+		}
+		return $items;
+	},
+	99
+);
+add_action(
+	'template_redirect',
+	static function () {
+		if ( get_option( 'otv_hide_memberships' ) && function_exists( 'is_account_page' ) && is_account_page() && isset( $GLOBALS['wp']->query_vars['wps_memberships'] ) ) {
+			wp_safe_redirect( wc_get_page_permalink( 'myaccount' ), 302 );
+			exit;
+		}
+	}
+);
+
+/*
+ * Signed-out My Account: one sign-in button instead of the login, register and
+ * lost-password forms, for sites whose accounts live in an external sign-in.
+ * wp_login_url() is what such an integration redirects, and wp-login.php stays
+ * untouched so administrators are not locked out. Nothing else is printed
+ * between the two hooks, which would otherwise be dropped.
+ */
+add_action(
+	'woocommerce_before_customer_login_form',
+	static function () {
+		if ( get_option( 'otv_single_signin' ) ) {
+			$GLOBALS['otv_signin_level'] = ob_get_level() + 1;
+			ob_start();
+		}
+	},
+	PHP_INT_MIN
+);
+add_action(
+	'woocommerce_after_customer_login_form',
+	static function () {
+		if ( ! get_option( 'otv_single_signin' ) || ob_get_level() !== ( $GLOBALS['otv_signin_level'] ?? -1 ) ) {
+			return; /* Not our buffer: leave the page as it is. */
+		}
+		ob_end_clean();
+		$text = (string) get_option( 'otv_signin_text', '' );
+		printf(
+			'<div class="otv-signin">%s<p><a class="button wp-element-button" href="%s" rel="nofollow">%s</a></p></div>',
+			'' === $text ? '' : '<p>' . esc_html( $text ) . '</p>',
+			esc_url( wp_login_url( wc_get_page_permalink( 'myaccount' ) ) ),
+			esc_html__( 'Sign in / Register', 'omniatv-theme' )
+		);
+	},
+	PHP_INT_MAX
+);
+
+/** Table rows of the settings screen. */
+function otv_site_options_rows(): void {
+	?>
+	<tr>
+		<th scope="row"><label for="otv-lb-days"><?php esc_html_e( 'Liveblogs: archive after (days)', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-lb-days" type="number" min="0" name="otv_liveblog_archive_days" class="small-text" value="<?php echo esc_attr( (string) absint( get_option( 'otv_liveblog_archive_days', 0 ) ) ); ?>">
+			<p class="description"><?php esc_html_e( 'A liveblog ends on its own this many days after its last entry. 0: the plugin’s own default.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Images', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_webp_sizes" value="1" <?php checked( (bool) get_option( 'otv_webp_sizes' ) ); ?>> <?php esc_html_e( 'Make the generated image sizes WebP', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'JPEG and PNG uploads keep their own format; only the sizes WordPress generates become WebP, and the browser does not make the sizes itself.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-campaign-cat"><?php esc_html_e( 'Campaign product category', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-campaign-cat" type="text" name="otv_campaign_category" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_campaign_category', '' ) ); ?>">
+			<p class="description"><?php esc_html_e( 'Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Matomo tracking code', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_matomo_tracking" value="1" <?php checked( (bool) get_option( 'otv_matomo_tracking' ) ); ?>> <?php esc_html_e( 'Print the Matomo tracking code', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it.', 'omniatv-theme' ); ?></p>
+			<p>
+				<label for="otv-matomo-url"><?php esc_html_e( 'Matomo address', 'omniatv-theme' ); ?></label>
+				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
+			</p>
+			<p class="description"><?php esc_html_e( 'Empty: /analytics/ on this website’s own domain.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Yoast SEO', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_yoast_no_wordcount" value="1" <?php checked( (bool) get_option( 'otv_yoast_no_wordcount' ) ); ?>> <?php esc_html_e( 'Leave wordCount out of the Article data', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Yoast counts words with a function that cannot count Greek and would publish a wrong number.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_single_signin" value="1" <?php checked( (bool) get_option( 'otv_single_signin' ) ); ?>> <?php esc_html_e( 'Signed out: one sign-in button instead of the login and register forms', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is.', 'omniatv-theme' ); ?></p>
+			<p>
+				<label for="otv-signin-text"><?php esc_html_e( 'Text above the button', 'omniatv-theme' ); ?></label>
+				<input id="otv-signin-text" type="text" name="otv_signin_text" class="large-text" value="<?php echo esc_attr( (string) get_option( 'otv_signin_text', '' ) ); ?>">
+			</p>
+			<p><label><input type="checkbox" name="otv_hide_memberships" value="1" <?php checked( (bool) get_option( 'otv_hide_memberships' ) ); ?>> <?php esc_html_e( 'Hide the empty “Memberships” tab of Subscriptions For WooCommerce', 'omniatv-theme' ); ?></label></p>
+		</td>
+	</tr>
+	<?php
+}

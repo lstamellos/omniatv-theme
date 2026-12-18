@@ -1067,3 +1067,83 @@ msgstr ""
 #: inc/post-views.php
 msgid "theme settings"
 msgstr ""
+
+#: inc/site-options.php
+msgid "Liveblogs: archive after (days)"
+msgstr ""
+
+#: inc/site-options.php
+msgid "A liveblog ends on its own this many days after its last entry. 0: the plugin’s own default."
+msgstr ""
+
+#: inc/site-options.php
+msgid "Images"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Make the generated image sizes WebP"
+msgstr ""
+
+#: inc/site-options.php
+msgid "JPEG and PNG uploads keep their own format; only the sizes WordPress generates become WebP, and the browser does not make the sizes itself."
+msgstr ""
+
+#: inc/site-options.php
+msgid "Campaign product category"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them."
+msgstr ""
+
+#: inc/site-options.php
+msgid "Matomo tracking code"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Print the Matomo tracking code"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it."
+msgstr ""
+
+#: inc/site-options.php
+msgid "Matomo address"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Empty: /analytics/ on this website’s own domain."
+msgstr ""
+
+#: inc/site-options.php
+msgid "Yoast SEO"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Leave wordCount out of the Article data"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Yoast counts words with a function that cannot count Greek and would publish a wrong number."
+msgstr ""
+
+#: inc/site-options.php
+msgid "WooCommerce: My Account"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Signed out: one sign-in button instead of the login and register forms"
+msgstr ""
+
+#: inc/site-options.php
+msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
+msgstr ""
+
+#: inc/site-options.php
+msgid "Text above the button"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
+msgstr ""
