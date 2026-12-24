@@ -1306,3 +1306,17 @@ msgstr "Δική μου εικόνα"
 #: inc/inapp-browser.php
 msgid "Choose image"
 msgstr "Επιλογή εικόνας"
+
+#: inc/cart-link.php
+msgid "My cart"
+msgstr "Το καλάθι μου"
+
+#: inc/site-options.php
+msgid "Add “My cart” to the account menu, with the number of items in it"
+msgstr "Προσθήκη της επιλογής «Το καλάθι μου» στο μενού λογαριασμού, με τον αριθμό των προϊόντων"
+
+#: inc/cart-link.php
+msgid "item in the cart"
+msgid_plural "items in the cart"
+msgstr[0] "προϊόν στο καλάθι"
+msgstr[1] "προϊόντα στο καλάθι"

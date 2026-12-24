@@ -30,7 +30,7 @@ works on any WordPress site.
 - Theme blocks: featured video/image, category badge, author and date,
   byline with avatar (Molongui Authorship and Co-Authors Plus aware),
   subtitle, share buttons, menu by location (incl. off-canvas mobile menu),
-  account (login / user menu), light/dark toggle, back to top, sub-categories,
+  account (login / user menu, optionally with "My cart" and its item count), light/dark toggle, back to top, sub-categories,
   WooCommerce contribution banner.
 - **Campaign pages**: WooCommerce products with crowdfunding enabled
   (Crowdfunding for WooCommerce) get a landing-page layout automatically:
