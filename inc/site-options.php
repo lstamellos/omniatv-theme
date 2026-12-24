@@ -211,6 +211,7 @@ function otv_site_options_rows(): void {
 	<tr>
 		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
 		<td>
+			<p><label><input type="checkbox" name="otv_account_cart" value="1" <?php checked( (bool) get_option( 'otv_account_cart' ) ); ?>> <?php esc_html_e( 'Add “My cart” to the account menu, with the number of items in it', 'omniatv-theme' ); ?></label></p>
 			<label><input type="checkbox" name="otv_single_signin" value="1" <?php checked( (bool) get_option( 'otv_single_signin' ) ); ?>> <?php esc_html_e( 'Signed out: one sign-in button instead of the login and register forms', 'omniatv-theme' ); ?></label>
 			<p class="description"><?php esc_html_e( 'For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is.', 'omniatv-theme' ); ?></p>
 			<p>

@@ -1147,3 +1147,17 @@ msgstr ""
 #: inc/site-options.php
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
+
+#: inc/cart-link.php
+msgid "My cart"
+msgstr ""
+
+#: inc/site-options.php
+msgid "Add “My cart” to the account menu, with the number of items in it"
+msgstr ""
+
+#: inc/cart-link.php
+msgid "item in the cart"
+msgid_plural "items in the cart"
+msgstr[0] ""
+msgstr[1] ""

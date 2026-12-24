@@ -45,6 +45,7 @@ if ( has_nav_menu( 'account' ) ) {
 	$otv_profile = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : get_edit_profile_url();
 	$otv_links   = '<ul class="otv-account__list"><li><a href="' . esc_url( $otv_profile ) . '">' . otv_icon( 'user', 'otv-account__icon' ) . '<span>' . esc_html__( 'My account', 'omniatv-theme' ) . '</span></a></li></ul>';
 }
+$otv_links = otv_cart_menu_link( $otv_links );
 /* Community services (forum, video platform) of the site, when known. */
 $otv_services = '';
 foreach ( otv_account_service_links() as $otv_service ) {
