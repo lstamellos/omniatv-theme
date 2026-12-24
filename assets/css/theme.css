@@ -740,6 +740,15 @@ html[data-otv-resolved="dark"] .otv-content-box .wp-block-quote { background: #2
 }
 :is(.woocommerce, .woocommerce-page) .button:disabled, :is(.woocommerce, .woocommerce-page) .button.disabled { opacity: .5; cursor: not-allowed; }
 
+/* Subscriptions For WooCommerce (My account > Subscriptions) sets black text and
+   light grey rows and headings, which are unreadable in the dark scheme. */
+html[data-otv-resolved="dark"] .wps_sfw_account_additional_wrap { border-color: var(--otv-line); }
+html[data-otv-resolved="dark"] .wps_sfw_account_additional_wrap table :is(th, td) { color: var(--otv-text); border-color: var(--otv-line); }
+html[data-otv-resolved="dark"] :is(.wps_sfw_details_wrap table.shop_table, .wps_sfw_account_wrap table tbody) tr:nth-of-type(even) { background-color: var(--otv-surface); }
+html[data-otv-resolved="dark"] .wps_sfw_details_wrap h3 { background: var(--otv-surface); border-color: var(--otv-line); color: var(--otv-ink); }
+html[data-otv-resolved="dark"] a.wps_sfw_sub_detail_back { color: var(--otv-ink); }
+html[data-otv-resolved="dark"] .wps_sfw_sub_detail_back svg path { fill: currentColor; }
+
 /* WooCommerce My Account service cards */
 .otv-services { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 0 0 24px; }
 .otv-services__card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--otv-line); border-radius: 10px; background: var(--otv-surface); color: var(--otv-ink); text-decoration: none; }
