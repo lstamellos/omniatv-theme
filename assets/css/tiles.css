@@ -954,7 +954,8 @@ body.otv-tiles .otv-share__btn--whatsapp { background: #128c7e; }
 body.otv-tiles .wp-block-file__button.wp-element-button { background: var(--ot-accent); color: #0e1116 !important; }
 body.otv-tiles .otv-search-title__prefix { color: var(--ot-accent-ink); }
 body.otv-tiles :is(.woocommerce-privacy-policy-link, .woocommerce-terms-and-conditions-link, .otv-np-bigtitle__title, .otv-byline__names a) { color: var(--ot-accent-ink) !important; }
-body.otv-tiles .otv-main--page .otv-np-zone :is(li a, p a, a.button.product_type_simple) { color: var(--ot-accent-ink); }
+body.otv-tiles .otv-main--page :is(.otv-np-zone, .otv-content-box) :is(li, p) a:not(.wp-element-button, .otv-np-btn) { color: var(--ot-accent-ink); }
+body.otv-tiles .otv-main--page .otv-np-zone a.button.product_type_simple { color: var(--ot-accent-ink) !important; }
 body.otv-tiles .otv-main--page .otv-np-zone .otv-np-title a { color: inherit !important; }
 body.otv-tiles .wp-block-heading.is-style-badge.has-background a { color: inherit; }
 body.otv-tiles .otv-support__form .otv-sf-note { opacity: 1; color: #fff; }
