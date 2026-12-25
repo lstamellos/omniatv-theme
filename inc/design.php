@@ -125,13 +125,17 @@ function otv_has_own_fonts(): bool {
 	return false;
 }
 
-/* Front page: templates/tiles-front.html. */
+/*
+ * Front page. A static front page shows that page's own content, edited in the
+ * page editor (templates/tiles-front-page.html); when the front page lists
+ * posts, templates/tiles-front.html composes it.
+ */
 foreach ( array( 'frontpage_template_hierarchy', 'home_template_hierarchy' ) as $otv_hook ) {
 	add_filter(
 		$otv_hook,
 		static function ( $templates ) {
 			if ( otv_is_tiles() && is_front_page() && ! is_paged() ) {
-				array_unshift( $templates, 'tiles-front.php' );
+				array_unshift( $templates, is_page() ? 'tiles-front-page.php' : 'tiles-front.php' );
 			}
 			return $templates;
 		}
@@ -189,6 +193,17 @@ add_filter(
 		return $templates;
 	},
 	20
+);
+
+/* Parts of a page's content that belong to the new design only. */
+add_filter(
+	'pre_render_block',
+	static function ( $html, $block ) {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		return ! otv_is_tiles() && ! is_admin() && preg_match( '/(?:^|\s)otv-new-only(?:\s|$)/', $class ) ? '' : $html;
+	},
+	10,
+	2
 );
 
 /* Every template's header and footer become the design's own. */

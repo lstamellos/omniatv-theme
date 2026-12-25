@@ -1699,3 +1699,11 @@ msgstr "Σειρές"
 #: inc/design.php
 msgid "Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual."
 msgstr "Ονόματα, slugs ή IDs, με κόμμα. Λείπουν μόνο από τα πλακίδια θεμάτων· παντού αλλού εμφανίζονται κανονικά."
+
+msgctxt "Pattern title"
+msgid "Front page: opening of the new design"
+msgstr "Αρχική: εισαγωγή της νέας εμφάνισης"
+
+msgctxt "Pattern description"
+msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
+msgstr "Θεματικές, κύρια άρθρα, νεότερα, ζωντανή τηλεόραση, πλαίσιο στήριξης και πλακίδια θεμάτων. Μπαίνει στην αρχή του περιεχομένου της αρχικής σελίδας· η κλασική εμφάνιση δεν το δείχνει."
