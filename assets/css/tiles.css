@@ -760,7 +760,7 @@ body.otv-tiles.otv-video-list .otv-list > li:first-child .otv-card__meta time { 
 body.otv-tiles .otv-aside__title { margin: 0 0 14px; font: var(--ot-w-display) 20px/1.2 var(--ot-display); letter-spacing: -.025em; }
 .otv-aside__pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .otv-aside__pills .otv-label { text-decoration: none; }
-.otv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.otv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding-bottom: 4px; }
 .otv-filters a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--ot-line); border-radius: 999px; background: var(--ot-tile); color: var(--ot-ink); font: var(--ot-w-strong) 14px/1.2 var(--ot-strong); text-decoration: none; }
 .otv-filters a[aria-current] { background: var(--ot-ink); border-color: var(--ot-ink); color: var(--ot-tile); }
 body.otv-tiles .otv-list-heading { margin: 18px 0 14px; font: var(--ot-w-display) 28px/1.1 var(--ot-display); letter-spacing: -.03em; }
