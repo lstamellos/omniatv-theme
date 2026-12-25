@@ -913,7 +913,7 @@ body.otv-tiles .otv-main--page .otv-np-zone .otv-widget:has(> .wp-block-buttons:
 /* The wrapper stops short of the window on wide screens; without this the page sits to the left. */
 body.otv-tiles .otv-main--page:has(.otv-np-zone) :is(.otv-content-box, .wp-block-post-content) { box-sizing: border-box; width: 100%; max-width: none !important; margin-inline: auto !important; padding-inline: 0 !important; }
 /* The support box of the front page, under the share buttons of an article. */
-body.otv-tiles .otv-article__support { box-sizing: border-box; width: fit-content; max-width: 100%; margin: 20px auto !important; }
+body.otv-tiles .otv-article__support { box-sizing: border-box; width: 100%; margin: 20px auto !important; }
 /* The box lays itself out by the room it has: one line when wide, stacked in a narrow column. */
 body.otv-tiles .otv-support--card { display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 14px 28px; }
 body.otv-tiles .otv-support--card .otv-support__title { margin: 0; }
@@ -921,3 +921,18 @@ body.otv-tiles .otv-support--card .otv-support__form { flex: 0 1 auto; min-width
 body.otv-tiles .otv-support--card .otv-support__form .otv-sf { margin: 0; }
 body.otv-tiles .otv-support--card .otv-support__button { margin: 0; }
 body.otv-tiles .otv-support.otv-support--card .otv-sf button.button.button { flex: 1 0 140px; margin: 0; padding-inline: 24px; }
+
+/* Under an article: as wide as the text, with smaller type and controls. */
+body.otv-tiles .otv-article__support.otv-support--card { justify-content: space-between; gap: 12px 20px; padding: 14px 18px; }
+body.otv-tiles .otv-article__support .otv-support__title { font-size: 18px; }
+body.otv-tiles .otv-article__support .otv-support__form { flex: 1 1 420px; }
+body.otv-tiles .otv-article__support .otv-sf { justify-content: flex-end; gap: 8px; font-size: 14px; }
+body.otv-tiles .otv-article__support .otv-sf input[type="number"][name="alg_open_price"] { width: 76px; height: 38px; font-size: 14px; }
+body.otv-tiles .otv-article__support .otv-seg { height: 38px; }
+body.otv-tiles .otv-article__support .otv-seg span { padding: 0 12px; font-size: 13px; }
+body.otv-tiles .otv-article__support.otv-support .otv-sf button.button.button { flex: 1 1 120px; max-width: 220px; min-height: 38px; padding: 0 18px; font-size: 14px; }
+@media (max-width: 600px) {
+	body.otv-tiles .otv-article__support.otv-support--card { justify-content: center; }
+	body.otv-tiles .otv-article__support .otv-sf { justify-content: center; }
+	body.otv-tiles .otv-article__support.otv-support .otv-sf button.button.button { max-width: none; }
+}
