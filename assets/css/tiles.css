@@ -613,6 +613,6 @@ body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-displa
 @media (min-width: 1141px) {
 	.otv-header--tiles .otv-header__inner { column-gap: 10px; }
 }
-@media (min-width: 1141px) and (max-width: 1279px) {
+@media (min-width: 1141px) and (max-width: 1309px) {
 	.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 7px; }
 }
