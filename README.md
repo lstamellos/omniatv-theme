@@ -72,6 +72,8 @@ built from the same blocks. Light, dark and automatic colours all work.
 - "List header" shows the name, description, article count, RSS and series
   links of a list. A topics page is any page with a "Stories (tiles)" block in
   the "index" layout.
+- Fonts: the ones set under Appearance > Editor > Styles (body, headings,
+  light). Without any, the design uses Inter and Manrope.
 - Menus: "Header main bar", "Mobile menu", "Front page: topic chips" and the
   three footer locations.
 - The front page is `templates/tiles-front.html`, built from the pattern

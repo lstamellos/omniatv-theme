@@ -103,10 +103,27 @@ add_filter(
 	static function ( $classes ) {
 		if ( otv_is_tiles() ) {
 			$classes[] = 'otv-tiles';
+			if ( otv_has_own_fonts() ) {
+				$classes[] = 'otv-site-fonts';
+			}
 		}
 		return $classes;
 	}
 );
+
+/**
+ * Whether the site chose its own fonts under Styles: the design then uses them
+ * instead of the ones it comes with.
+ */
+function otv_has_own_fonts(): bool {
+	foreach ( array( 'body', 'heading' ) as $role ) {
+		$path = array( 'custom', 'font', $role );
+		if ( wp_get_global_settings( $path ) !== wp_get_global_settings( $path, array( 'origin' => 'base' ) ) ) {
+			return true;
+		}
+	}
+	return false;
+}
 
 /* Front page: templates/tiles-front.html. */
 foreach ( array( 'frontpage_template_hierarchy', 'home_template_hierarchy' ) as $otv_hook ) {
