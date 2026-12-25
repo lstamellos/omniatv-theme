@@ -130,6 +130,7 @@ add_filter(
 
 /*
  * "Check again" on Dashboard > Updates also refreshes the release cache.
+ * Priority 9: before core's own theme check on this hook, which reads it.
  */
 add_action(
 	'load-update-core.php',
@@ -138,5 +139,6 @@ add_action(
 		if ( isset( $_GET['force-check'] ) && current_user_can( 'update_themes' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			otv_updater_latest_release( true );
 		}
-	}
+	},
+	9
 );
