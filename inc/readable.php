@@ -14,7 +14,13 @@ function otv_color_luminance( string $color ): ?float {
 	$color = strtolower( trim( $color ) );
 	$named = array( 'white' => '#ffffff', 'black' => '#000000', 'yellow' => '#ffff00', 'silver' => '#c0c0c0', 'gray' => '#808080', 'grey' => '#808080', 'whitesmoke' => '#f5f5f5', 'purple' => '#800080', 'navy' => '#000080' );
 	$color = $named[ $color ] ?? $color;
-	if ( preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})\b/', $color, $m ) ) {
+	if ( preg_match( '/^#([0-9a-f]{6})([0-9a-f]{2})$/', $color, $m ) ) {
+		if ( hexdec( $m[2] ) < 128 ) {
+			return null;
+		}
+		$color = '#' . $m[1];
+	}
+	if ( preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/', $color, $m ) ) {
 		$hex = 3 === strlen( $m[1] ) ? $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2] : $m[1];
 		$rgb = array_map( 'hexdec', str_split( $hex, 2 ) );
 	} elseif ( preg_match( '/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:[\s,\/]+([\d.]+))?/', $color, $m ) ) {
@@ -37,7 +43,7 @@ function otv_color_luminance( string $color ): ?float {
 
 /* The background color an element was given by hand, if any. */
 function otv_own_background( WP_HTML_Tag_Processor $tag, string $style ): ?float {
-	if ( preg_match( '/(?:^|;)\s*background(?:-color)?\s*:\s*(#[0-9a-f]{3,6}|rgba?\([^)]*\)|[a-z]+)/i', $style, $m ) ) {
+	if ( preg_match( '/(?:^|;)\s*background(?:-color)?\s*:\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|[a-z]+)/i', $style, $m ) ) {
 		return otv_color_luminance( $m[1] );
 	}
 	$attribute = $tag->get_attribute( 'bgcolor' );
@@ -59,13 +65,17 @@ function otv_mark_colors( string $html ): string {
 	}
 	$tag = new WP_HTML_Tag_Processor( $html );
 	while ( $tag->next_tag() ) {
+		// The page builder's own boxes are recolored by the style sheet.
+		if ( preg_match( '/(?:^|\s)otv-np-(?:zone|row|col)(?:\s|$)/', (string) $tag->get_attribute( 'class' ) ) ) {
+			continue;
+		}
 		$style      = (string) $tag->get_attribute( 'style' );
 		$background = otv_own_background( $tag, $style );
 		if ( null !== $background ) {
-			$tag->add_class( $background > 0.4 ? 'otv-onlight' : 'otv-ondark' );
+			$tag->add_class( $background > 0.25 ? 'otv-onlight' : 'otv-ondark' );
 			continue;
 		}
-		if ( preg_match( '/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,6}|rgba?\([^)]*\)|[a-z]+)/i', $style, $m ) ) {
+		if ( preg_match( '/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|[a-z]+)/i', $style, $m ) ) {
 			$text = otv_color_luminance( $m[1] );
 			if ( null !== $text && $text < 0.09 ) {
 				$tag->add_class( 'otv-darktext' );

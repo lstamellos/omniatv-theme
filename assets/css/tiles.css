@@ -953,7 +953,7 @@ html[data-otv-resolved="dark"] body.otv-tiles .cookies-per-purpose a { color: va
 body.otv-tiles .otv-share__btn--whatsapp { background: #128c7e; }
 body.otv-tiles .wp-block-file__button.wp-element-button { background: var(--ot-accent); color: #0e1116 !important; }
 body.otv-tiles .otv-search-title__prefix { color: var(--ot-accent-ink); }
-body.otv-tiles :is(.woocommerce-privacy-policy-link, .woocommerce-terms-and-conditions-link, .otv-np-bigtitle__title) { color: var(--ot-accent-ink); }
+body.otv-tiles :is(.woocommerce-privacy-policy-link, .woocommerce-terms-and-conditions-link, .otv-np-bigtitle__title, .otv-byline__names a) { color: var(--ot-accent-ink) !important; }
 body.otv-tiles .otv-main--page .otv-np-zone :is(li a, p a, a.button.product_type_simple) { color: var(--ot-accent-ink); }
 body.otv-tiles .otv-main--page .otv-np-zone .otv-np-title a { color: inherit !important; }
 body.otv-tiles .wp-block-heading.is-style-badge.has-background a { color: inherit; }
@@ -961,3 +961,7 @@ body.otv-tiles .otv-support__form .otv-sf-note { opacity: 1; color: #fff; }
 /* Long addresses must not push the page sideways. */
 body.otv-tiles .otv-comment__body { overflow-wrap: anywhere; }
 body.otv-tiles .otv-content-box a { overflow-wrap: anywhere; }
+/* A table colored by hand keeps its color in every row. */
+html[data-otv-resolved="dark"] body.otv-tiles .otv-content-box table.otv-onlight :is(tr, td, th) { background-color: transparent !important; }
+body.otv-tiles .woocommerce-checkout-review-order-table :is(th, td) { overflow-wrap: anywhere; }
+@media (max-width: 500px) { body.otv-tiles .woocommerce-checkout-review-order-table { table-layout: fixed; width: 100%; } }
