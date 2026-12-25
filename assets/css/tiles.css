@@ -344,7 +344,7 @@ html[data-otv-resolved="dark"] .otv-logo-dark { display: block !important; }
 
 /* Topic strip */
 .otv-stories .otv-st-topics ul { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
-.otv-st-topics li { flex: 0 0 220px; }
+.otv-st-topics li { position: relative; flex: 0 0 220px; }
 .otv-st-topics li a { height: 100%; padding: 18px 20px; box-sizing: border-box; }
 .otv-stories .otv-st-topics .otv-st__title { font-size: 20px; line-height: 1.2; }
 .otv-st-topics .otv-st__meta { font-size: 12px; }
