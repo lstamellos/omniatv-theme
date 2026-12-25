@@ -209,6 +209,13 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: product page', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_subscription_form" value="1" <?php checked( (bool) get_option( 'otv_subscription_form' ) ); ?>> <?php esc_html_e( 'Subscription and open price products: amount first, duration as an optional extra', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'For Subscriptions For WooCommerce and Product Open Pricing. The frequency choice becomes two buttons, the amount a large field, and the duration is closed under the button.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
 		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
 		<td>
 			<p><label><input type="checkbox" name="otv_account_cart" value="1" <?php checked( (bool) get_option( 'otv_account_cart' ) ); ?>> <?php esc_html_e( 'Add “My cart” to the account menu, with the number of items in it', 'omniatv-theme' ); ?></label></p>

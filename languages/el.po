@@ -1320,3 +1320,23 @@ msgid "item in the cart"
 msgid_plural "items in the cart"
 msgstr[0] "προϊόν στο καλάθι"
 msgstr[1] "προϊόντα στο καλάθι"
+
+#: inc/site-options.php
+msgid "WooCommerce: product page"
+msgstr "WooCommerce: σελίδα προϊόντος"
+
+#: inc/site-options.php
+msgid "Subscription and open price products: amount first, duration as an optional extra"
+msgstr "Προϊόντα συνδρομής και ελεύθερης τιμής: πρώτα το ποσό, η διάρκεια ως προαιρετική επιλογή"
+
+#: inc/site-options.php
+msgid "For Subscriptions For WooCommerce and Product Open Pricing. The frequency choice becomes two buttons, the amount a large field, and the duration is closed under the button."
+msgstr "Για τα Subscriptions For WooCommerce και Product Open Pricing. Η επιλογή συχνότητας γίνεται δύο κουμπιά, το ποσό μεγάλο πεδίο και η διάρκεια μένει κλειστή κάτω από το κουμπί."
+
+#: inc/subscription-form.php
+msgid "Set a duration"
+msgstr "Ορισμός διάρκειας"
+
+#: inc/subscription-form.php
+msgid "Without a duration, the subscription continues until you stop it."
+msgstr "Χωρίς διάρκεια, η συνδρομή συνεχίζεται μέχρι να τη σταματήσετε."
