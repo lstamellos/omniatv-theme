@@ -219,6 +219,7 @@ add_action(
 	static function () {
 		register_nav_menus(
 			array(
+				'header-main'  => __( 'Header: main menu (new design)', 'omniatv-theme' ),
 				'chips'        => __( 'Front page: topic chips (new design)', 'omniatv-theme' ),
 				'footer-legal' => __( 'Footer: legal pages (new design)', 'omniatv-theme' ),
 			)

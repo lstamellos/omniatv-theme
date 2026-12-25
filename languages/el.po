@@ -1449,6 +1449,9 @@ msgstr "Τέλος προεπισκόπησης"
 msgid "Preview new design"
 msgstr "Προεπισκόπηση νέας εμφάνισης"
 
+msgid "Header: main menu (new design)"
+msgstr "Κεφαλίδα: κύριο μενού (νέα εμφάνιση)"
+
 msgid "Front page: topic chips (new design)"
 msgstr "Αρχική: γραμμή θεματικών (νέα εμφάνιση)"
 
