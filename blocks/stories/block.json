@@ -12,6 +12,7 @@
 		"terms": { "type": "string", "default": "", "label": "Topics or categories: names, slugs or IDs, comma separated (empty = all; topic box: the recently active topics; strip: the topics with the most articles)" },
 		"count": { "type": "integer", "default": 0, "label": "How many (0 = the layout's own number)" },
 		"days": { "type": "integer", "default": 0, "label": "Topic strip: only topics with an article in the last N days (0 = no limit)" },
+		"hide": { "type": "string", "default": "", "label": "Topic strip: tags to leave out (names, slugs or IDs, comma separated)" },
 		"tone": { "type": "string", "enum": [ "", "rose", "sky", "sand", "slate", "lilac", "mint" ], "default": "", "label": "Colour of the topic box" },
 		"more": { "type": "string", "default": "", "label": "Link text to all (empty = default)" },
 		"moreUrl": { "type": "string", "default": "", "label": "Link to all (empty = the topic's page)" },

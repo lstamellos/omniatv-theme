@@ -337,7 +337,10 @@ function otv_stories_render( array $a ): string {
 		case 'topics':
 			$dates = array();
 			if ( ! $named ) {
-				foreach ( array_slice( otv_stories_busy_tags( max( 0, (int) ( $a['days'] ?? 0 ) ) ), 0, $count, true ) as $id => $time ) {
+				$busy   = otv_stories_busy_tags( max( 0, (int) ( $a['days'] ?? 0 ) ) );
+				$hidden = otv_stories_terms( (string) ( $a['hide'] ?? '' ) );
+				$busy   = array_diff_key( $busy, array_flip( wp_list_pluck( $hidden, 'term_id' ) ) );
+				foreach ( array_slice( $busy, 0, $count, true ) as $id => $time ) {
 					$term = get_term( $id, 'post_tag' );
 					if ( $term instanceof WP_Term ) {
 						$terms[]      = $term;

@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:omniatv/stories {"layout":"topics","days":90,"title":"<?php echo esc_attr__( 'Topics we follow', 'omniatv-theme' ); ?>"} /-->
+<!-- wp:omniatv/stories {"layout":"topics","days":90,"hide":"Χρυσή Αυγή","title":"<?php echo esc_attr__( 'Topics we follow', 'omniatv-theme' ); ?>"} /-->
 <!-- wp:group {"className":"otv-row otv-row--2","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-row otv-row--2">
 <!-- wp:omniatv/stories {"layout":"box","tone":"rose"} /-->
