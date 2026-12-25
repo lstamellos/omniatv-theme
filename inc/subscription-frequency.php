@@ -142,6 +142,21 @@ add_action(
 			2
 		);
 
+		/*
+		 * Product lists add to the cart with AJAX, which skips any redirect the
+		 * site keeps for the add to cart link of an older subscription product.
+		 */
+		add_filter(
+			'woocommerce_loop_add_to_cart_link',
+			static function ( $html, $product ) {
+				return otv_sub_product_id() !== $product->get_id() && 'yes' === get_post_meta( $product->get_id(), '_wps_sfw_product', true )
+					? str_replace( 'ajax_add_to_cart', '', $html )
+					: $html;
+			},
+			50,
+			2
+		);
+
 		add_shortcode( 'otv_support_form', 'otv_sub_support_form' );
 	}
 );
