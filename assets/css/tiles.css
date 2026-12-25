@@ -975,3 +975,16 @@ body.otv-tiles .woocommerce-checkout-review-order-table :is(th, td) { overflow-w
 	body.otv-tiles .woocommerce-checkout-review-order-table .product-total { width: 84px; font-size: 13px; overflow-wrap: normal; }
 }
 body.otv-tiles .otv-np-pricing__features a { color: var(--ot-accent-ink) !important; }
+
+/* Boxes that plugins draw white: table of contents, shop notices, payment and select boxes. */
+html[data-otv-resolved="dark"] body.otv-tiles :is(.ez-toc-sidebar, .ez-toc-sticky-title-container) { background: var(--ot-tile) !important; border-color: var(--ot-line) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles .ez-toc-sidebar :is(p, a, li, span, label) { color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles :is(.wc-block-components-notice-banner, .woocommerce-info, .woocommerce-message, .woocommerce-error) { background: var(--ot-tile) !important; color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles .wc-block-components-notice-banner__content { color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles :is(.wc-block-components-notice-banner, .woocommerce-info, .woocommerce-message, .woocommerce-error) a:not(.button, .wp-element-button) { color: var(--ot-accent-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles #payment div.payment_box { background: var(--ot-chip); color: var(--ot-ink); }
+html[data-otv-resolved="dark"] body.otv-tiles #payment div.payment_box::before { border-bottom-color: var(--ot-chip); }
+html[data-otv-resolved="dark"] body.otv-tiles #payment div.payment_box :is(p, label, legend) { color: var(--ot-ink); }
+html[data-otv-resolved="dark"] body.otv-tiles :is(.select2-container--default .select2-selection--single, .select2-dropdown, .select2-search__field) { background: var(--ot-tile) !important; border-color: var(--ot-line) !important; color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles .select2-selection__rendered { color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles .wc-block-components-notice-banner a.button.wc-forward { color: var(--ot-accent-ink) !important; opacity: 1; }
