@@ -68,10 +68,6 @@ function otv_list_box( string $title, array $terms, string $kind ): string {
 
 function otv_list_aside(): string {
 	$html = '';
-	// The videos lists use the whole width for their pictures.
-	if ( otv_is_video_list() && ! otv_is_series( get_queried_object() ) ) {
-		return '';
-	}
 	if ( is_tag() || is_category() ) {
 		$term = get_queried_object();
 		if ( ! $term instanceof WP_Term ) {
@@ -162,25 +158,6 @@ add_action(
 	}
 );
 
-/* Whether the page shown is a list of the videos category (theme setting) or of one below it. */
-function otv_is_video_list(): bool {
-	$video = (int) get_option( 'otv_video_category', 0 );
-	if ( ! $video || ! is_category() ) {
-		return false;
-	}
-	$id = (int) get_queried_object_id();
-	return $id === $video || cat_is_ancestor_of( $video, $id );
-}
-add_filter(
-	'body_class',
-	static function ( $classes ) {
-		if ( otv_is_tiles() && otv_is_video_list() && ! is_paged() && ! otv_is_series( get_queried_object() ) ) {
-			$classes[] = 'otv-video-list';
-		}
-		return $classes;
-	}
-);
-
 /* The topics page: most covered topics as large tiles, then the rest. */
 function otv_list_topics(): string {
 	$terms = otv_list_top_tags( 60 );
@@ -212,7 +189,6 @@ function otv_list_excerpt( WP_Post $post, int $words ): string {
 }
 
 function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
-	static $row = 0;
 	switch ( $part ) {
 		case 'filters':
 			return otv_list_filters();
@@ -239,11 +215,6 @@ function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
 			. '<strong>' . esc_html( get_the_date( _x( 'd/m', 'short date', 'omniatv-theme' ), $post ) ) . '</strong>'
 			. ( wp_date( 'Y' ) === $year ? '' : '<small>' . esc_html( $year ) . '</small>' )
 			. '<span>' . esc_html( get_the_date( 'H:i', $post ) ) . '</span></time></span>';
-	}
-	// A heading between rows: "From the archive" after the latest of a series.
-	++$row;
-	if ( 4 === $row && ! is_paged() && is_category() && otv_is_series( get_queried_object() ) ) {
-		return '<h2 class="otv-list-heading">' . esc_html__( 'From the archive', 'omniatv-theme' ) . '</h2>';
 	}
 	return '';
 }
