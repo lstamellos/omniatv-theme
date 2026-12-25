@@ -175,6 +175,22 @@ foreach ( array( 'single', 'category', 'tag', 'author', 'search', 'home' ) as $o
 }
 unset( $otv_type );
 
+/*
+ * The shop draws its checkout (also: order received, pay for an order) with a
+ * bare header of its own and no footer. The design keeps the site's, as on the
+ * cart. After the shop's filter, so that this template comes first.
+ */
+add_filter(
+	'page_template_hierarchy',
+	static function ( $templates ) {
+		if ( otv_is_tiles() && function_exists( 'is_checkout' ) && is_checkout() ) {
+			array_unshift( $templates, 'tiles-checkout.php' );
+		}
+		return $templates;
+	},
+	20
+);
+
 /* Every template's header and footer become the design's own. */
 add_filter(
 	'render_block_data',
