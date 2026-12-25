@@ -911,4 +911,4 @@ body.otv-tiles .otv-main--page .otv-np-zone .otv-widget:has(> .wp-block-buttons:
 	body.otv-tiles .otv-main--page .otv-np-zone .otv-np-col { flex-basis: 100%; max-width: 100%; }
 }
 /* The wrapper stops short of the window on wide screens; without this the page sits to the left. */
-body.otv-tiles .otv-main--page:has(.otv-np-zone) :is(.otv-content-box, .wp-block-post-content) { box-sizing: border-box; width: 100%; max-width: none !important; margin-inline: auto !important; }
+body.otv-tiles .otv-main--page:has(.otv-np-zone) :is(.otv-content-box, .wp-block-post-content) { box-sizing: border-box; width: 100%; max-width: none !important; margin-inline: auto !important; padding-inline: 0 !important; }
