@@ -25,7 +25,12 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:omniatv/post-category /-->
 <!-- wp:post-title {"level":2,"isLink":true,"className":"otv-card__title"} /-->
 <!-- wp:omniatv/list-part {"part":"excerpt","words":50} /-->
+<!-- wp:group {"className":"otv-card__foot","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-card__foot">
 <!-- wp:omniatv/post-meta {"className":"otv-card__meta"} /-->
+<!-- wp:omniatv/list-part {"part":"tags"} /-->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>

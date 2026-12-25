@@ -188,6 +188,23 @@ function otv_list_excerpt( WP_Post $post, int $words ): string {
 	return '' === $text ? '' : '<p class="otv-card__excerpt">' . esc_html( html_entity_decode( $text, ENT_QUOTES ) ) . '</p>';
 }
 
+/* An article's tags for its row, without the hidden topics. */
+function otv_list_tags( WP_Post $post ): string {
+	$terms = get_the_terms( $post, 'post_tag' );
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		return '';
+	}
+	$hidden = array_map( 'mb_strtolower', array_map( 'trim', explode( ',', (string) get_option( 'otv_hidden_topics', '' ) ) ) );
+	$items  = '';
+	foreach ( $terms as $term ) {
+		$link = get_term_link( $term );
+		if ( ! is_wp_error( $link ) && ! in_array( mb_strtolower( $term->name ), $hidden, true ) ) {
+			$items .= '<li><a href="' . esc_url( $link ) . '" rel="tag">' . esc_html( $term->name ) . '</a></li>';
+		}
+	}
+	return $items ? '<ul class="otv-card__tags" aria-label="' . esc_attr__( 'Tags', 'omniatv-theme' ) . '">' . $items . '</ul>' : '';
+}
+
 function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
 	switch ( $part ) {
 		case 'filters':
@@ -207,6 +224,9 @@ function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
 	}
 	if ( 'excerpt' === $part ) {
 		return otv_list_excerpt( $post, $words );
+	}
+	if ( 'tags' === $part ) {
+		return otv_list_tags( $post );
 	}
 	if ( 'stamp' === $part ) {
 		// Date and time in a box beside the title; the year only when it is not this one.
