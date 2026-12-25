@@ -957,7 +957,7 @@ body.otv-tiles :is(.woocommerce-privacy-policy-link, .woocommerce-terms-and-cond
 body.otv-tiles .otv-main--page :is(.otv-np-zone, .otv-content-box) :is(li, p) a:not(.wp-element-button, .otv-np-btn) { color: var(--ot-accent-ink); }
 body.otv-tiles .otv-main--page .otv-np-zone a.button.product_type_simple { color: var(--ot-accent-ink) !important; }
 body.otv-tiles .otv-main--page .otv-np-zone .otv-np-title a { color: inherit !important; }
-body.otv-tiles .wp-block-heading.is-style-badge.has-background a { color: inherit; }
+body.otv-tiles .wp-block-heading.is-style-badge.has-background a { color: inherit !important; }
 body.otv-tiles .otv-support__form .otv-sf-note { opacity: 1; color: #fff; }
 /* Long addresses must not push the page sideways. */
 body.otv-tiles .otv-comment__body { overflow-wrap: anywhere; }
