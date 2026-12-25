@@ -1,0 +1,41 @@
+/* Add-to-cart form of a subscription / open price product (inc/subscription-form.php). */
+.woocommerce div.product form.cart.otv-subform,
+form.cart.otv-subform { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; max-width: 420px; margin: 20px 0 24px; }
+.otv-subform::before, .otv-subform::after { content: none !important; }
+.otv-subform, .otv-subform * { box-sizing: border-box; }
+.otv-subform > * { flex: 0 0 100%; min-width: 0; margin: 0; }
+.otv-subform [hidden] { display: none !important; }
+
+/* How often: two joined buttons. The radios stay, unseen, for keyboard and validation. */
+.otv-subform .otv-frequency { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; min-width: 0; margin: 0; padding: 4px; border: 1px solid var(--otv-line); border-radius: 9px; }
+.otv-subform .otv-frequency label { position: relative; margin: 0; cursor: pointer; }
+.otv-subform .otv-frequency input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.otv-frequency__text { display: block; position: relative; padding: 9px 12px; border-radius: var(--otv-radius); color: var(--otv-text); font-size: 15px; line-height: 1.3; text-align: center; pointer-events: none; }
+.otv-frequency input:hover + .otv-frequency__text { background: var(--otv-line); }
+.otv-frequency input:checked + .otv-frequency__text { background: var(--wp--preset--color--accent); color: #fff; font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); }
+.otv-frequency input:focus-visible + .otv-frequency__text { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+
+/* The amount: the main field. */
+.otv-amount label { display: block; margin: 0 0 6px; color: var(--otv-ink); font-family: var(--otv-font-heading); font-weight: var(--otv-heading-weight); font-size: 16px; }
+.otv-amount__box { display: flex; align-items: center; gap: 8px; padding: 0 16px 0 0; border: 2px solid var(--wp--preset--color--accent); border-radius: 7px; background: var(--otv-surface); }
+.otv-amount__box:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 30%, transparent); }
+.otv-subform .otv-amount__box input.alg_open_price { flex: 1; min-width: 0; width: auto; margin: 0; padding: 10px 14px; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--otv-ink); font: inherit; font-size: 28px; line-height: 1.2; text-align: left; }
+.otv-amount__box .popfwc-currency-symbol { color: var(--otv-muted); font-size: 24px; }
+
+/* A quantity, where the product has one, sits beside the button. */
+.woocommerce div.product form.cart.otv-subform div.quantity { float: none; flex: 0 0 auto; margin: 0; }
+.otv-subform div.quantity:has(input[type="hidden"]) { display: none; }
+.woocommerce div.product form.cart.otv-subform .single_add_to_cart_button { float: none; flex: 1 1 0; min-width: 160px; padding-block: 13px; font-size: 17px; }
+
+/* The duration: a quiet, closed extra. */
+.otv-duration { font-size: 14px; color: var(--otv-muted); }
+.otv-duration__toggle { width: fit-content; margin-inline: auto; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.otv-duration__toggle:hover { color: var(--otv-ink); }
+.otv-duration[open] { padding: 12px 14px; border: 1px dashed var(--otv-line); border-radius: 7px; }
+.otv-duration[open] .otv-duration__toggle { margin-bottom: 10px; }
+.otv-duration .wps_wsp_expiry_interval_field { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+/* The summary already names the field; the label stays for screen readers. */
+.otv-duration .wps_wsp_expiry_interval_field .wps_wsp_label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; margin: 0; overflow: hidden; }
+.otv-duration :is(input[type="number"], select) { padding: 6px 8px; border: 1px solid var(--otv-line); border-radius: var(--otv-radius); background: var(--otv-surface); color: var(--otv-ink); font: inherit; }
+.otv-duration input[type="number"] { flex: 1; min-width: 0; }
+.otv-duration__note { margin: 10px 0 0; text-align: center; font-size: 12px; }
