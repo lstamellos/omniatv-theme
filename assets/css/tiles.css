@@ -1039,3 +1039,7 @@ body.otv-tiles .otv-front-content .otv-home-cols:has(.otv-peertube-promo) .otv-c
 	body.otv-tiles .otv-front-content h2.wp-block-heading.is-style-badge { margin-bottom: -10px !important; font-size: 22px; }
 	body.otv-tiles .otv-front-content .otv-home-cols > .wp-block-column { flex-basis: 100% !important; }
 }
+/* The video section's cards and its PeerTube note stay dark. */
+body.otv-tiles .otv-front-content .otv-home-cols:has(.otv-peertube-promo) .is-style-cards .otv-card__body,
+body.otv-tiles .otv-front-content .otv-home-cols .otv-peertube-promo { background: none !important; }
+body.otv-tiles .otv-front-content .otv-home-cols .otv-peertube-promo p { color: #fff !important; }
