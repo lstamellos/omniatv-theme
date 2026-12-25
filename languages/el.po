@@ -1591,8 +1591,8 @@ msgstr[0] "%s άρθρο"
 msgstr[1] "%s άρθρα"
 
 #: inc/design.php
-msgid "Tags to leave out of the topic strip"
-msgstr "Ετικέτες εκτός της λωρίδας θεμάτων"
+msgid "Tags to leave out of the topic tiles"
+msgstr "Ετικέτες εκτός των πλακιδίων θεμάτων"
 
 #: inc/design.php
 msgid "Names, slugs or IDs, comma separated."
@@ -1695,3 +1695,7 @@ msgstr "Από το αρχείο"
 
 msgid "Our series"
 msgstr "Σειρές"
+
+#: inc/design.php
+msgid "Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual."
+msgstr "Ονόματα, slugs ή IDs, με κόμμα. Λείπουν μόνο από τα πλακίδια θεμάτων· παντού αλλού εμφανίζονται κανονικά."

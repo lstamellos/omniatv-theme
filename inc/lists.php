@@ -94,23 +94,18 @@ function otv_list_aside(): string {
 	return $html ? '<aside class="otv-aside">' . $html . '</aside>' : '';
 }
 
-/* Tags with the most articles, without the ones hidden in the theme settings. */
+/* Tags with the most articles. */
 function otv_list_top_tags( int $count ): array {
-	$hidden = array_map( 'mb_strtolower', array_map( 'trim', explode( ',', (string) get_option( 'otv_hidden_topics', '' ) ) ) );
-	$terms  = get_terms(
+	$terms = get_terms(
 		array(
 			'taxonomy'   => 'post_tag',
 			'orderby'    => 'count',
 			'order'      => 'DESC',
-			'number'     => $count + count( $hidden ),
+			'number'     => $count,
 			'hide_empty' => true,
 		)
 	);
-	if ( is_wp_error( $terms ) ) {
-		return array();
-	}
-	$terms = array_filter( $terms, static fn( $t ) => ! array_intersect( $hidden, array( mb_strtolower( $t->name ), $t->slug, (string) $t->term_id ) ) );
-	return array_slice( array_values( $terms ), 0, $count );
+	return is_wp_error( $terms ) ? array() : array_values( $terms );
 }
 
 /*
@@ -188,17 +183,16 @@ function otv_list_excerpt( WP_Post $post, int $words ): string {
 	return '' === $text ? '' : '<p class="otv-card__excerpt">' . esc_html( html_entity_decode( $text, ENT_QUOTES ) ) . '</p>';
 }
 
-/* An article's tags for its row, without the hidden topics. */
+/* An article's tags for its row. */
 function otv_list_tags( WP_Post $post ): string {
 	$terms = get_the_terms( $post, 'post_tag' );
 	if ( ! $terms || is_wp_error( $terms ) ) {
 		return '';
 	}
-	$hidden = array_map( 'mb_strtolower', array_map( 'trim', explode( ',', (string) get_option( 'otv_hidden_topics', '' ) ) ) );
-	$items  = '';
+	$items = '';
 	foreach ( $terms as $term ) {
 		$link = get_term_link( $term );
-		if ( ! is_wp_error( $link ) && ! in_array( mb_strtolower( $term->name ), $hidden, true ) ) {
+		if ( ! is_wp_error( $link ) ) {
 			$items .= '<li><a href="' . esc_url( $link ) . '" rel="tag">' . esc_html( $term->name ) . '</a></li>';
 		}
 	}

@@ -388,10 +388,10 @@ function otv_design_rows(): void {
 		</td>
 	</tr>
 	<tr>
-		<th scope="row"><label for="otv-hidden-topics"><?php esc_html_e( 'Tags to leave out of the topic strip', 'omniatv-theme' ); ?></label></th>
+		<th scope="row"><label for="otv-hidden-topics"><?php esc_html_e( 'Tags to leave out of the topic tiles', 'omniatv-theme' ); ?></label></th>
 		<td>
 			<input id="otv-hidden-topics" type="text" name="otv_hidden_topics" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_hidden_topics', '' ) ); ?>">
-			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated.', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>
