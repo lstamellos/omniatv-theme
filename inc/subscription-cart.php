@@ -160,7 +160,7 @@ add_filter(
 	'woocommerce_cart_item_subtotal',
 	static function ( $html, $item ) {
 		return is_checkout() && otv_line_is_editable( $item ) && 'month' === ( $item['otv_frequency'] ?? '' )
-			? $html . ' ' . esc_html__( '/ month', 'omniatv-theme' )
+			? '<span style="white-space:nowrap">' . $html . ' ' . esc_html__( '/ month', 'omniatv-theme' ) . '</span>'
 			: $html;
 	},
 	20,
