@@ -850,3 +850,4 @@ body.otv-tiles .has-black-background-color:is(h1, h2, h3, h4) { color: #fff !imp
 	body.otv-tiles.otv-video-list ul.otv-list > li:nth-child(n+2):nth-child(-n+5) { grid-column: 1 / -1; grid-row: auto; }
 	body.otv-tiles.otv-video-list .otv-list > li:first-child .otv-card__title { font-size: 22px; }
 }
+.otv-list .otv-card__excerpt { margin: 0; color: var(--ot-muted); font: 400 14px/1.5 var(--ot-font); }

@@ -199,7 +199,19 @@ function otv_list_topics(): string {
 		. ( $pills ? '<h2 class="otv-list-heading">' . esc_html__( 'All topics', 'omniatv-theme' ) . '</h2><ul class="otv-tx__all">' . $pills . '</ul>' : '' ) . '</div>';
 }
 
-function otv_list_part( string $part, int $post_id ): string {
+/* The first words of an article: its subtitle or excerpt, else the start of the text. */
+function otv_list_excerpt( WP_Post $post, int $words ): string {
+	if ( $words <= 0 || post_password_required( $post ) ) {
+		return '';
+	}
+	$text = otv_get_subtitle( $post->ID );
+	$text = '' !== $text ? $text : (string) $post->post_excerpt;
+	$text = '' !== trim( $text ) ? $text : excerpt_remove_blocks( strip_shortcodes( $post->post_content ) );
+	$text = wp_trim_words( $text, $words );
+	return '' === $text ? '' : '<p class="otv-card__excerpt">' . esc_html( html_entity_decode( $text, ENT_QUOTES ) ) . '</p>';
+}
+
+function otv_list_part( string $part, int $post_id, int $words = 25 ): string {
 	static $day = '', $row = 0;
 	switch ( $part ) {
 		case 'filters':
@@ -216,6 +228,9 @@ function otv_list_part( string $part, int $post_id ): string {
 	$post = get_post( $post_id );
 	if ( ! $post ) {
 		return '';
+	}
+	if ( 'excerpt' === $part ) {
+		return is_home() ? otv_list_excerpt( $post, $words ) : '';
 	}
 	if ( 'stamp' === $part ) {
 		return '<span class="otv-card__when">' . ( is_home() ? '<time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( 'H:i', $post ) ) . '</time>' : otv_stories_date( $post ) ) . '</span>';

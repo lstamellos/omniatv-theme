@@ -5,9 +5,10 @@
 	"title": "List parts",
 	"category": "theme",
 	"icon": "list-view",
-	"description": "Pieces of the article lists of the new design: day heading, time or date of a row, filters, side boxes, the topics page and the reading time.",
+	"description": "Pieces of the article lists of the new design: day heading, time or date of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row.",
 	"attributes": {
-		"part": { "type": "string", "enum": [ "day", "stamp", "filters", "aside", "topics", "reading" ], "default": "aside", "label": "Part" }
+		"part": { "type": "string", "enum": [ "day", "stamp", "filters", "aside", "topics", "reading", "excerpt" ], "default": "aside", "label": "Part" },
+		"words": { "type": "integer", "default": 25, "label": "Excerpt on the posts page: words (0 = none)" }
 	},
 	"usesContext": [ "postId" ],
 	"editorScript": "omniatv-editor-blocks",
