@@ -122,6 +122,51 @@ add_action(
 	20
 );
 
+/*
+ * The subscriptions plugin adds a "recurring total" block under the order's
+ * totals, which reads like a second total. The lines of the support product
+ * already say how often, so the block is left out unless the cart also holds
+ * another subscription.
+ */
+add_action(
+	'woocommerce_review_order_after_order_total',
+	static function () {
+		global $wp_filter;
+		if ( ! otv_sub_product_id() || otv_cart_has_other_subscription() ) {
+			return;
+		}
+		/* The plugin keeps no reference to its object, so it is looked up in the hook. */
+		foreach ( $wp_filter['woocommerce_review_order_after_order_total']->callbacks[10] ?? array() as $callback ) {
+			if ( is_array( $callback['function'] ) && 'wps_sfw_show_recurring_information' === $callback['function'][1] ) {
+				remove_action( 'woocommerce_review_order_after_order_total', $callback['function'], 10 );
+			}
+		}
+	},
+	1
+);
+
+function otv_cart_has_other_subscription(): bool {
+	foreach ( WC()->cart->get_cart() as $item ) {
+		$id = (int) ( empty( $item['variation_id'] ) ? $item['product_id'] : $item['variation_id'] );
+		if ( ! otv_line_is_editable( $item ) && 'yes' === get_post_meta( $id, '_wps_sfw_product', true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/* The checkout shows only subtotals, so a monthly one says it there. */
+add_filter(
+	'woocommerce_cart_item_subtotal',
+	static function ( $html, $item ) {
+		return is_checkout() && otv_line_is_editable( $item ) && 'month' === ( $item['otv_frequency'] ?? '' )
+			? '<span style="white-space:nowrap">' . $html . ' ' . esc_html__( '/ month', 'omniatv-theme' ) . '</span>'
+			: $html;
+	},
+	20,
+	2
+);
+
 /* "Update cart": WooCommerce has checked its nonce and set the quantities. */
 add_filter(
 	'woocommerce_update_cart_action_cart_updated',
