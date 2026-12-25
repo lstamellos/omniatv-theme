@@ -204,7 +204,7 @@ function otv_sub_style(): void {
  * Amount, frequency and button. Sends the same fields to the cart as the
  * product page. [otv_support_form button="…"] changes the button's text,
  * duration="1" adds the optional number of months where the subscriptions
- * plugin lets the customer choose one.
+ * plugin lets the customer choose one; note="0" leaves out the line about renewal.
  */
 function otv_sub_support_form( $atts = array() ): string {
 	$id      = otv_sub_product_id();
@@ -213,7 +213,7 @@ function otv_sub_support_form( $atts = array() ): string {
 		return '';
 	}
 	otv_sub_style();
-	$atts    = shortcode_atts( array( 'button' => '', 'duration' => '' ), $atts, 'otv_support_form' );
+	$atts    = shortcode_atts( array( 'button' => '', 'duration' => '', 'note' => '1' ), $atts, 'otv_support_form' );
 	/* translators: %s: site name. */
 	$button  = '' !== $atts['button'] ? $atts['button'] : sprintf( __( 'Support %s', 'omniatv-theme' ), get_bloginfo( 'name' ) );
 	$default = get_post_meta( $id, '_alg_wc_product_open_pricing_default_price', true );
@@ -241,5 +241,5 @@ function otv_sub_support_form( $atts = array() ): string {
 		. '<button type="submit" class="button wp-element-button" name="add-to-cart" value="' . (int) $id . '">' . esc_html( $button ) . '</button>'
 		. $months
 		. '</form>'
-		. '<p class="otv-sf-note">' . esc_html__( 'The monthly one renews automatically, and you can stop it whenever you like.', 'omniatv-theme' ) . '</p>';
+		. ( $atts['note'] ? '<p class="otv-sf-note">' . esc_html__( 'The monthly one renews automatically, and you can stop it whenever you like.', 'omniatv-theme' ) . '</p>' : '' );
 }

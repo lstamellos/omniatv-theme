@@ -56,9 +56,12 @@ $otv_form = '';
 if ( $otv_product > 0 && function_exists( 'wc_get_product' )
 	&& 'yes' === get_post_meta( $otv_product, '_wps_sfw_product', true )
 	&& 'yes' === get_post_meta( $otv_product, '_alg_wc_product_open_pricing_enabled', true ) ) {
+	// The small card stays short; the duration and the terms are in the cart it leads to.
+	$otv_full = 'band' === $otv_variant ? '1' : '0';
 	$otv_form = otv_sub_support_form( array(
 		'button'   => $otv_button,
-		'duration' => '1',
+		'duration' => $otv_full,
+		'note'     => $otv_full,
 	) );
 }
 
