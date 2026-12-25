@@ -8,7 +8,7 @@
  * ?otv_design=tiles to any address (or use the admin bar). Only that account
  * sees it, until ?otv_design=classic or the admin bar link ends it.
  *
- * The design is made of templates/tiles-front.html, the header-tiles and
+ * The design is made of templates/tiles-*.html, the header-tiles and
  * footer-tiles parts (used wherever a template asks for the header or footer),
  * the omniatv/stories and omniatv/support blocks, and assets/css/tiles.css.
  *
@@ -127,21 +127,18 @@ function otv_has_own_fonts(): bool {
 
 /*
  * Front page. A static front page shows that page's own content, edited in the
- * page editor (templates/tiles-front-page.html); when the front page lists
- * posts, templates/tiles-front.html composes it.
+ * page editor (templates/tiles-front-page.html). A front page that lists posts
+ * is the design's posts list, like any further page of it.
  */
-foreach ( array( 'frontpage_template_hierarchy', 'home_template_hierarchy' ) as $otv_hook ) {
-	add_filter(
-		$otv_hook,
-		static function ( $templates ) {
-			if ( otv_is_tiles() && is_front_page() && ! is_paged() ) {
-				array_unshift( $templates, is_page() ? 'tiles-front-page.php' : 'tiles-front.php' );
-			}
-			return $templates;
+add_filter(
+	'frontpage_template_hierarchy',
+	static function ( $templates ) {
+		if ( otv_is_tiles() && is_front_page() && is_page() && ! is_paged() ) {
+			array_unshift( $templates, 'tiles-front-page.php' );
 		}
-	);
-}
-unset( $otv_hook );
+		return $templates;
+	}
+);
 
 /*
  * The design's own layout of the other pages, built from the same blocks:
@@ -160,8 +157,7 @@ foreach ( array( 'single', 'category', 'tag', 'author', 'search', 'home' ) as $o
 				'home'     => 'tiles-blog',
 			);
 			if ( ! otv_is_tiles()
-				|| ( 'single' === $otv_type && ! is_singular( 'post' ) )
-				|| ( 'home' === $otv_type && is_front_page() && ! is_paged() ) ) {
+				|| ( 'single' === $otv_type && ! is_singular( 'post' ) ) ) {
 				return $templates;
 			}
 			/* A custom template chosen for one post or term stays. */
