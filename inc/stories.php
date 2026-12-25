@@ -251,7 +251,7 @@ function otv_stories_head( string $title, string $url, string $more, string $tag
  */
 function otv_stories_render( array $a ): string {
 	$layout   = (string) ( $a['layout'] ?? 'cards' );
-	$defaults = array( 'lead' => 1, 'list' => 3, 'box' => 3, 'cards' => 4, 'text' => 4, 'topics' => 6, 'video' => 3, 'feed' => 4, 'index' => 60 );
+	$defaults = array( 'lead' => 3, 'list' => 3, 'box' => 3, 'cards' => 4, 'text' => 4, 'topics' => 6, 'video' => 3, 'feed' => 4, 'index' => 60 );
 	$count    = min( 'index' === $layout ? 200 : 24, (int) ( $a['count'] ?? 0 ) ?: ( $defaults[ $layout ] ?? 4 ) );
 	$terms    = otv_stories_terms( (string) ( $a['terms'] ?? '' ) );
 	$named    = '' !== trim( (string) ( $a['terms'] ?? '' ) );
@@ -270,7 +270,8 @@ function otv_stories_render( array $a ): string {
 
 	switch ( $layout ) {
 		case 'lead':
-			$posts = otv_stories_posts( $terms, 1 );
+			// The first is the big one, the rest sit side by side under it.
+			$posts = otv_stories_posts( $terms, $count );
 			if ( ! $posts ) {
 				return '';
 			}
@@ -286,9 +287,16 @@ function otv_stories_render( array $a ): string {
 					sprintf( _n( '%d minute', '%d minutes', otv_stories_minutes( $post ), 'omniatv-theme' ), otv_stories_minutes( $post ) ),
 				)
 			);
-			return '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
+			$big = '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
 				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
 				. '<span class="otv-st__meta">' . esc_html( implode( ' · ', $meta ) ) . '</span></span></a>';
+			$rest = '';
+			foreach ( array_slice( $posts, 1 ) as $other ) {
+				$rest .= '<a class="otv-tile otv-st-second" href="' . esc_url( get_permalink( $other ) ) . '">' . otv_stories_image( $other, 'otv-st-second__media' )
+					. '<span class="otv-st-second__body">' . otv_stories_labels( $other, 0, 'kind' ) . otv_stories_title( $other, 'h2' ) . otv_stories_labels( $other, 2, 'topics' )
+					. '<span class="otv-st__meta">' . otv_stories_date( $other ) . '</span></span></a>';
+			}
+			return '' === $rest ? $big : '<div class="otv-st-leadset">' . $big . '<div class="otv-st-leadset__more">' . $rest . '</div></div>';
 
 		case 'list':
 			$posts = otv_stories_posts( $terms, $count );
