@@ -913,4 +913,11 @@ body.otv-tiles .otv-main--page .otv-np-zone .otv-widget:has(> .wp-block-buttons:
 /* The wrapper stops short of the window on wide screens; without this the page sits to the left. */
 body.otv-tiles .otv-main--page:has(.otv-np-zone) :is(.otv-content-box, .wp-block-post-content) { box-sizing: border-box; width: 100%; max-width: none !important; margin-inline: auto !important; padding-inline: 0 !important; }
 /* The support box of the front page, under the share buttons of an article. */
-body.otv-tiles .otv-article__support { width: 100%; max-width: 440px; margin: 20px auto !important; }
+body.otv-tiles .otv-article__support { box-sizing: border-box; width: 100%; max-width: 440px; margin: 20px auto !important; }
+/* With room to spare the heading, amount, frequency and button sit on one line. */
+@media (min-width: 782px) {
+	body.otv-tiles .otv-article__support { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; width: fit-content; max-width: 100%; padding: 18px 28px; }
+	body.otv-tiles .otv-article__support .otv-support__title { margin: 0; }
+	body.otv-tiles .otv-article__support .otv-sf { flex-wrap: nowrap; margin: 0; }
+	body.otv-tiles .otv-article__support .otv-sf button.button.button { flex: 0 0 auto; margin: 0; padding-inline: 28px; }
+}
