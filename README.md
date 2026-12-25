@@ -76,10 +76,12 @@ built from the same blocks. Light, dark and automatic colours all work.
   light). Without any, the design uses Inter and Manrope.
 - Menus: "Header main bar", "Mobile menu", "Front page: topic chips" and the
   three footer locations.
-- The front page is `templates/tiles-front.html`, built from the pattern
-  "Front page (new design)": edit it in the site editor, move or add
-  "Stories (tiles)" and "Support call" blocks. A topic box or the topic strip
-  with no topics set picks the recently active ones.
+- The front page: a static front page shows its own content, edited in the
+  page editor. Insert the pattern "Front page: opening of the new design" at
+  the top of it (topic chips, leading articles, latest, live TV, support box,
+  topic tiles; the classic design leaves it out). A topic box or the topic
+  strip with no topics set picks the recently active ones. A front page that
+  lists posts is the design's posts list.
 - Support button address, crowdfunding product and a logo for light
   backgrounds are theme settings.
 - Lists, topic, series, video and article pages keep their classic layout for
