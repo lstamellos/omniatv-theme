@@ -671,5 +671,5 @@ body.otv-tiles .otv-support .otv-sf button.button.button { flex: 1 1 100%; min-h
 .otv-support__form .otv-sf__duration { flex: 1 1 100%; font-size: 14px; }
 .otv-support__form .otv-sf__duration summary { cursor: pointer; text-decoration: underline; }
 .otv-support__form .otv-sf__duration label { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-body.otv-tiles .otv-support .otv-sf .otv-sf__duration input[type="number"] { width: 100px; height: 36px; border: 0; border-radius: 999px; background: #fff; color: #0e1116; }
+body.otv-tiles .otv-support .otv-sf .otv-sf__duration input[type="number"] { width: 130px; height: 36px; border: 0; border-radius: 999px; background: #fff; color: #0e1116; }
 .otv-support__form .otv-sf:has([value="once"]:checked) .otv-sf__duration { display: none; }
