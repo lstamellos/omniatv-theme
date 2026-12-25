@@ -1,6 +1,6 @@
 <?php
 /**
- * The inner pages of the "tiles" design: rows of articles grouped by day,
+ * The inner pages of the "tiles" design: rows of articles,
  * filters, side boxes, the topics page and the video lists. All of it follows
  * the site's own categories, tags, series and menus.
  *
@@ -211,8 +211,8 @@ function otv_list_excerpt( WP_Post $post, int $words ): string {
 	return '' === $text ? '' : '<p class="otv-card__excerpt">' . esc_html( html_entity_decode( $text, ENT_QUOTES ) ) . '</p>';
 }
 
-function otv_list_part( string $part, int $post_id, int $words = 25 ): string {
-	static $day = '', $row = 0;
+function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
+	static $row = 0;
 	switch ( $part ) {
 		case 'filters':
 			return otv_list_filters();
@@ -230,26 +230,18 @@ function otv_list_part( string $part, int $post_id, int $words = 25 ): string {
 		return '';
 	}
 	if ( 'excerpt' === $part ) {
-		return is_home() ? otv_list_excerpt( $post, $words ) : '';
+		return otv_list_excerpt( $post, $words );
 	}
 	if ( 'stamp' === $part ) {
-		return '<span class="otv-card__when">' . ( is_home() ? '<time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( 'H:i', $post ) ) . '</time>' : otv_stories_date( $post ) ) . '</span>';
+		// Date and time in a box beside the title; the year only when it is not this one.
+		$year = get_the_date( 'Y', $post );
+		return '<span class="otv-card__when"><time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">'
+			. '<strong>' . esc_html( get_the_date( _x( 'd/m', 'short date', 'omniatv-theme' ), $post ) ) . '</strong>'
+			. ( wp_date( 'Y' ) === $year ? '' : '<small>' . esc_html( $year ) . '</small>' )
+			. '<span>' . esc_html( get_the_date( 'H:i', $post ) ) . '</span></time></span>';
 	}
-	// Headings between rows: the day on the posts page, "Archive" after the latest of a series.
+	// A heading between rows: "From the archive" after the latest of a series.
 	++$row;
-	if ( is_home() ) {
-		$format = get_the_date( 'Y', $post ) === wp_date( 'Y' )
-			/* translators: day heading of the latest articles, see https://www.php.net/date */
-			? _x( 'l j F', 'day heading', 'omniatv-theme' )
-			/* translators: day heading of an earlier year. */
-			: _x( 'l j F Y', 'day heading with year', 'omniatv-theme' );
-		$date = get_the_date( $format, $post );
-		if ( $date !== $day ) {
-			$day = $date;
-			return '<h2 class="otv-day">' . esc_html( $date ) . '</h2>';
-		}
-		return '';
-	}
 	if ( 4 === $row && ! is_paged() && is_category() && otv_is_series( get_queried_object() ) ) {
 		return '<h2 class="otv-list-heading">' . esc_html__( 'From the archive', 'omniatv-theme' ) . '</h2>';
 	}

@@ -7,4 +7,4 @@
 
 defined( 'ABSPATH' ) || exit;
 
-echo otv_list_part( (string) ( $attributes['part'] ?? 'aside' ), otv_context_post_id( $block ), (int) ( $attributes['words'] ?? 25 ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+echo otv_list_part( (string) ( $attributes['part'] ?? 'aside' ), otv_context_post_id( $block ), (int) ( $attributes['words'] ?? 50 ) ); // phpcs:ignore WordPress.Security.EscapeOutput
