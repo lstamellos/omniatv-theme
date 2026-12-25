@@ -859,9 +859,8 @@ body.otv-tiles .has-black-background-color:is(h1, h2, h3, h4) { color: #fff !imp
  * was given stays as a bar under its title.
  */
 body.otv-tiles .otv-main--topics .otv-np-row:has(.otv-np-terms) { display: none; }
-body.otv-tiles .otv-main--topics .otv-np-row--stretch { width: 100%; max-width: 100%; margin-inline: 0 !important; margin-block: 28px 0 !important; padding-inline: 0; }
+body.otv-tiles .otv-main--topics .otv-np-zone .otv-np-row--stretch { width: calc(100% + 20px); max-width: none; margin: 28px -10px 0 !important; padding-inline: 0; transform: none; }
 body.otv-tiles .otv-main--topics .otv-np-row--stretch > .otv-np-col { padding-inline: 10px; }
-body.otv-tiles .otv-main--topics .otv-np-row--stretch { margin-inline: -10px !important; width: calc(100% + 20px); max-width: none; }
 body.otv-tiles .otv-main--topics .otv-np-col > .otv-np-title { display: block; width: auto; margin: 0 0 12px !important; padding: 0 0 10px !important; border-radius: 0; border-bottom: 4px solid color-mix(in srgb, var(--otv-caret, var(--ot-accent)) 75%, var(--ot-muted)); background: none !important; color: var(--ot-ink) !important; font: var(--ot-w-display) 22px/1.2 var(--ot-display); letter-spacing: -.025em; text-align: left; }
 body.otv-tiles .otv-main--topics .otv-np-title::after { display: none; }
 body.otv-tiles .otv-main--topics .otv-np-title a { color: inherit !important; }
@@ -873,3 +872,7 @@ body.otv-tiles .otv-main--topics .otv-np-posts .otv-card__body { padding-inline:
 body.otv-tiles .otv-main--topics .otv-np-posts li + li,
 body.otv-tiles .otv-main--topics .otv-np-posts + .otv-np-posts { border-top: 1px solid var(--ot-line); }
 body.otv-tiles .otv-main--topics .otv-np-posts .wp-block-post-template { gap: 0; }
+body.otv-tiles .otv-main--topics .otv-np-row--inner .otv-np-col { border: 0 !important; }
+body.otv-tiles .otv-main--topics .otv-card--row .otv-post-category { display: none; }
+body.otv-tiles .otv-main--topics .otv-np-posts img { border-radius: 12px; }
+@media (max-width: 767px) { body.otv-tiles .otv-main--topics .otv-np-row--stretch > .otv-np-col { margin-bottom: 24px; } }
