@@ -185,6 +185,13 @@ function otv_sub_mark_once( $item ) {
 }
 
 function otv_sub_style(): void {
+	// A block theme renders the page before <head>. Queued that early, this file
+	// would pull theme.css (its dependency) in ahead of WordPress's global styles,
+	// which then override it. Wait for the normal turn instead.
+	if ( ! did_action( 'wp_enqueue_scripts' ) ) {
+		add_action( 'wp_enqueue_scripts', 'otv_sub_style', 20 );
+		return;
+	}
 	$path = 'assets/css/subscription-box.css';
 	wp_enqueue_style( 'omniatv-subscription-box', OTV_URI . '/' . $path, array( 'omniatv-theme' ), otv_asset_version( $path ) );
 }
