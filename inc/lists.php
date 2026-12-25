@@ -202,7 +202,7 @@ function otv_list_tags( WP_Post $post ): string {
 			$items .= '<li><a href="' . esc_url( $link ) . '" rel="tag">' . esc_html( $term->name ) . '</a></li>';
 		}
 	}
-	return $items ? '<ul class="otv-card__tags" aria-label="' . esc_attr__( 'Tags', 'omniatv-theme' ) . '">' . $items . '</ul>' : '';
+	return $items ? '<ul class="otv-card__tags" aria-label="' . esc_attr__( 'Topics', 'omniatv-theme' ) . '">' . $items . '</ul>' : '';
 }
 
 function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
