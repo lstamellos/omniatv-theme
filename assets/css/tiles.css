@@ -864,7 +864,8 @@ body.otv-tiles .otv-main--topics .otv-np-col > .otv-stories--box > .otv-st-box {
  * content itself is not touched.
  */
 body.otv-tiles .otv-main--page:has(.otv-np-zone) { background: var(--ot-bg) !important; }
-body.otv-tiles .otv-main--page .otv-np-zone { box-sizing: border-box; width: min(100vw, var(--wp--style--global--wide-size, 1280px) + 48px); max-width: none !important; margin: 0 0 0 50% !important; padding: 0 24px 8px; border: 0 !important; background: none !important; transform: translateX(-50%); }
+body.otv-tiles .otv-main--page:has(.otv-np-zone) { padding-inline: 28px; overflow-x: clip; }
+body.otv-tiles .otv-main--page .otv-np-zone { box-sizing: border-box; width: 100%; max-width: var(--wp--style--global--wide-size, 1280px) !important; margin: 0 auto !important; padding: 0 0 8px; border: 0 !important; background: none !important; transform: none; }
 body.otv-tiles .otv-main--page .otv-np-zone > .otv-np-row { width: 100%; margin: 28px 0 0 !important; padding-inline: 0; border: 0 !important; background: none !important; transform: none; }
 body.otv-tiles .otv-main--page .otv-np-zone > .otv-np-row:first-child { margin-top: 8px !important; }
 body.otv-tiles .otv-main--page .otv-np-zone > .otv-np-row:not(:has(.otv-np-col > *)) { display: none; }
@@ -901,7 +902,7 @@ body.otv-tiles .otv-main--page .otv-np-zone .otv-np-hero .otv-np-btn { border-co
 body.otv-tiles .otv-main--page .otv-np-zone .otv-np-posts .otv-card { border: 0; border-radius: var(--ot-radius); background: var(--ot-tile); box-shadow: none; }
 body.otv-tiles .otv-main--page .otv-np-zone .otv-np-posts--plain .otv-card { padding: 14px 16px; }
 @media (max-width: 767px) {
-	body.otv-tiles .otv-main--page .otv-np-zone { padding-inline: 14px; }
+	body.otv-tiles .otv-main--page:has(.otv-np-zone) { padding-inline: 16px; }
 	body.otv-tiles .otv-main--page .otv-np-zone > .otv-np-row > .otv-np-col { flex-basis: 100%; max-width: 100%; }
 	body.otv-tiles .otv-main--page .otv-np-zone .otv-np-fancy { flex-direction: column; align-items: stretch; }
 }
