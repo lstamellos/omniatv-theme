@@ -608,9 +608,11 @@ body.otv-tiles .otv-tfooter .wp-block-site-tagline,
 body.otv-tiles .otv-support__text { font-family: var(--ot-light); }
 body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-display); }
 
-/* A long main menu stays on one line. */
-.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 10px; font-size: 13px; }
-@media (min-width: 1141px) and (max-width: 1365px) {
-	.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 6px; }
+/* A long main menu stays on one line: small type, the normal space between items. */
+.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 14px; font-size: 12px; }
+@media (min-width: 1141px) {
 	.otv-header--tiles .otv-header__inner { column-gap: 10px; }
+}
+@media (min-width: 1141px) and (max-width: 1279px) {
+	.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 7px; }
 }
