@@ -192,7 +192,7 @@ add_filter(
 	'render_block_core/site-tagline',
 	static function ( $html ) {
 		static $done = false;
-		if ( $done || ! is_front_page() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
+		if ( $done || ! is_front_page() || otv_is_tiles() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
 			return $html;
 		}
 		$done = true;

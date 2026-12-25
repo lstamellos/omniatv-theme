@@ -1424,3 +1424,131 @@ msgstr "Πακέτα που προτείνεται να γίνουν μηνια�
 
 msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
 msgstr "Ένα ανά γραμμή: ID προϊόντος, αριθμός, διάστημα (day, week, month, year), ποσό ανά περίοδο, νέο μηνιαίο ποσό. Για παράδειγμα: 123 3 month 12 4"
+
+msgid "Set the support address under Appearance > Theme settings."
+msgstr "Ορίστε τη διεύθυνση υποστήριξης στο Εμφάνιση > Ρυθμίσεις θέματος."
+
+msgid "Support our work"
+msgstr "Στήριξε τη δουλειά μας"
+
+msgid "Contribute"
+msgstr "Συνεισφέρω"
+
+msgid "Funding progress"
+msgstr "Πρόοδος χρηματοδότησης"
+
+msgid "Support us"
+msgstr "Στήριξέ μας"
+
+msgid "%s of the goal reached."
+msgstr "Έχει καλυφθεί το %s του στόχου."
+
+msgid "End new design preview"
+msgstr "Τέλος προεπισκόπησης"
+
+msgid "Preview new design"
+msgstr "Προεπισκόπηση νέας εμφάνισης"
+
+msgid "Front page: topic chips (new design)"
+msgstr "Αρχική: γραμμή θεματικών (νέα εμφάνιση)"
+
+msgid "Footer: legal pages (new design)"
+msgstr "Υποσέλιδο: νομικές σελίδες (νέα εμφάνιση)"
+
+msgid "Design"
+msgstr "Εμφάνιση"
+
+msgid "Classic"
+msgstr "Κλασική"
+
+msgid "New (tiles)"
+msgstr "Νέα (πλακίδια)"
+
+msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
+msgstr "Η νέα εμφάνιση έχει δική της κεφαλίδα, υποσέλιδο και αρχική σελίδα. Για να τη δείτε πριν την αλλαγή, μόνο στον λογαριασμό σας:"
+
+msgid "Logo for light backgrounds"
+msgstr "Λογότυπο για ανοιχτό φόντο"
+
+msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
+msgstr "Διεύθυνση εικόνας από τη βιβλιοθήκη πολυμέσων, για τη νέα εμφάνιση, όταν το λογότυπο του ιστότοπου προορίζεται για σκούρα κεφαλίδα. Κενό: το λογότυπο του ιστότοπου."
+
+msgid "Support button"
+msgstr "Κουμπί υποστήριξης"
+
+msgid "Crowdfunding product ID"
+msgstr "ID προϊόντος crowdfunding"
+
+msgid "Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons."
+msgstr "Για τα κουμπιά υποστήριξης της νέας εμφάνισης. Με ID προϊόντος δείχνουν και την πρόοδο. Και τα δύο κενά: δεν εμφανίζονται."
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "The whole topic"
+msgstr "Όλο το θέμα"
+
+msgid "Latest article %s"
+msgstr "Τελευταία δημοσίευση %s"
+
+msgid "Set the RSS feed address in the block settings."
+msgstr "Ορίστε τη διεύθυνση RSS στις ρυθμίσεις του μπλοκ."
+
+msgid "In focus"
+msgstr "Θεματικές"
+
+msgid "Topics we follow"
+msgstr "Θέματα που παρακολουθούμε"
+
+msgid "Announcements"
+msgstr "Ανακοινώσεις & δελτία τύπου"
+
+msgid "Opinion and analysis"
+msgstr "Απόψεις & αναλύσεις"
+
+msgid "From the community"
+msgstr "Από την Κοινότητα"
+
+msgid "Videos"
+msgstr "Εκπομπές / βίντεο"
+
+msgctxt "Pattern title"
+msgid "Footer (new design)"
+msgstr "Υποσέλιδο (νέα εμφάνιση)"
+
+msgctxt "Pattern title"
+msgid "Header (new design)"
+msgstr "Κεφαλίδα (νέα εμφάνιση)"
+
+msgctxt "Pattern title"
+msgid "Front page (new design)"
+msgstr "Αρχική σελίδα (νέα εμφάνιση)"
+
+msgctxt "block title"
+msgid "Stories (tiles)"
+msgstr "Άρθρα (πλακίδια)"
+
+msgctxt "block title"
+msgid "Support call"
+msgstr "Κάλεσμα υποστήριξης"
+
+msgctxt "Template part name"
+msgid "Header (new design)"
+msgstr "Κεφαλίδα (νέα εμφάνιση)"
+
+msgctxt "Template part name"
+msgid "Footer (new design)"
+msgstr "Υποσέλιδο (νέα εμφάνιση)"
+
+msgctxt "short date"
+msgid "d/m"
+msgstr "d/m"
+
+msgctxt "short date with year"
+msgid "d/m/Y"
+msgstr "d/m/Y"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d λεπτό"
+msgstr[1] "%d λεπτά"

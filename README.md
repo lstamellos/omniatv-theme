@@ -56,9 +56,28 @@ Site-specific content (logo, menus, social links, footer text, fonts, home
 page sections) is set in the site editor and stored in the database, never in
 the theme.
 
+## New design ("tiles")
+
+A second look with its own header, footer and front page, off until chosen.
+
+- Appearance > Theme settings > Design: Classic (default) or New (tiles).
+- Preview before switching: add `?otv_design=tiles` to any address while
+  signed in as someone who may edit the theme (or use the admin bar). Only
+  that account sees it; `?otv_design=classic` ends it.
+- Menus: "Header main bar", "Mobile menu", "Front page: topic chips" and the
+  three footer locations.
+- The front page is `templates/tiles-front.html`, built from the pattern
+  "Front page (new design)": edit it in the site editor, move or add
+  "Stories (tiles)" and "Support call" blocks. A topic box or the topic strip
+  with no topics set picks the recently active ones.
+- Support button address, crowdfunding product and a logo for light
+  backgrounds are theme settings.
+- Lists, topic, series, video and article pages keep their classic layout for
+  now (with the new header, footer, colors and fonts).
+
 ## Fonts
 
-The theme uses the system font stack. Install your own fonts in
+The classic design uses the system font stack. Install your own fonts in
 Appearance > Editor > Styles > Typography (Font Library), then point the
 theme's font roles to them in your global styles:
 
@@ -93,4 +112,5 @@ define( 'OTV_GITHUB_TOKEN', 'github_pat_...' );
   Edit it, not the generated files, then run it.
 - Requirements: WordPress 6.8+, PHP 8.1+.
 
-License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC).
+License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC). Fonts of the
+new design: Inter and Manrope (SIL Open Font License, `assets/fonts/`).

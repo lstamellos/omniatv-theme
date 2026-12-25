@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/stories",
+	"title": "Stories (tiles)",
+	"category": "theme",
+	"icon": "grid-view",
+	"description": "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band or an RSS feed.",
+	"attributes": {
+		"layout": { "type": "string", "enum": [ "lead", "list", "box", "cards", "text", "topics", "video", "feed" ], "default": "cards", "label": "Layout" },
+		"title": { "type": "string", "default": "", "label": "Heading (empty = the topic name)" },
+		"terms": { "type": "string", "default": "", "label": "Topics or categories: names, slugs or IDs, comma separated (empty = all; for topic box and strip, the recently active topics)" },
+		"count": { "type": "integer", "default": 0, "label": "How many (0 = the layout's own number)" },
+		"tone": { "type": "string", "enum": [ "", "rose", "sky", "sand", "slate", "lilac", "mint" ], "default": "", "label": "Colour of the topic box" },
+		"more": { "type": "string", "default": "", "label": "Link text to all (empty = default)" },
+		"moreUrl": { "type": "string", "default": "", "label": "Link to all (empty = the topic's page)" },
+		"feedUrl": { "type": "string", "default": "", "label": "RSS feed address (feed layout)" }
+	},
+	"supports": { "spacing": { "margin": true } },
+	"style": "omniatv-tiles",
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

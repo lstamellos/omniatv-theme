@@ -7,8 +7,8 @@
 	"icon": "menu",
 	"description": "Renders the menu assigned to a location under Appearance > Menus.",
 	"attributes": {
-		"location": { "type": "string", "enum": [ "top", "primary", "mobile", "footer", "footer-sections", "account" ], "default": "primary", "label": "Menu location" },
-		"variant": { "type": "string", "enum": [ "horizontal", "vertical", "offcanvas" ], "default": "horizontal", "label": "Display" },
+		"location": { "type": "string", "enum": [ "top", "primary", "mobile", "footer", "footer-sections", "account", "chips", "footer-legal" ], "default": "primary", "label": "Menu location" },
+		"variant": { "type": "string", "enum": [ "horizontal", "vertical", "offcanvas", "chips" ], "default": "horizontal", "label": "Display" },
 		"depth": { "type": "integer", "default": 0, "label": "Depth (0 = all levels)" }
 	},
 	"supports": { "typography": { "fontSize": true }, "color": { "text": true }, "spacing": { "margin": true } },

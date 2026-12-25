@@ -27,6 +27,8 @@ require_once OTV_DIR . '/inc/rel-me.php';
 require_once OTV_DIR . '/inc/embeds.php';
 require_once OTV_DIR . '/inc/feed.php';
 require_once OTV_DIR . '/inc/settings.php';
+require_once OTV_DIR . '/inc/design.php';
+require_once OTV_DIR . '/inc/stories.php';
 require_once OTV_DIR . '/inc/liveblog.php';
 require_once OTV_DIR . '/inc/widgets.php';
 require_once OTV_DIR . '/inc/query.php';

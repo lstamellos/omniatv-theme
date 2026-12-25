@@ -25,22 +25,15 @@ $otv_ratio  = in_array( $attributes['aspectRatio'], array( '2 / 1', '3 / 1', '4 
 
 // Progress, from Crowdfunding for WooCommerce when available.
 $otv_progress = '';
-if ( ! empty( $attributes['showProgress'] ) && shortcode_exists( 'product_crowdfunding_total_sum' ) ) {
-	$otv_goal = (float) get_post_meta( $otv_product->get_id(), '_alg_crowdfunding_goal_sum', true );
-	if ( $otv_goal > 0 ) {
-		$otv_raw = do_shortcode( sprintf( '[product_crowdfunding_total_sum product_id="%d" type="percent" round_precision="0" show_if_zero="yes"]', $otv_product->get_id() ) );
-		$otv_raw = str_replace( ',', '.', trim( html_entity_decode( wp_strip_all_tags( (string) $otv_raw ), ENT_QUOTES ) ) );
-		if ( preg_match( '/-?\d+(?:\.\d+)?/', $otv_raw, $otv_m ) ) {
-			$otv_pct      = max( 0, (float) $otv_m[0] );
-			$otv_label    = number_format_i18n( $otv_pct, 0 ) . '%';
-			$otv_progress = sprintf(
-				'<div class="otv-cfb-banner__progress" role="progressbar" aria-label="%3$s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="%1$s" aria-valuetext="%2$s"><span class="otv-cfb-banner__progress-fill" style="width:%1$s%%"></span><span class="otv-cfb-banner__progress-label">%2$s</span></div>',
-				esc_attr( (string) round( min( 100, $otv_pct ) ) ),
-				esc_html( $otv_label ),
-				esc_attr( $otv_title )
-			);
-		}
-	}
+$otv_pct = empty( $attributes['showProgress'] ) ? null : otv_crowdfunding_percent( $otv_product->get_id() );
+if ( null !== $otv_pct ) {
+	$otv_label    = number_format_i18n( $otv_pct, 0 ) . '%';
+	$otv_progress = sprintf(
+		'<div class="otv-cfb-banner__progress" role="progressbar" aria-label="%3$s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="%1$s" aria-valuetext="%2$s"><span class="otv-cfb-banner__progress-fill" style="width:%1$s%%"></span><span class="otv-cfb-banner__progress-label">%2$s</span></div>',
+		esc_attr( (string) round( min( 100, $otv_pct ) ) ),
+		esc_html( $otv_label ),
+		esc_attr( $otv_title )
+	);
 }
 
 // The product's own add-to-cart form, so open-pricing plugins add their field.
