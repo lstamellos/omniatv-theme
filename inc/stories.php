@@ -59,6 +59,42 @@ function otv_stories_active_tags(): array {
 }
 
 /**
+ * Tags with the most articles, among those with an article in the last $days
+ * days (0: all), each with the date of its latest article in that span. One
+ * query, kept for 15 minutes.
+ *
+ * @return array<int,int> Term id => timestamp, most articles first.
+ */
+function otv_stories_busy_tags( int $days ): array {
+	global $wpdb;
+	$key  = 'otv_busy_tags_' . $days;
+	$busy = get_transient( $key );
+	if ( is_array( $busy ) ) {
+		return $busy;
+	}
+	$since = $days > 0 ? gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) : '1970-01-01 00:00:00';
+	$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->prepare(
+			"SELECT tt.term_id, MAX(p.post_date_gmt) AS latest
+			FROM {$wpdb->term_taxonomy} tt
+			INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
+			INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id
+			WHERE tt.taxonomy = 'post_tag' AND p.post_type = 'post' AND p.post_status = 'publish' AND p.post_date_gmt >= %s
+			GROUP BY tt.term_id, tt.count
+			ORDER BY tt.count DESC, latest DESC
+			LIMIT 24",
+			$since
+		)
+	);
+	$busy  = array();
+	foreach ( (array) $rows as $row ) {
+		$busy[ (int) $row->term_id ] = (int) strtotime( $row->latest . ' UTC' );
+	}
+	set_transient( $key, $busy, 15 * MINUTE_IN_SECONDS );
+	return $busy;
+}
+
+/**
  * The next recently active tag no earlier block of this page has shown, with
  * at least two articles.
  */
@@ -301,7 +337,7 @@ function otv_stories_render( array $a ): string {
 		case 'topics':
 			$dates = array();
 			if ( ! $named ) {
-				foreach ( array_slice( otv_stories_active_tags(), 0, $count, true ) as $id => $time ) {
+				foreach ( array_slice( otv_stories_busy_tags( max( 0, (int) ( $a['days'] ?? 0 ) ) ), 0, $count, true ) as $id => $time ) {
 					$term = get_term( $id, 'post_tag' );
 					if ( $term instanceof WP_Term ) {
 						$terms[]      = $term;
