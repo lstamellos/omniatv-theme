@@ -1,12 +1,19 @@
-/* The support form (inc/subscription-frequency.php) and the cart's (inc/subscription-cart.php). */
+/* The support form (inc/subscription-frequency.php) and the cart's lines (inc/subscription-cart.php). */
 .otv-sf { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin: 20px 0 0; }
 .otv-sf-note { margin: 12px 0 0; font-size: 13px; opacity: .75; text-align: center; }
-.otv-edit { clear: both; box-sizing: border-box; max-width: 600px; margin: 24px auto; padding: 20px; border: 2px solid var(--wp--preset--color--accent); border-radius: 15px; text-align: center; }
-.otv-edit__title { margin: 0 0 14px; font-weight: 700; }
-.otv-edit__row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-top: 12px; }
-.otv-edit__row[hidden] { display: none; }
-.otv-sf input[type="number"], .otv-edit input[type="number"] { box-sizing: border-box; width: 90px; height: 44px; padding: 0 6px; border: 2px solid var(--wp--preset--color--accent); border-radius: 15px; background: transparent; color: inherit; font: inherit; font-size: 16px; text-align: center; }
-.otv-edit__expiry input[type="number"] { width: 140px; }
+/* The fields inside a line of the cart or of the checkout's order table. */
+.otv-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-weight: 400; }
+.otv-line label.otv-line__field { display: flex; gap: 6px; align-items: center; margin: 0; white-space: nowrap; }
+.shop_table .otv-line__field input { margin: 0; }
+.otv-line:has([value="once"]:checked) .otv-line__expiry { display: none; }
+/* The cart's rows on a narrow screen align their values to the right. */
+@media (max-width: 768px) { .shop_table_responsive .otv-line { justify-content: flex-end; clear: both; } }
+.otv-sf input[type="number"], .otv-line input[type="number"] { box-sizing: border-box; width: 90px; height: 44px; padding: 0 6px; border: 2px solid var(--wp--preset--color--accent); border-radius: 15px; background: transparent; color: inherit; font: inherit; font-size: 16px; text-align: center; }
+.otv-line input[type="number"] { width: 80px; height: 38px; border-radius: 12px; }
+.otv-line .otv-line__expiry input[type="number"] { width: 124px; }
+.otv-line .otv-seg { height: 38px; border-radius: 12px; }
+.otv-line .otv-seg label { margin: 0; line-height: normal; }
+.otv-line button.button { min-height: 38px; }
 .otv-sf button.button { height: 44px; border: 0; border-radius: 15px; white-space: nowrap; cursor: pointer; }
 .otv-seg { display: inline-flex; box-sizing: border-box; min-width: 0; height: 44px; margin: 0; padding: 0; border: 2px solid var(--wp--preset--color--accent); border-radius: 15px; overflow: hidden; white-space: nowrap; }
 .otv-seg label { position: relative; display: flex; margin: 0; cursor: pointer; }
