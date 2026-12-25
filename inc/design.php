@@ -256,6 +256,42 @@ add_action(
 		);
 		register_setting(
 			'otv_settings',
+			'otv_topics_mode',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'total', 'active', 'recent', 'manual' ), true ) ? $v : 'active',
+				'default'           => 'active',
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_days',
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+				'default'           => 90,
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_min',
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+				'default'           => 5,
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_manual',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
 			'otv_hidden_topics',
 			array(
 				'type'              => 'string',
@@ -306,6 +342,37 @@ function otv_design_rows(): void {
 				<?php esc_html_e( 'The new design has its own header, footer and front page. To see it before switching, only for your account:', 'omniatv-theme' ); ?>
 				<a href="<?php echo esc_url( add_query_arg( 'otv_design', 'tiles', home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Preview new design', 'omniatv-theme' ); ?></a>
 			</p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-topics-mode"><?php esc_html_e( 'Tags in the topic strip', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<select id="otv-topics-mode" name="otv_topics_mode">
+				<?php
+				$otv_modes = array(
+					'total'  => __( 'Most articles overall', 'omniatv-theme' ),
+					'active' => __( 'Most articles, among the recently active', 'omniatv-theme' ),
+					'recent' => __( 'Latest articles, with a minimum number', 'omniatv-theme' ),
+					'manual' => __( 'Chosen by hand', 'omniatv-theme' ),
+				);
+				foreach ( $otv_modes as $otv_value => $otv_name ) {
+					printf( '<option value="%s" %s>%s</option>', esc_attr( $otv_value ), selected( get_option( 'otv_topics_mode', 'active' ), $otv_value, false ), esc_html( $otv_name ) );
+				}
+				?>
+			</select>
+			<p>
+				<label for="otv-topics-days"><?php esc_html_e( 'Recently active: days', 'omniatv-theme' ); ?></label>
+				<input id="otv-topics-days" type="number" min="1" name="otv_topics_days" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_topics_days', 90 ) ); ?>">
+			</p>
+			<p>
+				<label for="otv-topics-min"><?php esc_html_e( 'Latest articles: minimum number', 'omniatv-theme' ); ?></label>
+				<input id="otv-topics-min" type="number" min="1" name="otv_topics_min" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_topics_min', 5 ) ); ?>">
+			</p>
+			<p>
+				<label for="otv-topics-manual"><?php esc_html_e( 'Chosen by hand: tags', 'omniatv-theme' ); ?></label><br>
+				<input id="otv-topics-manual" type="text" name="otv_topics_manual" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_topics_manual', '' ) ); ?>">
+			</p>
+			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated, shown in this order.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>

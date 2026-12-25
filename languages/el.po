@@ -1597,3 +1597,39 @@ msgstr "Ετικέτες εκτός της λωρίδας θεμάτων"
 #: inc/design.php
 msgid "Names, slugs or IDs, comma separated."
 msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα."
+
+#: inc/design.php
+msgid "Tags in the topic strip"
+msgstr "Ετικέτες στη λωρίδα θεμάτων"
+
+#: inc/design.php
+msgid "Most articles overall"
+msgstr "Με τα περισσότερα άρθρα συνολικά"
+
+#: inc/design.php
+msgid "Most articles, among the recently active"
+msgstr "Με τα περισσότερα άρθρα, από όσες έχουν πρόσφατες αναρτήσεις"
+
+#: inc/design.php
+msgid "Latest articles, with a minimum number"
+msgstr "Με τα πιο πρόσφατα άρθρα και ελάχιστο αριθμό αναρτήσεων"
+
+#: inc/design.php
+msgid "Chosen by hand"
+msgstr "Χειροκίνητη επιλογή"
+
+#: inc/design.php
+msgid "Recently active: days"
+msgstr "Πρόσφατο διάστημα: ημέρες"
+
+#: inc/design.php
+msgid "Latest articles: minimum number"
+msgstr "Πιο πρόσφατα άρθρα: ελάχιστος αριθμός αναρτήσεων"
+
+#: inc/design.php
+msgid "Chosen by hand: tags"
+msgstr "Χειροκίνητη επιλογή: ετικέτες"
+
+#: inc/design.php
+msgid "Names, slugs or IDs, comma separated, shown in this order."
+msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα· εμφανίζονται με αυτή τη σειρά."

@@ -59,39 +59,59 @@ function otv_stories_active_tags(): array {
 }
 
 /**
- * Tags with the most articles, among those with an article in the last $days
- * days (0: all), each with the date of its latest article in that span. One
+ * Tags with at least $min articles, among those with an article in the last
+ * $days days (0: all), each with the date of its latest article: the ones with
+ * the most articles first, or with $latest_first the most recently used. One
  * query, kept for 15 minutes.
  *
- * @return array<int,int> Term id => timestamp, most articles first.
+ * @return array<int,int> Term id => timestamp.
  */
-function otv_stories_busy_tags( int $days ): array {
+function otv_stories_ranked_tags( int $days, int $min = 1, bool $latest_first = false ): array {
 	global $wpdb;
-	$key  = 'otv_busy_tags_' . $days;
-	$busy = get_transient( $key );
-	if ( is_array( $busy ) ) {
-		return $busy;
+	$key    = 'otv_tags_' . $days . '_' . $min . '_' . (int) $latest_first;
+	$ranked = get_transient( $key );
+	if ( is_array( $ranked ) ) {
+		return $ranked;
 	}
 	$since = $days > 0 ? gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) : '1970-01-01 00:00:00';
+	$order = $latest_first ? 'latest DESC, tt.count DESC' : 'tt.count DESC, latest DESC';
 	$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->prepare(
 			"SELECT tt.term_id, MAX(p.post_date_gmt) AS latest
 			FROM {$wpdb->term_taxonomy} tt
 			INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
 			INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id
-			WHERE tt.taxonomy = 'post_tag' AND p.post_type = 'post' AND p.post_status = 'publish' AND p.post_date_gmt >= %s
+			WHERE tt.taxonomy = 'post_tag' AND tt.count >= %d AND p.post_type = 'post' AND p.post_status = 'publish' AND p.post_date_gmt >= %s
 			GROUP BY tt.term_id, tt.count
-			ORDER BY tt.count DESC, latest DESC
-			LIMIT 24",
+			ORDER BY {$order}
+			LIMIT 48", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$min,
 			$since
 		)
 	);
-	$busy  = array();
+	$ranked = array();
 	foreach ( (array) $rows as $row ) {
-		$busy[ (int) $row->term_id ] = (int) strtotime( $row->latest . ' UTC' );
+		$ranked[ (int) $row->term_id ] = (int) strtotime( $row->latest . ' UTC' );
 	}
-	set_transient( $key, $busy, 15 * MINUTE_IN_SECONDS );
-	return $busy;
+	set_transient( $key, $ranked, 15 * MINUTE_IN_SECONDS );
+	return $ranked;
+}
+
+/**
+ * The topic strip's choice of tags: the block's own settings, else the theme's
+ * (Appearance → Theme settings).
+ *
+ * @return array{mode:string,days:int,min:int,manual:string}
+ */
+function otv_stories_topic_choice( array $a ): array {
+	$mode = (string) ( $a['mode'] ?? '' );
+	$mode = '' !== $mode ? $mode : (string) get_option( 'otv_topics_mode', '' );
+	return array(
+		'mode'   => in_array( $mode, array( 'total', 'recent', 'manual' ), true ) ? $mode : 'active',
+		'days'   => (int) ( $a['days'] ?? 0 ) ?: ( (int) get_option( 'otv_topics_days', 90 ) ?: 90 ),
+		'min'    => (int) ( $a['min'] ?? 0 ) ?: ( (int) get_option( 'otv_topics_min', 5 ) ?: 5 ),
+		'manual' => (string) get_option( 'otv_topics_manual', '' ),
+	);
 }
 
 /**
@@ -335,12 +355,19 @@ function otv_stories_render( array $a ): string {
 			return '<section class="otv-st-' . $layout . '">' . otv_stories_head( $title, $url, $more ) . '<ul class="otv-st-grid">' . $items . '</ul></section>';
 
 		case 'topics':
-			$dates = array();
+			$dates  = array();
+			$choice = otv_stories_topic_choice( $a );
+			if ( ! $named && 'manual' === $choice['mode'] ) {
+				$terms = otv_stories_terms( $choice['manual'] );
+				$named = true;
+			}
 			if ( ! $named ) {
-				$busy   = otv_stories_busy_tags( max( 0, (int) ( $a['days'] ?? 0 ) ) );
+				$ranked = 'recent' === $choice['mode']
+					? otv_stories_ranked_tags( 0, $choice['min'], true )
+					: otv_stories_ranked_tags( 'total' === $choice['mode'] ? 0 : $choice['days'] );
 				$hidden = otv_stories_terms( (string) ( $a['hide'] ?? '' ) . ',' . get_option( 'otv_hidden_topics', '' ) );
-				$busy   = array_diff_key( $busy, array_flip( wp_list_pluck( $hidden, 'term_id' ) ) );
-				foreach ( array_slice( $busy, 0, $count, true ) as $id => $time ) {
+				$ranked = array_diff_key( $ranked, array_flip( wp_list_pluck( $hidden, 'term_id' ) ) );
+				foreach ( array_slice( $ranked, 0, $count, true ) as $id => $time ) {
 					$term = get_term( $id, 'post_tag' );
 					if ( $term instanceof WP_Term ) {
 						$terms[]      = $term;
