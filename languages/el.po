@@ -1334,8 +1334,8 @@ msgid "For Subscriptions For WooCommerce and Product Open Pricing. The frequency
 msgstr "Για τα Subscriptions For WooCommerce και Product Open Pricing. Η επιλογή συχνότητας γίνεται δύο κουμπιά, το ποσό μεγάλο πεδίο και η διάρκεια μένει κλειστή κάτω από το κουμπί."
 
 #: inc/subscription-form.php
-msgid "Set a duration (optional)"
-msgstr "Ορισμός διάρκειας (προαιρετικό)"
+msgid "Set a duration"
+msgstr "Ορισμός διάρκειας"
 
 #: inc/subscription-form.php
 msgid "Without a duration, the subscription continues until you stop it."

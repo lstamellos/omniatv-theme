@@ -1175,7 +1175,7 @@ msgid "For Subscriptions For WooCommerce and Product Open Pricing. The frequency
 msgstr ""
 
 #: inc/subscription-form.php
-msgid "Set a duration (optional)"
+msgid "Set a duration"
 msgstr ""
 
 #: inc/subscription-form.php

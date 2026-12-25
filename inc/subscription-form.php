@@ -44,7 +44,7 @@ add_action(
 			'omniatv-subscription-form',
 			'window.otvSubscriptionForm=' . wp_json_encode(
 				array(
-					'toggle' => __( 'Set a duration (optional)', 'omniatv-theme' ),
+					'toggle' => __( 'Set a duration', 'omniatv-theme' ),
 					'note'   => $ends ? '' : __( 'Without a duration, the subscription continues until you stop it.', 'omniatv-theme' ),
 				)
 			) . ';',
