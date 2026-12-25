@@ -338,17 +338,7 @@ function otv_stories_render( array $a ): string {
 			if ( ! $posts ) {
 				return '';
 			}
-			$first = array_shift( $posts );
-			$rows  = '';
-			foreach ( $posts as $post ) {
-				$rows .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '"><span class="otv-st-box__text">' . otv_stories_title( $post, 'h4' ) . otv_stories_byline( $post ) . '</span>'
-					. otv_stories_image( $post, 'otv-st-box__thumb', 'medium' ) . '</a></li>';
-			}
-			$tone = sanitize_html_class( (string) ( $a['tone'] ?? '' ) );
-			return '<section class="otv-st-box' . ( $tone ? ' otv-tone-' . $tone : '' ) . '">' . otv_stories_head( $title, $url, '' !== $more ? $more : __( 'The whole topic', 'omniatv-theme' ) )
-				. '<a class="otv-st-box__first" href="' . esc_url( get_permalink( $first ) ) . '">' . otv_stories_image( $first, 'otv-st-box__media' )
-				. '<span class="otv-st-box__body">' . otv_stories_title( $first ) . otv_stories_byline( $first ) . '</span></a>'
-				. ( $rows ? '<ul>' . $rows . '</ul>' : '' ) . '</section>';
+			return otv_stories_box( $posts, $title, $url, $more, (string) ( $a['tone'] ?? '' ) );
 
 		case 'cards':
 		case 'video':
@@ -438,6 +428,21 @@ function otv_stories_render( array $a ): string {
 			return otv_stories_feed( (string) ( $a['feedUrl'] ?? '' ), $count, $title, $url, $more );
 	}
 	return '';
+}
+
+/* A topic's box: its first article large, the others as rows with a small picture. */
+function otv_stories_box( array $posts, string $title, string $url, string $more = '', string $tone = '' ): string {
+	$first = array_shift( $posts );
+	$rows  = '';
+	foreach ( $posts as $post ) {
+		$rows .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '"><span class="otv-st-box__text">' . otv_stories_title( $post, 'h4' ) . otv_stories_byline( $post ) . '</span>'
+			. otv_stories_image( $post, 'otv-st-box__thumb', 'medium' ) . '</a></li>';
+	}
+	$tone = sanitize_html_class( $tone );
+	return '<section class="otv-st-box' . ( $tone ? ' otv-tone-' . $tone : '' ) . '">' . otv_stories_head( $title, $url, '' !== $more ? $more : __( 'The whole topic', 'omniatv-theme' ) )
+		. '<a class="otv-st-box__first" href="' . esc_url( get_permalink( $first ) ) . '">' . otv_stories_image( $first, 'otv-st-box__media' )
+		. '<span class="otv-st-box__body">' . otv_stories_title( $first ) . otv_stories_byline( $first ) . '</span></a>'
+		. ( $rows ? '<ul>' . $rows . '</ul>' : '' ) . '</section>';
 }
 
 /* Timestamp of a term's latest article, kept for 15 minutes. */

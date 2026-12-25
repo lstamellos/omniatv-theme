@@ -289,3 +289,90 @@ add_filter(
 	10,
 	2
 );
+
+/* The box tint closest to a color the author gave a column. */
+function otv_list_tone( string $color ): string {
+	if ( ! preg_match( '/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i', $color, $m ) ) {
+		return 'slate';
+	}
+	list( $r, $g, $b ) = array_map( 'hexdec', array_slice( $m, 1 ) );
+	$max = max( $r, $g, $b );
+	$d   = $max - min( $r, $g, $b );
+	if ( $d < 40 ) {
+		return 'slate';
+	}
+	if ( $max === $r ) {
+		$hue = fmod( 60 * ( $g - $b ) / $d + 360, 360 );
+	} elseif ( $max === $g ) {
+		$hue = 60 * ( $b - $r ) / $d + 120;
+	} else {
+		$hue = 60 * ( $r - $g ) / $d + 240;
+	}
+	if ( $hue < 20 || $hue >= 330 ) {
+		return 'rose';
+	}
+	if ( $hue < 70 ) {
+		return 'sand';
+	}
+	if ( $hue < 170 ) {
+		return 'mint';
+	}
+	return $hue < 250 ? 'sky' : 'lilac';
+}
+
+/*
+ * On the topics page, a page-builder column made of a title and articles is
+ * drawn as the front page's topic box: same title, link and articles.
+ */
+function otv_list_topic_boxes( string $html ): string {
+	if ( ! class_exists( 'DOMDocument' ) || false === strpos( $html, 'otv-np-title' ) ) {
+		return $html;
+	}
+	$dom      = new DOMDocument();
+	$previous = libxml_use_internal_errors( true );
+	$loaded   = $dom->loadHTML( '<?xml encoding="utf-8"?><div id="otv-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous );
+	if ( ! $loaded ) {
+		return $html;
+	}
+	$xpath = new DOMXPath( $dom );
+	$boxes = array();
+	$has   = static fn( string $name ): string => 'contains(concat(" ",normalize-space(@class)," ")," ' . $name . ' ")';
+	foreach ( iterator_to_array( $xpath->query( '//div[' . $has( 'otv-np-col' ) . '][*[' . $has( 'otv-np-title' ) . ']]' ) ) as $column ) {
+		$heading = $xpath->query( '*[' . $has( 'otv-np-title' ) . ']', $column )->item( 0 );
+		$posts   = array();
+		foreach ( $xpath->query( './/li[' . $has( 'wp-block-post' ) . ']', $column ) as $item ) {
+			if ( preg_match( '/(?:^|\s)post-(\d+)(?:\s|$)/', $item->getAttribute( 'class' ), $m ) && get_post( (int) $m[1] ) ) {
+				$posts[] = get_post( (int) $m[1] );
+			}
+		}
+		if ( ! $posts ) {
+			continue;
+		}
+		$link  = $xpath->query( './/a', $heading )->item( 0 );
+		$color = preg_match( '/--otv-caret:\s*(#[0-9a-f]{6})/i', $heading->getAttribute( 'style' ), $m ) ? $m[1] : '';
+		$mark  = 'otv-box-' . count( $boxes );
+
+		$boxes[ '<!--' . $mark . '-->' ] = '<div class="otv-stories otv-stories--box">' . otv_stories_box( $posts, trim( $heading->textContent ), $link ? $link->getAttribute( 'href' ) : '', '', otv_list_tone( $color ) ) . '</div>';
+		while ( $column->firstChild ) {
+			$column->removeChild( $column->firstChild );
+		}
+		$column->appendChild( $dom->createComment( $mark ) );
+	}
+	if ( ! $boxes ) {
+		return $html;
+	}
+	$out  = '';
+	$root = $dom->getElementById( 'otv-root' ) ?? $xpath->query( '//div[@id="otv-root"]' )->item( 0 );
+	foreach ( $root->childNodes as $node ) {
+		$out .= $dom->saveHTML( $node );
+	}
+	return strtr( $out, $boxes );
+}
+add_filter(
+	'render_block_core/post-content',
+	static function ( $html ) {
+		return otv_is_tiles() && is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ? otv_list_topic_boxes( $html ) : $html;
+	}
+);
