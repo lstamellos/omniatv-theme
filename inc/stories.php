@@ -338,7 +338,7 @@ function otv_stories_render( array $a ): string {
 			$dates = array();
 			if ( ! $named ) {
 				$busy   = otv_stories_busy_tags( max( 0, (int) ( $a['days'] ?? 0 ) ) );
-				$hidden = otv_stories_terms( (string) ( $a['hide'] ?? '' ) );
+				$hidden = otv_stories_terms( (string) ( $a['hide'] ?? '' ) . ',' . get_option( 'otv_hidden_topics', '' ) );
 				$busy   = array_diff_key( $busy, array_flip( wp_list_pluck( $hidden, 'term_id' ) ) );
 				foreach ( array_slice( $busy, 0, $count, true ) as $id => $time ) {
 					$term = get_term( $id, 'post_tag' );

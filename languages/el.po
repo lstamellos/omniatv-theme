@@ -1589,3 +1589,11 @@ msgid "%s article"
 msgid_plural "%s articles"
 msgstr[0] "%s άρθρο"
 msgstr[1] "%s άρθρα"
+
+#: inc/design.php
+msgid "Tags to leave out of the topic strip"
+msgstr "Ετικέτες εκτός της λωρίδας θεμάτων"
+
+#: inc/design.php
+msgid "Names, slugs or IDs, comma separated."
+msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα."

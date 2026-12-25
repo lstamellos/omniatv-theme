@@ -256,6 +256,15 @@ add_action(
 		);
 		register_setting(
 			'otv_settings',
+			'otv_hidden_topics',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
 			'otv_logo_light',
 			array(
 				'type'              => 'string',
@@ -297,6 +306,13 @@ function otv_design_rows(): void {
 				<?php esc_html_e( 'The new design has its own header, footer and front page. To see it before switching, only for your account:', 'omniatv-theme' ); ?>
 				<a href="<?php echo esc_url( add_query_arg( 'otv_design', 'tiles', home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Preview new design', 'omniatv-theme' ); ?></a>
 			</p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-hidden-topics"><?php esc_html_e( 'Tags to leave out of the topic strip', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-hidden-topics" type="text" name="otv_hidden_topics" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_hidden_topics', '' ) ); ?>">
+			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>
