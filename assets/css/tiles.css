@@ -936,3 +936,28 @@ body.otv-tiles .otv-article__support.otv-support .otv-sf button.button.button { 
 	body.otv-tiles .otv-article__support .otv-sf { justify-content: center; }
 	body.otv-tiles .otv-article__support.otv-support .otv-sf button.button.button { max-width: none; }
 }
+
+/*
+ * Readability.
+ */
+/* Colors written into the content, in dark mode (marked by inc/readable.php). */
+html[data-otv-resolved="dark"] body.otv-tiles :is(.otv-onlight, .otv-onlight *:not(a, .wp-element-button)) { color: #14181d !important; }
+html[data-otv-resolved="dark"] body.otv-tiles :is(.otv-onlight a:not(.wp-element-button), a.otv-onlight:not(.wp-element-button)) { color: #005766 !important; }
+html[data-otv-resolved="dark"] body.otv-tiles :is(.otv-darktext, .otv-darktext *:not(a)):not(.otv-onlight, .otv-onlight *) { color: inherit !important; }
+
+/* The cookie policy tables of Complianz stay white in dark mode. */
+html[data-otv-resolved="dark"] body.otv-tiles :is(.cookies-per-purpose, .cookies-per-purpose > *, details.cmplz-dropdown summary, details.cmplz-dropdown summary > div) { background: var(--ot-tile) !important; color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles .cookies-per-purpose :is(h4, h5) { color: var(--ot-ink) !important; }
+html[data-otv-resolved="dark"] body.otv-tiles .cookies-per-purpose a { color: var(--ot-accent-ink) !important; }
+
+body.otv-tiles .otv-share__btn--whatsapp { background: #128c7e; }
+body.otv-tiles .wp-block-file__button.wp-element-button { background: var(--ot-accent); color: #0e1116 !important; }
+body.otv-tiles .otv-search-title__prefix { color: var(--ot-accent-ink); }
+body.otv-tiles :is(.woocommerce-privacy-policy-link, .woocommerce-terms-and-conditions-link, .otv-np-bigtitle__title) { color: var(--ot-accent-ink); }
+body.otv-tiles .otv-main--page .otv-np-zone :is(li a, p a, a.button.product_type_simple) { color: var(--ot-accent-ink); }
+body.otv-tiles .otv-main--page .otv-np-zone .otv-np-title a { color: inherit !important; }
+body.otv-tiles .wp-block-heading.is-style-badge.has-background a { color: inherit; }
+body.otv-tiles .otv-support__form .otv-sf-note { opacity: 1; color: #fff; }
+/* Long addresses must not push the page sideways. */
+body.otv-tiles .otv-comment__body { overflow-wrap: anywhere; }
+body.otv-tiles .otv-content-box a { overflow-wrap: anywhere; }
