@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:omniatv/featured-media {"showCaption":true} /-->
 <!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->
-<!-- wp:omniatv/sidebar {"sidebar":"otv-article-before","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
+<!-- wp:omniatv/support {"variant":"card","className":"otv-article__support"} /-->
 <!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1192px"},"className":"otv-content-box"} /-->
 <!-- wp:omniatv/sidebar {"sidebar":"otv-article-after","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:omniatv/liveblog /-->
