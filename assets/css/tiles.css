@@ -607,3 +607,10 @@ body.otv-tiles .otv-st-lead__card .otv-st__meta,
 body.otv-tiles .otv-tfooter .wp-block-site-tagline,
 body.otv-tiles .otv-support__text { font-family: var(--ot-light); }
 body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-display); }
+
+/* A long main menu stays on one line. */
+.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 10px; font-size: 13px; }
+@media (min-width: 1141px) and (max-width: 1365px) {
+	.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 6px; }
+	.otv-header--tiles .otv-header__inner { column-gap: 10px; }
+}
