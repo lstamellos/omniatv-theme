@@ -608,13 +608,14 @@ body.otv-tiles .otv-tfooter .wp-block-site-tagline,
 body.otv-tiles .otv-support__text { font-family: var(--ot-light); }
 body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-display); }
 
-/* A long main menu stays on one line: small type, the normal space between items. */
-.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 14px; font-size: 12px; }
+/*
+ * Header menus: the first row in the regular face, the topic row a little larger.
+ */
+.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 14px; }
+.otv-header--tiles .otv-header__mainnav .otv-menu__list > li > a { font: 400 12px/40px var(--ot-font); }
+.otv-header--tiles .otv-header__topicnav .otv-menu__list > li > a { font-size: 13px; }
 @media (min-width: 1141px) {
 	.otv-header--tiles .otv-header__inner { column-gap: 10px; }
-}
-@media (min-width: 1141px) and (max-width: 1309px) {
-	.otv-header--tiles .otv-header__nav .otv-menu__list > li > a { padding: 0 7px; }
 }
 
 /* Second row: the topic menu on its own, under the logo. */
@@ -631,6 +632,12 @@ body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-displa
 @media (min-width: 768px) and (max-width: 1140px) {
 	.otv-header-stuck .otv-header--tiles .otv-header__topics { display: none; }
 }
-@media (min-width: 1141px) and (max-width: 1309px) {
-	.otv-header--tiles .otv-header__topics .otv-menu__list { margin-left: -7px; }
+
+/* Footer: the whole main menu as one flat list, in two columns. */
+.otv-tfooter__cols { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); }
+.otv-tfooter .otv-menu--footer-sections { grid-column: span 2; }
+.otv-tfooter .otv-menu--footer-sections .otv-menu__list { columns: 2; column-gap: 24px; }
+.otv-tfooter .otv-menu--footer-sections li { break-inside: avoid; }
+@media (max-width: 767px) {
+	.otv-tfooter__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

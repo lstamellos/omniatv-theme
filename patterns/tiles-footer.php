@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:site-tagline /-->
 </div>
 <!-- /wp:group -->
-<!-- wp:omniatv/menu {"location":"footer-sections","variant":"vertical","depth":1} /-->
+<!-- wp:omniatv/menu {"location":"footer-sections","variant":"vertical","depth":-1} /-->
 <!-- wp:omniatv/menu {"location":"footer","variant":"vertical","depth":1} /-->
 <!-- wp:omniatv/menu {"location":"footer-legal","variant":"vertical","depth":1} /-->
 </div>
