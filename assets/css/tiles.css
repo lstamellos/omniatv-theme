@@ -250,7 +250,14 @@ html[data-otv-resolved="dark"] .otv-logo-dark { display: block !important; }
 
 /* Lead story */
 .otv-st-lead { position: relative; display: flex; flex: 1; align-items: flex-end; min-height: 560px; padding: 20px; border-radius: var(--ot-radius); overflow: hidden; }
-.otv-st-lead__media { position: absolute; inset: 0; }
+/*
+ * The lead picture is whole too: it takes the room above the title card, and its
+ * blurred copy fills the whole tile, behind the card as well.
+ */
+.otv-st-lead { flex-direction: column; justify-content: flex-end; align-items: stretch; isolation: isolate; }
+.otv-st-lead .otv-st-lead__media { position: static; display: flex; flex: 1 1 0; flex-direction: column; min-height: 420px; margin-bottom: 20px; overflow: visible; isolation: auto; background: none; }
+.otv-st-lead .otv-st-lead__media .otv-st__img { flex: 1 1 0; min-height: 0; }
+.otv-st-lead__card { align-self: flex-start; }
 .otv-st-lead .otv-st__play { left: auto; right: 20px; top: 20px; bottom: auto; }
 .otv-st-lead__card { position: relative; display: block; max-width: 600px; padding: 26px 28px; border-radius: 18px; background: var(--ot-tile); }
 .otv-st-lead__card .otv-labels { margin-bottom: 14px; }
@@ -258,7 +265,8 @@ html[data-otv-resolved="dark"] .otv-logo-dark { display: block !important; }
 .otv-st-lead__card .otv-st__meta { margin-top: 12px; font-size: 16px; }
 @media (max-width: 700px) {
 	.otv-st-lead { display: block; min-height: 0; padding: 0; background: var(--ot-tile); }
-	.otv-st-lead__media { position: relative; aspect-ratio: 4 / 3; }
+	.otv-st-lead .otv-st-lead__media { flex: none; min-height: 0; margin: 0; aspect-ratio: 4 / 3; }
+	.otv-st-lead__card { align-self: stretch; }
 	.otv-st-lead__card { padding: 18px; }
 	.otv-stories .otv-st-lead__card .otv-st__title { font-size: 30px; }
 }

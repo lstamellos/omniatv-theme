@@ -132,7 +132,8 @@ function otv_stories_labels( WP_Post $post, int $topics = 1 ): string {
 }
 
 /**
- * The article's picture in a box of the given shape; an empty box without one.
+ * The article's picture, whole, in a box of the given shape; the space left over
+ * is filled with a blurred copy (as in the other lists). An empty box without one.
  */
 function otv_stories_image( WP_Post $post, string $class, string $size = 'medium_large', bool $first = false ): string {
 	$attrs = array( 'alt' => '', 'class' => 'otv-st__img' );
@@ -141,6 +142,10 @@ function otv_stories_image( WP_Post $post, string $class, string $size = 'medium
 		$attrs['fetchpriority'] = 'high';
 	}
 	$image = get_the_post_thumbnail( $post, $size, $attrs );
+	if ( '' !== $image ) {
+		$image .= otv_thumb_copy( $image );
+		$class .= ' otv-thumb';
+	}
 	if ( otv_is_video_post( $post->ID ) ) {
 		$image .= '<span class="otv-st__play" aria-hidden="true">' . otv_icon( 'play' ) . '</span>';
 	}
@@ -260,7 +265,7 @@ function otv_stories_render( array $a ): string {
 			$rows  = '';
 			foreach ( $posts as $post ) {
 				$rows .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '"><span class="otv-st-box__text">' . otv_stories_title( $post, 'h4' ) . otv_stories_byline( $post ) . '</span>'
-					. otv_stories_image( $post, 'otv-st-box__thumb', 'thumbnail' ) . '</a></li>';
+					. otv_stories_image( $post, 'otv-st-box__thumb', 'medium' ) . '</a></li>';
 			}
 			$tone = sanitize_html_class( (string) ( $a['tone'] ?? '' ) );
 			return '<section class="otv-st-box' . ( $tone ? ' otv-tone-' . $tone : '' ) . '">' . otv_stories_head( $title, $url, '' !== $more ? $more : __( 'The whole topic', 'omniatv-theme' ) )
