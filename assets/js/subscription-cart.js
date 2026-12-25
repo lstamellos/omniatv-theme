@@ -1,33 +1,25 @@
 /*
- * The subscription forms of the cart and checkout (inc/subscription-cart.php):
- * no duration for a single payment, and what is already typed in the checkout
- * survives the reload of an update.
+ * The subscription fields of the checkout (inc/subscription-cart.php): what is
+ * already typed in the checkout survives the reload of an update.
  */
 ( function () {
 	'use strict';
 	var store = 'otvCheckoutFields';
 	var fields = 'form.checkout [name^="billing_"], form.checkout [name="order_comments"]';
 
-	document.querySelectorAll( 'form.otv-edit' ).forEach( function ( form ) {
-		var row = form.querySelector( '.otv-edit__expiry' );
-		function sync() {
-			if ( row ) {
-				row.hidden = ! form.querySelector( '[name="otv_frequency"][value="month"]:checked' );
-			}
+	document.addEventListener( 'submit', function ( event ) {
+		if ( 'otv-lines' !== event.target.id ) {
+			return;
 		}
-		form.addEventListener( 'change', sync );
-		sync();
-		form.addEventListener( 'submit', function () {
-			var data = {};
-			document.querySelectorAll( fields ).forEach( function ( el ) {
-				if ( 'password' !== el.type && 'checkbox' !== el.type && 'radio' !== el.type && el.value ) {
-					data[ el.name ] = el.value;
-				}
-			} );
-			try {
-				sessionStorage.setItem( store, JSON.stringify( data ) );
-			} catch ( e ) {}
+		var data = {};
+		document.querySelectorAll( fields ).forEach( function ( el ) {
+			if ( 'password' !== el.type && 'checkbox' !== el.type && 'radio' !== el.type && el.value ) {
+				data[ el.name ] = el.value;
+			}
 		} );
+		try {
+			sessionStorage.setItem( store, JSON.stringify( data ) );
+		} catch ( e ) {}
 	} );
 
 	try {
