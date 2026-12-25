@@ -661,7 +661,7 @@ body.otv-tiles .otv-support .otv-sf input[type="number"][name="alg_open_price"] 
 .otv-support__form .otv-seg { border-color: #fff; border-radius: 999px; }
 .otv-support__form .otv-seg input:checked + span { background: #fff; color: #0e1116; }
 .otv-support__form .otv-seg input:focus-visible + span { outline-color: currentColor; }
-body.otv-tiles .otv-support .otv-sf button.button.button { flex: 1 1 100%; min-height: 44px; background: var(--ot-dark); color: #fff; font-family: var(--ot-strong); font-weight: var(--ot-w-strong); }
+body.otv-tiles .otv-support .otv-sf button.button.button { flex: 1 1 100%; min-height: 44px; background: var(--ot-dark) !important; color: #fff; font-family: var(--ot-strong); font-weight: var(--ot-w-strong); }
 .otv-support__form .otv-sf-note { margin-top: 10px; opacity: .9; text-align: left; }
 @media (min-width: 768px) {
 	body.otv-tiles .otv-support--band .otv-sf button.button.button { flex: 0 0 auto; }
