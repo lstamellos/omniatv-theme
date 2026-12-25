@@ -647,3 +647,23 @@ body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-displa
 .otv-header--tiles .otv-header__topics,
 .otv-front > *,
 .otv-tfooter__cols { max-width: var(--wp--style--global--wide-size, 1392px); }
+
+/* Lead story and latest list: category, title, then the tags to the right. */
+.otv-st-lead__card .otv-labels--kind .otv-label,
+.otv-st-list .otv-labels--kind .otv-label { max-width: 100%; }
+.otv-labels--topics { flex-wrap: wrap; justify-content: flex-end; margin: 10px 0 0; }
+.otv-st-lead__card .otv-labels--topics { margin: 12px 0 0; }
+
+/* The support box with the subscription form. */
+.otv-support__form .otv-sf { justify-content: flex-start; gap: 10px; margin: 16px 0 0; }
+.otv-support__form .otv-sf > span { white-space: nowrap; font-weight: var(--ot-w-strong); }
+body.otv-tiles .otv-support .otv-sf input[type="number"][name="alg_open_price"] { width: 88px; border: 2px solid #fff; border-radius: 999px; background: #fff; color: #0e1116; }
+.otv-support__form .otv-seg { border-color: #fff; border-radius: 999px; }
+.otv-support__form .otv-seg input:checked + span { background: #fff; color: #0e1116; }
+.otv-support__form .otv-seg input:focus-visible + span { outline-color: currentColor; }
+body.otv-tiles .otv-support .otv-sf button.button.button { flex: 1 1 100%; min-height: 44px; background: var(--ot-dark); color: #fff; font-family: var(--ot-strong); font-weight: var(--ot-w-strong); }
+.otv-support__form .otv-sf-note { margin-top: 10px; opacity: .9; text-align: left; }
+@media (min-width: 768px) {
+	body.otv-tiles .otv-support--band .otv-sf button.button.button { flex: 0 0 auto; }
+	.otv-support--band .otv-support__form .otv-sf { margin-top: 0; }
+}

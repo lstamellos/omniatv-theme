@@ -50,11 +50,23 @@ if ( 'band' === $otv_variant && null !== $otv_pct ) {
 	/* translators: %s: percentage of the funding goal. */
 	$otv_text = trim( $otv_text . ' ' . sprintf( __( '%s of the goal reached.', 'omniatv-theme' ), $otv_label ) );
 }
+// A subscription product with an open price gets its own form in the box: amount,
+// how often and the button, sent to the cart like the product page's.
+$otv_form = '';
+if ( $otv_product > 0 && function_exists( 'wc_get_product' )
+	&& 'yes' === get_post_meta( $otv_product, '_wps_sfw_product', true )
+	&& 'yes' === get_post_meta( $otv_product, '_alg_wc_product_open_pricing_enabled', true ) ) {
+	$otv_form = otv_sub_support_form( array( 'button' => $otv_button ) );
+}
+
+$otv_action = '' !== $otv_form
+	? '<div class="otv-support__form">' . $otv_form . '</div>'
+	: sprintf( '<a class="otv-support__button" href="%s">%s</a>', esc_url( $otv_url ), esc_html( $otv_button ) );
+
 printf(
-	'<div %1$s><div><p class="otv-support__title">%2$s</p>%3$s</div><a class="otv-support__button" href="%4$s">%5$s</a></div>',
+	'<div %1$s><div><p class="otv-support__title">%2$s</p>%3$s</div>%4$s</div>',
 	get_block_wrapper_attributes( array( 'class' => 'otv-support otv-support--' . ( 'band' === $otv_variant ? 'band' : 'card' ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput
 	esc_html( $otv_title ),
 	'' !== $otv_text && 'band' === $otv_variant ? '<p class="otv-support__text">' . esc_html( $otv_text ) . '</p>' : '',
-	esc_url( $otv_url ),
-	esc_html( $otv_button )
+	$otv_action // phpcs:ignore WordPress.Security.EscapeOutput
 );

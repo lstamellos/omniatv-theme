@@ -106,9 +106,10 @@ function otv_stories_posts( array $terms, int $count, array $extra = array() ): 
 
 /**
  * Labels of an article: its series (a category marked as one) or else its
- * primary category, then up to $topics tags.
+ * primary category, then up to $topics tags. $part "kind" gives only the first,
+ * "topics" only the tags (a row of their own, under the title).
  */
-function otv_stories_labels( WP_Post $post, int $topics = 1 ): string {
+function otv_stories_labels( WP_Post $post, int $topics = 1, string $part = '' ): string {
 	$html   = '';
 	$series = null;
 	foreach ( get_the_category( $post->ID ) as $category ) {
@@ -117,7 +118,9 @@ function otv_stories_labels( WP_Post $post, int $topics = 1 ): string {
 			break;
 		}
 	}
-	if ( $series ) {
+	if ( 'topics' === $part ) {
+		$html = '';
+	} elseif ( $series ) {
 		$html .= '<span class="otv-label otv-label--series">' . esc_html( $series->name ) . '</span>';
 	} else {
 		$primary = otv_get_primary_category( $post->ID );
@@ -125,10 +128,10 @@ function otv_stories_labels( WP_Post $post, int $topics = 1 ): string {
 			$html .= '<span class="otv-label otv-label--format">' . esc_html( $primary->name ) . '</span>';
 		}
 	}
-	foreach ( array_slice( (array) ( get_the_tags( $post->ID ) ?: array() ), 0, $topics ) as $tag ) {
+	foreach ( array_slice( (array) ( get_the_tags( $post->ID ) ?: array() ), 0, 'kind' === $part ? 0 : $topics ) as $tag ) {
 		$html .= '<span class="otv-label otv-label--topic">' . esc_html( $tag->name ) . '</span>';
 	}
-	return '' === $html ? '' : '<span class="otv-labels">' . $html . '</span>';
+	return '' === $html ? '' : '<span class="otv-labels' . ( $part ? ' otv-labels--' . $part : '' ) . '">' . $html . '</span>';
 }
 
 /**
@@ -228,7 +231,7 @@ function otv_stories_render( array $a ): string {
 				)
 			);
 			return '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
-				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post ) . otv_stories_title( $post, is_front_page() ? 'h1' : 'h2' )
+				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
 				. '<span class="otv-st__meta">' . esc_html( implode( ' · ', $meta ) ) . '</span></span></a>';
 
 		case 'list':
@@ -242,7 +245,7 @@ function otv_stories_render( array $a ): string {
 			}
 			$items = '';
 			foreach ( $posts as $post ) {
-				$items .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_labels( $post, 2 ) . otv_stories_title( $post ) . '</a></li>';
+				$items .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post ) . otv_stories_labels( $post, 2, 'topics' ) . '</a></li>';
 			}
 			return '<div class="otv-tile otv-st-list">' . otv_stories_head( '' !== $title ? $title : __( 'Latest', 'omniatv-theme' ), $url, $more ) . '<ul>' . $items . '</ul></div>';
 
