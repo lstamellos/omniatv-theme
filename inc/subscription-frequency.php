@@ -68,6 +68,10 @@ add_action(
 					wc_add_notice( __( 'Choose whether the payment is every month or only once.', 'omniatv-theme' ), 'error' );
 					return false;
 				}
+				/* A single payment has no duration, whatever the form sent. */
+				if ( otv_sub_product_id() === (int) $product_id && 'once' === otv_sub_frequency_request() ) {
+					unset( $_POST['wps_wsp_expiry_number'], $_REQUEST['wps_wsp_expiry_number'] ); // phpcs:ignore WordPress.Security.NonceVerification
+				}
 				return $ok;
 			},
 			20,
@@ -198,7 +202,9 @@ function otv_sub_style(): void {
 
 /**
  * Amount, frequency and button. Sends the same fields to the cart as the
- * product page. [otv_support_form button="…"] changes the button's text.
+ * product page. [otv_support_form button="…"] changes the button's text,
+ * duration="1" adds the optional number of months where the subscriptions
+ * plugin lets the customer choose one.
  */
 function otv_sub_support_form( $atts = array() ): string {
 	$id      = otv_sub_product_id();
@@ -207,12 +213,22 @@ function otv_sub_support_form( $atts = array() ): string {
 		return '';
 	}
 	otv_sub_style();
-	$atts    = shortcode_atts( array( 'button' => '' ), $atts, 'otv_support_form' );
+	$atts    = shortcode_atts( array( 'button' => '', 'duration' => '' ), $atts, 'otv_support_form' );
 	/* translators: %s: site name. */
 	$button  = '' !== $atts['button'] ? $atts['button'] : sprintf( __( 'Support %s', 'omniatv-theme' ), get_bloginfo( 'name' ) );
 	$default = get_post_meta( $id, '_alg_wc_product_open_pricing_default_price', true );
 	$min     = get_post_meta( $id, '_alg_wc_product_open_pricing_min_price', true );
 	$field   = wp_unique_id( 'otv-sf-amount-' );
+	$months  = '';
+	if ( $atts['duration'] && function_exists( 'wps_wsp_check_allow_expiry_by_customer' ) && wps_wsp_check_allow_expiry_by_customer() ) {
+		$months = '<details class="otv-sf__duration"><summary>' . esc_html__( 'Set a duration', 'omniatv-theme' ) . '</summary>'
+			. '<label>' . esc_html__( 'Duration', 'omniatv-theme' )
+			. ' <input type="number" name="wps_wsp_expiry_number" min="1" step="1" placeholder="' . esc_attr__( 'no end', 'omniatv-theme' ) . '"> '
+			. esc_html__( 'months', 'omniatv-theme' ) . '</label>'
+			. '<input type="hidden" name="wps_wsp_expiry_number_interval" value="month">'
+			. '<input type="hidden" name="wps_wsp_before_atc_nonce" value="' . esc_attr( wp_create_nonce( 'wps_wsp_before_atc_nonce' ) ) . '">'
+			. '</details>';
+	}
 
 	return '<form class="otv-sf" method="post" action="' . esc_url( get_permalink( $id ) ) . '">'
 		. '<input type="hidden" name="quantity" value="1">'
@@ -223,6 +239,7 @@ function otv_sub_support_form( $atts = array() ): string {
 		. '<label><input type="radio" name="otv_frequency" value="month" required checked><span>' . esc_html__( 'Every month', 'omniatv-theme' ) . '</span></label>'
 		. '</fieldset>'
 		. '<button type="submit" class="button wp-element-button" name="add-to-cart" value="' . (int) $id . '">' . esc_html( $button ) . '</button>'
+		. $months
 		. '</form>'
 		. '<p class="otv-sf-note">' . esc_html__( 'The monthly one renews automatically, and you can stop it whenever you like.', 'omniatv-theme' ) . '</p>';
 }

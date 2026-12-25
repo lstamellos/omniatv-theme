@@ -56,7 +56,10 @@ $otv_form = '';
 if ( $otv_product > 0 && function_exists( 'wc_get_product' )
 	&& 'yes' === get_post_meta( $otv_product, '_wps_sfw_product', true )
 	&& 'yes' === get_post_meta( $otv_product, '_alg_wc_product_open_pricing_enabled', true ) ) {
-	$otv_form = otv_sub_support_form( array( 'button' => $otv_button ) );
+	$otv_form = otv_sub_support_form( array(
+		'button'   => $otv_button,
+		'duration' => '1',
+	) );
 }
 
 $otv_action = '' !== $otv_form
