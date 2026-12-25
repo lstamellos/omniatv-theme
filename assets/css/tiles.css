@@ -966,3 +966,4 @@ body.otv-tiles .otv-content-box a { overflow-wrap: anywhere; }
 html[data-otv-resolved="dark"] body.otv-tiles .otv-content-box table.otv-onlight :is(tr, td, th) { background-color: transparent !important; }
 body.otv-tiles .woocommerce-checkout-review-order-table :is(th, td) { overflow-wrap: anywhere; }
 @media (max-width: 500px) { body.otv-tiles .woocommerce-checkout-review-order-table { table-layout: fixed; width: 100%; } }
+body.otv-tiles .otv-np-pricing__features a { color: var(--ot-accent-ink) !important; }
