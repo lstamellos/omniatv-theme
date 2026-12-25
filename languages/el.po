@@ -1340,3 +1340,87 @@ msgstr "Ορισμός διάρκειας"
 #: inc/subscription-form.php
 msgid "Without a duration, the subscription continues until you stop it."
 msgstr "Χωρίς διάρκεια, η συνδρομή συνεχίζεται μέχρι να τη σταματήσετε."
+
+msgid "Every month"
+msgstr "Κάθε μήνα"
+
+msgid "Once"
+msgstr "Μια φορά"
+
+msgid "Choose whether the payment is every month or only once."
+msgstr "Διαλέξτε αν η ενίσχυση είναι κάθε μήνα ή μια φορά."
+
+msgid "Frequency"
+msgstr "Συχνότητα"
+
+msgid "Support %s"
+msgstr "Στηρίξτε το %s"
+
+msgid "Amount in euros"
+msgstr "Ποσό σε ευρώ"
+
+msgid "The monthly one renews automatically, and you can stop it whenever you like."
+msgstr "Η μηνιαία ανανεώνεται αυτόματα, τη σταματάτε όποτε θέλετε."
+
+msgid "The subscription was not updated. Please try again."
+msgstr "Η συνδρομή δεν ενημερώθηκε. Δοκιμάστε ξανά."
+
+msgid "The subscription was updated."
+msgstr "Η συνδρομή ενημερώθηκε."
+
+msgid "Your subscription"
+msgstr "Η συνδρομή σας"
+
+msgid "Amount"
+msgstr "Ποσό"
+
+msgid "Duration"
+msgstr "Διάρκεια"
+
+msgid "no end"
+msgstr "χωρίς λήξη"
+
+msgid "months"
+msgstr "μήνες"
+
+msgid "Update"
+msgstr "Ενημέρωση"
+
+msgid "every year"
+msgstr "κάθε χρόνο"
+
+msgid "every %d months"
+msgstr "κάθε %d μήνες"
+
+msgid "The subscriber asked to change to monthly: from %1$s€ %2$s to %3$s€ a month, from %4$s."
+msgstr "Ο συνδρομητής ζήτησε αλλαγή σε μηνιαία: από %1$s€ %2$s σε %3$s€ τον μήνα, από %4$s."
+
+msgid "Your subscription is now monthly. Nothing was charged now."
+msgstr "Η συνδρομή σας άλλαξε σε μηνιαία. Δεν έγινε καμία χρέωση τώρα."
+
+msgid "The change was not made. Reload the page and try again."
+msgstr "Η αλλαγή δεν έγινε. Ξαναφορτώστε τη σελίδα και δοκιμάστε πάλι."
+
+msgid "Change your subscription #%d to monthly"
+msgstr "Μετατροπή της συνδρομής σας #%d σε μηνιαία"
+
+msgid "You now pay %1$s€ %2$s. After the change you will pay %3$s€ every month, with the same card, from %4$s. Nothing extra is charged."
+msgstr "Τώρα πληρώνετε %1$s€ %2$s. Με την αλλαγή θα πληρώνετε %3$s€ κάθε μήνα, με την ίδια κάρτα, από τις %4$s. Δεν γίνεται καμία επιπλέον χρέωση."
+
+msgid "I agree to be charged %1$s€ every month from %2$s."
+msgstr "Συμφωνώ να χρεώνομαι %1$s€ κάθε μήνα από τις %2$s."
+
+msgid "Change to monthly"
+msgstr "Αλλαγή σε μηνιαία"
+
+msgid "WooCommerce: support product"
+msgstr "WooCommerce: προϊόν ενίσχυσης"
+
+msgid "ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it."
+msgstr "ID προϊόντος συνδρομής με ανοιχτή τιμή που πληρώνεται κάθε μήνα ή μια φορά. Προσθέτει την επιλογή στο προϊόν, το shortcode [otv_support_form] και φόρμα αλλαγής στο καλάθι και στο ταμείο."
+
+msgid "Plans offered a change to monthly"
+msgstr "Πακέτα που προτείνεται να γίνουν μηνιαία"
+
+msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
+msgstr "Ένα ανά γραμμή: ID προϊόντος, αριθμός, διάστημα (day, week, month, year), ποσό ανά περίοδο, νέο μηνιαίο ποσό. Για παράδειγμα: 123 3 month 12 4"

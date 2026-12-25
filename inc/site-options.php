@@ -216,6 +216,16 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
+		<th scope="row"><label for="otv-support-product"><?php esc_html_e( 'WooCommerce: support product', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-support-product" type="number" min="0" name="otv_support_product" value="<?php echo (int) get_option( 'otv_support_product', 0 ); ?>">
+			<p class="description"><?php esc_html_e( 'ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it.', 'omniatv-theme' ); ?></p>
+			<p><label for="otv-switch-plans"><?php esc_html_e( 'Plans offered a change to monthly', 'omniatv-theme' ); ?></label><br>
+			<textarea id="otv-switch-plans" name="otv_switch_plans" rows="4" class="regular-text code"><?php echo esc_textarea( (string) get_option( 'otv_switch_plans', '' ) ); ?></textarea></p>
+			<p class="description"><?php esc_html_e( 'One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
 		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
 		<td>
 			<p><label><input type="checkbox" name="otv_account_cart" value="1" <?php checked( (bool) get_option( 'otv_account_cart' ) ); ?>> <?php esc_html_e( 'Add “My cart” to the account menu, with the number of items in it', 'omniatv-theme' ); ?></label></p>

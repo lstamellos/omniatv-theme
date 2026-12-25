@@ -46,6 +46,10 @@ works on any WordPress site.
   product category, the Matomo tracking code, Yoast's Greek word count, and a
   single sign-in button on the signed-out My Account page.
 - Classic menu locations, so existing menus keep working.
+- **Support product** (Subscriptions For WooCommerce with Product Open
+  Pricing, off until set in Theme settings): paid every month or once, with a
+  short form (`[otv_support_form]`), changes from the cart and checkout, and a
+  "change to monthly" button for older plans.
 - Template part slots for site-specific content: `post-before`, `post-after`.
 
 Site-specific content (logo, menus, social links, footer text, fonts, home
