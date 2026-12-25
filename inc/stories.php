@@ -325,7 +325,11 @@ function otv_stories_render( array $a ): string {
 					/* translators: %s: date of the latest article. */
 					$date = '<span class="otv-st__meta">' . esc_html( sprintf( __( 'Latest article %s', 'omniatv-theme' ), wp_date( _x( 'd/m', 'short date', 'omniatv-theme' ), $dates[ $term->term_id ] ) ) ) . '</span>';
 				}
-				$items .= '<li><a class="otv-tile" href="' . esc_url( $link ) . '"><span class="otv-st__title">' . esc_html( $term->name ) . '</span>' . $date . '</a></li>';
+				$number = number_format_i18n( $term->count );
+				/* translators: %s: number of articles. */
+				$spoken = sprintf( _n( '%s article', '%s articles', $term->count, 'omniatv-theme' ), $number );
+				$total  = '<span class="otv-st__count"><span aria-hidden="true">' . esc_html( $number ) . '</span><span class="screen-reader-text">' . esc_html( $spoken ) . '</span></span>';
+				$items .= '<li><a class="otv-tile" href="' . esc_url( $link ) . '">' . $total . '<span class="otv-st__title">' . esc_html( $term->name ) . '</span>' . $date . '</a></li>';
 			}
 			return $items ? '<section class="otv-st-topics">' . otv_stories_head( $title, $url, $more ) . '<ul>' . $items . '</ul></section>' : '';
 

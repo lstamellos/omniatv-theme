@@ -348,6 +348,7 @@ html[data-otv-resolved="dark"] .otv-logo-dark { display: block !important; }
 .otv-st-topics li a { height: 100%; padding: 18px 20px; box-sizing: border-box; }
 .otv-stories .otv-st-topics .otv-st__title { font-size: 20px; line-height: 1.2; }
 .otv-st-topics .otv-st__meta { font-size: 12px; }
+.otv-st-topics .otv-st__count { display: block; margin-bottom: 6px; font: var(--ot-w-display) 32px/1 var(--ot-display); letter-spacing: -.02em; color: var(--ot-accent-ink); }
 
 @media (max-width: 1000px) {
 	.otv-stories .otv-st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
