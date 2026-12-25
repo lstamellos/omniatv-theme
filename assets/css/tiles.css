@@ -459,6 +459,7 @@ body.otv-tiles .otv-article__meta .otv-single-date { color: var(--ot-muted); fon
 .otv-article .otv-featured-media .otv-featured-image__box,
 .otv-article .otv-featured-media .otv-video { border-radius: 26px; overflow: hidden; }
 body.otv-tiles .otv-content-box { margin: 0 !important; padding: 36px 48px; border-radius: 26px; font-size: 19px; line-height: 1.7; }
+body.otv-tiles .otv-main--page > .otv-content-box { margin-inline: auto !important; } /* centered under its title on wide screens */
 body.otv-tiles .otv-content-box :is(h2, h3) { font-family: var(--ot-display); letter-spacing: -.025em; }
 body.otv-tiles .otv-content-box a { color: var(--ot-accent-ink); }
 body.otv-tiles .otv-content-box :is(blockquote, .wp-block-quote, .td_quote_box, .td_pull_quote) { border: 0; border-radius: 18px; background: var(--ot-bg); padding: 22px 26px; }
@@ -988,3 +989,9 @@ html[data-otv-resolved="dark"] body.otv-tiles #payment div.payment_box :is(p, la
 html[data-otv-resolved="dark"] body.otv-tiles :is(.select2-container--default .select2-selection--single, .select2-dropdown, .select2-search__field) { background: var(--ot-tile) !important; border-color: var(--ot-line) !important; color: var(--ot-ink) !important; }
 html[data-otv-resolved="dark"] body.otv-tiles .select2-selection__rendered { color: var(--ot-ink) !important; }
 html[data-otv-resolved="dark"] body.otv-tiles .wc-block-components-notice-banner a.button.wc-forward { color: var(--ot-accent-ink) !important; opacity: 1; }
+/* Form fields and cookie tables of plugins stay within a phone's width. */
+body.otv-tiles .otv-content-box .wpcf7-form :is(label, .wpcf7-form-control-wrap) { display: inline-block; max-width: 100%; }
+body.otv-tiles .otv-content-box .wpcf7-form :is(select, input, textarea) { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 700px) { body.otv-tiles .cookies-per-purpose { grid-template-columns: minmax(0, 1fr) !important; } body.otv-tiles .cookies-per-purpose * { min-width: 0; overflow-wrap: anywhere; } }
+/* The contributors grid: one column on a phone, so that the pictures fit. */
+@media (max-width: 500px) { body.otv-tiles .otv-content-box .m-a-list { grid-template-columns: minmax(0, 1fr) !important; } }
