@@ -995,3 +995,6 @@ body.otv-tiles .otv-content-box .wpcf7-form :is(select, input, textarea) { box-s
 @media (max-width: 700px) { body.otv-tiles .cookies-per-purpose { grid-template-columns: minmax(0, 1fr) !important; } body.otv-tiles .cookies-per-purpose * { min-width: 0; overflow-wrap: anywhere; } }
 /* The contributors grid: one column on a phone, so that the pictures fit. */
 @media (max-width: 500px) { body.otv-tiles .otv-content-box .m-a-list { grid-template-columns: minmax(0, 1fr) !important; } }
+/* The contact form: fields one can see, in the design's shapes. */
+body.otv-tiles .otv-content-box .wpcf7-form :is(input:not([type="submit"], [type="file"], [type="checkbox"], [type="radio"]), select, textarea) { width: 520px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ot-ink) 25%, transparent); border-radius: 12px; background: var(--ot-bg); color: var(--ot-ink); font: inherit; font-size: 16px; }
+body.otv-tiles .otv-content-box .wpcf7-form input[type="submit"] { min-height: 44px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--ot-accent); color: #0e1116; font-family: var(--ot-strong); font-weight: var(--ot-w-strong); font-size: 16px; cursor: pointer; }
