@@ -1181,3 +1181,87 @@ msgstr ""
 #: inc/subscription-form.php
 msgid "Without a duration, the subscription continues until you stop it."
 msgstr ""
+
+msgid "Every month"
+msgstr ""
+
+msgid "Once"
+msgstr ""
+
+msgid "Choose whether the payment is every month or only once."
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Support %s"
+msgstr ""
+
+msgid "Amount in euros"
+msgstr ""
+
+msgid "The monthly one renews automatically, and you can stop it whenever you like."
+msgstr ""
+
+msgid "The subscription was not updated. Please try again."
+msgstr ""
+
+msgid "The subscription was updated."
+msgstr ""
+
+msgid "Your subscription"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "no end"
+msgstr ""
+
+msgid "months"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "every year"
+msgstr ""
+
+msgid "every %d months"
+msgstr ""
+
+msgid "The subscriber asked to change to monthly: from %1$s€ %2$s to %3$s€ a month, from %4$s."
+msgstr ""
+
+msgid "Your subscription is now monthly. Nothing was charged now."
+msgstr ""
+
+msgid "The change was not made. Reload the page and try again."
+msgstr ""
+
+msgid "Change your subscription #%d to monthly"
+msgstr ""
+
+msgid "You now pay %1$s€ %2$s. After the change you will pay %3$s€ every month, with the same card, from %4$s. Nothing extra is charged."
+msgstr ""
+
+msgid "I agree to be charged %1$s€ every month from %2$s."
+msgstr ""
+
+msgid "Change to monthly"
+msgstr ""
+
+msgid "WooCommerce: support product"
+msgstr ""
+
+msgid "ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it."
+msgstr ""
+
+msgid "Plans offered a change to monthly"
+msgstr ""
+
+msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
+msgstr ""
