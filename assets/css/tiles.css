@@ -156,7 +156,6 @@ html[data-otv-resolved="dark"] .otv-logo-dark { display: block !important; }
 }
 @media (max-width: 767px) {
 	.otv-header--tiles .otv-header__top { padding: 0 8px 0 18px; }
-	.otv-header--tiles .otv-header__account { display: none; }
 	.otv-header--tiles .otv-support--pill { margin-left: auto; }
 	.otv-header--tiles .otv-header-search { margin-left: 0; }
 	.otv-header--tiles .wp-block-site-logo img { max-width: 132px; height: auto; }
@@ -690,3 +689,17 @@ body.otv-tiles .otv-totop { bottom: calc(25% + 48px); border-radius: 0 10px 0 0;
 body.otv-tiles .otv-scheme.is-floating .otv-scheme__toggle { width: 38px; height: 40px; border-radius: 0 10px 10px 0; }
 body.otv-tiles:has(.otv-totop.is-visible) .otv-scheme.is-floating .otv-scheme__toggle { border-radius: 0 0 10px 0; }
 body.otv-tiles .otv-scheme.is-floating .otv-scheme__menu { left: calc(100% + 8px); bottom: 0; }
+
+/* Phones: sign in / account as a round icon button after the search. */
+@media (max-width: 767px) {
+	.otv-header--tiles .otv-header__inner { column-gap: 4px; }
+	.otv-header--tiles .otv-header__account { order: 8; margin-left: 0; }
+	.otv-header--tiles .otv-header__account ~ .otv-support--pill { margin-left: auto; }
+	.otv-header--tiles .otv-account__login { justify-content: center; box-sizing: border-box; width: 40px; height: 40px; padding: 0; }
+	.otv-header--tiles .otv-account__login svg { width: 16px; height: 16px; }
+	.otv-header--tiles .otv-account__login span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.otv-header--tiles .otv-account__menu summary { justify-content: center; width: 40px; height: 40px; }
+	.otv-header--tiles .otv-account__menu summary .otv-account__name,
+	.otv-header--tiles .otv-account__menu summary > svg { display: none; }
+	.otv-header--tiles .otv-account__menu summary img { width: 28px; height: 28px; }
+}
