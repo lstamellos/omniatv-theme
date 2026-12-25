@@ -1689,3 +1689,9 @@ msgstr "l j F"
 msgctxt "day heading with year"
 msgid "l j F Y"
 msgstr "l j F Y"
+
+msgid "From the archive"
+msgstr "Από το αρχείο"
+
+msgid "Our series"
+msgstr "Σειρές"

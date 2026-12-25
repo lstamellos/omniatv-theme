@@ -75,7 +75,7 @@ function otv_list_aside(): string {
 		}
 		$related = otv_list_related( $term );
 		if ( is_tag() ) {
-			$html = otv_list_box( __( 'Related topics', 'omniatv-theme' ), $related['tags'], 'topic' ) . otv_list_box( __( 'Series', 'omniatv-theme' ), $related['series'], 'series' );
+			$html = otv_list_box( __( 'Related topics', 'omniatv-theme' ), $related['tags'], 'topic' ) . otv_list_box( __( 'Our series', 'omniatv-theme' ), $related['series'], 'series' );
 		} else {
 			$html = otv_list_box( otv_is_series( $term ) ? __( 'Topics of the series', 'omniatv-theme' ) : __( 'Topics', 'omniatv-theme' ), $related['tags'], 'topic' );
 		}
@@ -89,7 +89,7 @@ function otv_list_aside(): string {
 			)
 		);
 		$topics = otv_list_top_tags( 10 );
-		$html   = otv_list_box( __( 'Series', 'omniatv-theme' ), $series, 'series' ) . otv_list_box( __( 'Topics', 'omniatv-theme' ), $topics, 'topic' );
+		$html   = otv_list_box( __( 'Our series', 'omniatv-theme' ), $series, 'series' ) . otv_list_box( __( 'Topics', 'omniatv-theme' ), $topics, 'topic' );
 	}
 	return $html ? '<aside class="otv-aside">' . $html . '</aside>' : '';
 }
@@ -232,7 +232,7 @@ function otv_list_part( string $part, int $post_id ): string {
 		return '';
 	}
 	if ( 4 === $row && ! is_paged() && is_category() && otv_is_series( get_queried_object() ) ) {
-		return '<h2 class="otv-list-heading">' . esc_html__( 'Archive', 'omniatv-theme' ) . '</h2>';
+		return '<h2 class="otv-list-heading">' . esc_html__( 'From the archive', 'omniatv-theme' ) . '</h2>';
 	}
 	return '';
 }
