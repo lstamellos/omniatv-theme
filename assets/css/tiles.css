@@ -844,3 +844,7 @@ body.otv-tiles .otv-main--topics .otv-np-col > .otv-stories--box > .otv-st-box {
 	.otv-list .otv-card__media { grid-column: 1; grid-row: 2; align-self: start; }
 	.otv-list .otv-card__title { font-size: 17px; }
 }
+@media (max-width: 700px) {
+	.otv-list .otv-play-ico { --otv-play-size: 26px; }
+	.otv-list .otv-play-ico::after { margin: -5px 0 0 -3px; border-width: 5px 0 5px 8px; }
+}
