@@ -905,3 +905,7 @@ body.otv-tiles .otv-main--page .otv-np-zone .otv-np-posts--plain .otv-card { pad
 	body.otv-tiles .otv-main--page .otv-np-zone > .otv-np-row > .otv-np-col { flex-basis: 100%; max-width: 100%; }
 	body.otv-tiles .otv-main--page .otv-np-zone .otv-np-fancy { flex-direction: column; align-items: stretch; }
 }
+body.otv-tiles .otv-main--page .otv-np-zone .otv-widget:has(> .wp-block-buttons:empty:only-child) { display: none; }
+@media (max-width: 767px) {
+	body.otv-tiles .otv-main--page .otv-np-zone .otv-np-col { flex-basis: 100%; max-width: 100%; }
+}
