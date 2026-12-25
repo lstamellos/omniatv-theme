@@ -1633,3 +1633,7 @@ msgstr "Χειροκίνητη επιλογή: ετικέτες"
 #: inc/design.php
 msgid "Names, slugs or IDs, comma separated, shown in this order."
 msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα· εμφανίζονται με αυτή τη σειρά."
+
+#: inc/stream-card.php
+msgid "Live now"
+msgstr "Ζωντανά"

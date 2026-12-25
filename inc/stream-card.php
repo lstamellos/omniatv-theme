@@ -104,6 +104,11 @@ function otv_stream_card_html( array $atts, string $fallback = '', string $body_
 		. '<span class="otv-sc__play" aria-hidden="true"></span>';
 	$head  = '' !== $title ? '<h3 class="otv-sc__title">' . esc_html( $title ) . '</h3>' : '';
 	$body  = '' !== $text ? '<div class="otv-sc__text">' . wpautop( wp_kses( $text, array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ), 'br' => array(), 'p' => array(), 'strong' => array(), 'em' => array() ) ) ) . '</div>' : '';
+	// Filled by the card's script with the programme on air, from the status URL.
+	if ( '' === $body_html && '' !== $status ) {
+		$head .= '<p class="otv-sc__now" hidden><span class="otv-sc__live" hidden><span class="otv-sc__dot" aria-hidden="true"></span>'
+			. esc_html__( 'Live now', 'omniatv-theme' ) . '</span> <span class="otv-sc__name"></span></p>';
+	}
 	$label = '' !== $title ? $title : $btn;
 	$link  = $href ? '<a class="otv-sc__link" href="' . $href . '" aria-label="' . esc_attr( '' !== $body_html ? __( 'Watch the programme', 'omniatv-theme' ) : $label ) . '"></a>' : '';
 

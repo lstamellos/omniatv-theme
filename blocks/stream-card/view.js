@@ -5,8 +5,8 @@
 	if ( ! cards.length || ! ( 'IntersectionObserver' in window ) ) { return; }
 	var mq = function ( q ) { return window.matchMedia && window.matchMedia( q ).matches; };
 	var conn = navigator.connection || {};
-	// Visitors who ask to save data or motion keep the picture.
-	if ( mq( '(prefers-reduced-data: reduce)' ) || mq( '(prefers-reduced-motion: reduce)' ) || conn.saveData ) { return; }
+	// Visitors who ask to save data or motion keep the picture, but still read what is on.
+	var still = mq( '(prefers-reduced-data: reduce)' ) || mq( '(prefers-reduced-motion: reduce)' ) || conn.saveData;
 
 	function start( card ) {
 		var instance = card.dataset.instance, status = card.dataset.status, fixed = card.dataset.video;
@@ -81,11 +81,22 @@
 			giveUp = setTimeout( fail, 20000 );
 		}
 
+		// The programme on air, under the picture.
+		var now = card.querySelector( '.otv-sc__now' );
+		function announce( s ) {
+			if ( ! now ) { return; }
+			var p = s && s.current, name = p && typeof p.name === 'string' ? p.name : '';
+			var onAir = !! p && ( true === p.isLive || s.mode === 'live' );
+			now.querySelector( '.otv-sc__name' ).textContent = name;
+			now.querySelector( '.otv-sc__live' ).hidden = ! onAir;
+			now.hidden = ! name && ! onAir;
+		}
+
 		function tick() {
 			timer = 0;
 			if ( ! visible || document.hidden ) { return; }
 			if ( ! status ) {
-				if ( ! frame ) { embed( fixed, 0 ); }
+				if ( ! frame && ! still ) { embed( fixed, 0 ); }
 				return;
 			}
 			fetch( status, { cache: 'no-store', credentials: 'omit' } ).then( function ( r ) {
@@ -94,11 +105,13 @@
 			} ).then( function ( s ) {
 				var uuid = s && s.current && s.current.uuid;
 				if ( ! uuid || ! /^[A-Za-z0-9-]{1,64}$/.test( uuid ) ) { throw 0; }
-				if ( uuid !== current ) {
+				announce( s );
+				if ( ! still && uuid !== current ) {
 					embed( uuid, s.mode === 'vod' ? Number( s.elapsedSeconds ) || 0 : 0 );
 				}
 			} ).catch( function () {
-				if ( fixed ) { if ( ! frame ) { embed( fixed, 0 ); } } else { drop(); }
+				announce( null );
+				if ( fixed ) { if ( ! frame && ! still ) { embed( fixed, 0 ); } } else { drop(); }
 			} ).then( function () {
 				if ( visible && ! timer ) { timer = setTimeout( tick, 30000 ); }
 			} );

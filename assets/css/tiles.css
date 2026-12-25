@@ -674,3 +674,7 @@ body.otv-tiles .otv-support .otv-sf button.button.button { flex: 1 1 100%; min-h
 .otv-support__form .otv-sf__duration label { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 body.otv-tiles .otv-support .otv-sf .otv-sf__duration input[type="number"] { width: 130px; height: 36px; border: 0; border-radius: 999px; background: #fff; color: #0e1116; }
 .otv-support__form .otv-sf:has([value="once"]:checked) .otv-sf__duration { display: none; }
+
+body.otv-tiles .otv-sc__now { color: var(--ot-ink, inherit); font-family: var(--ot-strong); font-weight: var(--ot-w-strong); }
+body.otv-tiles .otv-sc__live { color: #e0242f; }
+:root[data-otv-resolved="dark"] body.otv-tiles .otv-sc__live { color: #ff5a63; }
