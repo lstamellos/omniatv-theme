@@ -5,9 +5,9 @@
 	"title": "Stories (tiles)",
 	"category": "theme",
 	"icon": "grid-view",
-	"description": "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band or an RSS feed.",
+	"description": "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics.",
 	"attributes": {
-		"layout": { "type": "string", "enum": [ "lead", "list", "box", "cards", "text", "topics", "video", "feed" ], "default": "cards", "label": "Layout" },
+		"layout": { "type": "string", "enum": [ "lead", "list", "box", "cards", "text", "topics", "video", "feed", "index" ], "default": "cards", "label": "Layout" },
 		"title": { "type": "string", "default": "", "label": "Heading (empty = the topic name)" },
 		"terms": { "type": "string", "default": "", "label": "Topics or categories: names, slugs or IDs, comma separated (empty = all; for topic box and strip, the recently active topics)" },
 		"count": { "type": "integer", "default": 0, "label": "How many (0 = the layout's own number)" },

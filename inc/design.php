@@ -122,6 +122,42 @@ foreach ( array( 'frontpage_template_hierarchy', 'home_template_hierarchy' ) as 
 }
 unset( $otv_hook );
 
+/*
+ * The design's own layout of the other pages, built from the same blocks:
+ * articles (posts only), lists and search.
+ */
+foreach ( array( 'single', 'category', 'tag', 'author', 'search', 'home' ) as $otv_type ) {
+	add_filter(
+		$otv_type . '_template_hierarchy',
+		static function ( $templates ) use ( $otv_type ) {
+			$map = array(
+				'single'   => 'tiles-single',
+				'category' => 'tiles-archive',
+				'tag'      => 'tiles-archive',
+				'author'   => 'tiles-author',
+				'search'   => 'tiles-search',
+				'home'     => 'tiles-blog',
+			);
+			if ( ! otv_is_tiles()
+				|| ( 'single' === $otv_type && ! is_singular( 'post' ) )
+				|| ( 'home' === $otv_type && is_front_page() && ! is_paged() ) ) {
+				return $templates;
+			}
+			/* A custom template chosen for one post or term stays. */
+			$at = 0;
+			if ( 'single' === $otv_type ) {
+				$custom = (string) get_page_template_slug();
+				if ( '' !== $custom ) {
+					$at = 1;
+				}
+			}
+			array_splice( $templates, $at, 0, $map[ $otv_type ] . '.php' );
+			return $templates;
+		}
+	);
+}
+unset( $otv_type );
+
 /* Every template's header and footer become the design's own. */
 add_filter(
 	'render_block_data',

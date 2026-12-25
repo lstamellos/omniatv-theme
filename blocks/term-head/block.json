@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/term-head",
+	"title": "List header",
+	"category": "theme",
+	"icon": "heading",
+	"description": "Heading of a category, series, topic or the posts page: kind, name, description, number of articles, RSS and series links.",
+	"attributes": {
+		"showCount": { "type": "boolean", "default": true, "label": "Show the number of articles" },
+		"showRss": { "type": "boolean", "default": true, "label": "Show the RSS link" }
+	},
+	"supports": { "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

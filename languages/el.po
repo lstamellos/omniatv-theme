@@ -1552,3 +1552,37 @@ msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d λεπτό"
 msgstr[1] "%d λεπτά"
+
+msgid "Series"
+msgstr "Σειρά"
+
+msgid "Topic"
+msgstr "Θέμα"
+
+msgid "Category"
+msgstr "Κατηγορία"
+
+msgctxt "Pattern title"
+msgid "Article list (new design)"
+msgstr "Λίστα άρθρων (νέα εμφάνιση)"
+
+msgctxt "Pattern title"
+msgid "Article (new design)"
+msgstr "Άρθρο (νέα εμφάνιση)"
+
+msgctxt "block title"
+msgid "List header"
+msgstr "Κεφαλίδα λίστας"
+
+msgctxt "block description"
+msgid "Heading of a category, series, topic or the posts page: kind, name, description, number of articles, RSS and series links."
+msgstr "Επικεφαλίδα κατηγορίας, σειράς, θέματος ή της σελίδας άρθρων: είδος, όνομα, περιγραφή, πλήθος άρθρων, RSS και σύνδεσμοι σειράς."
+
+msgctxt "block description"
+msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
+msgstr "Ενότητα άρθρων της νέας εμφάνισης: κεντρικό θέμα, πρόσφατα, κουτί θέματος, κάρτες, απόψεις, λωρίδα θεμάτων, ζώνη βίντεο, ροή RSS ή ευρετήριο θεμάτων."
+
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] "%s άρθρο"
+msgstr[1] "%s άρθρα"

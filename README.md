@@ -58,12 +58,20 @@ the theme.
 
 ## New design ("tiles")
 
-A second look with its own header, footer and front page, off until chosen.
+A second look, off until chosen: its own header, footer and front page, and
+its own layout of articles, category, series, topic, author and search pages,
+built from the same blocks. Light, dark and automatic colours all work.
 
 - Appearance > Theme settings > Design: Classic (default) or New (tiles).
 - Preview before switching: add `?otv_design=tiles` to any address while
   signed in as someone who may edit the theme (or use the admin bar). Only
   that account sees it; `?otv_design=classic` ends it.
+- Templates `tiles-single`, `tiles-archive`, `tiles-blog`, `tiles-author` and
+  `tiles-search` are used instead of the classic ones. A custom template chosen
+  for one article stays.
+- "List header" shows the name, description, article count, RSS and series
+  links of a list. A topics page is any page with a "Stories (tiles)" block in
+  the "index" layout.
 - Menus: "Header main bar", "Mobile menu", "Front page: topic chips" and the
   three footer locations.
 - The front page is `templates/tiles-front.html`, built from the pattern

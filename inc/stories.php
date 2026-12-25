@@ -187,8 +187,8 @@ function otv_stories_head( string $title, string $url, string $more, string $tag
  */
 function otv_stories_render( array $a ): string {
 	$layout   = (string) ( $a['layout'] ?? 'cards' );
-	$defaults = array( 'lead' => 1, 'list' => 3, 'box' => 3, 'cards' => 4, 'text' => 4, 'topics' => 6, 'video' => 3, 'feed' => 4 );
-	$count    = min( 24, (int) ( $a['count'] ?? 0 ) ?: ( $defaults[ $layout ] ?? 4 ) );
+	$defaults = array( 'lead' => 1, 'list' => 3, 'box' => 3, 'cards' => 4, 'text' => 4, 'topics' => 6, 'video' => 3, 'feed' => 4, 'index' => 60 );
+	$count    = min( 'index' === $layout ? 200 : 24, (int) ( $a['count'] ?? 0 ) ?: ( $defaults[ $layout ] ?? 4 ) );
 	$terms    = otv_stories_terms( (string) ( $a['terms'] ?? '' ) );
 	$named    = '' !== trim( (string) ( $a['terms'] ?? '' ) );
 	$title    = (string) ( $a['title'] ?? '' );
@@ -320,6 +320,23 @@ function otv_stories_render( array $a ): string {
 				$items .= '<li><a class="otv-tile" href="' . esc_url( $link ) . '"><span class="otv-st__title">' . esc_html( $term->name ) . '</span>' . $date . '</a></li>';
 			}
 			return $items ? '<section class="otv-st-topics">' . otv_stories_head( $title, $url, $more ) . '<ul>' . $items . '</ul></section>' : '';
+
+		case 'index':
+			$all = $named ? $terms : get_terms( array( 'taxonomy' => 'post_tag', 'orderby' => 'count', 'order' => 'DESC', 'number' => $count, 'hide_empty' => true ) );
+			if ( is_wp_error( $all ) ) {
+				return '';
+			}
+			$items = '';
+			foreach ( $all as $term ) {
+				$link = get_term_link( $term );
+				if ( is_wp_error( $link ) ) {
+					continue;
+				}
+				/* translators: %s: number of articles. */
+				$number = sprintf( _n( '%s article', '%s articles', $term->count, 'omniatv-theme' ), number_format_i18n( $term->count ) );
+				$items .= '<li><a class="otv-tile" href="' . esc_url( $link ) . '"><span class="otv-st__title">' . esc_html( $term->name ) . '</span><span class="otv-st__meta">' . esc_html( $number ) . '</span></a></li>';
+			}
+			return $items ? '<section class="otv-st-index">' . otv_stories_head( $title, $url, $more ) . '<ul>' . $items . '</ul></section>' : '';
 
 		case 'feed':
 			return otv_stories_feed( (string) ( $a['feedUrl'] ?? '' ), $count, $title, $url, $more );

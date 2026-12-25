@@ -26,6 +26,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"otv-hero__side","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-hero__side">
 <!-- wp:omniatv/stories {"layout":"list"} /-->
+<!-- wp:omniatv/stream-card /-->
 <!-- wp:omniatv/support {"variant":"card"} /-->
 </div>
 <!-- /wp:group -->

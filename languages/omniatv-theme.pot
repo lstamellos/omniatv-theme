@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T16:17:06+00:00\n"
-"Project-Id-Version: OmniaTV 0.1.42\n"
+"POT-Creation-Date: 2026-12-25T16:27:25+00:00\n"
+"Project-Id-Version: OmniaTV 0.1.43\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -227,6 +227,33 @@ msgstr ""
 msgid "%s of the goal reached."
 msgstr ""
 
+#: blocks/term-head/render.php:14
+msgid "Series"
+msgstr ""
+
+#: blocks/term-head/render.php:14
+msgid "Topic"
+msgstr ""
+
+#: blocks/term-head/render.php:14
+msgid "Category"
+msgstr ""
+
+#: blocks/term-head/render.php:26
+#: inc/stories.php:242
+#: patterns/section-grid.php:12
+msgid "Latest"
+msgstr ""
+
+#. translators: %s: number of articles.
+#: blocks/term-head/render.php:35
+#: inc/stories.php:336
+#, php-format
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] ""
+msgstr[1] ""
+
 #: inc/avatar.php:26
 msgid "Generic (theme)"
 msgstr ""
@@ -272,51 +299,51 @@ msgid "End new design preview"
 msgstr ""
 
 #: inc/design.php:70
-#: inc/design.php:244
+#: inc/design.php:280
 msgid "Preview new design"
 msgstr ""
 
-#: inc/design.php:169
+#: inc/design.php:205
 msgid "Front page: topic chips (new design)"
 msgstr ""
 
-#: inc/design.php:170
+#: inc/design.php:206
 msgid "Footer: legal pages (new design)"
 msgstr ""
 
-#: inc/design.php:236
+#: inc/design.php:272
 msgid "Design"
 msgstr ""
 
-#: inc/design.php:239
+#: inc/design.php:275
 msgid "Classic"
 msgstr ""
 
-#: inc/design.php:240
+#: inc/design.php:276
 msgid "New (tiles)"
 msgstr ""
 
-#: inc/design.php:243
+#: inc/design.php:279
 msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
 msgstr ""
 
-#: inc/design.php:249
+#: inc/design.php:285
 msgid "Logo for light backgrounds"
 msgstr ""
 
-#: inc/design.php:252
+#: inc/design.php:288
 msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
 msgstr ""
 
-#: inc/design.php:256
+#: inc/design.php:292
 msgid "Support button"
 msgstr ""
 
-#: inc/design.php:260
+#: inc/design.php:296
 msgid "Crowdfunding product ID"
 msgstr ""
 
-#: inc/design.php:263
+#: inc/design.php:299
 msgid "Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
@@ -648,7 +675,7 @@ msgid "QR code"
 msgstr ""
 
 #: inc/share.php:33
-#: patterns/tiles-home.php:59
+#: patterns/tiles-home.php:60
 msgid "More"
 msgstr ""
 
@@ -840,7 +867,7 @@ msgstr ""
 #. translators: short date of article lists (day/month), see https://www.php.net/date
 #: inc/stories.php:152
 #: inc/stories.php:318
-#: inc/stories.php:367
+#: inc/stories.php:384
 msgctxt "short date"
 msgid "d/m"
 msgstr ""
@@ -862,11 +889,6 @@ msgid_plural "%d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/stories.php:242
-#: patterns/section-grid.php:12
-msgid "Latest"
-msgstr ""
-
 #: inc/stories.php:266
 msgid "The whole topic"
 msgstr ""
@@ -877,7 +899,7 @@ msgstr ""
 msgid "Latest article %s"
 msgstr ""
 
-#: inc/stories.php:351
+#: inc/stories.php:368
 msgid "Set the RSS feed address in the block settings."
 msgstr ""
 
@@ -913,11 +935,15 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: inc/subscription-cart.php:141
+#: inc/subscription-cart.php:163
+msgid "/ month"
+msgstr ""
+
+#: inc/subscription-cart.php:186
 msgid "The subscription was not updated. Please try again."
 msgstr ""
 
-#: inc/subscription-cart.php:144
+#: inc/subscription-cart.php:189
 msgid "The subscription was updated."
 msgstr ""
 
@@ -1185,18 +1211,22 @@ msgid "Article"
 msgstr ""
 
 #: patterns/single.php:20
+#: patterns/tiles-single.php:31
 msgid "Topics:"
 msgstr ""
 
 #: patterns/single.php:34
+#: patterns/tiles-single.php:42
 msgid "Related"
 msgstr ""
 
 #: patterns/single.php:70
+#: patterns/tiles-single.php:78
 msgid "Previous article"
 msgstr ""
 
 #: patterns/single.php:71
+#: patterns/tiles-single.php:79
 msgid "Next article"
 msgstr ""
 
@@ -1224,24 +1254,34 @@ msgstr ""
 msgid "In focus"
 msgstr ""
 
-#: patterns/tiles-home.php:34
+#: patterns/tiles-home.php:35
 msgid "Topics we follow"
 msgstr ""
 
-#: patterns/tiles-home.php:41
+#: patterns/tiles-home.php:42
 msgid "Announcements"
 msgstr ""
 
-#: patterns/tiles-home.php:49
+#: patterns/tiles-home.php:50
 msgid "Opinion and analysis"
 msgstr ""
 
-#: patterns/tiles-home.php:50
+#: patterns/tiles-home.php:51
 msgid "From the community"
 msgstr ""
 
-#: patterns/tiles-home.php:51
+#: patterns/tiles-home.php:52
 msgid "Videos"
+msgstr ""
+
+#: patterns/tiles-list.php:3
+msgctxt "Pattern title"
+msgid "Article list (new design)"
+msgstr ""
+
+#: patterns/tiles-single.php:3
+msgctxt "Pattern title"
+msgid "Article (new design)"
 msgstr ""
 
 #: assets/js/editor-video.js:25
@@ -1431,7 +1471,7 @@ msgstr ""
 
 #: blocks/stories/block.json
 msgctxt "block description"
-msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band or an RSS feed."
+msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
 msgstr ""
 
 #: blocks/stream-card/block.json
@@ -1472,6 +1512,16 @@ msgstr ""
 #: blocks/term-children/block.json
 msgctxt "block description"
 msgid "On a category archive: its sub-categories, or its sibling categories when it has none, as badges."
+msgstr ""
+
+#: blocks/term-head/block.json
+msgctxt "block title"
+msgid "List header"
+msgstr ""
+
+#: blocks/term-head/block.json
+msgctxt "block description"
+msgid "Heading of a category, series, topic or the posts page: kind, name, description, number of articles, RSS and series links."
 msgstr ""
 
 #: theme.json
