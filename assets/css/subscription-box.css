@@ -14,3 +14,5 @@
 .otv-seg span { display: flex; align-items: center; padding: 0 14px; font-size: 15px; }
 .otv-seg input:checked + span { background: color-mix(in srgb, var(--wp--preset--color--accent) 35%, transparent); font-weight: 700; }
 .otv-seg input:focus-visible + span { outline: 2px solid currentColor; outline-offset: -4px; }
+.otv-sf .otv-seg label{margin:0}
+.otv-sf button.button.button{border-radius:22px!important}
