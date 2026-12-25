@@ -703,3 +703,15 @@ body.otv-tiles .otv-scheme.is-floating .otv-scheme__menu { left: calc(100% + 8px
 	.otv-header--tiles .otv-account__menu summary > svg { display: none; }
 	.otv-header--tiles .otv-account__menu summary img { width: 28px; height: 28px; }
 }
+/* One row on phones: menu button, logo, support, search, account. */
+@media (max-width: 767px) {
+	.otv-header--tiles .otv-header__inner { flex-wrap: nowrap; column-gap: 2px; }
+	body.otv-tiles .otv-header--tiles .otv-header__top { padding: 0 6px 0 10px; }
+	body.otv-tiles .otv-header--tiles .otv-header__inner .otv-logo { flex: 0 1 auto; min-width: 0; margin-right: 0; }
+	body.otv-tiles .otv-header--tiles .otv-header__inner .otv-logo img { width: 112px !important; max-width: 100%; height: auto; }
+	body.otv-tiles .otv-header--tiles .otv-support--pill .otv-support-pill { padding: 0 12px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+	body.otv-tiles .otv-header--tiles .otv-header__inner .otv-logo img { width: 88px !important; }
+	body.otv-tiles .otv-header--tiles .otv-support--pill .otv-support-pill { height: 36px; padding: 0 8px; font-size: 11px; }
+}
