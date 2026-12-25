@@ -641,3 +641,9 @@ body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-displa
 @media (max-width: 767px) {
 	.otv-tfooter__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Header, front page and footer share the theme's wide width, so their edges line up. */
+.otv-header--tiles .otv-header__inner,
+.otv-header--tiles .otv-header__topics,
+.otv-front > *,
+.otv-tfooter__cols { max-width: var(--wp--style--global--wide-size, 1392px); }
