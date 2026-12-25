@@ -878,3 +878,4 @@ body.otv-tiles .otv-main--topics .otv-np-posts img { border-radius: 12px; }
 @media (max-width: 767px) { body.otv-tiles .otv-main--topics .otv-np-row--stretch > .otv-np-col { margin-bottom: 24px; } }
 body.otv-tiles .otv-main--topics .otv-np-zone { width: auto; margin: 0 !important; transform: none; background: none !important; }
 @media (max-width: 767px) { body.otv-tiles .otv-main--topics .otv-np-row--stretch > .otv-np-col { flex: 0 0 100%; max-width: 100%; } }
+body.otv-tiles .otv-main--topics .otv-np-posts .otv-card--row { column-gap: 14px; }
