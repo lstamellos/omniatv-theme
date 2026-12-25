@@ -12,8 +12,10 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-query">
 <!-- wp:post-template {"className":"otv-list","layout":{"type":"default"}} -->
 
+<!-- wp:omniatv/list-part {"part":"day"} /-->
 <!-- wp:group {"className":"otv-card","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-card">
+<!-- wp:omniatv/list-part {"part":"stamp"} /-->
 <!-- wp:group {"className":"otv-card__media","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-card__media">
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"20/13","sizeSlug":"medium_large"} /-->

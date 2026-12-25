@@ -1,13 +1,18 @@
 <!-- wp:template-part {"slug":"header"} /-->
-<!-- wp:group {"tagName":"main","className":"otv-main otv-main--blog otv-page","layout":{"type":"default"}} -->
-<main class="wp-block-group otv-main otv-main--blog otv-page">
-<!-- wp:group {"className":"otv-chips","layout":{"type":"default"}} -->
-<div class="wp-block-group otv-chips">
-<!-- wp:omniatv/menu {"location":"chips","variant":"chips","depth":1} /-->
+<!-- wp:group {"tagName":"main","className":"otv-main otv-main--blog otv-page otv-main--rows","layout":{"type":"default"}} -->
+<main class="wp-block-group otv-main otv-main--blog otv-page otv-main--rows">
+<!-- wp:omniatv/term-head /-->
+<!-- wp:group {"className":"otv-columns","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-columns">
+<!-- wp:group {"className":"otv-columns__main","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-columns__main">
+<!-- wp:omniatv/list-part {"part":"filters"} /-->
+<!-- wp:pattern {"slug":"omniatv/tiles-list"} /-->
 </div>
 <!-- /wp:group -->
-<!-- wp:omniatv/term-head /-->
-<!-- wp:pattern {"slug":"omniatv/tiles-list"} /-->
+<!-- wp:omniatv/list-part {"part":"aside"} /-->
+</div>
+<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer"} /-->

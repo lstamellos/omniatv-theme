@@ -11,13 +11,14 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:template-part {"slug":"post-before"} /-->
 <!-- wp:group {"className":"otv-article","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-article">
-<!-- wp:omniatv/post-category {"all":true,"className":"otv-article__cats"} /-->
+<!-- wp:omniatv/post-category {"all":true,"topic":true,"className":"otv-article__cats"} /-->
 <!-- wp:post-title {"level":1,"className":"otv-single-title"} /-->
 <!-- wp:omniatv/subtitle {"tagName":"p"} /-->
 <!-- wp:group {"className":"otv-article__meta","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-article__meta">
 <!-- wp:omniatv/byline /-->
 <!-- wp:post-date {"format":"j F Y, H:i","className":"otv-single-date"} /-->
+<!-- wp:omniatv/list-part {"part":"reading"} /-->
 </div>
 <!-- /wp:group -->
 <!-- wp:omniatv/featured-media {"showCaption":true} /-->

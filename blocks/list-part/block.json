@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/list-part",
+	"title": "List parts",
+	"category": "theme",
+	"icon": "list-view",
+	"description": "Pieces of the article lists of the new design: day heading, time or date of a row, filters, side boxes, the topics page and the reading time.",
+	"attributes": {
+		"part": { "type": "string", "enum": [ "day", "stamp", "filters", "aside", "topics", "reading" ], "default": "aside", "label": "Part" }
+	},
+	"usesContext": [ "postId" ],
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

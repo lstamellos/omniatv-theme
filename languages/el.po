@@ -1637,3 +1637,55 @@ msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα· εμ�
 #: inc/stream-card.php
 msgid "Live now"
 msgstr "Ζωντανά"
+
+msgid "Latest in the series"
+msgstr "Τα τελευταία της σειράς"
+
+msgid "Topics"
+msgstr "Θέματα"
+
+msgid "Related topics"
+msgstr "Σχετικά θέματα"
+
+msgid "Topics of the series"
+msgstr "Θέματα της σειράς"
+
+msgid "All topics"
+msgstr "Όλα τα θέματα"
+
+msgid "Filters"
+msgstr "Φίλτρα"
+
+msgid "Follow (RSS)"
+msgstr "Ακολούθησε (RSS)"
+
+msgid "Lists: category filters (new design)"
+msgstr "Λίστες: φίλτρα κατηγοριών (νέα εμφάνιση)"
+
+msgid "Topics page"
+msgstr "Σελίδα θεμάτων"
+
+msgid "Videos category"
+msgstr "Κατηγορία βίντεο"
+
+msgid "— none —"
+msgstr "— καμία —"
+
+msgid "In the new design this page starts with the topics that have the most articles, then all the others."
+msgstr "Στη νέα εμφάνιση αυτή η σελίδα ξεκινά με τα θέματα που έχουν τα περισσότερα άρθρα και συνεχίζει με όλα τα υπόλοιπα."
+
+msgid "Its lists, and those of its subcategories, show the latest video large with the next ones beside it."
+msgstr "Οι λίστες της, και των υποκατηγοριών της, δείχνουν μεγάλο το τελευταίο βίντεο και δίπλα τα επόμενα."
+
+msgid "article"
+msgid_plural "articles"
+msgstr[0] "άρθρο"
+msgstr[1] "άρθρα"
+
+msgctxt "day heading"
+msgid "l j F"
+msgstr "l j F"
+
+msgctxt "day heading with year"
+msgid "l j F Y"
+msgstr "l j F Y"

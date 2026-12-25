@@ -220,6 +220,7 @@ add_action(
 		register_nav_menus(
 			array(
 				'header-main'  => __( 'Header: main menu (new design)', 'omniatv-theme' ),
+				'list-filters' => __( 'Lists: category filters (new design)', 'omniatv-theme' ),
 				'chips'        => __( 'Front page: topic chips (new design)', 'omniatv-theme' ),
 				'footer-legal' => __( 'Footer: legal pages (new design)', 'omniatv-theme' ),
 			)
@@ -299,6 +300,17 @@ add_action(
 				'default'           => '',
 			)
 		);
+		foreach ( array( 'otv_topics_page', 'otv_video_category' ) as $otv_id_option ) {
+			register_setting(
+				'otv_settings',
+				$otv_id_option,
+				array(
+					'type'              => 'integer',
+					'sanitize_callback' => 'absint',
+					'default'           => 0,
+				)
+			);
+		}
 		register_setting(
 			'otv_settings',
 			'otv_logo_light',
@@ -380,6 +392,20 @@ function otv_design_rows(): void {
 		<td>
 			<input id="otv-hidden-topics" type="text" name="otv_hidden_topics" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_hidden_topics', '' ) ); ?>">
 			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv_topics_page"><?php esc_html_e( 'Topics page', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<?php wp_dropdown_pages( array( 'name' => 'otv_topics_page', 'id' => 'otv_topics_page', 'selected' => (int) get_option( 'otv_topics_page', 0 ), 'show_option_none' => esc_html__( '— none —', 'omniatv-theme' ), 'option_none_value' => 0 ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<p class="description"><?php esc_html_e( 'In the new design this page starts with the topics that have the most articles, then all the others.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv_video_category"><?php esc_html_e( 'Videos category', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<?php wp_dropdown_categories( array( 'name' => 'otv_video_category', 'id' => 'otv_video_category', 'selected' => (int) get_option( 'otv_video_category', 0 ), 'show_option_none' => esc_html__( '— none —', 'omniatv-theme' ), 'option_none_value' => 0, 'hierarchical' => true, 'hide_empty' => false ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<p class="description"><?php esc_html_e( 'Its lists, and those of its subcategories, show the latest video large with the next ones beside it.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>
