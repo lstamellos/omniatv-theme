@@ -40,7 +40,8 @@ if ( ! empty( $attributes['showRss'] ) && $otv_feed ) {
 
 $otv_topic = $otv_term instanceof WP_Term && 'post_tag' === $otv_term->taxonomy && otv_is_tiles();
 $otv_art   = '';
-if ( $otv_series && otv_is_tiles() ) {
+// A description with a picture of its own needs no second one.
+if ( $otv_series && otv_is_tiles() && false === stripos( (string) $otv_desc, '<img' ) ) {
 	// The picture of the series' newest article stands beside its name.
 	$otv_newest = get_posts( array( 'posts_per_page' => 1, 'cat' => $otv_term->term_id, 'meta_key' => '_thumbnail_id' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	$otv_art    = $otv_newest ? get_the_post_thumbnail( $otv_newest[0], 'large', array( 'alt' => '' ) ) : '';

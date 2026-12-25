@@ -68,6 +68,10 @@ function otv_list_box( string $title, array $terms, string $kind ): string {
 
 function otv_list_aside(): string {
 	$html = '';
+	// The videos lists use the whole width for their pictures.
+	if ( otv_is_video_list() && ! otv_is_series( get_queried_object() ) ) {
+		return '';
+	}
 	if ( is_tag() || is_category() ) {
 		$term = get_queried_object();
 		if ( ! $term instanceof WP_Term ) {
