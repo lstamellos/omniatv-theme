@@ -270,8 +270,18 @@ function otv_stories_render( array $a ): string {
 
 	switch ( $layout ) {
 		case 'lead':
-			// The first is the big one, the rest sit side by side under it.
-			$posts = otv_stories_posts( $terms, $count );
+			// Pinned (sticky) posts come first, whatever the block's topics; the rest
+			// are the newest. The first is the big one, the others sit under it.
+			$posts  = array();
+			$sticky = ! empty( $a['sticky'] ) || ! isset( $a['sticky'] )
+				? array_diff( array_map( 'intval', (array) get_option( 'sticky_posts', array() ) ), otv_unique_posts() )
+				: array();
+			if ( $sticky ) {
+				$posts = otv_stories_posts( array(), $count, array( 'post__in' => $sticky ) );
+			}
+			if ( count( $posts ) < $count ) {
+				$posts = array_merge( $posts, otv_stories_posts( $terms, $count - count( $posts ) ) );
+			}
 			if ( ! $posts ) {
 				return '';
 			}

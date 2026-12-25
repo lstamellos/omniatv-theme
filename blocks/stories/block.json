@@ -15,6 +15,7 @@
 		"days": { "type": "integer", "default": 0, "label": "Topic strip: recently active means the last N days (0 = theme setting)" },
 		"min": { "type": "integer", "default": 0, "label": "Topic strip: minimum number of articles for the latest (0 = theme setting)" },
 		"hide": { "type": "string", "default": "", "label": "Topic strip: tags to leave out (names, slugs or IDs, comma separated)" },
+		"sticky": { "type": "boolean", "default": true, "label": "Lead: pinned (sticky) posts first" },
 		"tone": { "type": "string", "enum": [ "", "rose", "sky", "sand", "slate", "lilac", "mint" ], "default": "", "label": "Colour of the topic box" },
 		"more": { "type": "string", "default": "", "label": "Link text to all (empty = default)" },
 		"moreUrl": { "type": "string", "default": "", "label": "Link to all (empty = the topic's page)" },
