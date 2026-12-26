@@ -13,7 +13,11 @@
 		var more = box.querySelector( ':scope > .otv-share__more' );
 		var panel = box.querySelector( ':scope > .otv-share__panel' );
 		var items = box.otvItems;
-		var gap = parseFloat( getComputedStyle( box ).columnGap ) || 0;
+		var css = getComputedStyle( box );
+		var gap = parseFloat( css.columnGap ) || 0;
+		/* The width inside the frame: clientWidth would also count the padding, and is rounded. */
+		var inner = box.getBoundingClientRect().width;
+		[ 'paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth' ].forEach( function ( side ) { inner -= parseFloat( css[ side ] ) || 0; } );
 		var used = 0;
 		var shown = [];
 		var i;
@@ -26,9 +30,9 @@
 		} );
 		shown.forEach( function ( w ) { used += w + gap; } );
 		used -= gap;
-		if ( used <= box.clientWidth + 0.5 ) { return; }
+		if ( used <= inner + 0.001 ) { return; }
 		more.hidden = false;
-		var room = box.clientWidth - more.offsetWidth - gap;
+		var room = inner - more.getBoundingClientRect().width - gap;
 		var movable = items.filter( function ( el ) { return ! el.hidden; } );
 		/* Keep the label and as many buttons as fit; the rest go to the panel in the same order. */
 		var keep = 0;
@@ -37,7 +41,7 @@
 		if ( label ) { width = label.getBoundingClientRect().width + gap; }
 		for ( i = 0; i < movable.length; i++ ) {
 			var w = movable[ i ].getBoundingClientRect().width + gap;
-			if ( width + w > room + 0.5 ) { break; }
+			if ( width + w > room + 0.001 ) { break; }
 			width += w;
 			keep++;
 		}
