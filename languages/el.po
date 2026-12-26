@@ -2023,3 +2023,15 @@ msgstr "Εμφάνιση έως"
 #: assets/js/editor-schedule.js
 msgid "Site time. The editor always shows the block."
 msgstr "Ώρα του ιστότοπου. Ο επεξεργαστής δείχνει πάντα το μπλοκ."
+
+#: inc/site-options.php
+msgid "Posts page"
+msgstr "Σελίδα άρθρων"
+
+#: inc/site-options.php
+msgid "List by date only: sticky posts are not moved to the top"
+msgstr "Μόνο με σειρά ημερομηνίας: τα καρφιτσωμένα δεν ανεβαίνουν πρώτα"
+
+#: inc/site-options.php
+msgid "For the separate page that lists the latest posts. Sticky posts stay sticky everywhere else."
+msgstr "Για τη χωριστή σελίδα με τα πιο πρόσφατα άρθρα. Παντού αλλού τα καρφιτσωμένα μένουν καρφιτσωμένα."

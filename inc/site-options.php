@@ -2,7 +2,7 @@
 /**
  * Small switches for things a site often sets up itself, each off or empty
  * until it is set in Appearance → Theme settings (each site of a network has
- * its own): liveblog auto-archive, WebP sizes, a campaign category, the Matomo
+ * its own): sticky posts on the posts page, liveblog auto-archive, WebP sizes, a campaign category, the Matomo
  * tracking code, Yoast's Greek word count, and the signed-out My Account page.
  *
  * @package omniatv-theme
@@ -21,6 +21,19 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/*
+ * The posts page in date order: core puts sticky posts first on its first
+ * page. A front page that lists the posts keeps them there.
+ */
+add_action(
+	'pre_get_posts',
+	static function ( $query ) {
+		if ( $query->is_main_query() && $query->is_posts_page && get_option( 'otv_posts_no_sticky' ) ) {
+			$query->set( 'ignore_sticky_posts', true );
+		}
+	}
 );
 
 /* Liveblogs end on their own this many days after the last entry. */
@@ -153,6 +166,13 @@ add_action(
 /** Table rows of the settings screen. */
 function otv_site_options_rows(): void {
 	?>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Posts page', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_posts_no_sticky" value="1" <?php checked( (bool) get_option( 'otv_posts_no_sticky' ) ); ?>> <?php esc_html_e( 'List by date only: sticky posts are not moved to the top', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'For the separate page that lists the latest posts. Sticky posts stay sticky everywhere else.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
 	<tr>
 		<th scope="row"><label for="otv-lb-days"><?php esc_html_e( 'Liveblogs: archive after (days)', 'omniatv-theme' ); ?></label></th>
 		<td>
