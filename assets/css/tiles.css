@@ -772,6 +772,16 @@ body.otv-tiles .otv-sc .otv-sc__btn { align-self: flex-end; margin-top: 2px; pad
 }
 /* The video box keeps its own height in the side column; the latest list takes up any slack. */
 body.otv-tiles .otv-hero__side .otv-sc { flex: 0 0 auto; height: auto; margin: 0; }
+/* The video is always 16:9; the latest articles spread over the height that leaves. */
+body.otv-tiles :is(.otv-sc__media, .otv-sc-old figure) { flex: none; aspect-ratio: 16 / 9; }
+.otv-hero__side .otv-st-list,
+.otv-hero__side .otv-st-list ul,
+.otv-hero__side .otv-st-list li,
+.otv-hero__side .otv-st-list li a { display: flex; flex-direction: column; }
+.otv-hero__side .otv-st-list ul,
+.otv-hero__side .otv-st-list li,
+.otv-hero__side .otv-st-list li a { flex: 1 0 auto; }
+.otv-hero__side .otv-st-list li a { justify-content: center; }
 
 /* ---- Inner pages: lists as rows, side boxes, topic and series headers ---- */
 body.otv-tiles main.otv-main.otv-page.otv-main--rows > * { max-width: var(--wp--style--global--wide-size, 1280px); }
