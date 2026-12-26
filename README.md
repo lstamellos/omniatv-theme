@@ -96,7 +96,7 @@ built from the same blocks. Light, dark and automatic colours all work.
   list's page and, on this front page, gets an "All →" link at its side. When
   the lists under it lead to different pages, link the heading by hand. Above
   a Discourse topic list the side link is "Join the community →", to the forum
-  address set in WP Discourse.
+  address set in WP Discourse, in place of the block's own link under the list.
 - Support button address, crowdfunding product and a logo for light
   backgrounds are theme settings.
 - Checkout and plain pages keep their content, inside the new header and footer.

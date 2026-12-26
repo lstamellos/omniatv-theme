@@ -277,6 +277,21 @@ function otv_block_has_forum_list( array $block ): bool {
 }
 
 /**
+ * Forum list blocks without their own "more" link under the list, for a section
+ * whose title already has the link at its side.
+ */
+function otv_block_without_forum_more( array $block ): array {
+	$name = (string) $block['blockName'];
+	if ( str_contains( $name, 'discourse' ) && str_contains( $name, 'topics' ) ) {
+		$block['attrs']['moreText'] = '';
+	}
+	foreach ( $block['innerBlocks'] as $i => $inner ) {
+		$block['innerBlocks'][ $i ] = otv_block_without_forum_more( $inner );
+	}
+	return $block;
+}
+
+/**
  * The link at the side of a section title.
  */
 function otv_badge_more( string $url, string $label ): string {
@@ -315,7 +330,9 @@ function otv_link_block_titles( array $blocks, bool $more = false ): array {
 			if ( $more && $queries && preg_match( '~<a\s[^>]*?href="([^"]+)"~', $html, $link ) ) {
 				$side = otv_badge_more( html_entity_decode( $link[1] ), __( 'All', 'omniatv-theme' ) );
 			} elseif ( $more && ! $queries && otv_block_has_forum_list( $block ) && '' !== otv_forum_address() ) {
-				$side = otv_badge_more( otv_forum_address(), __( 'Join the community', 'omniatv-theme' ) );
+				$side         = otv_badge_more( otv_forum_address(), __( 'Join the community', 'omniatv-theme' ) );
+				$blocks[ $i ] = otv_block_without_forum_more( $block );
+				$block        = $blocks[ $i ]; // The walk below goes on from the changed block.
 			}
 			if ( $side ) {
 				$html = preg_replace_callback( '~</h[1-6]>~', static fn( $m ) => ' ' . $side . $m[0], $html, 1 );
