@@ -449,8 +449,9 @@ body.otv-tiles main.otv-main.otv-page > * { max-width: 920px; }
 @media (max-width: 700px) { .otv-main.otv-page { padding: 16px 16px 0; } }
 
 /* ---------- Article ---------- */
-.otv-article { display: flex; flex-direction: column; gap: 18px; }
-.otv-article > * { margin: 0 !important; width: 100%; max-width: 100%; box-sizing: border-box; }
+.otv-article, .otv-article-foot { display: flex; flex-direction: column; gap: 18px; }
+body.otv-tiles .otv-article-foot { margin-top: 18px !important; }
+.otv-article > *, .otv-article-foot > * { margin: 0 !important; width: 100%; max-width: 100%; box-sizing: border-box; }
 body.otv-tiles .otv-article .otv-single-title { margin: 0 !important; font-size: clamp(30px, 5.2vw, 52px); line-height: 1.08; letter-spacing: -.035em; }
 body.otv-tiles .otv-article .otv-subtitle,
 body.otv-tiles .otv-subtitle-field { color: var(--ot-muted); font-style: normal; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; }
@@ -483,12 +484,28 @@ body.otv-tiles .otv-related { margin-top: 40px !important; }
 body.otv-tiles .otv-related .otv-card__body { padding: 14px 16px 18px; }
 body.otv-tiles .otv-related .otv-card__title { font-size: 17px; }
 body.otv-tiles .otv-related .is-style-cards { gap: 16px; }
-body.otv-tiles .otv-comments { margin-top: 32px !important; padding: 28px; border-radius: var(--ot-radius); background: var(--ot-tile); }
+body.otv-tiles .otv-comments { margin-top: 18px !important; padding: 28px; border-radius: var(--ot-radius); background: var(--ot-tile); }
 body.otv-tiles .otv-comments :is(textarea, input[type="text"], input[type="email"], input[type="url"]) { background: var(--ot-bg); }
 body.otv-tiles .otv-comments .wp-block-post-comments-form input[type="submit"] { background: var(--ot-dark); border-radius: 999px; padding: 12px 22px; }
 body.otv-tiles .otv-postnav { margin-top: 20px !important; gap: 16px; }
 body.otv-tiles .otv-postnav :is(.post-navigation-link-previous, .post-navigation-link-next) { flex: 1; max-width: none; padding: 16px 20px; border-radius: 18px; background: var(--ot-tile); }
 body.otv-tiles .otv-postnav :is(.post-navigation-link-previous, .post-navigation-link-next):empty { display: none; }
+
+/*
+ * Related articles. In the page's order they follow the comment form (small
+ * screens); on a computer they move to a column beside the article, ending
+ * where its text ends.
+ */
+.otv-related:not(:has(.wp-block-post)) { display: none; }
+@media (min-width: 1024px) {
+	body.otv-tiles main.otv-main.otv-page > .otv-single-cols:has(> .otv-related .wp-block-post) { display: grid; grid-template-columns: minmax(0, 920px) minmax(240px, 280px); justify-content: center; column-gap: 24px; max-width: 1224px; }
+	.otv-single-cols:has(> .otv-related .wp-block-post) > * { grid-column: 1; min-width: 0; }
+	.otv-single-cols > .otv-article:has(~ .otv-related .wp-block-post) { grid-row: 1; }
+	body.otv-tiles .otv-single-cols > .otv-related:has(.wp-block-post) { grid-column: 2; grid-row: 1; align-self: end; margin: 0 !important; }
+	body.otv-tiles .otv-single-cols > .otv-related .wp-block-post-template { grid-template-columns: minmax(0, 1fr); }
+	body.otv-tiles .otv-single-cols > .otv-related .otv-card__title { min-height: 0; }
+	body.otv-tiles .otv-single-cols > .otv-related .otv-card__meta { padding-top: 8px; }
+}
 
 /* ---------- Lists ---------- */
 .otv-term-head,
