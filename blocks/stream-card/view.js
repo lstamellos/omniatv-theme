@@ -10,6 +10,7 @@
 
 	function start( card ) {
 		var instance = card.dataset.instance, status = card.dataset.status, fixed = card.dataset.video;
+		if ( still && ! card.querySelector( '.otv-sc__now' ) ) { return; }
 		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true, giveUp = 0, away = 0;
 		var origin = new URL( instance, location.href ).origin, position = 0, failed = '', failures = 0;
 		var wrap = card.parentNode.classList.contains( 'otv-sc-wrap' ) ? card.parentNode : null;

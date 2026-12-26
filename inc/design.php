@@ -79,14 +79,18 @@ add_action(
 add_action(
 	'init',
 	static function () {
-		wp_register_style( 'omniatv-tiles', OTV_URI . '/assets/css/tiles.css', array(), otv_asset_version( 'assets/css/tiles.css' ) );
+		// Blocks of the design name this as their style, which the editor always loads: nothing there while the classic design is in use.
+		$src = is_admin() && 'tiles' !== get_option( 'otv_design' ) ? false : OTV_URI . '/assets/css/tiles.css';
+		wp_register_style( 'omniatv-tiles', $src, array(), otv_asset_version( 'assets/css/tiles.css' ) );
 	},
 	5
 );
 add_action(
 	'after_setup_theme',
 	static function () {
-		add_editor_style( 'assets/css/tiles.css' );
+		if ( 'tiles' === get_option( 'otv_design' ) ) {
+			add_editor_style( 'assets/css/tiles.css' );
+		}
 	}
 );
 add_action(

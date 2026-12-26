@@ -84,8 +84,9 @@ built from the same blocks. Light, dark and automatic colours all work.
   lists posts is the design's posts list.
 - Support button address, crowdfunding product and a logo for light
   backgrounds are theme settings.
-- Lists, topic, series, video and article pages keep their classic layout for
-  now (with the new header, footer, colors and fonts).
+- Checkout and plain pages keep their content, inside the new header and footer.
+- Day, month and year archives use the list layout, with an archive calendar
+  ("Archive calendar" block) beside the posts page.
 
 ## Fonts
 
