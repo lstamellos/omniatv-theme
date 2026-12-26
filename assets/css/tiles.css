@@ -1034,12 +1034,72 @@ body.otv-tiles .otv-front-content .otv-peertube-promo a { color: var(--ot-accent
 body.otv-tiles .otv-front-content .otv-peertube-promo .wp-element-button { border-color: var(--ot-accent); }
 body.otv-tiles .otv-front-content :is(.otv-home-cols:has(.otv-peertube-promo), .otv-front-videos) .otv-card { background: rgba(255,255,255,.07); }
 body.otv-tiles .otv-front-content :is(.otv-home-cols:has(.otv-peertube-promo), .otv-front-videos) .otv-card :is(.otv-card__title a, .otv-card__meta, .otv-card__meta a) { color: #fff !important; }
-@media (max-width: 782px) {
+@media (max-width: 700px) {
 	.otv-front-content .wp-block-post-content, .otv-front-content .otv-new-only { gap: 24px; }
-	body.otv-tiles .otv-front-content h2.wp-block-heading.is-style-badge { margin-bottom: -10px !important; font-size: 22px; }
+	body.otv-tiles .otv-front-content h2.wp-block-heading.is-style-badge { margin-bottom: -10px !important; }
+	body.otv-tiles .otv-front-content .otv-home-cols h2.wp-block-heading.is-style-badge { margin-bottom: 16px !important; }
 	body.otv-tiles .otv-front-content .otv-home-cols > .wp-block-column { flex-basis: 100% !important; }
 }
 /* The video section's cards and its PeerTube note stay dark. */
 body.otv-tiles .otv-front-content :is(.otv-home-cols:has(.otv-peertube-promo), .otv-front-videos) .is-style-cards .otv-card__body,
 body.otv-tiles .otv-front-content .otv-home-cols .otv-peertube-promo { background: none !important; }
 body.otv-tiles .otv-front-content .otv-home-cols .otv-peertube-promo p { color: #fff !important; }
+
+/* The same sizes and proportions as the design's own blocks of articles. */
+.otv-front-content .otv-chips, .otv-front-content .otv-support--band { line-height: normal; }
+body.otv-tiles .otv-front-content .otv-card__meta { margin-top: 8px; font: 400 13px/1.45 var(--ot-font); }
+body.otv-tiles .otv-front-content .otv-home-cols .is-style-cards .wp-block-post-featured-image :is(a, img) { height: 100%; }
+body.otv-tiles .otv-front-content .otv-home-cols .is-style-cards .wp-block-post-featured-image { aspect-ratio: 16 / 10; }
+body.otv-tiles .otv-front-content .otv-home-cols .is-style-cards .wp-block-post-featured-image img.wp-post-image { aspect-ratio: 16 / 10 !important; }
+body.otv-tiles .otv-front-content .otv-home-cols .is-style-cards .otv-card__body { padding: 16px 18px 20px; }
+body.otv-tiles .otv-front-content .otv-home-cols .is-style-cards .otv-card__title { font-family: var(--ot-display); font-weight: var(--ot-w-display); font-size: 26px; line-height: 1.15; letter-spacing: -.025em; }
+body.otv-tiles .otv-front-content .otv-home-cols:has(> .wp-block-column:nth-child(3)) .is-style-cards .otv-card__title { font-size: 21px; }
+body.otv-tiles .otv-front-content .otv-home-cols .is-style-rows .otv-card__title { font-size: 16px; line-height: 1.25; }
+body.otv-tiles .otv-front-content .is-style-rows .otv-card__media { align-self: flex-start; height: 84px; }
+body.otv-tiles .otv-front-content .is-style-rows .otv-card__media :is(figure, a, img) { height: 84px; }
+/* A full row of cards. */
+body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards .wp-block-post-featured-image img.wp-post-image { aspect-ratio: 4 / 3 !important; }
+/* The video section: its title sits on the dark block, as one piece with it. */
+body.otv-tiles .otv-front-content h2.wp-block-heading.is-style-badge:has(+ .otv-front-videos) { margin-bottom: -40px !important; padding: 32px 32px 16px !important; border-radius: 28px 28px 0 0; background: var(--ot-dark) !important; color: #fff !important; }
+body.otv-tiles .otv-front-content .wp-block-post-content > .otv-front-videos { padding: 0 32px 32px; border-radius: 0 0 28px 28px; }
+body.otv-tiles .otv-front-content h2.wp-block-heading + .otv-front-videos { margin-top: 0 !important; }
+body.otv-tiles .otv-front-content .otv-front-videos .otv-card { background: #171b22; }
+body.otv-tiles .otv-front-content .otv-front-videos .wp-block-post-featured-image img.wp-post-image { aspect-ratio: 16 / 9 !important; }
+/* Side by side boxes: titles, first articles and rows start at the same height. */
+@media (min-width: 701px) {
+	body.otv-tiles .otv-front-content .otv-home-cols:has(.is-style-frame):not(:has(> .wp-block-column > .wp-block-query)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+	body.otv-tiles .otv-front-content .otv-home-cols:has(.is-style-frame):not(:has(> .wp-block-column > .wp-block-query)) > .wp-block-column { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+	body.otv-tiles .otv-front-content .otv-home-cols:has(.is-style-frame):not(:has(> .wp-block-column > .wp-block-query)) :is(.is-style-frame, .wp-block-query, .wp-block-post-template) { display: contents; }
+}
+@media (min-width: 1001px) {
+	body.otv-tiles .otv-front-content .otv-home-cols:has(.is-style-frame):not(:has(> .wp-block-column > .wp-block-query)):has(> .wp-block-column:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+	body.otv-tiles .otv-front-content .otv-home-cols:has(.is-style-frame):not(:has(> .wp-block-column > .wp-block-query)) > .wp-block-column:nth-child(n+3) { margin-top: 20px; }
+	body.otv-tiles .otv-front-content .otv-home-cols { flex-wrap: wrap !important; }
+	body.otv-tiles .otv-front-content .otv-home-cols > .wp-block-column { flex-basis: calc(50% - 10px) !important; }
+}
+@media (max-width: 700px) {
+	body.otv-tiles .otv-front-content h2.wp-block-heading.is-style-badge:has(+ .otv-front-videos) { margin-bottom: -24px !important; padding: 20px 20px 12px !important; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .otv-front-videos { padding: 0 20px 20px; }
+}
+@media (max-width: 600px) {
+	body.otv-tiles .otv-front-content .wp-block-post-content > h2.wp-block-heading.is-style-badge { font-size: 22px; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards > li > .otv-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards .otv-card__media { position: relative; height: auto; min-height: 100px; aspect-ratio: auto; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards .wp-block-post-featured-image { position: absolute; inset: 0; height: auto; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards .wp-block-post-featured-image a { height: 100%; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards .wp-block-post-featured-image img.wp-post-image { height: 100%; aspect-ratio: auto !important; }
+	body.otv-tiles .otv-front-content .wp-block-post-content > .wp-block-query .is-style-cards .otv-post-category { display: none; }
+}
+/* Titles take the room they need; the byline sits at the card's foot. */
+body.otv-tiles .otv-front-content .otv-card__title { min-height: 0; }
+body.otv-tiles .otv-front-content .is-style-cards .otv-card__meta { margin-top: auto; padding-top: 8px; }
+
+/*
+ * The leading article is a card like the others: the whole picture above (the
+ * space around it filled with a blurred copy), the title at the foot.
+ */
+.otv-stories .otv-st-lead { padding: 0; background: var(--ot-tile); }
+.otv-stories .otv-st-lead .otv-st-lead__media { position: relative; overflow: hidden; isolation: isolate; margin: 0; }
+.otv-stories .otv-st-lead__card { align-self: stretch; max-width: none; border-radius: 0; }
