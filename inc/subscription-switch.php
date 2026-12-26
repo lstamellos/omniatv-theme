@@ -31,11 +31,6 @@ function otv_switch_parse( string $text ): array {
 	return $plans;
 }
 
-/* A must-use plugin of a site that did this before the theme did wins. */
-if ( function_exists( 'otv_ms_plans' ) ) {
-	return;
-}
-
 function otv_switch_plans(): array {
 	return otv_sub_product_id() ? otv_switch_parse( (string) get_option( 'otv_switch_plans', '' ) ) : array();
 }

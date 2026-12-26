@@ -10,11 +10,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/* A must-use plugin of a site that did this before the theme did wins. */
-if ( function_exists( 'otv_edit_panels' ) ) {
-	return;
-}
-
 add_action(
 	'wp_enqueue_scripts',
 	static function () {

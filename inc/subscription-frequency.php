@@ -11,14 +11,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/*
+ * The form of [otv_support_form] sits in cached pages, where a nonce of the
+ * subscriptions plugin goes stale and the plugin then drops the addition to the
+ * cart without a word. It gets a fresh one here, when the form arrives. Adding
+ * to the cart has no nonce in WooCommerce either.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( isset( $_POST['otv_support_form'], $_POST['add-to-cart'] ) && absint( $_POST['add-to-cart'] ) === otv_sub_product_id() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$_POST['wps_wsp_before_atc_nonce']    = wp_create_nonce( 'wps_wsp_before_atc_nonce' );
+			$_REQUEST['wps_wsp_before_atc_nonce'] = $_POST['wps_wsp_before_atc_nonce'];
+		}
+	},
+	5
+);
+
 /** The product, or 0. */
 function otv_sub_product_id(): int {
 	return absint( get_option( 'otv_support_product', 0 ) );
-}
-
-/* A must-use plugin of a site that did this before the theme did wins. */
-if ( defined( 'OTV_OPEN_SUB_PRODUCT' ) ) {
-	return;
 }
 
 add_action(
@@ -212,7 +224,7 @@ function otv_sub_support_form( $atts = array() ): string {
 			. ' <input type="number" name="wps_wsp_expiry_number" min="1" step="1" placeholder="' . esc_attr__( 'no end', 'omniatv-theme' ) . '"> '
 			. esc_html__( 'months', 'omniatv-theme' ) . '</label>'
 			. '<input type="hidden" name="wps_wsp_expiry_number_interval" value="month">'
-			. '<input type="hidden" name="wps_wsp_before_atc_nonce" value="' . esc_attr( wp_create_nonce( 'wps_wsp_before_atc_nonce' ) ) . '">'
+			. '<input type="hidden" name="otv_support_form" value="1">'
 			. '</details>';
 	}
 
