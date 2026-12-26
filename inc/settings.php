@@ -50,6 +50,9 @@ function otv_settings_table(): array {
 		'otv_signin_text'           => $text,
 		'otv_hide_memberships'      => $flag,
 		'otv_shop_page_content'     => $flag,
+		/* Forum (WP Discourse). */
+		'otv_forum_full'            => array( 'string', static fn( $v ) => in_array( $v, array( 'chosen', 'all' ), true ) ? $v : '', '' ),
+		'otv_forum_full_posts'      => array( 'string', static fn( $list ) => implode( "\n", otv_forum_ids( (string) $list ) ), '' ),
 		/* WooCommerce. */
 		'otv_account_cart'          => $flag,
 		'otv_subscription_form'     => $flag,
@@ -163,6 +166,7 @@ function otv_settings_page(): void {
 					</td>
 				</tr>
 				<?php otv_site_options_rows(); ?>
+				<?php otv_forum_rows(); ?>
 				<?php otv_inapp_rows(); ?>
 			</table>
 			<?php submit_button(); ?>

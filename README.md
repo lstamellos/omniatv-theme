@@ -15,6 +15,10 @@ works on any WordPress site.
   others) become players and post cards, and YouTube embeds use the
   privacy-enhanced address. Optional featured image and subtitle in feeds.
   Both are set under Appearance > Theme settings.
+- **Whole article in the forum** (off by default, with WP Discourse): the
+  topic carries the full text, folded after the first part, with the video or
+  featured image on top and a link to the article first and last. For chosen
+  articles or all of them.
 - **In-app browser notice** (off by default): readers arriving from the built-in
   browser of Facebook, Instagram, TikTok, X and similar apps see a dismissible bar
   offering to open the page in the phone's browser (message, button, hint and icon
