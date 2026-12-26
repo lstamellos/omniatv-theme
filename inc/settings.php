@@ -53,6 +53,7 @@ function otv_settings_table(): array {
 		'otv_account_cart'          => $flag,
 		'otv_subscription_form'     => $flag,
 		'otv_sub_role_fix'          => $flag,
+		'otv_sub_expire_first'      => $flag,
 		'otv_switch_plans'          => array( 'string', static fn( $lines ) => implode( "\n", array_map( static fn( $p, $product ) => $product . ' ' . implode( ' ', $p ), otv_switch_parse( (string) $lines ), array_keys( otv_switch_parse( (string) $lines ) ) ) ), '' ),
 		/* In-app browser notice. */
 		'otv_inapp_banner'          => $flag,
