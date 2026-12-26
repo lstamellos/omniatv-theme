@@ -1,0 +1,454 @@
+<?php
+/**
+ * The "tiles" design: a second look of the theme (rounded tiles, its own
+ * header, footer and front page), chosen under Appearance → Theme settings.
+ * The classic look stays the default.
+ *
+ * Before switching, whoever may edit the theme can preview it: add
+ * ?otv_design=tiles to any address (or use the admin bar). Only that account
+ * sees it, until ?otv_design=classic or the admin bar link ends it.
+ *
+ * The design is made of templates/tiles-*.html, the header-tiles and
+ * footer-tiles parts (used wherever a template asks for the header or footer),
+ * the omniatv/stories and omniatv/support blocks, and assets/css/tiles.css.
+ *
+ * @package omniatv-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const OTV_PREVIEW_META = 'otv_design_preview';
+
+/**
+ * The design of this page view: "tiles" or "classic".
+ */
+function otv_design(): string {
+	if ( is_user_logged_in() && current_user_can( 'edit_theme_options' ) ) {
+		$preview = (string) get_user_meta( get_current_user_id(), OTV_PREVIEW_META, true );
+		if ( 'tiles' === $preview ) {
+			return 'tiles';
+		}
+	}
+	return 'tiles' === get_option( 'otv_design' ) ? 'tiles' : 'classic';
+}
+
+/* The design applies to the site's pages, never to wp-admin, the editor or the REST API. */
+function otv_is_tiles(): bool {
+	return ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && 'tiles' === otv_design();
+}
+
+add_action(
+	'template_redirect',
+	static function () {
+		// phpcs:ignore WordPress.Security.NonceVerification -- only changes what the current account itself sees.
+		$wanted = isset( $_GET['otv_design'] ) ? sanitize_key( wp_unslash( $_GET['otv_design'] ) ) : '';
+		if ( '' === $wanted || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+		if ( 'tiles' === $wanted ) {
+			update_user_meta( get_current_user_id(), OTV_PREVIEW_META, 'tiles' );
+		} else {
+			delete_user_meta( get_current_user_id(), OTV_PREVIEW_META );
+		}
+		nocache_headers();
+		wp_safe_redirect( remove_query_arg( 'otv_design' ) );
+		exit;
+	},
+	1
+);
+
+add_action(
+	'admin_bar_menu',
+	static function ( $bar ) {
+		if ( is_admin() || ! current_user_can( 'edit_theme_options' ) || 'tiles' === get_option( 'otv_design' ) ) {
+			return;
+		}
+		$on = 'tiles' === otv_design();
+		$bar->add_node(
+			array(
+				'id'    => 'otv-design',
+				'title' => esc_html( $on ? __( 'End new design preview', 'omniatv-theme' ) : __( 'Preview new design', 'omniatv-theme' ) ),
+				'href'  => esc_url( add_query_arg( 'otv_design', $on ? 'classic' : 'tiles' ) ),
+			)
+		);
+	},
+	80
+);
+
+/* The stylesheet: also asked for by the blocks of the design (block.json "style"). */
+add_action(
+	'init',
+	static function () {
+		// Blocks of the design name this as their style, which the editor always loads: nothing there while the classic design is in use.
+		$src = is_admin() && 'tiles' !== get_option( 'otv_design' ) ? false : OTV_URI . '/assets/css/tiles.css';
+		wp_register_style( 'omniatv-tiles', $src, array(), otv_asset_version( 'assets/css/tiles.css' ) );
+	},
+	5
+);
+add_action(
+	'after_setup_theme',
+	static function () {
+		if ( 'tiles' === get_option( 'otv_design' ) ) {
+			add_editor_style( 'assets/css/tiles.css' );
+		}
+	}
+);
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( otv_is_tiles() ) {
+			wp_enqueue_style( 'omniatv-tiles' );
+		}
+	},
+	20
+);
+add_filter(
+	'body_class',
+	static function ( $classes ) {
+		if ( otv_is_tiles() ) {
+			$classes[] = 'otv-tiles';
+			if ( otv_has_own_fonts() ) {
+				$classes[] = 'otv-site-fonts';
+			}
+		}
+		return $classes;
+	}
+);
+
+/**
+ * Whether the site chose its own fonts under Styles: the design then uses them
+ * instead of the ones it comes with.
+ */
+function otv_has_own_fonts(): bool {
+	foreach ( array( 'body', 'heading' ) as $role ) {
+		$path = array( 'custom', 'font', $role );
+		if ( wp_get_global_settings( $path ) !== wp_get_global_settings( $path, array( 'origin' => 'base' ) ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/*
+ * Front page. A static front page shows that page's own content, edited in the
+ * page editor (templates/tiles-front-page.html). A front page that lists posts
+ * is the design's posts list, like any further page of it.
+ */
+add_filter(
+	'frontpage_template_hierarchy',
+	static function ( $templates ) {
+		if ( otv_is_tiles() && is_front_page() && is_page() && ! is_paged() ) {
+			array_unshift( $templates, 'tiles-front-page.php' );
+		}
+		return $templates;
+	}
+);
+
+/*
+ * The design's own layout of the other pages, built from the same blocks:
+ * articles (posts only), lists and search.
+ */
+foreach ( array( 'single', 'category', 'tag', 'author', 'search', 'home' ) as $otv_type ) {
+	add_filter(
+		$otv_type . '_template_hierarchy',
+		static function ( $templates ) use ( $otv_type ) {
+			$map = array(
+				'single'   => 'tiles-single',
+				'category' => 'tiles-archive',
+				'tag'      => 'tiles-archive',
+				'author'   => 'tiles-author',
+				'search'   => 'tiles-search',
+				'home'     => 'tiles-blog',
+			);
+			if ( ! otv_is_tiles()
+				|| ( 'single' === $otv_type && ! is_singular( 'post' ) ) ) {
+				return $templates;
+			}
+			/* A custom template chosen for one post or term stays. */
+			$at = 0;
+			if ( 'single' === $otv_type ) {
+				$custom = (string) get_page_template_slug();
+				if ( '' !== $custom ) {
+					$at = 1;
+				}
+			}
+			array_splice( $templates, $at, 0, $map[ $otv_type ] . '.php' );
+			return $templates;
+		}
+	);
+}
+unset( $otv_type );
+
+/*
+ * The shop draws its checkout (also: order received, pay for an order) with a
+ * bare header of its own and no footer. The design keeps the site's, as on the
+ * cart. After the shop's filter, so that this template comes first.
+ */
+add_filter(
+	'page_template_hierarchy',
+	static function ( $templates ) {
+		if ( otv_is_tiles() && function_exists( 'is_checkout' ) && is_checkout() ) {
+			array_unshift( $templates, 'tiles-checkout.php' );
+		}
+		return $templates;
+	},
+	20
+);
+
+/* Parts of a page's content that belong to the new design only. */
+add_filter(
+	'pre_render_block',
+	static function ( $html, $block ) {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		return ! otv_is_tiles() && ! is_admin() && preg_match( '/(?:^|\s)otv-new-only(?:\s|$)/', $class ) ? '' : $html;
+	},
+	10,
+	2
+);
+
+/* Every template's header and footer become the design's own. */
+add_filter(
+	'render_block_data',
+	static function ( $block ) {
+		if ( 'core/template-part' === $block['blockName'] && otv_is_tiles() ) {
+			$slug = $block['attrs']['slug'] ?? '';
+			if ( 'header' === $slug || 'footer' === $slug ) {
+				$block['attrs']['slug'] = $slug . '-tiles';
+			}
+		}
+		return $block;
+	}
+);
+
+/*
+ * A logo made for a dark header may not show on the new light one: the setting
+ * adds a second picture, used in the light color scheme.
+ */
+add_filter(
+	'render_block_core/site-logo',
+	static function ( $html ) {
+		$light = otv_is_tiles() ? (string) get_option( 'otv_logo_light', '' ) : '';
+		if ( '' === $light || '' === $html ) {
+			return $html;
+		}
+		return (string) preg_replace_callback(
+			'/<img\b[^>]*>/',
+			static function ( $m ) use ( $light ) {
+				$dark  = preg_replace( '/class="/', 'class="otv-logo-dark ', $m[0], 1 );
+				$image = preg_replace( '/\s(?:srcset|sizes|height)="[^"]*"/', '', $m[0] );
+				$image = preg_replace( '/\ssrc="[^"]*"/', ' src="' . esc_url( $light ) . '"', $image, 1 );
+				return preg_replace( '/class="/', 'class="otv-logo-light ', $image, 1 ) . $dark;
+			},
+			$html,
+			1
+		);
+	}
+);
+
+add_action(
+	'after_setup_theme',
+	static function () {
+		register_nav_menus(
+			array(
+				'header-main'  => __( 'Header: main menu (new design)', 'omniatv-theme' ),
+				'list-filters' => __( 'Lists: category filters (new design)', 'omniatv-theme' ),
+				'chips'        => __( 'Front page: topic chips (new design)', 'omniatv-theme' ),
+				'footer-legal' => __( 'Footer: legal pages (new design)', 'omniatv-theme' ),
+			)
+		);
+	}
+);
+
+/**
+ * How far a Crowdfunding for WooCommerce product has got, in percent of its
+ * goal. Null when there is no goal or the plugin is not active.
+ */
+function otv_crowdfunding_percent( int $product_id ): ?float {
+	if ( $product_id <= 0 || ! shortcode_exists( 'product_crowdfunding_total_sum' )
+		|| (float) get_post_meta( $product_id, '_alg_crowdfunding_goal_sum', true ) <= 0 ) {
+		return null;
+	}
+	$raw = do_shortcode( sprintf( '[product_crowdfunding_total_sum product_id="%d" type="percent" round_precision="0" show_if_zero="yes"]', $product_id ) );
+	$raw = str_replace( ',', '.', trim( html_entity_decode( wp_strip_all_tags( (string) $raw ), ENT_QUOTES ) ) );
+	return preg_match( '/-?\d+(?:\.\d+)?/', $raw, $m ) ? max( 0.0, (float) $m[0] ) : null;
+}
+
+/* Settings. */
+add_action(
+	'admin_init',
+	static function () {
+		register_setting(
+			'otv_settings',
+			'otv_design',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => static fn( $v ) => 'tiles' === $v ? 'tiles' : '',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_mode',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'total', 'active', 'recent', 'manual' ), true ) ? $v : 'active',
+				'default'           => 'active',
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_days',
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+				'default'           => 90,
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_min',
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+				'default'           => 5,
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_topics_manual',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_hidden_topics',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+				'default'           => '',
+			)
+		);
+		foreach ( array( 'otv_topics_page' ) as $otv_id_option ) {
+			register_setting(
+				'otv_settings',
+				$otv_id_option,
+				array(
+					'type'              => 'integer',
+					'sanitize_callback' => 'absint',
+					'default'           => 0,
+				)
+			);
+		}
+		register_setting(
+			'otv_settings',
+			'otv_logo_light',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'esc_url_raw',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_support_url',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'esc_url_raw',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
+			'otv_support_product',
+			array(
+				'type'              => 'integer',
+				'sanitize_callback' => 'absint',
+				'default'           => 0,
+			)
+		);
+	}
+);
+
+function otv_design_rows(): void {
+	?>
+	<tr>
+		<th scope="row"><label for="otv-design"><?php esc_html_e( 'Design', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<select id="otv-design" name="otv_design">
+				<option value=""><?php esc_html_e( 'Classic', 'omniatv-theme' ); ?></option>
+				<option value="tiles" <?php selected( get_option( 'otv_design' ), 'tiles' ); ?>><?php esc_html_e( 'New (tiles)', 'omniatv-theme' ); ?></option>
+			</select>
+			<p class="description">
+				<?php esc_html_e( 'The new design has its own header, footer and front page. To see it before switching, only for your account:', 'omniatv-theme' ); ?>
+				<a href="<?php echo esc_url( add_query_arg( 'otv_design', 'tiles', home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Preview new design', 'omniatv-theme' ); ?></a>
+			</p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-topics-mode"><?php esc_html_e( 'Tags in the topic strip', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<select id="otv-topics-mode" name="otv_topics_mode">
+				<?php
+				$otv_modes = array(
+					'total'  => __( 'Most articles overall', 'omniatv-theme' ),
+					'active' => __( 'Most articles, among the recently active', 'omniatv-theme' ),
+					'recent' => __( 'Latest articles, with a minimum number', 'omniatv-theme' ),
+					'manual' => __( 'Chosen by hand', 'omniatv-theme' ),
+				);
+				foreach ( $otv_modes as $otv_value => $otv_name ) {
+					printf( '<option value="%s" %s>%s</option>', esc_attr( $otv_value ), selected( get_option( 'otv_topics_mode', 'active' ), $otv_value, false ), esc_html( $otv_name ) );
+				}
+				?>
+			</select>
+			<p>
+				<label for="otv-topics-days"><?php esc_html_e( 'Recently active: days', 'omniatv-theme' ); ?></label>
+				<input id="otv-topics-days" type="number" min="1" name="otv_topics_days" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_topics_days', 90 ) ); ?>">
+			</p>
+			<p>
+				<label for="otv-topics-min"><?php esc_html_e( 'Latest articles: minimum number', 'omniatv-theme' ); ?></label>
+				<input id="otv-topics-min" type="number" min="1" name="otv_topics_min" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_topics_min', 5 ) ); ?>">
+			</p>
+			<p>
+				<label for="otv-topics-manual"><?php esc_html_e( 'Chosen by hand: tags', 'omniatv-theme' ); ?></label><br>
+				<input id="otv-topics-manual" type="text" name="otv_topics_manual" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_topics_manual', '' ) ); ?>">
+			</p>
+			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated, shown in this order.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-hidden-topics"><?php esc_html_e( 'Tags to leave out of the topic tiles', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-hidden-topics" type="text" name="otv_hidden_topics" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_hidden_topics', '' ) ); ?>">
+			<p class="description"><?php esc_html_e( 'Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv_topics_page"><?php esc_html_e( 'Topics page', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<?php wp_dropdown_pages( array( 'name' => 'otv_topics_page', 'id' => 'otv_topics_page', 'selected' => (int) get_option( 'otv_topics_page', 0 ), 'show_option_none' => esc_html__( '— none —', 'omniatv-theme' ), 'option_none_value' => 0 ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<p class="description"><?php esc_html_e( 'In the new design this page starts with the topics that have the most articles, then all the others.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-logo-light"><?php esc_html_e( 'Logo for light backgrounds', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-logo-light" type="url" name="otv_logo_light" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_logo_light', '' ) ); ?>">
+			<p class="description"><?php esc_html_e( 'Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-support-url"><?php esc_html_e( 'Support button', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-support-url" type="url" name="otv_support_url" class="regular-text" placeholder="https://example.org/support/" value="<?php echo esc_attr( (string) get_option( 'otv_support_url', '' ) ); ?>">
+			<p>
+				<label for="otv-support-product"><?php esc_html_e( 'Crowdfunding product ID', 'omniatv-theme' ); ?></label>
+				<input id="otv-support-product" type="number" min="0" name="otv_support_product" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_support_product', 0 ) ); ?>">
+			</p>
+			<p class="description"><?php esc_html_e( 'Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<?php
+}

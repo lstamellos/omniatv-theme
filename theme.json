@@ -356,6 +356,16 @@
 			"area": "footer"
 		},
 		{
+			"name": "header-tiles",
+			"title": "Header (new design)",
+			"area": "header"
+		},
+		{
+			"name": "footer-tiles",
+			"title": "Footer (new design)",
+			"area": "footer"
+		},
+		{
 			"name": "post-before",
 			"title": "Before article (e.g. banner)",
 			"area": "uncategorized"

@@ -1,0 +1,31 @@
+/* The archive calendar. Colors follow the design's when it has them. */
+.otv-cal { box-sizing: border-box; max-width: 420px; padding: 22px; border-radius: 22px; background: var(--ot-tile, transparent); color: var(--ot-ink, inherit); }
+.otv-cal .otv-cal__title { margin: 0 0 14px; font: var(--ot-w-display, 700) 20px/1.2 var(--ot-display, inherit); letter-spacing: -.025em; }
+.otv-cal .otv-cal__toggle { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: default; }
+.otv-cal__nav { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.otv-cal__nav select { box-sizing: border-box; min-width: 0; height: 36px; padding: 0 6px; border: 1px solid var(--ot-line, #8884); border-radius: 10px; background: var(--ot-tile, Canvas); color: inherit; font: inherit; font-size: 14px; }
+.otv-cal__month { flex: 1 1 auto; }
+.otv-cal__year { flex: 0 0 auto; }
+.otv-cal__step { display: inline-flex; flex: 0 0 36px; align-items: center; justify-content: center; height: 36px; border: 1px solid var(--ot-line, #8884); border-radius: 10px; color: inherit; font-size: 20px; line-height: 1; text-decoration: none; }
+.otv-cal__step[aria-disabled] { opacity: .3; }
+.otv-cal table.otv-cal__grid { width: 100%; margin: 0; border: 0; border-collapse: collapse; table-layout: fixed; }
+.otv-cal__grid :is(th, td) { padding: 2px 0; border: 0; background: none; text-align: center; }
+.otv-cal__grid th { color: var(--ot-muted, inherit); font-size: 11px; font-weight: 400; }
+.otv-cal__grid :is(td a, td span) { display: inline-flex; align-items: center; justify-content: center; width: 34px; max-width: 100%; height: 34px; border-radius: 10px; font-size: 14px; }
+.otv-cal__grid td span { color: var(--ot-muted, inherit); opacity: .55; }
+.otv-cal__grid td a { background: var(--ot-chip, #8883); color: inherit; font-weight: 700; text-decoration: none; }
+.otv-cal__grid td a:hover { outline: 2px solid var(--ot-accent, currentColor); }
+.otv-cal__grid td a[aria-current] { background: var(--ot-accent, #000); color: #fff; }
+.otv-cal__grid tbody.is-loading { opacity: .4; }
+.otv-cal__all { margin: 12px 0 0; font-size: 13px; text-align: center; }
+.otv-cal__all a { color: var(--ot-accent-ink, inherit); }
+@media (max-width: 960px) {
+	/* On narrow screens it opens on demand. */
+	.otv-cal.is-scripted { width: 100%; }
+	.otv-cal.is-scripted .otv-cal__title { margin: 0; }
+	.otv-cal.is-scripted .otv-cal__toggle { display: flex; justify-content: space-between; min-height: 24px; cursor: pointer; }
+	.otv-cal.is-scripted .otv-cal__toggle::after { content: "+"; }
+	.otv-cal.is-scripted.is-open .otv-cal__toggle::after { content: "–"; }
+	.otv-cal.is-scripted .otv-cal__body { display: none; margin-top: 14px; }
+	.otv-cal.is-scripted.is-open .otv-cal__body { display: block; }
+}

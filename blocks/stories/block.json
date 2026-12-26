@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/stories",
+	"title": "Stories (tiles)",
+	"category": "theme",
+	"icon": "grid-view",
+	"description": "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics.",
+	"attributes": {
+		"layout": { "type": "string", "enum": [ "lead", "list", "box", "cards", "text", "topics", "video", "feed", "index" ], "default": "cards", "label": "Layout" },
+		"title": { "type": "string", "default": "", "label": "Heading (empty = the topic name)" },
+		"terms": { "type": "string", "default": "", "label": "Topics or categories: names, slugs or IDs, comma separated (empty = all; topic box: the recently active topics; strip: the topics with the most articles)" },
+		"count": { "type": "integer", "default": 0, "label": "How many (0 = the layout's own number)" },
+		"mode": { "type": "string", "enum": [ "", "total", "active", "recent", "manual" ], "default": "", "label": "Topic strip: which tags", "labels": { "": "As in the theme settings", "total": "Most articles overall", "active": "Most articles, among the recently active", "recent": "Latest articles, with a minimum number", "manual": "The tags chosen in the theme settings" } },
+		"days": { "type": "integer", "default": 0, "label": "Topic strip: recently active means the last N days (0 = theme setting)" },
+		"min": { "type": "integer", "default": 0, "label": "Topic strip: minimum number of articles for the latest (0 = theme setting)" },
+		"hide": { "type": "string", "default": "", "label": "Topic strip: tags to leave out (names, slugs or IDs, comma separated)" },
+		"sticky": { "type": "boolean", "default": true, "label": "Lead: pinned (sticky) posts first" },
+		"tone": { "type": "string", "enum": [ "", "rose", "sky", "sand", "slate", "lilac", "mint" ], "default": "", "label": "Colour of the topic box" },
+		"more": { "type": "string", "default": "", "label": "Link text to all (empty = default)" },
+		"moreUrl": { "type": "string", "default": "", "label": "Link to all (empty = the topic's page)" },
+		"feedUrl": { "type": "string", "default": "", "label": "RSS feed address (feed layout)" }
+	},
+	"supports": { "spacing": { "margin": true } },
+	"style": "omniatv-tiles",
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

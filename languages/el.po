@@ -1424,3 +1424,321 @@ msgstr "Πακέτα που προτείνεται να γίνουν μηνια�
 
 msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
 msgstr "Ένα ανά γραμμή: ID προϊόντος, αριθμός, διάστημα (day, week, month, year), ποσό ανά περίοδο, νέο μηνιαίο ποσό. Για παράδειγμα: 123 3 month 12 4"
+
+msgid "Set the support address under Appearance > Theme settings."
+msgstr "Ορίστε τη διεύθυνση υποστήριξης στο Εμφάνιση > Ρυθμίσεις θέματος."
+
+msgid "Support our work"
+msgstr "Στήριξε τη δουλειά μας"
+
+msgid "Contribute"
+msgstr "Συνεισφέρω"
+
+msgid "Funding progress"
+msgstr "Πρόοδος χρηματοδότησης"
+
+msgid "Support us"
+msgstr "Στήριξέ μας"
+
+msgid "%s of the goal reached."
+msgstr "Έχει καλυφθεί το %s του στόχου."
+
+msgid "End new design preview"
+msgstr "Τέλος προεπισκόπησης"
+
+msgid "Preview new design"
+msgstr "Προεπισκόπηση νέας εμφάνισης"
+
+msgid "Header: main menu (new design)"
+msgstr "Κεφαλίδα: κύριο μενού (νέα εμφάνιση)"
+
+msgid "Front page: topic chips (new design)"
+msgstr "Αρχική: γραμμή θεματικών (νέα εμφάνιση)"
+
+msgid "Footer: legal pages (new design)"
+msgstr "Υποσέλιδο: νομικές σελίδες (νέα εμφάνιση)"
+
+msgid "Design"
+msgstr "Εμφάνιση"
+
+msgid "Classic"
+msgstr "Κλασική"
+
+msgid "New (tiles)"
+msgstr "Νέα (πλακίδια)"
+
+msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
+msgstr "Η νέα εμφάνιση έχει δική της κεφαλίδα, υποσέλιδο και αρχική σελίδα. Για να τη δείτε πριν την αλλαγή, μόνο στον λογαριασμό σας:"
+
+msgid "Logo for light backgrounds"
+msgstr "Λογότυπο για ανοιχτό φόντο"
+
+msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
+msgstr "Διεύθυνση εικόνας από τη βιβλιοθήκη πολυμέσων, για τη νέα εμφάνιση, όταν το λογότυπο του ιστότοπου προορίζεται για σκούρα κεφαλίδα. Κενό: το λογότυπο του ιστότοπου."
+
+msgid "Support button"
+msgstr "Κουμπί υποστήριξης"
+
+msgid "Crowdfunding product ID"
+msgstr "ID προϊόντος crowdfunding"
+
+msgid "Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons."
+msgstr "Για τα κουμπιά υποστήριξης της νέας εμφάνισης. Με ID προϊόντος δείχνουν και την πρόοδο. Και τα δύο κενά: δεν εμφανίζονται."
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "The whole topic"
+msgstr "Όλο το θέμα"
+
+msgid "Latest article %s"
+msgstr "Τελευταία δημοσίευση %s"
+
+msgid "Set the RSS feed address in the block settings."
+msgstr "Ορίστε τη διεύθυνση RSS στις ρυθμίσεις του μπλοκ."
+
+msgid "In focus"
+msgstr "Θεματικές"
+
+msgid "Topics we follow"
+msgstr "Θέματα που παρακολουθούμε"
+
+msgid "Announcements"
+msgstr "Ανακοινώσεις & δελτία τύπου"
+
+msgid "Opinion and analysis"
+msgstr "Απόψεις & αναλύσεις"
+
+msgid "From the community"
+msgstr "Από την Κοινότητα"
+
+msgid "Videos"
+msgstr "Εκπομπές / βίντεο"
+
+msgctxt "Pattern title"
+msgid "Footer (new design)"
+msgstr "Υποσέλιδο (νέα εμφάνιση)"
+
+msgctxt "Pattern title"
+msgid "Header (new design)"
+msgstr "Κεφαλίδα (νέα εμφάνιση)"
+
+msgctxt "Pattern title"
+msgid "Front page (new design)"
+msgstr "Αρχική σελίδα (νέα εμφάνιση)"
+
+msgctxt "block title"
+msgid "Stories (tiles)"
+msgstr "Άρθρα (πλακίδια)"
+
+msgctxt "block title"
+msgid "Support call"
+msgstr "Κάλεσμα υποστήριξης"
+
+msgctxt "Template part name"
+msgid "Header (new design)"
+msgstr "Κεφαλίδα (νέα εμφάνιση)"
+
+msgctxt "Template part name"
+msgid "Footer (new design)"
+msgstr "Υποσέλιδο (νέα εμφάνιση)"
+
+msgctxt "short date"
+msgid "d/m"
+msgstr "d/m"
+
+msgctxt "short date with year"
+msgid "d/m/Y"
+msgstr "d/m/Y"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d λεπτό"
+msgstr[1] "%d λεπτά"
+
+msgid "Series"
+msgstr "Σειρά"
+
+msgid "Topic"
+msgstr "Θέμα"
+
+msgid "Category"
+msgstr "Κατηγορία"
+
+msgctxt "Pattern title"
+msgid "Article list (new design)"
+msgstr "Λίστα άρθρων (νέα εμφάνιση)"
+
+msgctxt "Pattern title"
+msgid "Article (new design)"
+msgstr "Άρθρο (νέα εμφάνιση)"
+
+msgctxt "block title"
+msgid "List header"
+msgstr "Κεφαλίδα λίστας"
+
+msgctxt "block description"
+msgid "Heading of a category, series, topic or the posts page: kind, name, description, number of articles, RSS and series links."
+msgstr "Επικεφαλίδα κατηγορίας, σειράς, θέματος ή της σελίδας άρθρων: είδος, όνομα, περιγραφή, πλήθος άρθρων, RSS και σύνδεσμοι σειράς."
+
+msgctxt "block description"
+msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
+msgstr "Ενότητα άρθρων της νέας εμφάνισης: κεντρικό θέμα, πρόσφατα, κουτί θέματος, κάρτες, απόψεις, λωρίδα θεμάτων, ζώνη βίντεο, ροή RSS ή ευρετήριο θεμάτων."
+
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] "%s άρθρο"
+msgstr[1] "%s άρθρα"
+
+#: inc/design.php
+msgid "Tags to leave out of the topic tiles"
+msgstr "Ετικέτες εκτός των πλακιδίων θεμάτων"
+
+#: inc/design.php
+msgid "Names, slugs or IDs, comma separated."
+msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα."
+
+#: inc/design.php
+msgid "Tags in the topic strip"
+msgstr "Ετικέτες στη λωρίδα θεμάτων"
+
+#: inc/design.php
+msgid "Most articles overall"
+msgstr "Με τα περισσότερα άρθρα συνολικά"
+
+#: inc/design.php
+msgid "Most articles, among the recently active"
+msgstr "Με τα περισσότερα άρθρα, από όσες έχουν πρόσφατες αναρτήσεις"
+
+#: inc/design.php
+msgid "Latest articles, with a minimum number"
+msgstr "Με τα πιο πρόσφατα άρθρα και ελάχιστο αριθμό αναρτήσεων"
+
+#: inc/design.php
+msgid "Chosen by hand"
+msgstr "Χειροκίνητη επιλογή"
+
+#: inc/design.php
+msgid "Recently active: days"
+msgstr "Πρόσφατο διάστημα: ημέρες"
+
+#: inc/design.php
+msgid "Latest articles: minimum number"
+msgstr "Πιο πρόσφατα άρθρα: ελάχιστος αριθμός αναρτήσεων"
+
+#: inc/design.php
+msgid "Chosen by hand: tags"
+msgstr "Χειροκίνητη επιλογή: ετικέτες"
+
+#: inc/design.php
+msgid "Names, slugs or IDs, comma separated, shown in this order."
+msgstr "Ονόματα, slugs ή IDs, χωρισμένα με κόμμα· εμφανίζονται με αυτή τη σειρά."
+
+#: inc/stream-card.php
+msgid "Live now"
+msgstr "Ζωντανά"
+
+msgid "Latest in the series"
+msgstr "Τα τελευταία της σειράς"
+
+msgid "Topics"
+msgstr "Θέματα"
+
+msgid "Related topics"
+msgstr "Σχετικά θέματα"
+
+msgid "Topics of the series"
+msgstr "Θέματα της σειράς"
+
+msgid "All topics"
+msgstr "Όλα τα θέματα"
+
+msgid "Filters"
+msgstr "Φίλτρα"
+
+msgid "Follow (RSS)"
+msgstr "Ακολούθησε (RSS)"
+
+msgid "Lists: category filters (new design)"
+msgstr "Λίστες: φίλτρα κατηγοριών (νέα εμφάνιση)"
+
+msgid "Topics page"
+msgstr "Σελίδα θεμάτων"
+
+msgid "Videos category"
+msgstr "Κατηγορία βίντεο"
+
+msgid "— none —"
+msgstr "— καμία —"
+
+msgid "In the new design this page starts with the topics that have the most articles, then all the others."
+msgstr "Στη νέα εμφάνιση αυτή η σελίδα ξεκινά με τα θέματα που έχουν τα περισσότερα άρθρα και συνεχίζει με όλα τα υπόλοιπα."
+
+msgid "Its lists, and those of its subcategories, show the latest video large with the next ones beside it."
+msgstr "Οι λίστες της, και των υποκατηγοριών της, δείχνουν μεγάλο το τελευταίο βίντεο και δίπλα τα επόμενα."
+
+msgid "article"
+msgid_plural "articles"
+msgstr[0] "άρθρο"
+msgstr[1] "άρθρα"
+
+msgctxt "day heading"
+msgid "l j F"
+msgstr "l j F"
+
+msgctxt "day heading with year"
+msgid "l j F Y"
+msgstr "l j F Y"
+
+msgid "From the archive"
+msgstr "Από το αρχείο"
+
+msgid "Our series"
+msgstr "Σειρές"
+
+#: inc/design.php
+msgid "Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual."
+msgstr "Ονόματα, slugs ή IDs, με κόμμα. Λείπουν μόνο από τα πλακίδια θεμάτων· παντού αλλού εμφανίζονται κανονικά."
+
+msgctxt "Pattern title"
+msgid "Front page: opening of the new design"
+msgstr "Αρχική: εισαγωγή της νέας εμφάνισης"
+
+msgctxt "Pattern description"
+msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
+msgstr "Θεματικές, κύρια άρθρα, νεότερα, ζωντανή τηλεόραση, πλαίσιο στήριξης και πλακίδια θεμάτων. Μπαίνει στην αρχή του περιεχομένου της αρχικής σελίδας· η κλασική εμφάνιση δεν το δείχνει."
+
+msgid "Archive calendar"
+msgstr "Ημερολογιακό αρχείο"
+
+msgid "Previous month"
+msgstr "Προηγούμενος μήνας"
+
+msgid "Next month"
+msgstr "Επόμενος μήνας"
+
+msgid "Month"
+msgstr "Μήνας"
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "All articles of the month"
+msgstr "Όλα τα άρθρα του μήνα"
+
+msgid "A calendar of the articles: choose month and year, then a day to read its articles."
+msgstr "Ημερολόγιο των άρθρων: διαλέξτε μήνα και έτος και μετά ημέρα για να διαβάσετε τα άρθρα της."
+
+msgctxt "day of the archive"
+msgid "j F Y"
+msgstr "j F Y"
+
+#: blocks/calendar/block.json
+msgctxt "block title"
+msgid "Archive calendar"
+msgstr "Ημερολογιακό αρχείο"
+
+#: blocks/calendar/block.json
+msgctxt "block description"
+msgid "A calendar of the articles: choose month and year, then a day to read its articles."
+msgstr "Ημερολόγιο των άρθρων: διαλέξτε μήνα και έτος και μετά ημέρα για να διαβάσετε τα άρθρα της."

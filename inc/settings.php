@@ -91,6 +91,7 @@ function otv_settings_page(): void {
 		<form method="post" action="options.php">
 			<?php settings_fields( 'otv_settings' ); ?>
 			<table class="form-table" role="presentation">
+				<?php otv_design_rows(); ?>
 				<tr>
 					<th scope="row"><label for="otv-oembed-instances"><?php esc_html_e( 'Fediverse instances to embed', 'omniatv-theme' ); ?></label></th>
 					<td>

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/list-part",
+	"title": "List parts",
+	"category": "theme",
+	"icon": "list-view",
+	"description": "Pieces of the article lists of the new design: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row.",
+	"attributes": {
+		"part": { "type": "string", "enum": [ "stamp", "filters", "aside", "topics", "reading", "excerpt", "tags" ], "default": "aside", "label": "Part" },
+		"words": { "type": "integer", "default": 50, "label": "Excerpt of a row: words (0 = none)" }
+	},
+	"usesContext": [ "postId" ],
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

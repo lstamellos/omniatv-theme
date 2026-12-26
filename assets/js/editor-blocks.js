@@ -73,7 +73,12 @@
 				} );
 				return el( 'div', BE.useBlockProps(),
 					controls.length ? el( BE.InspectorControls, {}, el( C.PanelBody, { title: def.title }, controls ) ) : null,
-					el( SSR, { block: name, attributes: known, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } )
+					/*
+					 * The preview is for looking only. A link followed in it (the live
+					 * programme card is one big link) loads another site into the
+					 * editor's canvas and the editor crashes.
+					 */
+					el( C.Disabled, {}, el( SSR, { block: name, attributes: known, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } ) )
 				);
 			},
 			save: function () { return null; },

@@ -56,9 +56,41 @@ Site-specific content (logo, menus, social links, footer text, fonts, home
 page sections) is set in the site editor and stored in the database, never in
 the theme.
 
+## New design ("tiles")
+
+A second look, off until chosen: its own header, footer and front page, and
+its own layout of articles, category, series, topic, author and search pages,
+built from the same blocks. Light, dark and automatic colours all work.
+
+- Appearance > Theme settings > Design: Classic (default) or New (tiles).
+- Preview before switching: add `?otv_design=tiles` to any address while
+  signed in as someone who may edit the theme (or use the admin bar). Only
+  that account sees it; `?otv_design=classic` ends it.
+- Templates `tiles-single`, `tiles-archive`, `tiles-blog`, `tiles-author` and
+  `tiles-search` are used instead of the classic ones. A custom template chosen
+  for one article stays.
+- "List header" shows the name, description, article count, RSS and series
+  links of a list. A topics page is any page with a "Stories (tiles)" block in
+  the "index" layout.
+- Fonts: the ones set under Appearance > Editor > Styles (body, headings,
+  light). Without any, the design uses Inter and Manrope.
+- Menus: "Header main bar", "Mobile menu", "Front page: topic chips" and the
+  three footer locations.
+- The front page: a static front page shows its own content, edited in the
+  page editor. Insert the pattern "Front page: opening of the new design" at
+  the top of it (topic chips, leading articles, latest, live TV, support box,
+  topic tiles; the classic design leaves it out). A topic box or the topic
+  strip with no topics set picks the recently active ones. A front page that
+  lists posts is the design's posts list.
+- Support button address, crowdfunding product and a logo for light
+  backgrounds are theme settings.
+- Checkout and plain pages keep their content, inside the new header and footer.
+- Day, month and year archives use the list layout, with an archive calendar
+  ("Archive calendar" block) beside the posts page.
+
 ## Fonts
 
-The theme uses the system font stack. Install your own fonts in
+The classic design uses the system font stack. Install your own fonts in
 Appearance > Editor > Styles > Typography (Font Library), then point the
 theme's font roles to them in your global styles:
 
@@ -93,4 +125,5 @@ define( 'OTV_GITHUB_TOKEN', 'github_pat_...' );
   Edit it, not the generated files, then run it.
 - Requirements: WordPress 6.8+, PHP 8.1+.
 
-License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC).
+License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC). Fonts of the
+new design: Inter and Manrope (SIL Open Font License, `assets/fonts/`).

@@ -141,11 +141,19 @@ add_filter(
 		}
 		// Dropping the marker keeps a second pass (post content, then template) from copying again.
 		$img = str_replace( ' otv-thumb__img"', '"', $img );
-		// Without width and height, core does not count the copy as a page image.
-		$copy = preg_replace( '/\s(?:class|alt|title|id|width|height|fetchpriority)="[^"]*"/', '', $img );
-		return $img . '<img class="otv-thumb__bg" alt="" aria-hidden="true"' . substr( $copy, 4 );
+		return $img . otv_thumb_copy( $img );
 	}
 );
+
+/**
+ * The copy of an image that fills its box behind it. It keeps the sources and
+ * loading attributes, so both ask for the same file.
+ */
+function otv_thumb_copy( string $img ): string {
+	// Without width and height, core does not count the copy as a page image.
+	$copy = preg_replace( '/\s(?:class|alt|title|id|width|height|fetchpriority)="[^"]*"/', '', $img );
+	return '<img class="otv-thumb__bg" alt="" aria-hidden="true"' . substr( $copy, 4 );
+}
 
 /**
  * Replace what a heading holds. A callback, so that "$1" or a backslash in a
@@ -192,7 +200,7 @@ add_filter(
 	'render_block_core/site-tagline',
 	static function ( $html ) {
 		static $done = false;
-		if ( $done || ! is_front_page() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
+		if ( $done || ! is_front_page() || otv_is_tiles() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
 			return $html;
 		}
 		$done = true;

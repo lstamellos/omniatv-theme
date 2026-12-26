@@ -23,3 +23,10 @@
 .otv-sc__body > .wp-block-group > .wp-block-buttons:last-child { margin-top: auto; padding-top: 20px; }
 .otv-sc__btn { margin-top: auto; }
 .otv-sc:hover .otv-sc__btn { border-color: var(--otv-ink); color: var(--otv-ink) !important; }
+/* The programme on air. */
+.otv-sc__now { margin: 0; font-size: 16px; line-height: 1.35; color: var(--otv-ink); }
+.otv-sc__now[hidden], .otv-sc__live[hidden] { display: none; }
+.otv-sc__live { display: inline-flex; align-items: center; gap: 7px; margin-right: 6px; font-weight: 700; color: #e0242f; }
+.otv-sc__dot { width: 9px; height: 9px; border-radius: 50%; background: #e0242f; animation: otv-sc-pulse 1.8s ease-out infinite; }
+@keyframes otv-sc-pulse { 0% { box-shadow: 0 0 0 0 rgba(224, 36, 47, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(224, 36, 47, 0); } }
+@media (prefers-reduced-motion: reduce) { .otv-sc__dot { animation: none; } }
