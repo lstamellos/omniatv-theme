@@ -409,7 +409,7 @@ function otv_conv_image( int $id, array $atts, string $url = '', int $height = 0
 	return otv_conv_block( 'image', $attrs, sprintf( '<figure class="%s">%s</figure>', esc_attr( implode( ' ', $classes ) ), $img ) );
 }
 
-function otv_conv_bullets( array $items, string $class ): string {
+function otv_conv_bullets( array $items, string $class, array $atts = array() ): string {
 	if ( ! $items ) {
 		return '';
 	}
@@ -417,7 +417,10 @@ function otv_conv_bullets( array $items, string $class ): string {
 	foreach ( $items as $item ) {
 		$out .= otv_conv_block( 'list-item', array(), '<li>' . wp_kses_post( $item ) . '</li>' );
 	}
-	return otv_conv_block( 'list', array( 'className' => $class ), '<ul class="wp-block-list ' . esc_attr( $class ) . "\">\n$out</ul>" );
+	$s     = otv_conv_style( $atts, array( 'margin', 'padding' ) );
+	$attrs = array( 'className' => $class ) + ( $s['style'] ? array( 'style' => $s['style'] ) : array() );
+	$css   = $s['css'] ? ' style="' . esc_attr( $s['css'] ) . '"' : '';
+	return otv_conv_block( 'list', $attrs, '<ul class="wp-block-list ' . esc_attr( $class ) . '"' . $css . ">\n$out</ul>" );
 }
 
 /** The lines of an encoded textarea value. */
@@ -543,14 +546,17 @@ function otv_conv_query( array $atts, int $cols, string $variant = '' ): string 
 	}
 
 	$template = otv_conv_class( $rows ? 'is-style-rows otv-lay-rows' : 'is-style-cards', 'otv-cols-' . $cols, $variant ? 'otv-lay-posts--' . $variant : '' );
-	$attrs    = array( 'queryId' => $query_id, 'query' => $query, 'className' => 'otv-lay-posts' );
+	// The element's own classes stay, for any custom CSS written against them.
+	$own      = array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( $atts['el_class'] ?? '' ) ) );
+	$wrapper  = otv_conv_class( 'otv-lay-posts', ...$own );
+	$attrs    = array( 'queryId' => $query_id, 'query' => $query, 'className' => $wrapper );
 	if ( $nav ) {
 		$attrs['enhancedPagination'] = true;
 	}
 	return otv_conv_block(
 		'query',
 		$attrs,
-		"<div class=\"wp-block-query otv-lay-posts\">\n"
+		'<div class="wp-block-query ' . esc_attr( $wrapper ) . "\">\n"
 		. otv_conv_block( 'post-template', array( 'className' => $template, 'layout' => array( 'type' => 'default' ) ), $card )
 		. $nav . '</div>'
 	);
@@ -844,7 +850,7 @@ function otv_conv_element( string $tag, array $atts, string $content ): string {
 			);
 
 		case 'tdm_block_list':
-			return otv_conv_bullets( otv_conv_lines( $atts['items'] ?? '' ), otv_conv_class( 'otv-lay-list', $center ? 'otv-lay-list--center' : '' ) );
+			return otv_conv_bullets( otv_conv_lines( $atts['items'] ?? '' ), otv_conv_class( 'otv-lay-list', $center ? 'otv-lay-list--center' : '' ), $atts );
 
 		case 'tdm_block_pricing':
 			$title = rawurldecode( otv_conv_str( $atts['title_text'] ?? '' ) );

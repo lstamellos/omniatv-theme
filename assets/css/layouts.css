@@ -120,7 +120,8 @@ html[data-otv-resolved="dark"] .otv-lay-fancy > .wp-block-media-text__media img 
 .otv-lay-coltitle--line::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 12px; background: var(--wp--preset--color--accent); }
 .otv-lay-coltitle--line.has-text-align-center::after { margin-inline: auto; }
 .otv-lay-coltitle--simple { font-family: var(--otv-font-light); font-weight: 400; font-size: 24px; }
-.otv-lay-list { list-style: none; margin: 0; padding: 0 !important; display: flex; flex-direction: column; gap: 10px; }
+:where(.otv-lay-list) { margin: 0; padding: 0; }
+.otv-lay-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .otv-lay-list { font-size: 13px; font-family: var(--otv-font-light); }
 .otv-lay-list li { position: relative; margin: 0; padding-left: 28px; line-height: 1.5; }
 .otv-lay-list li::before { content: "\2192"; position: absolute; top: 1px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--otv-lay-icon, var(--wp--preset--color--accent)); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
@@ -194,11 +195,9 @@ html[data-otv-resolved="dark"] .otv-lay-shop .otv-main { background-color: var(-
 /* Core block styles must not take these spaces away. */
 :root .otv-lay-col > .otv-lay-block { margin-bottom: 33px; }
 :root .otv-lay-col > .wp-block-image { margin: 0; }
+.otv-lay-posts.is-style-cards .otv-card__title, .otv-lay-posts .is-style-cards .otv-card__title { min-height: 0; }
 .otv-lay-image--fixed img { max-width: 100%; }
 /* The banner's title and button keep the room around them. */
 :root .otv-lay-hero .wp-block-heading { margin-block: 22px; }
 :root .otv-lay-hero .wp-block-buttons { margin: 0 0 20px; }
 .otv-lay-menu, .otv-lay-menu ul { list-style: none; margin: 0; padding: 0; }
-@media (min-width: 768px) {
-	.otv-lay-center .otv-lay-list:not(.otv-lay-list--center) { width: fit-content; max-width: 100%; margin-inline: auto !important; text-align: left; }
-}
