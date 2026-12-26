@@ -26,6 +26,25 @@ function otv_url_origin( string $url ): string {
 	return $parts['scheme'] . '://' . $parts['host'] . ( ! empty( $parts['port'] ) ? ':' . $parts['port'] : '' );
 }
 
+/** “5 minutes”: the reading time of a post. */
+function otv_minutes_label( WP_Post $post ): string {
+	$minutes = otv_stories_minutes( $post );
+	/* translators: %d: minutes. */
+	return sprintf( _n( '%d minute', '%d minutes', $minutes, 'omniatv-theme' ), $minutes );
+}
+
+/** “12 articles”. */
+function otv_articles_label( int $count ): string {
+	/* translators: %s: number of articles. */
+	return sprintf( _n( '%s article', '%s articles', $count, 'omniatv-theme' ), number_format_i18n( $count ) );
+}
+
+/** The page that lists the posts, or '' when the site has none. */
+function otv_posts_page_url(): string {
+	$page = (int) get_option( 'page_for_posts' );
+	return $page ? (string) get_permalink( $page ) : '';
+}
+
 /**
  * Inline SVG icon from assets/images/icons.
  */

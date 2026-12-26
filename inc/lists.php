@@ -123,7 +123,7 @@ function otv_list_filters(): string {
 	if ( ( is_home() || is_tag() ) && ! empty( $locations['list-filters'] ) ) {
 		$items = (array) wp_get_nav_menu_items( $locations['list-filters'] );
 		$kind  = otv_list_kind();
-		$base  = is_tag() ? get_term_link( get_queried_object() ) : get_permalink( (int) get_option( 'page_for_posts' ) );
+		$base  = is_tag() ? get_term_link( get_queried_object() ) : otv_posts_page_url();
 		if ( is_wp_error( $base ) || ! $base ) {
 			$base = home_url( '/' );
 		}
@@ -211,7 +211,7 @@ function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
 		case 'reading':
 			$post = get_post( $post_id );
 			/* translators: %d: minutes of reading. */
-			return $post ? '<span class="otv-reading">' . esc_html( sprintf( _n( '%d minute', '%d minutes', otv_stories_minutes( $post ), 'omniatv-theme' ), otv_stories_minutes( $post ) ) ) . '</span>' : '';
+			return $post ? '<span class="otv-reading">' . esc_html( otv_minutes_label( $post ) ) . '</span>' : '';
 	}
 	$post = get_post( $post_id );
 	if ( ! $post ) {

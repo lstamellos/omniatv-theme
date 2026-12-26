@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T03:02:28+00:00\n"
+"POT-Creation-Date: 2026-12-26T03:04:25+00:00\n"
 "Project-Id-Version: OmniaTV 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
@@ -38,7 +38,7 @@ msgid "https://github.com/lstamellos"
 msgstr ""
 
 #: blocks/account/render.php:20
-#: inc/site-options.php:174
+#: inc/site-options.php:147
 msgid "Sign in / Register"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgid "Category"
 msgstr ""
 
 #: blocks/term-head/render.php:26
-#: inc/stories.php:324
+#: inc/stories.php:323
 #: patterns/section-grid.php:12
 msgid "Latest"
 msgstr ""
@@ -254,16 +254,6 @@ msgstr ""
 msgctxt "day of the archive"
 msgid "j F Y"
 msgstr ""
-
-#. translators: %s: number of articles.
-#: blocks/term-head/render.php:46
-#: inc/stories.php:404
-#: inc/stories.php:422
-#, php-format
-msgid "%s article"
-msgid_plural "%s articles"
-msgstr[0] ""
-msgstr[1] ""
 
 #: blocks/term-head/render.php:64
 msgid "article"
@@ -283,19 +273,19 @@ msgstr ""
 msgid "Unread notifications"
 msgstr ""
 
-#: inc/blocks.php:177
+#: inc/blocks.php:181
 msgid "Topic:"
 msgstr ""
 
-#: inc/blocks.php:177
+#: inc/blocks.php:181
 msgid "Category:"
 msgstr ""
 
-#: inc/blocks.php:183
+#: inc/blocks.php:187
 msgid "Search:"
 msgstr ""
 
-#: inc/blocks.php:186
+#: inc/blocks.php:190
 #, php-format
 msgid "Page %d"
 msgstr ""
@@ -320,18 +310,18 @@ msgstr ""
 msgid "All articles of the month"
 msgstr ""
 
-#: inc/cart-link.php:41
-#: inc/cart-link.php:85
+#: inc/cart-link.php:26
+#: inc/cart-link.php:70
 msgid "item in the cart"
 msgid_plural "items in the cart"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/cart-link.php:71
+#: inc/cart-link.php:56
 msgid "My cart"
 msgstr ""
 
-#: inc/cart-link.php:86
+#: inc/cart-link.php:71
 msgid "items in the cart"
 msgstr ""
 
@@ -340,111 +330,111 @@ msgid "End new design preview"
 msgstr ""
 
 #: inc/design.php:70
-#: inc/design.php:377
+#: inc/design.php:300
 msgid "Preview new design"
 msgstr ""
 
-#: inc/design.php:253
+#: inc/design.php:258
 msgid "Header: main menu (new design)"
 msgstr ""
 
-#: inc/design.php:254
+#: inc/design.php:259
 msgid "Lists: category filters (new design)"
 msgstr ""
 
-#: inc/design.php:255
+#: inc/design.php:260
 msgid "Front page: topic chips (new design)"
 msgstr ""
 
-#: inc/design.php:256
+#: inc/design.php:261
 msgid "Footer: legal pages (new design)"
 msgstr ""
 
-#: inc/design.php:369
+#: inc/design.php:292
 msgid "Design"
 msgstr ""
 
-#: inc/design.php:372
+#: inc/design.php:295
 msgid "Classic"
 msgstr ""
 
-#: inc/design.php:373
+#: inc/design.php:296
 msgid "New (tiles)"
 msgstr ""
 
-#: inc/design.php:376
+#: inc/design.php:299
 msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
 msgstr ""
 
-#: inc/design.php:382
+#: inc/design.php:305
 msgid "Tags in the topic strip"
 msgstr ""
 
-#: inc/design.php:387
+#: inc/design.php:310
 msgid "Most articles overall"
 msgstr ""
 
-#: inc/design.php:388
+#: inc/design.php:311
 msgid "Most articles, among the recently active"
 msgstr ""
 
-#: inc/design.php:389
+#: inc/design.php:312
 msgid "Latest articles, with a minimum number"
 msgstr ""
 
-#: inc/design.php:390
+#: inc/design.php:313
 msgid "Chosen by hand"
 msgstr ""
 
-#: inc/design.php:398
+#: inc/design.php:321
 msgid "Recently active: days"
 msgstr ""
 
-#: inc/design.php:402
+#: inc/design.php:325
 msgid "Latest articles: minimum number"
 msgstr ""
 
-#: inc/design.php:406
+#: inc/design.php:329
 msgid "Chosen by hand: tags"
 msgstr ""
 
-#: inc/design.php:409
+#: inc/design.php:332
 msgid "Names, slugs or IDs, comma separated, shown in this order."
 msgstr ""
 
-#: inc/design.php:413
+#: inc/design.php:336
 msgid "Tags to leave out of the topic tiles"
 msgstr ""
 
-#: inc/design.php:416
+#: inc/design.php:339
 msgid "Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual."
 msgstr ""
 
-#: inc/design.php:420
+#: inc/design.php:343
 msgid "Topics page"
 msgstr ""
 
-#: inc/design.php:422
+#: inc/design.php:345
 msgid "— none —"
 msgstr ""
 
-#: inc/design.php:423
+#: inc/design.php:346
 msgid "In the new design this page starts with the topics that have the most articles, then all the others."
 msgstr ""
 
-#: inc/design.php:427
+#: inc/design.php:350
 msgid "Logo for light backgrounds"
 msgstr ""
 
-#: inc/design.php:430
+#: inc/design.php:353
 msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
 msgstr ""
 
-#: inc/design.php:434
+#: inc/design.php:357
 msgid "Support button"
 msgstr ""
 
-#: inc/design.php:437
+#: inc/design.php:360
 msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
@@ -458,8 +448,24 @@ msgstr ""
 msgid "Watch the video"
 msgstr ""
 
-#: inc/helpers.php:59
-#: inc/helpers.php:61
+#. translators: %d: minutes.
+#: inc/helpers.php:33
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of articles.
+#: inc/helpers.php:39
+#, php-format
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/helpers.php:89
+#: inc/helpers.php:91
 msgid "and"
 msgstr ""
 
@@ -479,74 +485,74 @@ msgstr ""
 msgid "Compass"
 msgstr ""
 
-#: inc/inapp-browser.php:103
-#: inc/inapp-browser.php:162
+#: inc/inapp-browser.php:67
+#: inc/inapp-browser.php:126
 msgid "Open this page in your browser for safer browsing and sign-in."
 msgstr ""
 
-#: inc/inapp-browser.php:104
-#: inc/inapp-browser.php:166
+#: inc/inapp-browser.php:68
+#: inc/inapp-browser.php:130
 msgid "Open in browser"
 msgstr ""
 
-#: inc/inapp-browser.php:105
-#: inc/inapp-browser.php:170
+#: inc/inapp-browser.php:69
+#: inc/inapp-browser.php:134
 msgid "Tap the ⋯ or share button, then “Open in browser”."
 msgstr ""
 
-#: inc/inapp-browser.php:106
+#: inc/inapp-browser.php:70
 msgid "Copy link"
 msgstr ""
 
-#: inc/inapp-browser.php:107
+#: inc/inapp-browser.php:71
 msgid "Link copied"
 msgstr ""
 
-#: inc/inapp-browser.php:108
+#: inc/inapp-browser.php:72
 msgid "Dismiss"
 msgstr ""
 
-#: inc/inapp-browser.php:155
+#: inc/inapp-browser.php:119
 msgid "In-app browsers"
 msgstr ""
 
-#: inc/inapp-browser.php:157
+#: inc/inapp-browser.php:121
 msgid "Offer to open the page in the phone’s browser"
 msgstr ""
 
-#: inc/inapp-browser.php:158
+#: inc/inapp-browser.php:122
 msgid "Readers who arrive from the browser built into Facebook, Instagram, TikTok, X and similar apps see a dismissible bar at the bottom. Nothing opens or redirects until they tap. The app cannot watch what happens in their own browser, and some sign-ins (Google) do not work inside those apps. Detection happens in the browser, so pages stay cacheable."
 msgstr ""
 
-#: inc/inapp-browser.php:159
+#: inc/inapp-browser.php:123
 msgid "Only on sign-in, account and checkout pages (WooCommerce)"
 msgstr ""
 
-#: inc/inapp-browser.php:161
+#: inc/inapp-browser.php:125
 msgid "Message"
 msgstr ""
 
-#: inc/inapp-browser.php:165
+#: inc/inapp-browser.php:129
 msgid "Button text"
 msgstr ""
 
-#: inc/inapp-browser.php:169
+#: inc/inapp-browser.php:133
 msgid "Hint where no button can work (Facebook, Instagram on iPhone)"
 msgstr ""
 
-#: inc/inapp-browser.php:173
+#: inc/inapp-browser.php:137
 msgid "Icon"
 msgstr ""
 
-#: inc/inapp-browser.php:175
+#: inc/inapp-browser.php:139
 msgid "No icon"
 msgstr ""
 
-#: inc/inapp-browser.php:179
+#: inc/inapp-browser.php:143
 msgid "My own image"
 msgstr ""
 
-#: inc/inapp-browser.php:182
+#: inc/inapp-browser.php:146
 msgid "Choose image"
 msgstr ""
 
@@ -610,20 +616,11 @@ msgstr ""
 msgid "All topics"
 msgstr ""
 
-#. translators: %d: minutes of reading.
-#: inc/lists.php:214
-#: inc/stories.php:297
-#, php-format
-msgid "%d minute"
-msgid_plural "%d minutes"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: short date of article lists (day/month), see https://www.php.net/date
 #: inc/lists.php:230
 #: inc/stories.php:216
-#: inc/stories.php:400
-#: inc/stories.php:485
+#: inc/stories.php:399
+#: inc/stories.php:482
 msgctxt "short date"
 msgid "d/m"
 msgstr ""
@@ -704,72 +701,72 @@ msgstr ""
 msgid "Optional. Full link of a podcast feed; overrides the automatic one."
 msgstr ""
 
-#: inc/settings.php:88
 #: inc/settings.php:98
+#: inc/settings.php:108
 msgid "Theme settings"
 msgstr ""
 
-#: inc/settings.php:105
+#: inc/settings.php:115
 msgid "Fediverse instances to embed"
 msgstr ""
 
-#: inc/settings.php:108
+#: inc/settings.php:118
 msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
 msgstr ""
 
-#: inc/settings.php:112
+#: inc/settings.php:122
 msgid "Video platform address"
 msgstr ""
 
-#: inc/settings.php:115
+#: inc/settings.php:125
 msgid "Your PeerTube website. It adds “Video platform” to the account menu, and cards that link there can preview the live programme. Empty: neither."
 msgstr ""
 
-#: inc/settings.php:119
+#: inc/settings.php:129
 msgid "Live programme status URL"
 msgstr ""
 
-#: inc/settings.php:122
+#: inc/settings.php:132
 msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block."
 msgstr ""
 
-#: inc/settings.php:126
+#: inc/settings.php:136
 msgid "Live programme page"
 msgstr ""
 
-#: inc/settings.php:129
+#: inc/settings.php:139
 msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
 msgstr ""
 
-#: inc/settings.php:133
+#: inc/settings.php:143
 msgid "Feeds"
 msgstr ""
 
-#: inc/settings.php:135
+#: inc/settings.php:145
 msgid "Show the featured image and the subtitle above the text"
 msgstr ""
 
-#: inc/settings.php:136
+#: inc/settings.php:146
 msgid "Applies to feeds that carry the full text of articles."
 msgstr ""
 
-#: inc/settings.php:140
+#: inc/settings.php:150
 msgid "Matomo: views column"
 msgstr ""
 
-#: inc/settings.php:143
+#: inc/settings.php:153
 msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
 msgstr ""
 
-#: inc/settings.php:145
+#: inc/settings.php:155
 msgid "Matomo database"
 msgstr ""
 
-#: inc/settings.php:147
+#: inc/settings.php:157
 msgid "Table prefix"
 msgstr ""
 
-#: inc/settings.php:150
+#: inc/settings.php:160
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr ""
 
@@ -914,131 +911,131 @@ msgstr ""
 msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr ""
 
-#: inc/site-options.php:184
+#: inc/site-options.php:157
 msgid "Liveblogs: archive after (days)"
 msgstr ""
 
-#: inc/site-options.php:187
+#: inc/site-options.php:160
 msgid "A liveblog ends on its own this many days after its last entry. 0: the plugin’s own default."
 msgstr ""
 
-#: inc/site-options.php:191
+#: inc/site-options.php:164
 msgid "Images"
 msgstr ""
 
-#: inc/site-options.php:193
+#: inc/site-options.php:166
 msgid "Make the generated image sizes WebP"
 msgstr ""
 
-#: inc/site-options.php:194
+#: inc/site-options.php:167
 msgid "JPEG and PNG uploads keep their own format; only the sizes WordPress generates become WebP, and the browser does not make the sizes itself."
 msgstr ""
 
-#: inc/site-options.php:198
+#: inc/site-options.php:171
 msgid "Campaign product category"
 msgstr ""
 
-#: inc/site-options.php:201
+#: inc/site-options.php:174
 msgid "Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them."
 msgstr ""
 
-#: inc/site-options.php:205
+#: inc/site-options.php:178
 msgid "Matomo tracking code"
 msgstr ""
 
-#: inc/site-options.php:207
+#: inc/site-options.php:180
 msgid "Print the Matomo tracking code"
 msgstr ""
 
-#: inc/site-options.php:208
+#: inc/site-options.php:181
 msgid "Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it."
 msgstr ""
 
-#: inc/site-options.php:210
+#: inc/site-options.php:183
 msgid "Matomo address"
 msgstr ""
 
-#: inc/site-options.php:213
+#: inc/site-options.php:186
 msgid "Empty: /analytics/ on this website’s own domain."
 msgstr ""
 
-#: inc/site-options.php:217
+#: inc/site-options.php:190
 msgid "Yoast SEO"
 msgstr ""
 
-#: inc/site-options.php:219
+#: inc/site-options.php:192
 msgid "Leave wordCount out of the Article data"
 msgstr ""
 
-#: inc/site-options.php:220
+#: inc/site-options.php:193
 msgid "Yoast counts words with a function that cannot count Greek and would publish a wrong number."
 msgstr ""
 
-#: inc/site-options.php:224
+#: inc/site-options.php:197
 msgid "WooCommerce: product page"
 msgstr ""
 
-#: inc/site-options.php:226
+#: inc/site-options.php:199
 msgid "Subscription and open price products: amount first, duration as an optional extra"
 msgstr ""
 
-#: inc/site-options.php:227
+#: inc/site-options.php:200
 msgid "For Subscriptions For WooCommerce and Product Open Pricing. The frequency choice becomes two buttons, the amount a large field, and the duration is closed under the button."
 msgstr ""
 
-#: inc/site-options.php:231
+#: inc/site-options.php:204
 msgid "WooCommerce: support product"
 msgstr ""
 
-#: inc/site-options.php:234
+#: inc/site-options.php:207
 msgid "ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it."
 msgstr ""
 
-#: inc/site-options.php:235
+#: inc/site-options.php:208
 msgid "Plans offered a change to monthly"
 msgstr ""
 
-#: inc/site-options.php:237
+#: inc/site-options.php:210
 msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
 msgstr ""
 
-#: inc/site-options.php:238
+#: inc/site-options.php:211
 msgid "The change is offered only for subscriptions paid with Stripe."
 msgstr ""
 
-#: inc/site-options.php:242
+#: inc/site-options.php:215
 msgid "WooCommerce: subscriber roles"
 msgstr ""
 
-#: inc/site-options.php:244
+#: inc/site-options.php:217
 msgid "Read the role “none” of Subscriptions For WooCommerce Pro as no role"
 msgstr ""
 
-#: inc/site-options.php:245
+#: inc/site-options.php:218
 msgid "The plugin stores “none” for “Choose any role” and then gives it to the subscriber as a role."
 msgstr ""
 
-#: inc/site-options.php:249
+#: inc/site-options.php:222
 msgid "WooCommerce: My Account"
 msgstr ""
 
-#: inc/site-options.php:251
+#: inc/site-options.php:224
 msgid "Add “My cart” to the account menu, with the number of items in it"
 msgstr ""
 
-#: inc/site-options.php:252
+#: inc/site-options.php:225
 msgid "Signed out: one sign-in button instead of the login and register forms"
 msgstr ""
 
-#: inc/site-options.php:253
+#: inc/site-options.php:226
 msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
 msgstr ""
 
-#: inc/site-options.php:255
+#: inc/site-options.php:228
 msgid "Text above the button"
 msgstr ""
 
-#: inc/site-options.php:258
+#: inc/site-options.php:231
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
 
@@ -1048,52 +1045,52 @@ msgid "d/m/Y"
 msgstr ""
 
 #. translators: %s: date of the latest article.
-#: inc/stories.php:400
+#: inc/stories.php:399
 #, php-format
 msgid "Latest article %s"
 msgstr ""
 
-#: inc/stories.php:442
+#: inc/stories.php:439
 msgid "The whole topic"
 msgstr ""
 
-#: inc/stories.php:469
+#: inc/stories.php:466
 msgid "Set the RSS feed address in the block settings."
 msgstr ""
 
-#: inc/stream-card.php:110
+#: inc/stream-card.php:99
 msgid "Live now"
 msgstr ""
 
-#: inc/stream-card.php:113
+#: inc/stream-card.php:102
 msgid "Watch the programme"
 msgstr ""
 
 #: inc/subscription-cart.php:58
-#: inc/subscription-frequency.php:236
+#: inc/subscription-frequency.php:221
 msgid "Amount"
 msgstr ""
 
 #: inc/subscription-cart.php:60
 #: inc/subscription-cart.php:104
-#: inc/subscription-frequency.php:119
-#: inc/subscription-frequency.php:132
-#: inc/subscription-frequency.php:238
+#: inc/subscription-frequency.php:104
+#: inc/subscription-frequency.php:117
+#: inc/subscription-frequency.php:223
 msgid "Frequency"
 msgstr ""
 
 #: inc/subscription-cart.php:64
-#: inc/subscription-frequency.php:226
+#: inc/subscription-frequency.php:211
 msgid "Duration"
 msgstr ""
 
 #: inc/subscription-cart.php:65
-#: inc/subscription-frequency.php:227
+#: inc/subscription-frequency.php:212
 msgid "no end"
 msgstr ""
 
 #: inc/subscription-cart.php:66
-#: inc/subscription-frequency.php:228
+#: inc/subscription-frequency.php:213
 msgid "months"
 msgstr ""
 
@@ -1113,84 +1110,84 @@ msgstr ""
 msgid "The subscription was updated."
 msgstr ""
 
-#: inc/subscription-form.php:47
-#: inc/subscription-frequency.php:225
+#: inc/subscription-form.php:32
+#: inc/subscription-frequency.php:210
 msgid "Set a duration"
 msgstr ""
 
-#: inc/subscription-form.php:48
+#: inc/subscription-form.php:33
 msgid "Without a duration, the subscription continues until you stop it."
 msgstr ""
 
-#: inc/subscription-frequency.php:57
-#: inc/subscription-frequency.php:174
-#: inc/subscription-frequency.php:240
+#: inc/subscription-frequency.php:42
+#: inc/subscription-frequency.php:159
+#: inc/subscription-frequency.php:225
 msgid "Every month"
 msgstr ""
 
-#: inc/subscription-frequency.php:58
-#: inc/subscription-frequency.php:174
-#: inc/subscription-frequency.php:239
+#: inc/subscription-frequency.php:43
+#: inc/subscription-frequency.php:159
+#: inc/subscription-frequency.php:224
 msgid "Once"
 msgstr ""
 
-#: inc/subscription-frequency.php:68
+#: inc/subscription-frequency.php:53
 msgid "Choose whether the payment is every month or only once."
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/subscription-frequency.php:219
+#: inc/subscription-frequency.php:204
 #, php-format
 msgid "Support %s"
 msgstr ""
 
-#: inc/subscription-frequency.php:245
+#: inc/subscription-frequency.php:230
 msgid "The monthly one renews automatically, and you can stop it whenever you like."
 msgstr ""
 
 #. translators: %d: number of months.
-#: inc/subscription-switch.php:86
+#: inc/subscription-switch.php:71
 msgid "every year"
 msgstr ""
 
-#: inc/subscription-switch.php:86
+#: inc/subscription-switch.php:71
 #, php-format
 msgid "every %d months"
 msgstr ""
 
 #. translators: 1: old amount, 2: old period, 3: new amount, 4: date.
-#: inc/subscription-switch.php:146
+#: inc/subscription-switch.php:131
 #, php-format
 msgid "The subscriber asked to change to monthly: from %1$s %2$s to %3$s a month, from %4$s."
 msgstr ""
 
-#: inc/subscription-switch.php:163
+#: inc/subscription-switch.php:148
 msgid "Your subscription is now monthly. Nothing was charged now."
 msgstr ""
 
-#: inc/subscription-switch.php:163
+#: inc/subscription-switch.php:148
 msgid "The change was not made. Reload the page and try again."
 msgstr ""
 
 #. translators: %d: subscription number.
-#: inc/subscription-switch.php:197
+#: inc/subscription-switch.php:182
 #, php-format
 msgid "Change your subscription #%d to monthly"
 msgstr ""
 
 #. translators: 1: old amount, 2: old period, 3: new amount, 4: date.
-#: inc/subscription-switch.php:199
+#: inc/subscription-switch.php:184
 #, php-format
 msgid "You now pay %1$s %2$s. After the change you will pay %3$s every month, with the same card, from %4$s. Nothing extra is charged."
 msgstr ""
 
 #. translators: 1: new amount, 2: date.
-#: inc/subscription-switch.php:201
+#: inc/subscription-switch.php:186
 #, php-format
 msgid "I agree to be charged %1$s every month from %2$s."
 msgstr ""
 
-#: inc/subscription-switch.php:204
+#: inc/subscription-switch.php:189
 msgid "Change to monthly"
 msgstr ""
 
