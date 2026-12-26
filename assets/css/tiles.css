@@ -1105,3 +1105,6 @@ body.otv-tiles .otv-front-content .is-style-cards .otv-card__meta { margin-top: 
 .otv-stories .otv-st-lead__card { align-self: stretch; max-width: none; border-radius: 0; }
 /* Air between a box's large first article and the list under it. */
 body.otv-tiles .otv-front-content .otv-home-cols .wp-block-column:has(.is-style-cards) .is-style-rows > li:first-child { margin-top: 14px !important; }
+@media (max-width: 700px) {
+	body.otv-tiles .otv-front-content .otv-home-cols .wp-block-column:has(.is-style-cards) .is-style-rows > li:first-child { margin-top: 4px !important; }
+}
