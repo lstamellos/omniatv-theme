@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-26T03:04:33+00:00\n"
+"PO-Revision-Date: 2026-12-26T03:14:14+00:00\n"
 "POT-Creation-Date: 2026-12-08T02:54:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: OmniaTV theme\n"
@@ -1065,52 +1065,52 @@ msgstr "Ζωντανά"
 msgid "Watch the programme"
 msgstr "Δείτε το πρόγραμμα"
 
-#: inc/subscription-cart.php:58
-#: inc/subscription-frequency.php:221
+#: inc/subscription-cart.php:53
+#: inc/subscription-frequency.php:233
 msgid "Amount"
 msgstr "Ποσό"
 
-#: inc/subscription-cart.php:60
-#: inc/subscription-cart.php:104
-#: inc/subscription-frequency.php:104
-#: inc/subscription-frequency.php:117
-#: inc/subscription-frequency.php:223
+#: inc/subscription-cart.php:55
+#: inc/subscription-cart.php:99
+#: inc/subscription-frequency.php:116
+#: inc/subscription-frequency.php:129
+#: inc/subscription-frequency.php:235
 msgid "Frequency"
 msgstr "Συχνότητα"
 
-#: inc/subscription-cart.php:64
-#: inc/subscription-frequency.php:211
+#: inc/subscription-cart.php:59
+#: inc/subscription-frequency.php:223
 msgid "Duration"
 msgstr "Διάρκεια"
 
-#: inc/subscription-cart.php:65
-#: inc/subscription-frequency.php:212
+#: inc/subscription-cart.php:60
+#: inc/subscription-frequency.php:224
 msgid "no end"
 msgstr "χωρίς λήξη"
 
-#: inc/subscription-cart.php:66
-#: inc/subscription-frequency.php:213
+#: inc/subscription-cart.php:61
+#: inc/subscription-frequency.php:225
 msgid "months"
 msgstr "μήνες"
 
-#: inc/subscription-cart.php:69
+#: inc/subscription-cart.php:64
 msgid "Update"
 msgstr "Ενημέρωση"
 
-#: inc/subscription-cart.php:163
+#: inc/subscription-cart.php:158
 msgid "/ month"
 msgstr "/ μήνα"
 
-#: inc/subscription-cart.php:186
+#: inc/subscription-cart.php:181
 msgid "The subscription was not updated. Please try again."
 msgstr "Η συνδρομή δεν ενημερώθηκε. Δοκιμάστε ξανά."
 
-#: inc/subscription-cart.php:189
+#: inc/subscription-cart.php:184
 msgid "The subscription was updated."
 msgstr "Η συνδρομή ενημερώθηκε."
 
 #: inc/subscription-form.php:32
-#: inc/subscription-frequency.php:210
+#: inc/subscription-frequency.php:222
 msgid "Set a duration"
 msgstr "Ορισμός διάρκειας"
 
@@ -1118,75 +1118,75 @@ msgstr "Ορισμός διάρκειας"
 msgid "Without a duration, the subscription continues until you stop it."
 msgstr "Χωρίς διάρκεια, η συνδρομή συνεχίζεται μέχρι να τη σταματήσετε."
 
-#: inc/subscription-frequency.php:42
-#: inc/subscription-frequency.php:159
-#: inc/subscription-frequency.php:225
+#: inc/subscription-frequency.php:54
+#: inc/subscription-frequency.php:171
+#: inc/subscription-frequency.php:237
 msgid "Every month"
 msgstr "Κάθε μήνα"
 
-#: inc/subscription-frequency.php:43
-#: inc/subscription-frequency.php:159
-#: inc/subscription-frequency.php:224
+#: inc/subscription-frequency.php:55
+#: inc/subscription-frequency.php:171
+#: inc/subscription-frequency.php:236
 msgid "Once"
 msgstr "Μια φορά"
 
-#: inc/subscription-frequency.php:53
+#: inc/subscription-frequency.php:65
 msgid "Choose whether the payment is every month or only once."
 msgstr "Διαλέξτε αν η ενίσχυση είναι κάθε μήνα ή μια φορά."
 
 #. translators: %s: site name.
-#: inc/subscription-frequency.php:204
+#: inc/subscription-frequency.php:216
 #, php-format
 msgid "Support %s"
 msgstr "Στηρίξτε το %s"
 
-#: inc/subscription-frequency.php:230
+#: inc/subscription-frequency.php:242
 msgid "The monthly one renews automatically, and you can stop it whenever you like."
 msgstr "Η μηνιαία ανανεώνεται αυτόματα, τη σταματάτε όποτε θέλετε."
 
 #. translators: %d: number of months.
-#: inc/subscription-switch.php:71
+#: inc/subscription-switch.php:66
 msgid "every year"
 msgstr "κάθε χρόνο"
 
-#: inc/subscription-switch.php:71
+#: inc/subscription-switch.php:66
 #, php-format
 msgid "every %d months"
 msgstr "κάθε %d μήνες"
 
 #. translators: 1: old amount, 2: old period, 3: new amount, 4: date.
-#: inc/subscription-switch.php:131
+#: inc/subscription-switch.php:126
 #, php-format
 msgid "The subscriber asked to change to monthly: from %1$s %2$s to %3$s a month, from %4$s."
 msgstr "Ο συνδρομητής ζήτησε αλλαγή σε μηνιαία: από %1$s %2$s σε %3$s τον μήνα, από %4$s."
 
-#: inc/subscription-switch.php:148
+#: inc/subscription-switch.php:143
 msgid "Your subscription is now monthly. Nothing was charged now."
 msgstr "Η συνδρομή σας άλλαξε σε μηνιαία. Δεν έγινε καμία χρέωση τώρα."
 
-#: inc/subscription-switch.php:148
+#: inc/subscription-switch.php:143
 msgid "The change was not made. Reload the page and try again."
 msgstr "Η αλλαγή δεν έγινε. Ξαναφορτώστε τη σελίδα και δοκιμάστε πάλι."
 
 #. translators: %d: subscription number.
-#: inc/subscription-switch.php:182
+#: inc/subscription-switch.php:177
 #, php-format
 msgid "Change your subscription #%d to monthly"
 msgstr "Μετατροπή της συνδρομής σας #%d σε μηνιαία"
 
 #. translators: 1: old amount, 2: old period, 3: new amount, 4: date.
-#: inc/subscription-switch.php:184
+#: inc/subscription-switch.php:179
 #, php-format
 msgid "You now pay %1$s %2$s. After the change you will pay %3$s every month, with the same card, from %4$s. Nothing extra is charged."
 msgstr "Τώρα πληρώνετε %1$s %2$s. Με την αλλαγή θα πληρώνετε %3$s κάθε μήνα, με την ίδια κάρτα, από τις %4$s. Δεν γίνεται καμία επιπλέον χρέωση."
 
 #. translators: 1: new amount, 2: date.
-#: inc/subscription-switch.php:186
+#: inc/subscription-switch.php:181
 #, php-format
 msgid "I agree to be charged %1$s every month from %2$s."
 msgstr "Συμφωνώ να χρεώνομαι %1$s κάθε μήνα από τις %2$s."
 
-#: inc/subscription-switch.php:189
+#: inc/subscription-switch.php:184
 msgid "Change to monthly"
 msgstr "Αλλαγή σε μηνιαία"
 
