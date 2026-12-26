@@ -125,7 +125,8 @@ function otv_conv_style( array $atts, array $supports ): array {
 
 /**
  * The bottom margin of a row's only column, '' when there is none or the row
- * has several. The column block has no margin setting, so the row carries it.
+ * has several. The column block has no margin setting, and the design sets the
+ * rows' margins, so the row carries it as padding.
  */
 function otv_conv_column_margin( string $row ): string {
 	if ( 1 !== preg_match_all( '/\[vc_column(?:_inner)?(?=[\s\]])([^\]]*)\]/', preg_replace( '/\[vc_row_inner.*?\[\/vc_row_inner\]/s', '', $row ), $m ) ) {
@@ -655,7 +656,7 @@ function otv_conv_element( string $tag, array $atts, string $content ): string {
 				$row .= ' otv-lay-row--' . $justify;
 			}
 			$below = otv_conv_column_margin( $content );
-			return otv_conv_wrap( 'columns', otv_conv_class( $row, $class ), $body, $atts, array( 'margin', 'padding', 'background', 'border' ), $below ? array( 'style' => array( 'spacing' => array( 'margin' => array( 'bottom' => $below ) ) ) ) : array(), $below ? 'margin-bottom:' . $below : '' );
+			return otv_conv_wrap( 'columns', otv_conv_class( $row, $class ), $body, $atts, array( 'margin', 'padding', 'background', 'border' ), $below ? array( 'style' => array( 'spacing' => array( 'padding' => array( 'bottom' => $below ) ) ) ) : array(), $below ? 'padding-bottom:' . $below : '' );
 
 		case 'vc_column':
 		case 'vc_column_inner':

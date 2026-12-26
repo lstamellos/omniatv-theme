@@ -60,8 +60,10 @@
 .otv-lay-row--max-1600 { --otv-lay-max: 1600px; }
 .otv-lay-row--max-1800 { --otv-lay-max: 1800px; }
 .otv-lay-zone { padding-bottom: 1px; }
-/* Rows keep their own spacing, not the block gap between them. */
-.otv-lay-zone > * { margin-block: 0; }
+/* A background alone adds no padding here: the layout sets its own. */
+:root .otv-lay-zone { padding: 0 0 1px; }
+:root .otv-lay-row.wp-block-columns { padding: 0; }
+:root .otv-lay-col.wp-block-column.has-background { padding-block: 0; }
 .otv-lay-col > * { margin-block: 0; }
 .otv-lay-block { margin-bottom: 33px; }
 .otv-lay-block .wp-block-post-template.is-style-cards { gap: 20px; }
@@ -197,6 +199,7 @@ html[data-otv-resolved="dark"] .otv-lay-shop .otv-main { background-color: var(-
 /* Core block styles must not take these spaces away. */
 :root .otv-lay-col > .otv-lay-block { margin-bottom: 33px; }
 :root .otv-lay-col > .wp-block-image { margin: 0; }
+:root .otv-lay-col > .otv-support { margin-block: 0; }
 .otv-lay-posts.is-style-cards .otv-card__title, .otv-lay-posts .is-style-cards .otv-card__title { min-height: 0; }
 .otv-lay-image--fixed img { max-width: 100%; }
 /* The banner's title and button keep the room around them. */
