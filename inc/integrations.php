@@ -173,6 +173,19 @@ add_filter(
 );
 
 /**
+ * The Discourse forum's address as set in the WP Discourse plugin, or ''.
+ */
+function otv_forum_address(): string {
+	foreach ( array( 'discourse_connect', 'discourse' ) as $option ) {
+		$value = get_option( $option );
+		if ( is_array( $value ) && ! empty( $value['url'] ) && is_string( $value['url'] ) ) {
+			return $value['url'];
+		}
+	}
+	return '';
+}
+
+/**
  * Links to the site's community services, shown in the signed-in account menu.
  *
  * Discourse: the forum address configured in the WP Discourse plugin.
@@ -186,14 +199,7 @@ add_filter(
 function otv_account_service_links(): array {
 	$links = array();
 
-	$discourse = '';
-	foreach ( array( 'discourse_connect', 'discourse' ) as $option ) {
-		$value = get_option( $option );
-		if ( is_array( $value ) && ! empty( $value['url'] ) && is_string( $value['url'] ) ) {
-			$discourse = $value['url'];
-			break;
-		}
-	}
+	$discourse = otv_forum_address();
 	if ( '' !== $discourse ) {
 		$links[] = array(
 			'label'    => __( 'Community forum', 'omniatv-theme' ),
