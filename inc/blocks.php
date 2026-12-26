@@ -16,10 +16,11 @@ add_action(
 		wp_register_script(
 			'omniatv-editor-blocks',
 			OTV_URI . '/assets/js/editor-blocks.js',
-			array( 'wp-hooks', 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ),
+			array( 'wp-hooks', 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n', 'wp-data', 'wp-core-data', 'wp-html-entities' ),
 			otv_asset_version( 'assets/js/editor-blocks.js' ),
 			true
 		);
+		wp_set_script_translations( 'omniatv-editor-blocks', 'omniatv-theme', OTV_DIR . '/languages' );
 		// Releases carry all block.json files as one PHP array (tools/blocks_manifest.py).
 		if ( is_readable( OTV_DIR . '/blocks/blocks-manifest.php' ) ) {
 			wp_register_block_metadata_collection( OTV_DIR . '/blocks', OTV_DIR . '/blocks/blocks-manifest.php' );

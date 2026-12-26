@@ -48,6 +48,64 @@
 		return Object.assign( {}, settings, { attributes: attrs } );
 	}, 999 );
 
+	/*
+	 * "Selected posts": search and add, reorder, remove. The list is shown while
+	 * the block is selected; the preview below it is the server's.
+	 */
+	function PostPicker( props ) {
+		var __ = wp.i18n.__;
+		var ids = props.ids;
+		var state = wp.element.useState( '' );
+		var search = state[ 0 ];
+		var data = wp.data.useSelect( function ( select ) {
+			var store = select( 'core' );
+			var statuses = [ 'publish', 'future', 'draft', 'pending', 'private' ];
+			return {
+				chosen: ids.length ? store.getEntityRecords( 'postType', 'post', { include: ids, per_page: 100, status: statuses, _fields: 'id,title,status' } ) : [],
+				found: search.length > 1 ? store.getEntityRecords( 'postType', 'post', { search: search, search_columns: [ 'post_title' ], per_page: 20, _fields: 'id,title,date' } ) : [],
+			};
+		}, [ ids.join( ',' ), search ] );
+		var titles = {};
+		( data.chosen || [] ).forEach( function ( p ) {
+			titles[ p.id ] = text( p ) + ( p.status === 'publish' ? '' : ' — ' + __( 'not published, not shown', 'omniatv-theme' ) );
+		} );
+		function text( p ) {
+			return wp.htmlEntities.decodeEntities( p.title.rendered ) || '#' + p.id;
+		}
+		function move( i, by ) {
+			var next = ids.slice();
+			next.splice( i + by, 0, next.splice( i, 1 )[ 0 ] );
+			props.onChange( next );
+		}
+		// Text marks, not icons: the editor canvas does not load the icon font.
+		function button( label, mark, disabled, onClick ) {
+			return el( C.Button, { label: label, showTooltip: true, disabled: disabled, accessibleWhenDisabled: true, onClick: onClick, variant: 'secondary', size: 'small' }, mark );
+		}
+		return el( 'div', { style: { padding: '16px', marginBottom: '16px', border: '1px solid #949494', borderRadius: '2px', background: '#fff', color: '#1e1e1e', textAlign: 'left', fontSize: '13px' } },
+			el( C.ComboboxControl, {
+				label: __( 'Add a post (search by title)', 'omniatv-theme' ),
+				value: null,
+				options: ( data.found || [] ).filter( function ( p ) { return ids.indexOf( p.id ) === -1; } ).map( function ( p ) {
+					return { value: p.id, label: text( p ) + ' (' + String( p.date ).slice( 0, 10 ) + ')' };
+				} ),
+				onFilterValueChange: state[ 1 ],
+				onChange: function ( id ) { if ( id ) { props.onChange( ids.concat( Number( id ) ) ); } },
+				__nextHasNoMarginBottom: true,
+				__next40pxDefaultSize: true,
+			} ),
+			el( 'ol', { style: { margin: '12px 0 0', paddingLeft: '24px' } }, ids.map( function ( id, i ) {
+				return el( 'li', { key: id, style: { margin: '2px 0' } },
+					el( 'div', { style: { display: 'flex', alignItems: 'center', gap: '4px' } },
+						el( 'span', { style: { flex: 1 } }, titles[ id ] || '#' + id ),
+						button( __( 'Move up', 'omniatv-theme' ), '↑', i === 0, function () { move( i, -1 ); } ),
+						button( __( 'Move down', 'omniatv-theme' ), '↓', i === ids.length - 1, function () { move( i, 1 ); } ),
+						button( __( 'Remove', 'omniatv-theme' ), '✕', false, function () { props.onChange( ids.filter( function ( x ) { return x !== id; } ) ); } )
+					)
+				);
+			} ) )
+		);
+	}
+
 	Object.keys( defs || {} ).forEach( function ( name ) {
 		var def = defs[ name ];
 		if ( wp.blocks.getBlockType( name ) ) {
@@ -57,7 +115,7 @@
 			edit: function ( props ) {
 				var attrs = def.attributes || {};
 				var controls = Object.keys( attrs ).filter( function ( k ) {
-					return [ 'className', 'lock', 'metadata', 'style', 'anchor' ].indexOf( k ) === -1 && attrs[ k ].type;
+					return [ 'className', 'lock', 'metadata', 'style', 'anchor' ].indexOf( k ) === -1 && attrs[ k ].type && attrs[ k ].type !== 'array';
 				} ).map( function ( k ) {
 					return control( k, attrs[ k ], props.attributes[ k ], function ( v ) {
 						var p = {}; p[ k ] = v; props.setAttributes( p );
@@ -78,6 +136,9 @@
 					 * programme card is one big link) loads another site into the
 					 * editor's canvas and the editor crashes.
 					 */
+					name === 'omniatv/selected-posts' && ( props.isSelected || ! ( props.attributes.ids || [] ).length )
+						? el( PostPicker, { ids: props.attributes.ids || [], onChange: function ( v ) { props.setAttributes( { ids: v } ); } } )
+						: null,
 					el( C.Disabled, {}, el( SSR, { block: name, attributes: known, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } ) )
 				);
 			},

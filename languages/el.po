@@ -1983,3 +1983,11 @@ msgstr "Η αποθήκευση άρθρου που δημοσιεύτηκε π�
 #: inc/query.php
 msgid "Join the community"
 msgstr "Μπείτε στην Κοινότητα"
+
+#: assets/js/editor-blocks.js
+msgid "Add a post (search by title)"
+msgstr "Προσθήκη άρθρου (αναζήτηση στον τίτλο)"
+
+#: assets/js/editor-blocks.js
+msgid "not published, not shown"
+msgstr "αδημοσίευτο, δεν εμφανίζεται"
