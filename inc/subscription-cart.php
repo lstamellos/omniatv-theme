@@ -56,7 +56,7 @@ function otv_line_fields( string $key, array $item, string $form = '' ): string 
 	/* The "qty" class makes Enter update the cart instead of applying a coupon. */
 	$html = '<div class="otv-line">'
 		. '<label class="otv-line__field"><span class="screen-reader-text">' . esc_html__( 'Amount', 'omniatv-theme' ) . '</span>'
-		. '<input type="number" class="qty" name="' . esc_attr( $name ) . '[amount]"' . $owner . ' required step="any" min="' . esc_attr( $min ? $min : 1 ) . '" value="' . esc_attr( $item['alg_open_price'] ?? '' ) . '"> &euro;</label>'
+		. '<input type="number" class="qty" name="' . esc_attr( $name ) . '[amount]"' . $owner . ' required step="any" min="' . esc_attr( $min ? $min : 1 ) . '" value="' . esc_attr( $item['alg_open_price'] ?? '' ) . '"> ' . esc_html( get_woocommerce_currency_symbol() ) . '</label>'
 		. '<fieldset class="otv-seg"><legend class="screen-reader-text">' . esc_html__( 'Frequency', 'omniatv-theme' ) . '</legend>'
 		. $radio( 'once', $once ) . $radio( 'month', ! $once )
 		. '</fieldset>';

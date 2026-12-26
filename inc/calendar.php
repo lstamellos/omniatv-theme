@@ -104,7 +104,7 @@ function otv_calendar( string $attributes ): string {
 	$cells .= str_repeat( '<td></td>', ( 7 - ( $blank + $count ) % 7 ) % 7 );
 
 	$data = array(
-		'api'    => rest_url( 'omniatv/v1/calendar' ),
+		'api'    => rest_url( 'otv/v1/calendar' ),
 		'month'  => str_replace( array( '9999', '88' ), array( '%y', '%m' ), get_month_link( 9999, 88 ) ),
 		'day'    => str_replace( array( '9999', '88', '77' ), array( '%y', '%m', '%d' ), get_day_link( 9999, 88, 77 ) ),
 		'start'  => $start,
@@ -130,23 +130,26 @@ function otv_calendar( string $attributes ): string {
 add_action(
 	'rest_api_init',
 	static function () {
-		register_rest_route(
-			'omniatv/v1',
-			'/calendar/(?P<year>\d{4})/(?P<month>\d{1,2})',
-			array(
-				'methods'             => 'GET',
-				'permission_callback' => '__return_true',
-				'callback'            => static function ( $request ) {
-					$month = (int) $request['month'];
-					if ( $month < 1 || $month > 12 ) {
-						return new WP_Error( 'otv_month', 'Bad month', array( 'status' => 400 ) );
-					}
-					$response = rest_ensure_response( array( 'days' => otv_calendar_days( (int) $request['year'], $month ) ) );
-					$response->header( 'Cache-Control', 'public, max-age=300' );
-					return $response;
-				},
-			)
-		);
+		// The second name is the old one, still asked for by pages kept in a cache.
+		foreach ( array( 'otv/v1', 'omniatv/v1' ) as $namespace ) {
+			register_rest_route(
+				$namespace,
+				'/calendar/(?P<year>\d{4})/(?P<month>\d{1,2})',
+				array(
+					'methods'             => 'GET',
+					'permission_callback' => '__return_true',
+					'callback'            => static function ( $request ) {
+						$month = (int) $request['month'];
+						if ( $month < 1 || $month > 12 ) {
+							return new WP_Error( 'otv_month', 'Bad month', array( 'status' => 400 ) );
+						}
+						$response = rest_ensure_response( array( 'days' => otv_calendar_days( (int) $request['year'], $month ) ) );
+						$response->header( 'Cache-Control', 'public, max-age=300' );
+						return $response;
+					},
+				)
+			);
+		}
 	}
 );
 

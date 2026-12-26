@@ -26,6 +26,12 @@ add_action(
 	}
 );
 
+/** An amount the way the shop writes prices, as plain text. */
+function otv_sub_money( $amount ): string {
+	$args = floor( (float) $amount ) === (float) $amount ? array( 'decimals' => 0 ) : array();
+	return html_entity_decode( wp_strip_all_tags( wc_price( (float) $amount, $args ) ), ENT_QUOTES, 'UTF-8' );
+}
+
 /**
  * Lines of "product number interval old new" (old amount per period, new per
  * month), as product id => array( number, interval, old, new ).
@@ -137,7 +143,7 @@ function otv_switch_apply( $sub_id, $user_id ): bool {
 			'comment_author'  => 'WooCommerce',
 			'comment_agent'   => 'WooCommerce',
 			/* translators: 1: old amount, 2: old period, 3: new amount, 4: date. */
-			'comment_content' => sprintf( __( 'The subscriber asked to change to monthly: from %1$s€ %2$s to %3$s€ a month, from %4$s.', 'omniatv-theme' ), $offer['old'], $offer['every'], $new, wp_date( 'j/n/Y', $offer['next'] ) ),
+			'comment_content' => sprintf( __( 'The subscriber asked to change to monthly: from %1$s %2$s to %3$s a month, from %4$s.', 'omniatv-theme' ), otv_sub_money( $offer['old'] ), $offer['every'], otv_sub_money( $new ), wp_date( 'j/n/Y', $offer['next'] ) ),
 		)
 	);
 	return true;
@@ -190,9 +196,9 @@ function otv_switch_panel(): void {
 			<?php /* translators: %d: subscription number. */ ?>
 			<p><strong><?php echo esc_html( sprintf( __( 'Change your subscription #%d to monthly', 'omniatv-theme' ), $sub_id ) ); ?></strong></p>
 			<?php /* translators: 1: old amount, 2: old period, 3: new amount, 4: date. */ ?>
-			<p><?php echo esc_html( sprintf( __( 'You now pay %1$s€ %2$s. After the change you will pay %3$s€ every month, with the same card, from %4$s. Nothing extra is charged.', 'omniatv-theme' ), $offer['old'], $offer['every'], $offer['new'], $date ) ); ?></p>
+			<p><?php echo esc_html( sprintf( __( 'You now pay %1$s %2$s. After the change you will pay %3$s every month, with the same card, from %4$s. Nothing extra is charged.', 'omniatv-theme' ), otv_sub_money( $offer['old'] ), $offer['every'], otv_sub_money( $offer['new'] ), $date ) ); ?></p>
 			<?php /* translators: 1: new amount, 2: date. */ ?>
-			<p><label><input type="checkbox" name="otv_ms_agree" value="1" required> <?php echo esc_html( sprintf( __( 'I agree to be charged %1$s€ every month from %2$s.', 'omniatv-theme' ), $offer['new'], $date ) ); ?></label></p>
+			<p><label><input type="checkbox" name="otv_ms_agree" value="1" required> <?php echo esc_html( sprintf( __( 'I agree to be charged %1$s every month from %2$s.', 'omniatv-theme' ), otv_sub_money( $offer['new'] ), $date ) ); ?></label></p>
 			<input type="hidden" name="otv_ms_sub" value="<?php echo (int) $sub_id; ?>">
 			<?php wp_nonce_field( 'otv_ms_' . (int) $sub_id, 'otv_ms_nonce', false ); ?>
 			<button type="submit" class="button"><?php esc_html_e( 'Change to monthly', 'omniatv-theme' ); ?></button>

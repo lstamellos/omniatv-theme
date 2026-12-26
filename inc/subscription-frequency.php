@@ -96,7 +96,7 @@ add_action(
 		add_filter(
 			'wps_sfw_check_subscription_product_type',
 			static function ( $is_subscription, $product ) {
-				return empty( $product->otv_once ) ? $is_subscription : false;
+				return $product instanceof WC_Product && $product->get_meta( '_otv_once' ) ? false : $is_subscription;
 			},
 			20,
 			2
@@ -183,7 +183,8 @@ function otv_sub_is_once( $item ): bool {
 /** Marks a one-off cart item so the subscriptions plugin leaves it alone. */
 function otv_sub_mark_once( $item ) {
 	if ( isset( $item['data'] ) && otv_sub_is_once( $item ) ) {
-		$item['data']->otv_once = true;
+		// Meta on this cart object only (copied with it, never saved): PHP 8.2 deprecates new properties.
+		$item['data']->update_meta_data( '_otv_once', '1' );
 	}
 	return $item;
 }
@@ -232,8 +233,8 @@ function otv_sub_support_form( $atts = array() ): string {
 
 	return '<form class="otv-sf" method="post" action="' . esc_url( get_permalink( $id ) ) . '">'
 		. '<input type="hidden" name="quantity" value="1">'
-		. '<span><label class="screen-reader-text" for="' . esc_attr( $field ) . '">' . esc_html__( 'Amount in euros', 'omniatv-theme' ) . '</label>'
-		. '<input type="number" id="' . esc_attr( $field ) . '" name="alg_open_price" required step="1" min="' . esc_attr( $min ? $min : 1 ) . '" value="' . esc_attr( $default ? $default : 10 ) . '"> &euro;</span>'
+		. '<span><label class="screen-reader-text" for="' . esc_attr( $field ) . '">' . esc_html__( 'Amount', 'omniatv-theme' ) . '</label>'
+		. '<input type="number" id="' . esc_attr( $field ) . '" name="alg_open_price" required step="1" min="' . esc_attr( $min ? $min : 1 ) . '" value="' . esc_attr( $default ? $default : 10 ) . '"> ' . esc_html( get_woocommerce_currency_symbol() ) . '</span>'
 		. '<fieldset class="otv-seg"><legend class="screen-reader-text">' . esc_html__( 'Frequency', 'omniatv-theme' ) . '</legend>'
 		. '<label><input type="radio" name="otv_frequency" value="once" required><span>' . esc_html__( 'Once', 'omniatv-theme' ) . '</span></label>'
 		. '<label><input type="radio" name="otv_frequency" value="month" required checked><span>' . esc_html__( 'Every month', 'omniatv-theme' ) . '</span></label>'

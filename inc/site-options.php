@@ -223,6 +223,14 @@ function otv_site_options_rows(): void {
 			<p><label for="otv-switch-plans"><?php esc_html_e( 'Plans offered a change to monthly', 'omniatv-theme' ); ?></label><br>
 			<textarea id="otv-switch-plans" name="otv_switch_plans" rows="4" class="regular-text code"><?php echo esc_textarea( (string) get_option( 'otv_switch_plans', '' ) ); ?></textarea></p>
 			<p class="description"><?php esc_html_e( 'One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'The change is offered only for subscriptions paid with Stripe.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: subscriber roles', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_sub_role_fix" value="1" <?php checked( (bool) get_option( 'otv_sub_role_fix' ) ); ?>> <?php esc_html_e( 'Read the role “none” of Subscriptions For WooCommerce Pro as no role', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'The plugin stores “none” for “Choose any role” and then gives it to the subscriber as a role.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>

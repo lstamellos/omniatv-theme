@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T02:58:38+00:00\n"
+"POT-Creation-Date: 2026-12-26T03:00:44+00:00\n"
 "Project-Id-Version: OmniaTV 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
@@ -1002,27 +1002,43 @@ msgstr ""
 msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
 msgstr ""
 
-#: inc/site-options.php:229
-msgid "WooCommerce: My Account"
+#: inc/site-options.php:226
+msgid "The change is offered only for subscriptions paid with Stripe."
 msgstr ""
 
-#: inc/site-options.php:231
-msgid "Add “My cart” to the account menu, with the number of items in it"
+#: inc/site-options.php:230
+msgid "WooCommerce: subscriber roles"
 msgstr ""
 
 #: inc/site-options.php:232
-msgid "Signed out: one sign-in button instead of the login and register forms"
+msgid "Read the role “none” of Subscriptions For WooCommerce Pro as no role"
 msgstr ""
 
 #: inc/site-options.php:233
+msgid "The plugin stores “none” for “Choose any role” and then gives it to the subscriber as a role."
+msgstr ""
+
+#: inc/site-options.php:237
+msgid "WooCommerce: My Account"
+msgstr ""
+
+#: inc/site-options.php:239
+msgid "Add “My cart” to the account menu, with the number of items in it"
+msgstr ""
+
+#: inc/site-options.php:240
+msgid "Signed out: one sign-in button instead of the login and register forms"
+msgstr ""
+
+#: inc/site-options.php:241
 msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
 msgstr ""
 
-#: inc/site-options.php:235
+#: inc/site-options.php:243
 msgid "Text above the button"
 msgstr ""
 
-#: inc/site-options.php:238
+#: inc/site-options.php:246
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
 
@@ -1054,6 +1070,7 @@ msgid "Watch the programme"
 msgstr ""
 
 #: inc/subscription-cart.php:58
+#: inc/subscription-frequency.php:236
 msgid "Amount"
 msgstr ""
 
@@ -1061,22 +1078,22 @@ msgstr ""
 #: inc/subscription-cart.php:104
 #: inc/subscription-frequency.php:119
 #: inc/subscription-frequency.php:132
-#: inc/subscription-frequency.php:237
+#: inc/subscription-frequency.php:238
 msgid "Frequency"
 msgstr ""
 
 #: inc/subscription-cart.php:64
-#: inc/subscription-frequency.php:225
+#: inc/subscription-frequency.php:226
 msgid "Duration"
 msgstr ""
 
 #: inc/subscription-cart.php:65
-#: inc/subscription-frequency.php:226
+#: inc/subscription-frequency.php:227
 msgid "no end"
 msgstr ""
 
 #: inc/subscription-cart.php:66
-#: inc/subscription-frequency.php:227
+#: inc/subscription-frequency.php:228
 msgid "months"
 msgstr ""
 
@@ -1097,7 +1114,7 @@ msgid "The subscription was updated."
 msgstr ""
 
 #: inc/subscription-form.php:47
-#: inc/subscription-frequency.php:224
+#: inc/subscription-frequency.php:225
 msgid "Set a duration"
 msgstr ""
 
@@ -1107,13 +1124,13 @@ msgstr ""
 
 #: inc/subscription-frequency.php:57
 #: inc/subscription-frequency.php:174
-#: inc/subscription-frequency.php:239
+#: inc/subscription-frequency.php:240
 msgid "Every month"
 msgstr ""
 
 #: inc/subscription-frequency.php:58
 #: inc/subscription-frequency.php:174
-#: inc/subscription-frequency.php:238
+#: inc/subscription-frequency.php:239
 msgid "Once"
 msgstr ""
 
@@ -1122,62 +1139,58 @@ msgid "Choose whether the payment is every month or only once."
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/subscription-frequency.php:218
+#: inc/subscription-frequency.php:219
 #, php-format
 msgid "Support %s"
 msgstr ""
 
-#: inc/subscription-frequency.php:235
-msgid "Amount in euros"
-msgstr ""
-
-#: inc/subscription-frequency.php:244
+#: inc/subscription-frequency.php:245
 msgid "The monthly one renews automatically, and you can stop it whenever you like."
 msgstr ""
 
 #. translators: %d: number of months.
-#: inc/subscription-switch.php:80
+#: inc/subscription-switch.php:86
 msgid "every year"
 msgstr ""
 
-#: inc/subscription-switch.php:80
+#: inc/subscription-switch.php:86
 #, php-format
 msgid "every %d months"
 msgstr ""
 
 #. translators: 1: old amount, 2: old period, 3: new amount, 4: date.
-#: inc/subscription-switch.php:140
+#: inc/subscription-switch.php:146
 #, php-format
-msgid "The subscriber asked to change to monthly: from %1$s€ %2$s to %3$s€ a month, from %4$s."
+msgid "The subscriber asked to change to monthly: from %1$s %2$s to %3$s a month, from %4$s."
 msgstr ""
 
-#: inc/subscription-switch.php:157
+#: inc/subscription-switch.php:163
 msgid "Your subscription is now monthly. Nothing was charged now."
 msgstr ""
 
-#: inc/subscription-switch.php:157
+#: inc/subscription-switch.php:163
 msgid "The change was not made. Reload the page and try again."
 msgstr ""
 
 #. translators: %d: subscription number.
-#: inc/subscription-switch.php:191
+#: inc/subscription-switch.php:197
 #, php-format
 msgid "Change your subscription #%d to monthly"
 msgstr ""
 
 #. translators: 1: old amount, 2: old period, 3: new amount, 4: date.
-#: inc/subscription-switch.php:193
+#: inc/subscription-switch.php:199
 #, php-format
-msgid "You now pay %1$s€ %2$s. After the change you will pay %3$s€ every month, with the same card, from %4$s. Nothing extra is charged."
+msgid "You now pay %1$s %2$s. After the change you will pay %3$s every month, with the same card, from %4$s. Nothing extra is charged."
 msgstr ""
 
 #. translators: 1: new amount, 2: date.
-#: inc/subscription-switch.php:195
+#: inc/subscription-switch.php:201
 #, php-format
-msgid "I agree to be charged %1$s€ every month from %2$s."
+msgid "I agree to be charged %1$s every month from %2$s."
 msgstr ""
 
-#: inc/subscription-switch.php:198
+#: inc/subscription-switch.php:204
 msgid "Change to monthly"
 msgstr ""
 
