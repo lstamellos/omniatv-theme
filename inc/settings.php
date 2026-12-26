@@ -22,6 +22,15 @@ add_action(
 		);
 		register_setting(
 			'otv_settings',
+			'otv_peertube_url',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'esc_url_raw',
+				'default'           => '',
+			)
+		);
+		register_setting(
+			'otv_settings',
 			'otv_stream_status_url',
 			array(
 				'type'              => 'string',
@@ -100,10 +109,17 @@ function otv_settings_page(): void {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><label for="otv-peertube-url"><?php esc_html_e( 'Video platform address', 'omniatv-theme' ); ?></label></th>
+					<td>
+						<input id="otv-peertube-url" type="url" name="otv_peertube_url" class="regular-text" placeholder="https://peertube.example" value="<?php echo esc_attr( (string) get_option( 'otv_peertube_url', '' ) ); ?>">
+						<p class="description"><?php esc_html_e( 'Your PeerTube website. It adds “Video platform” to the account menu, and cards that link there can preview the live programme. Empty: neither.', 'omniatv-theme' ); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><label for="otv-stream-status"><?php esc_html_e( 'Live programme status URL', 'omniatv-theme' ); ?></label></th>
 					<td>
 						<input id="otv-stream-status" type="url" name="otv_stream_status_url" class="regular-text" placeholder="https://peertube.example/plugins/linear-tv/router/status" value="<?php echo esc_attr( (string) get_option( 'otv_stream_status_url', '' ) ); ?>">
-						<p class="description"><?php esc_html_e( 'Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (setting otv_peertube_url) then plays a muted preview of the programme, and so does the “Live programme card” block.', 'omniatv-theme' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
 				<tr>

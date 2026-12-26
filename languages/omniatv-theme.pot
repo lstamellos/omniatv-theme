@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T16:27:25+00:00\n"
-"Project-Id-Version: OmniaTV 0.1.43\n"
+"POT-Creation-Date: 2026-12-26T02:58:38+00:00\n"
+"Project-Id-Version: OmniaTV 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -240,19 +240,40 @@ msgid "Category"
 msgstr ""
 
 #: blocks/term-head/render.php:26
-#: inc/stories.php:242
+#: inc/stories.php:324
 #: patterns/section-grid.php:12
 msgid "Latest"
 msgstr ""
 
+#: blocks/term-head/render.php:32
+#: inc/calendar.php:118
+msgid "Archive calendar"
+msgstr ""
+
+#: blocks/term-head/render.php:36
+msgctxt "day of the archive"
+msgid "j F Y"
+msgstr ""
+
 #. translators: %s: number of articles.
-#: blocks/term-head/render.php:35
-#: inc/stories.php:336
+#: blocks/term-head/render.php:46
+#: inc/stories.php:404
+#: inc/stories.php:422
 #, php-format
 msgid "%s article"
 msgid_plural "%s articles"
 msgstr[0] ""
 msgstr[1] ""
+
+#: blocks/term-head/render.php:64
+msgid "article"
+msgid_plural "articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/term-head/render.php:65
+msgid "Follow (RSS)"
+msgstr ""
 
 #: inc/avatar.php:26
 msgid "Generic (theme)"
@@ -262,21 +283,41 @@ msgstr ""
 msgid "Unread notifications"
 msgstr ""
 
-#: inc/blocks.php:169
+#: inc/blocks.php:177
 msgid "Topic:"
 msgstr ""
 
-#: inc/blocks.php:169
+#: inc/blocks.php:177
 msgid "Category:"
 msgstr ""
 
-#: inc/blocks.php:175
+#: inc/blocks.php:183
 msgid "Search:"
 msgstr ""
 
-#: inc/blocks.php:178
+#: inc/blocks.php:186
 #, php-format
 msgid "Page %d"
+msgstr ""
+
+#: inc/calendar.php:120
+msgid "Previous month"
+msgstr ""
+
+#: inc/calendar.php:121
+msgid "Month"
+msgstr ""
+
+#: inc/calendar.php:122
+msgid "Year"
+msgstr ""
+
+#: inc/calendar.php:123
+msgid "Next month"
+msgstr ""
+
+#: inc/calendar.php:125
+msgid "All articles of the month"
 msgstr ""
 
 #: inc/cart-link.php:41
@@ -299,47 +340,111 @@ msgid "End new design preview"
 msgstr ""
 
 #: inc/design.php:70
-#: inc/design.php:280
+#: inc/design.php:377
 msgid "Preview new design"
 msgstr ""
 
-#: inc/design.php:205
+#: inc/design.php:253
+msgid "Header: main menu (new design)"
+msgstr ""
+
+#: inc/design.php:254
+msgid "Lists: category filters (new design)"
+msgstr ""
+
+#: inc/design.php:255
 msgid "Front page: topic chips (new design)"
 msgstr ""
 
-#: inc/design.php:206
+#: inc/design.php:256
 msgid "Footer: legal pages (new design)"
 msgstr ""
 
-#: inc/design.php:272
+#: inc/design.php:369
 msgid "Design"
 msgstr ""
 
-#: inc/design.php:275
+#: inc/design.php:372
 msgid "Classic"
 msgstr ""
 
-#: inc/design.php:276
+#: inc/design.php:373
 msgid "New (tiles)"
 msgstr ""
 
-#: inc/design.php:279
+#: inc/design.php:376
 msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
 msgstr ""
 
-#: inc/design.php:285
+#: inc/design.php:382
+msgid "Tags in the topic strip"
+msgstr ""
+
+#: inc/design.php:387
+msgid "Most articles overall"
+msgstr ""
+
+#: inc/design.php:388
+msgid "Most articles, among the recently active"
+msgstr ""
+
+#: inc/design.php:389
+msgid "Latest articles, with a minimum number"
+msgstr ""
+
+#: inc/design.php:390
+msgid "Chosen by hand"
+msgstr ""
+
+#: inc/design.php:398
+msgid "Recently active: days"
+msgstr ""
+
+#: inc/design.php:402
+msgid "Latest articles: minimum number"
+msgstr ""
+
+#: inc/design.php:406
+msgid "Chosen by hand: tags"
+msgstr ""
+
+#: inc/design.php:409
+msgid "Names, slugs or IDs, comma separated, shown in this order."
+msgstr ""
+
+#: inc/design.php:413
+msgid "Tags to leave out of the topic tiles"
+msgstr ""
+
+#: inc/design.php:416
+msgid "Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual."
+msgstr ""
+
+#: inc/design.php:420
+msgid "Topics page"
+msgstr ""
+
+#: inc/design.php:422
+msgid "— none —"
+msgstr ""
+
+#: inc/design.php:423
+msgid "In the new design this page starts with the topics that have the most articles, then all the others."
+msgstr ""
+
+#: inc/design.php:427
 msgid "Logo for light backgrounds"
 msgstr ""
 
-#: inc/design.php:288
+#: inc/design.php:430
 msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
 msgstr ""
 
-#: inc/design.php:292
+#: inc/design.php:434
 msgid "Support button"
 msgstr ""
 
-#: inc/design.php:299
+#: inc/design.php:437
 msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
@@ -469,6 +574,60 @@ msgstr ""
 msgid "Next image"
 msgstr ""
 
+#: inc/lists.php:78
+msgid "Related topics"
+msgstr ""
+
+#: inc/lists.php:78
+#: inc/lists.php:92
+msgid "Our series"
+msgstr ""
+
+#: inc/lists.php:80
+msgid "Topics of the series"
+msgstr ""
+
+#: inc/lists.php:80
+#: inc/lists.php:92
+#: inc/lists.php:200
+msgid "Topics"
+msgstr ""
+
+#: inc/lists.php:120
+msgid "Latest in the series"
+msgstr ""
+
+#: inc/lists.php:130
+#: inc/stories.php:244
+msgid "All"
+msgstr ""
+
+#: inc/lists.php:139
+msgid "Filters"
+msgstr ""
+
+#: inc/lists.php:172
+msgid "All topics"
+msgstr ""
+
+#. translators: %d: minutes of reading.
+#: inc/lists.php:214
+#: inc/stories.php:297
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: short date of article lists (day/month), see https://www.php.net/date
+#: inc/lists.php:230
+#: inc/stories.php:216
+#: inc/stories.php:400
+#: inc/stories.php:485
+msgctxt "short date"
+msgid "d/m"
+msgstr ""
+
 #: inc/live-search.php:50
 msgid "Suggestions"
 msgstr ""
@@ -545,64 +704,72 @@ msgstr ""
 msgid "Optional. Full link of a podcast feed; overrides the automatic one."
 msgstr ""
 
-#: inc/settings.php:79
-#: inc/settings.php:89
+#: inc/settings.php:88
+#: inc/settings.php:98
 msgid "Theme settings"
 msgstr ""
 
-#: inc/settings.php:96
+#: inc/settings.php:105
 msgid "Fediverse instances to embed"
 msgstr ""
 
-#: inc/settings.php:99
+#: inc/settings.php:108
 msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
 msgstr ""
 
-#: inc/settings.php:103
-msgid "Live programme status URL"
+#: inc/settings.php:112
+msgid "Video platform address"
 msgstr ""
 
-#: inc/settings.php:106
-msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (setting otv_peertube_url) then plays a muted preview of the programme, and so does the “Live programme card” block."
-msgstr ""
-
-#: inc/settings.php:110
-msgid "Live programme page"
-msgstr ""
-
-#: inc/settings.php:113
-msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
-msgstr ""
-
-#: inc/settings.php:117
-msgid "Feeds"
+#: inc/settings.php:115
+msgid "Your PeerTube website. It adds “Video platform” to the account menu, and cards that link there can preview the live programme. Empty: neither."
 msgstr ""
 
 #: inc/settings.php:119
-msgid "Show the featured image and the subtitle above the text"
+msgid "Live programme status URL"
 msgstr ""
 
-#: inc/settings.php:120
-msgid "Applies to feeds that carry the full text of articles."
+#: inc/settings.php:122
+msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block."
 msgstr ""
 
-#: inc/settings.php:124
-msgid "Matomo: views column"
-msgstr ""
-
-#: inc/settings.php:127
-msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
+#: inc/settings.php:126
+msgid "Live programme page"
 msgstr ""
 
 #: inc/settings.php:129
+msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
+msgstr ""
+
+#: inc/settings.php:133
+msgid "Feeds"
+msgstr ""
+
+#: inc/settings.php:135
+msgid "Show the featured image and the subtitle above the text"
+msgstr ""
+
+#: inc/settings.php:136
+msgid "Applies to feeds that carry the full text of articles."
+msgstr ""
+
+#: inc/settings.php:140
+msgid "Matomo: views column"
+msgstr ""
+
+#: inc/settings.php:143
+msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
+msgstr ""
+
+#: inc/settings.php:145
 msgid "Matomo database"
 msgstr ""
 
-#: inc/settings.php:131
+#: inc/settings.php:147
 msgid "Table prefix"
 msgstr ""
 
-#: inc/settings.php:134
+#: inc/settings.php:150
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr ""
 
@@ -671,7 +838,6 @@ msgid "QR code"
 msgstr ""
 
 #: inc/share.php:33
-#: patterns/tiles-home.php:60
 msgid "More"
 msgstr ""
 
@@ -860,46 +1026,30 @@ msgstr ""
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
 
-#. translators: short date of article lists (day/month), see https://www.php.net/date
-#: inc/stories.php:152
-#: inc/stories.php:318
-#: inc/stories.php:384
-msgctxt "short date"
-msgid "d/m"
-msgstr ""
-
-#: inc/stories.php:152
+#: inc/stories.php:216
 msgctxt "short date with year"
 msgid "d/m/Y"
 msgstr ""
 
-#: inc/stories.php:180
-msgid "All"
-msgstr ""
-
-#. translators: %d: minutes of reading.
-#: inc/stories.php:222
-#, php-format
-msgid "%d minute"
-msgid_plural "%d minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/stories.php:266
-msgid "The whole topic"
-msgstr ""
-
 #. translators: %s: date of the latest article.
-#: inc/stories.php:318
+#: inc/stories.php:400
 #, php-format
 msgid "Latest article %s"
 msgstr ""
 
-#: inc/stories.php:368
+#: inc/stories.php:442
+msgid "The whole topic"
+msgstr ""
+
+#: inc/stories.php:469
 msgid "Set the RSS feed address in the block settings."
 msgstr ""
 
-#: inc/stream-card.php:108
+#: inc/stream-card.php:110
+msgid "Live now"
+msgstr ""
+
+#: inc/stream-card.php:113
 msgid "Watch the programme"
 msgstr ""
 
@@ -909,21 +1059,24 @@ msgstr ""
 
 #: inc/subscription-cart.php:60
 #: inc/subscription-cart.php:104
-#: inc/subscription-frequency.php:115
-#: inc/subscription-frequency.php:128
-#: inc/subscription-frequency.php:221
+#: inc/subscription-frequency.php:119
+#: inc/subscription-frequency.php:132
+#: inc/subscription-frequency.php:237
 msgid "Frequency"
 msgstr ""
 
 #: inc/subscription-cart.php:64
+#: inc/subscription-frequency.php:225
 msgid "Duration"
 msgstr ""
 
 #: inc/subscription-cart.php:65
+#: inc/subscription-frequency.php:226
 msgid "no end"
 msgstr ""
 
 #: inc/subscription-cart.php:66
+#: inc/subscription-frequency.php:227
 msgid "months"
 msgstr ""
 
@@ -944,6 +1097,7 @@ msgid "The subscription was updated."
 msgstr ""
 
 #: inc/subscription-form.php:47
+#: inc/subscription-frequency.php:224
 msgid "Set a duration"
 msgstr ""
 
@@ -952,14 +1106,14 @@ msgid "Without a duration, the subscription continues until you stop it."
 msgstr ""
 
 #: inc/subscription-frequency.php:57
-#: inc/subscription-frequency.php:170
-#: inc/subscription-frequency.php:223
+#: inc/subscription-frequency.php:174
+#: inc/subscription-frequency.php:239
 msgid "Every month"
 msgstr ""
 
 #: inc/subscription-frequency.php:58
-#: inc/subscription-frequency.php:170
-#: inc/subscription-frequency.php:222
+#: inc/subscription-frequency.php:174
+#: inc/subscription-frequency.php:238
 msgid "Once"
 msgstr ""
 
@@ -968,16 +1122,16 @@ msgid "Choose whether the payment is every month or only once."
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/subscription-frequency.php:212
+#: inc/subscription-frequency.php:218
 #, php-format
 msgid "Support %s"
 msgstr ""
 
-#: inc/subscription-frequency.php:219
+#: inc/subscription-frequency.php:235
 msgid "Amount in euros"
 msgstr ""
 
-#: inc/subscription-frequency.php:227
+#: inc/subscription-frequency.php:244
 msgid "The monthly one renews automatically, and you can stop it whenever you like."
 msgstr ""
 
@@ -1027,82 +1181,90 @@ msgstr ""
 msgid "Change to monthly"
 msgstr ""
 
-#: inc/widgets.php:22
+#: inc/widgets.php:23
 msgid "Before the article text"
 msgstr ""
 
-#: inc/widgets.php:22
+#: inc/widgets.php:23
 msgid "Shown on articles, between the share buttons and the text."
 msgstr ""
 
-#: inc/widgets.php:23
+#: inc/widgets.php:24
 msgid "After the article text"
 msgstr ""
 
-#: inc/widgets.php:23
+#: inc/widgets.php:24
 msgid "Shown on articles, after the text and before the share buttons."
 msgstr ""
 
-#: inc/widgets.php:53
+#: inc/widgets.php:25
+msgid "Social icons (header and footer)"
+msgstr ""
+
+#: inc/widgets.php:25
+msgid "Shown in the new design under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
+msgstr ""
+
+#: inc/widgets.php:55
 msgid "Kept from the previous theme. Rename or remove it under Appearance → Sidebars."
 msgstr ""
 
-#: inc/widgets.php:82
+#: inc/widgets.php:84
 msgid "— Choose —"
 msgstr ""
 
-#: inc/widgets.php:99
-#: inc/widgets.php:162
+#: inc/widgets.php:101
+#: inc/widgets.php:164
 msgid "Sidebars"
 msgstr ""
 
-#: inc/widgets.php:107
+#: inc/widgets.php:109
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: inc/widgets.php:163
+#: inc/widgets.php:165
 msgid "Sidebars are areas that hold widgets. Fill them under Appearance → Widgets and place them on pages and templates with the Sidebar block in the site editor."
 msgstr ""
 
-#: inc/widgets.php:165
+#: inc/widgets.php:167
 msgid "Sidebars saved."
 msgstr ""
 
-#: inc/widgets.php:172
+#: inc/widgets.php:174
 msgid "Name"
 msgstr ""
 
-#: inc/widgets.php:173
+#: inc/widgets.php:175
 msgid "Description"
 msgstr ""
 
-#: inc/widgets.php:174
+#: inc/widgets.php:176
 msgid "ID"
 msgstr ""
 
-#: inc/widgets.php:175
+#: inc/widgets.php:177
 msgid "Widgets"
 msgstr ""
 
-#: inc/widgets.php:176
+#: inc/widgets.php:178
 msgid "Remove"
 msgstr ""
 
 #. translators: %s: sidebar name
-#: inc/widgets.php:191
+#: inc/widgets.php:193
 #, php-format
 msgid "Remove %s"
 msgstr ""
 
-#: inc/widgets.php:196
+#: inc/widgets.php:198
 msgid "New sidebar name"
 msgstr ""
 
-#: inc/widgets.php:197
+#: inc/widgets.php:199
 msgid "Description (optional)"
 msgstr ""
 
-#: inc/widgets.php:202
+#: inc/widgets.php:204
 msgid "The widgets of a removed sidebar are kept under \"Inactive widgets\". Sidebars of the theme cannot be removed."
 msgstr ""
 
@@ -1129,7 +1291,7 @@ msgstr ""
 #: patterns/header.php:23
 #: patterns/not-found.php:28
 #: patterns/search-header.php:12
-#: patterns/tiles-header.php:20
+#: patterns/tiles-header.php:23
 msgid "Search"
 msgstr ""
 
@@ -1207,22 +1369,22 @@ msgid "Article"
 msgstr ""
 
 #: patterns/single.php:20
-#: patterns/tiles-single.php:31
+#: patterns/tiles-single.php:32
 msgid "Topics:"
 msgstr ""
 
 #: patterns/single.php:34
-#: patterns/tiles-single.php:42
+#: patterns/tiles-single.php:43
 msgid "Related"
 msgstr ""
 
 #: patterns/single.php:70
-#: patterns/tiles-single.php:78
+#: patterns/tiles-single.php:79
 msgid "Previous article"
 msgstr ""
 
 #: patterns/single.php:71
-#: patterns/tiles-single.php:79
+#: patterns/tiles-single.php:80
 msgid "Next article"
 msgstr ""
 
@@ -1236,38 +1398,27 @@ msgctxt "Pattern title"
 msgid "Footer (new design)"
 msgstr ""
 
-#: patterns/tiles-header.php:3
+#: patterns/tiles-front-top.php:3
 msgctxt "Pattern title"
-msgid "Header (new design)"
+msgid "Front page: opening of the new design"
 msgstr ""
 
-#: patterns/tiles-home.php:3
-msgctxt "Pattern title"
-msgid "Front page (new design)"
+#: patterns/tiles-front-top.php:7
+msgctxt "Pattern description"
+msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
 msgstr ""
 
-#: patterns/tiles-home.php:14
+#: patterns/tiles-front-top.php:17
 msgid "In focus"
 msgstr ""
 
-#: patterns/tiles-home.php:35
+#: patterns/tiles-front-top.php:38
 msgid "Topics we follow"
 msgstr ""
 
-#: patterns/tiles-home.php:42
-msgid "Announcements"
-msgstr ""
-
-#: patterns/tiles-home.php:50
-msgid "Opinion and analysis"
-msgstr ""
-
-#: patterns/tiles-home.php:51
-msgid "From the community"
-msgstr ""
-
-#: patterns/tiles-home.php:52
-msgid "Videos"
+#: patterns/tiles-header.php:3
+msgctxt "Pattern title"
+msgid "Header (new design)"
 msgstr ""
 
 #: patterns/tiles-list.php:3
@@ -1350,6 +1501,16 @@ msgctxt "block description"
 msgid "Author avatar(s) and linked name(s) for the article page."
 msgstr ""
 
+#: blocks/calendar/block.json
+msgctxt "block title"
+msgid "Archive calendar"
+msgstr ""
+
+#: blocks/calendar/block.json
+msgctxt "block description"
+msgid "A calendar of the articles: choose month and year, then a day to read its articles."
+msgstr ""
+
 #: blocks/color-scheme-toggle/block.json
 msgctxt "block title"
 msgid "Light/dark toggle"
@@ -1378,6 +1539,16 @@ msgstr ""
 #: blocks/featured-media/block.json
 msgctxt "block description"
 msgid "The post's featured video player, or its featured image when it has no video."
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block title"
+msgid "List parts"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block description"
+msgid "Pieces of the article lists of the new design: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
 msgstr ""
 
 #: blocks/liveblog/block.json
