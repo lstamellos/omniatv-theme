@@ -1935,3 +1935,40 @@ msgstr ""
 msgctxt "Custom template name"
 msgid "Page (full width, no title)"
 msgstr ""
+
+#: inc/forum-topic.php
+msgid "Read the rest of the article"
+msgstr ""
+
+#: inc/forum-topic.php
+#, php-format
+msgid "Continue reading on %s"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "Originally published at:"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "Whole article in the forum topic"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "Off"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "Only the articles listed below"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "All articles"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "WP Discourse topics carry the full text, folded after the “More” block or the first paragraphs, with the video or featured image on top and a link to the article first and last. Applies when a topic is published or updated."
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "Article addresses or ids, one per line."
+msgstr ""

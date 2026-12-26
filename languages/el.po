@@ -1934,3 +1934,40 @@ msgstr "Εικόνα σελίδας 404"
 msgctxt "Custom template name"
 msgid "Page (full width, no title)"
 msgstr "Σελίδα (πλήρες πλάτος, χωρίς τίτλο)"
+
+#: inc/forum-topic.php
+msgid "Read the rest of the article"
+msgstr "Συνέχεια του άρθρου"
+
+#: inc/forum-topic.php
+#, php-format
+msgid "Continue reading on %s"
+msgstr "Συνεχίστε την ανάγνωση στο %s"
+
+#: inc/forum-topic.php
+msgid "Originally published at:"
+msgstr "Αρχική δημοσίευση:"
+
+#: inc/forum-topic.php
+msgid "Whole article in the forum topic"
+msgstr "Ολόκληρο το άρθρο στο θέμα του φόρουμ"
+
+#: inc/forum-topic.php
+msgid "Off"
+msgstr "Κλειστό"
+
+#: inc/forum-topic.php
+msgid "Only the articles listed below"
+msgstr "Μόνο τα άρθρα της παρακάτω λίστας"
+
+#: inc/forum-topic.php
+msgid "All articles"
+msgstr "Όλα τα άρθρα"
+
+#: inc/forum-topic.php
+msgid "WP Discourse topics carry the full text, folded after the “More” block or the first paragraphs, with the video or featured image on top and a link to the article first and last. Applies when a topic is published or updated."
+msgstr "Τα θέματα του WP Discourse περιέχουν όλο το κείμενο, διπλωμένο μετά το μπλοκ «Διαβάστε περισσότερα» ή τις πρώτες παραγράφους, με το βίντεο ή την κεντρική εικόνα πάνω και σύνδεσμο προς το άρθρο στην αρχή και στο τέλος. Ισχύει όταν ένα θέμα δημοσιεύεται ή ενημερώνεται."
+
+#: inc/forum-topic.php
+msgid "Article addresses or ids, one per line."
+msgstr "Διευθύνσεις ή αριθμοί άρθρων, ένα ανά γραμμή."
