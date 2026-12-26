@@ -16,7 +16,7 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'editor-styles' );
 		add_theme_support( 'woocommerce' );
-		add_editor_style( 'assets/css/theme.css' );
+		add_editor_style( array( 'assets/css/theme.css', 'assets/css/layouts.css' ) );
 
 		/*
 		 * Classic menu locations. They keep the Appearance > Menus screen
