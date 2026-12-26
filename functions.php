@@ -49,5 +49,6 @@ require_once OTV_DIR . '/inc/subscription-frequency.php';
 require_once OTV_DIR . '/inc/subscription-cart.php';
 require_once OTV_DIR . '/inc/subscription-switch.php';
 require_once OTV_DIR . '/inc/subscription-roles.php';
+require_once OTV_DIR . '/inc/subscription-expiry.php';
 require_once OTV_DIR . '/inc/inapp-browser.php';
 require_once OTV_DIR . '/inc/updater.php';

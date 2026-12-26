@@ -226,6 +226,13 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: end of subscriptions', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_sub_expire_first" value="1" <?php checked( (bool) get_option( 'otv_sub_expire_first' ) ); ?>> <?php esc_html_e( 'Close ended subscriptions before charging renewals', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'For Subscriptions For WooCommerce: without it a subscription with a duration can be charged once more after its end.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
 		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
 		<td>
 			<p><label><input type="checkbox" name="otv_account_cart" value="1" <?php checked( (bool) get_option( 'otv_account_cart' ) ); ?>> <?php esc_html_e( 'Add “My cart” to the account menu, with the number of items in it', 'omniatv-theme' ); ?></label></p>

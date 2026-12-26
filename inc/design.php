@@ -85,14 +85,45 @@ add_action(
 	},
 	5
 );
-add_action(
-	'after_setup_theme',
-	static function () {
-		if ( 'tiles' === get_option( 'otv_design' ) ) {
-			add_editor_style( 'assets/css/tiles.css' );
+/*
+ * The editor's canvas has none of the body classes the design's rules start with,
+ * so it gets a copy of the stylesheet without them. The front page is edited
+ * without its template, so there the blocks' root stands in for the template.
+ */
+add_filter(
+	'block_editor_settings_all',
+	static function ( $settings, $context ) {
+		if ( 'tiles' !== otv_design() ) {
+			return $settings;
 		}
-	}
+		$post = $context->post ?? null;
+		$css  = otv_design_editor_css( $post && (int) get_option( 'page_on_front' ) === $post->ID );
+		if ( '' !== $css ) {
+			$settings['styles'][] = array(
+				'css'     => $css,
+				'baseURL' => OTV_URI . '/assets/css/tiles.css',
+			);
+		}
+		return $settings;
+	},
+	10,
+	2
 );
+
+function otv_design_editor_css( bool $front ): string {
+	// phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
+	$css   = (string) file_get_contents( OTV_DIR . '/assets/css/tiles.css' );
+	$fonts = otv_has_own_fonts() ? array( '.otv-site-fonts', ':not(.otv-site-fonts)' ) : array( ':not(.otv-site-fonts)', '.otv-site-fonts' );
+	$css   = str_replace( 'body.otv-tiles' . $fonts[0], 'body', $css );
+	$css   = str_replace( 'body.otv-tiles' . $fonts[1], 'body.otv-never', $css );
+	$css   = str_replace( 'body.otv-tiles', 'body', $css );
+	if ( $front ) {
+		$css = str_replace( '.otv-front-content .wp-block-post-content', '.is-root-container', $css );
+		$css = (string) preg_replace( '/(\.otv-main)?\.otv-front(-content)?(?![\w-])/', '.is-root-container', $css );
+	}
+	// A server-rendered block sits inside one more box in the editor, which has to fill the column.
+	return $css . '.otv-hero__lead > * { flex: 1; min-width: 0; }';
+}
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
