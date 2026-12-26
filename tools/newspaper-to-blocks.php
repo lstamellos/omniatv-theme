@@ -872,11 +872,11 @@ function otv_conv_element( string $tag, array $atts, string $content ): string {
 			foreach ( $order ? $order : array_keys( $names ) as $key ) {
 				if ( ! empty( $atts[ $key ] ) && isset( $names[ $key ] ) ) {
 					$service = 'rss' === $key ? 'feed' : ( 'twitter' === $key ? 'x' : $key );
-					$links  .= otv_conv_block( 'social-link', array( 'url' => (string) $atts[ $key ], 'service' => $service, 'label' => $names[ $key ], 'rel' => 'me' ) );
+					$links  .= otv_conv_block( 'social-link', array( 'url' => (string) $atts[ $key ], 'service' => $service, 'label' => $names[ $key ], 'rel' => 'me', 'className' => 'otv-lay-social' ) );
 				}
 			}
 			if ( ! empty( $atts['extra_social_url'] ) ) {
-				$links .= otv_conv_block( 'social-link', array( 'url' => (string) $atts['extra_social_url'], 'service' => 'chain', 'label' => (string) ( $atts['extra_social_name'] ?? '' ), 'rel' => 'me' ) );
+				$links .= otv_conv_block( 'social-link', array( 'url' => (string) $atts['extra_social_url'], 'service' => 'chain', 'label' => (string) ( $atts['extra_social_name'] ?? '' ), 'rel' => 'me', 'className' => 'otv-lay-social' ) );
 			}
 			$links = '' === $links ? '' : otv_conv_block(
 				'social-links',

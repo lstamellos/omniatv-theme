@@ -194,4 +194,6 @@ html[data-otv-resolved="dark"] .otv-lay-shop .otv-main { background-color: var(-
 .otv-lay-image--fixed img { max-width: 100%; }
 .otv-lay-hero .wp-block-buttons { margin-top: 10px; }
 .otv-lay-menu, .otv-lay-menu ul { list-style: none; margin: 0; padding: 0; }
-.otv-lay-center .otv-lay-list:not(.otv-lay-list--center) { width: fit-content; max-width: 100%; margin-inline: auto !important; text-align: left; }
+@media (min-width: 768px) {
+	.otv-lay-center .otv-lay-list:not(.otv-lay-list--center) { width: fit-content; max-width: 100%; margin-inline: auto !important; text-align: left; }
+}

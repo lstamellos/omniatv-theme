@@ -60,14 +60,20 @@ add_filter(
 	2
 );
 
-/* Core has no PeerTube service: a generic social link labelled so gets its icon. */
+/*
+ * Social links of a layout ("otv-lay-social") keep the theme's own icons; core
+ * has no PeerTube service, so a generic link with that label gets its icon.
+ */
 add_filter(
 	'render_block_core/social-link',
 	static function ( $html, $block ) {
-		if ( 'chain' !== ( $block['attrs']['service'] ?? '' ) || 'peertube' !== strtolower( (string) ( $block['attrs']['label'] ?? '' ) ) ) {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'otv-lay-social' ) ) {
 			return $html;
 		}
-		$icon = otv_icon( 'peertube' );
+		$service = (string) ( $block['attrs']['service'] ?? '' );
+		$label   = strtolower( (string) ( $block['attrs']['label'] ?? '' ) );
+		$map     = array( 'feed' => 'rss', 'x' => 'x-twitter', 'chain' => 'peertube' === $label ? 'peertube' : 'play' );
+		$icon    = otv_icon( $map[ $service ] ?? $service );
 		return '' === $icon ? $html : (string) preg_replace_callback( '~<svg\b.*?</svg>~s', static fn() => $icon, $html, 1 );
 	},
 	10,
