@@ -1110,3 +1110,12 @@ body.otv-tiles .otv-front-content .otv-home-cols .wp-block-column:has(.is-style-
 }
 /* A row of boxes laid out without shared lines already has the column's own gap. */
 body.otv-tiles .otv-front-content .otv-home-cols:has(> .wp-block-column > .wp-block-query) .wp-block-column:has(.is-style-cards) .is-style-rows > li:first-child { margin-top: 4px !important; }
+
+/* ---- The archive calendar in the side column ---- */
+body.otv-tiles .otv-aside .otv-cal { width: 100%; max-width: none; margin: 0; }
+@media (max-width: 960px) {
+	/* Above the list, closed, so that it is not twenty articles down. */
+	.otv-columns:has(> .otv-aside > .otv-cal) { gap: 20px; }
+	.otv-columns > .otv-aside:has(> .otv-cal) { display: contents; }
+	body.otv-tiles .otv-columns > .otv-aside > .otv-cal { order: -1; }
+}

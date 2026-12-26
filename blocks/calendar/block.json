@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/calendar",
+	"title": "Archive calendar",
+	"category": "theme",
+	"icon": "calendar-alt",
+	"description": "A calendar of the articles: choose month and year, then a day to read its articles.",
+	"supports": { "interactivity": { "clientNavigation": true }, "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

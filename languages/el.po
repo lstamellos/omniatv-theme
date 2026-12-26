@@ -1707,3 +1707,38 @@ msgstr "Αρχική: εισαγωγή της νέας εμφάνισης"
 msgctxt "Pattern description"
 msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
 msgstr "Θεματικές, κύρια άρθρα, νεότερα, ζωντανή τηλεόραση, πλαίσιο στήριξης και πλακίδια θεμάτων. Μπαίνει στην αρχή του περιεχομένου της αρχικής σελίδας· η κλασική εμφάνιση δεν το δείχνει."
+
+msgid "Archive calendar"
+msgstr "Ημερολογιακό αρχείο"
+
+msgid "Previous month"
+msgstr "Προηγούμενος μήνας"
+
+msgid "Next month"
+msgstr "Επόμενος μήνας"
+
+msgid "Month"
+msgstr "Μήνας"
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "All articles of the month"
+msgstr "Όλα τα άρθρα του μήνα"
+
+msgid "A calendar of the articles: choose month and year, then a day to read its articles."
+msgstr "Ημερολόγιο των άρθρων: διαλέξτε μήνα και έτος και μετά ημέρα για να διαβάσετε τα άρθρα της."
+
+msgctxt "day of the archive"
+msgid "j F Y"
+msgstr "j F Y"
+
+#: blocks/calendar/block.json
+msgctxt "block title"
+msgid "Archive calendar"
+msgstr "Ημερολογιακό αρχείο"
+
+#: blocks/calendar/block.json
+msgctxt "block description"
+msgid "A calendar of the articles: choose month and year, then a day to read its articles."
+msgstr "Ημερολόγιο των άρθρων: διαλέξτε μήνα και έτος και μετά ημέρα για να διαβάσετε τα άρθρα της."

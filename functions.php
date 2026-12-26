@@ -30,6 +30,7 @@ require_once OTV_DIR . '/inc/settings.php';
 require_once OTV_DIR . '/inc/design.php';
 require_once OTV_DIR . '/inc/stories.php';
 require_once OTV_DIR . '/inc/lists.php';
+require_once OTV_DIR . '/inc/calendar.php';
 require_once OTV_DIR . '/inc/readable.php';
 require_once OTV_DIR . '/inc/liveblog.php';
 require_once OTV_DIR . '/inc/widgets.php';

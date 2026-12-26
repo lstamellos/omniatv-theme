@@ -79,7 +79,7 @@ function otv_list_aside(): string {
 		} else {
 			$html = otv_list_box( otv_is_series( $term ) ? __( 'Topics of the series', 'omniatv-theme' ) : __( 'Topics', 'omniatv-theme' ), $related['tags'], 'topic' );
 		}
-	} elseif ( is_home() ) {
+	} elseif ( is_home() || is_date() ) {
 		$series = get_categories(
 			array(
 				'meta_key'   => 'otv_is_series', // phpcs:ignore WordPress.DB.SlowDBQuery
@@ -90,6 +90,7 @@ function otv_list_aside(): string {
 		);
 		$topics = otv_list_top_tags( 10 );
 		$html   = otv_list_box( __( 'Our series', 'omniatv-theme' ), $series, 'series' ) . otv_list_box( __( 'Topics', 'omniatv-theme' ), $topics, 'topic' );
+		$html  .= render_block( array( 'blockName' => 'omniatv/calendar', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) );
 	}
 	return $html ? '<aside class="otv-aside">' . $html . '</aside>' : '';
 }

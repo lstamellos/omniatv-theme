@@ -27,6 +27,17 @@ if ( $otv_term instanceof WP_Term ) {
 	$otv_desc   = '';
 	$otv_count  = (int) wp_count_posts()->publish;
 	$otv_feed   = get_feed_link();
+	if ( is_date() ) {
+		global $wp_query;
+		$otv_kind  = __( 'Archive calendar', 'omniatv-theme' );
+		$otv_stamp = (string) ( $wp_query->posts[0]->post_date ?? '' );
+		if ( '' !== $otv_stamp ) {
+			$otv_format = is_day() ? get_option( 'date_format' ) : ( is_month() ? 'F Y' : 'Y' );
+			$otv_title  = mysql2date( is_day() ? _x( 'j F Y', 'day of the archive', 'omniatv-theme' ) : $otv_format, $otv_stamp );
+		}
+		$otv_count = (int) $wp_query->found_posts;
+		$otv_feed  = '';
+	}
 }
 
 $otv_meta = array();
