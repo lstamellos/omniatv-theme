@@ -400,10 +400,39 @@ add_filter(
 	2
 );
 
+/**
+ * Whether an article is older than the date from which saving creates a topic.
+ *
+ * @param string $date  The article's publish date, "Y-m-d H:i:s".
+ * @param string $since "Y-m-d", or '' for no limit.
+ */
+function otv_forum_too_old( string $date, string $since ): bool {
+	return '' !== $since && substr( $date, 0, 10 ) < $since;
+}
+
+/*
+ * WP Discourse's automatic publishing also sends an old article the first time
+ * someone saves it. Older than the set date: no new topic on save. Topics that
+ * exist still update, and publishing by hand from the editor still works.
+ */
+add_filter(
+	'wpdc_publish_after_save',
+	static function ( $publish, $post_id = 0, $post = null ) {
+		if ( $publish && $post && 'post' === $post->post_type && ! get_post_meta( $post_id, 'discourse_post_id', true )
+			&& otv_forum_too_old( (string) $post->post_date, (string) get_option( 'otv_forum_since', '' ) ) ) {
+			return false;
+		}
+		return $publish;
+	},
+	20,
+	3
+);
+
 /** Rows of Appearance → Theme settings, on sites that publish to a forum. */
 function otv_forum_rows(): void {
-	$mode = (string) get_option( 'otv_forum_full', '' );
-	if ( ! class_exists( '\WPDiscourse\Discourse\Discourse' ) && ! defined( 'WPDISCOURSE_VERSION' ) && '' === $mode ) {
+	$mode  = (string) get_option( 'otv_forum_full', '' );
+	$since = (string) get_option( 'otv_forum_since', '' );
+	if ( ! class_exists( '\WPDiscourse\Discourse\Discourse' ) && ! defined( 'WPDISCOURSE_VERSION' ) && '' === $mode && '' === $since ) {
 		return;
 	}
 	?>
@@ -418,6 +447,13 @@ function otv_forum_rows(): void {
 			<p class="description"><?php esc_html_e( 'WP Discourse topics carry the full text, folded after the “More” block or the first paragraphs, with the video or featured image on top and a link to the article first and last. Applies when a topic is published or updated.', 'omniatv-theme' ); ?></p>
 			<p><textarea name="otv_forum_full_posts" rows="4" class="large-text code" aria-label="<?php esc_attr_e( 'Only the articles listed below', 'omniatv-theme' ); ?>"><?php echo esc_textarea( (string) get_option( 'otv_forum_full_posts', '' ) ); ?></textarea></p>
 			<p class="description"><?php esc_html_e( 'Article addresses or ids, one per line.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="otv-forum-since"><?php esc_html_e( 'No forum topics for articles older than', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-forum-since" type="date" name="otv_forum_since" value="<?php echo esc_attr( $since ); ?>">
+			<p class="description"><?php esc_html_e( 'Saving an article published before this date does not create a topic. Empty: no limit.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<?php
