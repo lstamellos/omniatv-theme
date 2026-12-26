@@ -7,7 +7,8 @@
 	"icon": "editor-alignleft",
 	"description": "The description of a tag or category you name, on any page.",
 	"attributes": {
-		"term": { "type": "string", "default": "", "label": "Tag or category: name, slug or ID" }
+		"term": { "type": "string", "default": "", "label": "Tag or category: name, slug or ID" },
+		"paragraphs": { "type": "integer", "default": 0, "label": "Paragraphs to show (0 = all)" }
 	},
 	"supports": { "color": { "text": true }, "spacing": { "margin": true }, "typography": { "fontSize": true } },
 	"editorScript": "omniatv-editor-blocks",
