@@ -9,6 +9,8 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:template-part {"slug":"post-before"} /-->
+<!-- wp:group {"className":"otv-single-cols","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-single-cols">
 <!-- wp:group {"className":"otv-article","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-article">
 <!-- wp:omniatv/post-category {"all":true,"topic":true,"className":"otv-article__cats"} /-->
@@ -37,6 +39,11 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:omniatv/share {"position":"bottom","className":"otv-share--boxed"} /-->
 </div>
 <!-- /wp:group -->
+<!-- wp:comments {"className":"otv-comments"} -->
+<div class="wp-block-comments otv-comments">
+<!-- wp:pattern {"slug":"omniatv/comments"} /-->
+</div>
+<!-- /wp:comments -->
 <!-- wp:group {"className":"otv-related","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-related">
 <!-- wp:heading {"className":"otv-section-title"} -->
@@ -69,14 +76,11 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"post-after"} /-->
-<!-- wp:comments {"className":"otv-comments"} -->
-<div class="wp-block-comments otv-comments">
-<!-- wp:pattern {"slug":"omniatv/comments"} /-->
-</div>
-<!-- /wp:comments -->
 <!-- wp:group {"className":"otv-postnav","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} -->
 <div class="wp-block-group otv-postnav">
 <!-- wp:post-navigation-link {"type":"previous","showTitle":true,"label":"<?php echo esc_html__( 'Previous article', 'omniatv-theme' ); ?>","arrow":"none"} /-->
 <!-- wp:post-navigation-link {"textAlign":"right","showTitle":true,"label":"<?php echo esc_html__( 'Next article', 'omniatv-theme' ); ?>","arrow":"none"} /-->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
