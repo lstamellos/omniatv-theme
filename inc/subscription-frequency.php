@@ -11,21 +11,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action(
-	'admin_init',
-	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_support_product',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 0,
-			)
-		);
-	}
-);
-
 /** The product, or 0. */
 function otv_sub_product_id(): int {
 	return absint( get_option( 'otv_support_product', 0 ) );

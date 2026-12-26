@@ -10,44 +10,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action(
-	'admin_init',
-	static function () {
-		$fields = array(
-			'otv_liveblog_archive_days' => array( 'integer', 'absint', 0 ),
-			'otv_webp_sizes'            => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_campaign_category'     => array( 'string', 'sanitize_title', '' ),
-			'otv_matomo_tracking'       => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_matomo_url'            => array( 'string', 'esc_url_raw', '' ),
-			'otv_yoast_no_wordcount'    => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_single_signin'         => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_signin_text'           => array( 'string', 'sanitize_text_field', '' ),
-			'otv_hide_memberships'      => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-		);
-		foreach ( $fields as $name => $field ) {
-			register_setting(
-				'otv_settings',
-				$name,
-				array(
-					'type'              => $field[0],
-					'sanitize_callback' => $field[1],
-					'default'           => $field[2],
-				)
-			);
-		}
-		/*
-		 * The address decides which script every page loads: changing it takes
-		 * the right to put scripts in pages (on a network, super admins).
-		 */
-		add_filter(
-			'pre_update_option_otv_matomo_url',
-			static function ( $value, $old ) {
-				return ! get_current_user_id() || current_user_can( 'unfiltered_html' ) ? $value : $old;
-			},
-			10,
-			2
-		);
-	}
+/*
+ * The address decides which script every page loads: changing it takes
+ * the right to put scripts in pages (on a network, super admins).
+ */
+add_filter(
+	'pre_update_option_otv_matomo_url',
+	static function ( $value, $old ) {
+		return ! get_current_user_id() || current_user_can( 'unfiltered_html' ) ? $value : $old;
+	},
+	10,
+	2
 );
 
 /* Liveblogs end on their own this many days after the last entry. */
@@ -98,7 +71,7 @@ add_action(
 		}
 		$url = (string) get_option( 'otv_matomo_url', '' );
 		if ( '' === $url ) {
-			$url = preg_replace( '~^(https?://[^/]+).*$~', '$1', home_url( '/' ) ) . '/analytics/';
+			$url = otv_url_origin( home_url( '/' ) ) . '/analytics/';
 		}
 		printf(
 			"<script>var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u=%s;_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','%d']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s)})();</script>\n",

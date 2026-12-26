@@ -184,10 +184,10 @@ function otv_np_button( array $atts ): string {
  * preview is not playing) the original element, $fallback.
  */
 function otv_np_stream_card( array $atts, string $title_html, string $desc, string $fallback ): string {
-	$platform = otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) );
+	$platform = otv_url_origin( (string) get_option( 'otv_peertube_url', '' ) );
 	$status   = (string) get_option( 'otv_stream_status_url', '' );
 	$url      = (string) ( $atts['button_url'] ?? '' );
-	if ( '' === $platform || '' === $status || '' === $url || otv_stream_origin( $url ) !== $platform ) {
+	if ( '' === $platform || '' === $status || '' === $url || otv_url_origin( $url ) !== $platform ) {
 		return $fallback;
 	}
 	return otv_stream_card_html(

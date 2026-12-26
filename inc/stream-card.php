@@ -18,17 +18,6 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Origin ("https://host") of an http(s) URL, or ''.
- */
-function otv_stream_origin( string $url ): string {
-	$parts = wp_parse_url( $url );
-	if ( ! $parts || empty( $parts['host'] ) || ! in_array( $parts['scheme'] ?? '', array( 'http', 'https' ), true ) ) {
-		return '';
-	}
-	return $parts['scheme'] . '://' . $parts['host'] . ( ! empty( $parts['port'] ) ? ':' . $parts['port'] : '' );
-}
-
-/**
  * The programme's own page: the setting, or else the Linear TV plugin's /p/tv
  * on the instance of the status URL.
  */
@@ -38,7 +27,7 @@ function otv_stream_page_url(): string {
 		return $page;
 	}
 	$status = (string) get_option( 'otv_stream_status_url', '' );
-	$origin = otv_stream_origin( $status );
+	$origin = otv_url_origin( $status );
 	return '' !== $origin && str_contains( $status, '/plugins/linear-tv/' ) ? $origin . '/p/tv' : '';
 }
 
@@ -68,12 +57,12 @@ function otv_stream_card_html( array $atts, string $fallback = '', string $body_
 
 	$status   = esc_url_raw( '' !== (string) $atts['statusUrl'] ? (string) $atts['statusUrl'] : (string) get_option( 'otv_stream_status_url', '' ) );
 	$video    = preg_match( '/^[A-Za-z0-9-]{1,64}$/', (string) $atts['videoId'] ) ? (string) $atts['videoId'] : '';
-	$instance = otv_stream_origin( (string) $atts['instanceUrl'] );
+	$instance = otv_url_origin( (string) $atts['instanceUrl'] );
 	if ( '' === $instance ) {
-		$instance = otv_stream_origin( $status );
+		$instance = otv_url_origin( $status );
 	}
 	if ( '' === $instance ) {
-		$instance = otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) );
+		$instance = otv_url_origin( (string) get_option( 'otv_peertube_url', '' ) );
 	}
 	$page = otv_stream_page_url();
 	$href = esc_url( '' !== (string) $atts['href'] ? (string) $atts['href'] : ( '' !== $page ? $page : (string) get_option( 'otv_peertube_url', $instance ) ) );
@@ -164,14 +153,14 @@ add_filter(
  * programme is set up or its button leads elsewhere.
  */
 function otv_stream_promo_card( string $html ): string {
-	$status = otv_stream_origin( (string) get_option( 'otv_stream_status_url', '' ) );
+	$status = otv_url_origin( (string) get_option( 'otv_stream_status_url', '' ) );
 	if ( '' === $status || ! preg_match( '~<a\b[^>]*\bwp-block-button__link\b[^>]*>(.*?)</a>~s', $html, $button ) ) {
 		return $html;
 	}
 	$link = new WP_HTML_Tag_Processor( $button[0] );
 	$url  = $link->next_tag( 'a' ) ? (string) $link->get_attribute( 'href' ) : '';
-	$to   = otv_stream_origin( $url );
-	if ( '' === $to || ! in_array( $to, array( $status, otv_stream_origin( (string) get_option( 'otv_peertube_url', '' ) ) ), true ) ) {
+	$to   = otv_url_origin( $url );
+	if ( '' === $to || ! in_array( $to, array( $status, otv_url_origin( (string) get_option( 'otv_peertube_url', '' ) ) ), true ) ) {
 		return $html;
 	}
 	$img = new WP_HTML_Tag_Processor( $html );

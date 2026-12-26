@@ -1,78 +1,88 @@
 <?php
 /**
- * Appearance → Theme settings: Fediverse instances that may be embedded
- * (option otv_oembed_instances) and feed content (option otv_feed_media).
+ * Appearance → Theme settings: the screen and the list of its options.
  *
  * @package omniatv-theme
  */
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Every option of the settings screen: name => type, sanitize callback, default.
+ * The share buttons have their own group (inc/share.php).
+ */
+function otv_settings_table(): array {
+	$flag  = array( 'boolean', static fn( $on ) => $on ? '1' : '', false );
+	$id    = array( 'integer', 'absint', 0 );
+	$url   = array( 'string', 'esc_url_raw', '' );
+	$text  = array( 'string', 'sanitize_text_field', '' );
+	$table = array( 'string', static fn( $name ) => preg_replace( '/[^A-Za-z0-9_$]/', '', (string) $name ), '' );
+
+	return array(
+		/* New design. */
+		'otv_design'                => array( 'string', static fn( $v ) => 'tiles' === $v ? 'tiles' : '', '' ),
+		'otv_topics_mode'           => array( 'string', static fn( $v ) => in_array( $v, array( 'total', 'active', 'recent', 'manual' ), true ) ? $v : 'active', 'active' ),
+		'otv_topics_days'           => array( 'integer', 'absint', 90 ),
+		'otv_topics_min'            => array( 'integer', 'absint', 5 ),
+		'otv_topics_manual'         => $text,
+		'otv_hidden_topics'         => $text,
+		'otv_topics_page'           => $id,
+		'otv_logo_light'            => $url,
+		'otv_support_url'           => $url,
+		'otv_support_product'       => $id,
+		/* Video, embeds, feeds. */
+		'otv_oembed_instances'      => array( 'string', static fn( $list ) => implode( "\n", otv_share_domains( (string) $list ) ), '' ),
+		'otv_peertube_url'          => $url,
+		'otv_stream_status_url'     => $url,
+		'otv_stream_page_url'       => $url,
+		'otv_feed_media'            => $flag,
+		/* Statistics and site behaviour. */
+		'otv_matomo_site_id'        => $id,
+		'otv_matomo_db'             => $table,
+		'otv_matomo_prefix'         => $table,
+		'otv_matomo_tracking'       => $flag,
+		'otv_matomo_url'            => $url,
+		'otv_liveblog_archive_days' => $id,
+		'otv_webp_sizes'            => $flag,
+		'otv_campaign_category'     => array( 'string', 'sanitize_title', '' ),
+		'otv_yoast_no_wordcount'    => $flag,
+		'otv_single_signin'         => $flag,
+		'otv_signin_text'           => $text,
+		'otv_hide_memberships'      => $flag,
+		/* WooCommerce. */
+		'otv_account_cart'          => $flag,
+		'otv_subscription_form'     => $flag,
+		'otv_sub_role_fix'          => $flag,
+		'otv_switch_plans'          => array( 'string', static fn( $lines ) => implode( "\n", array_map( static fn( $p, $product ) => $product . ' ' . implode( ' ', $p ), otv_switch_parse( (string) $lines ), array_keys( otv_switch_parse( (string) $lines ) ) ) ), '' ),
+		/* In-app browser notice. */
+		'otv_inapp_banner'          => $flag,
+		'otv_inapp_account'         => $flag,
+		'otv_inapp_message'         => $text,
+		'otv_inapp_button'          => $text,
+		'otv_inapp_hint'            => $text,
+		'otv_inapp_icon'            => array(
+			'string',
+			static function ( $value ) {
+				$value = sanitize_key( (string) $value );
+				return ( 'custom' === $value || isset( otv_inapp_icons()[ $value ] ) ) ? $value : '';
+			},
+			'external',
+		),
+		'otv_inapp_icon_id'         => $id,
+	);
+}
+
 add_action(
 	'admin_init',
 	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_oembed_instances',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => static fn( $text ) => implode( "\n", otv_share_domains( (string) $text ) ),
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_peertube_url',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'esc_url_raw',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_stream_status_url',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'esc_url_raw',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_stream_page_url',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'esc_url_raw',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_feed_media',
-			array(
-				'type'              => 'boolean',
-				'sanitize_callback' => static fn( $on ) => $on ? '1' : '',
-				'default'           => false,
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_matomo_site_id',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 0,
-			)
-		);
-		foreach ( array( 'otv_matomo_db', 'otv_matomo_prefix' ) as $name ) {
+		foreach ( otv_settings_table() as $name => $setting ) {
 			register_setting(
 				'otv_settings',
 				$name,
 				array(
-					'type'              => 'string',
-					'sanitize_callback' => static fn( $text ) => preg_replace( '/[^A-Za-z0-9_$]/', '', (string) $text ),
-					'default'           => '',
+					'type'              => $setting[0],
+					'sanitize_callback' => $setting[1],
+					'default'           => $setting[2],
 				)
 			);
 		}

@@ -28,6 +28,7 @@ jobs:
           mkdir -p build
           git archive --format=tar --prefix="$SLUG/" HEAD | tar xf - -C build
           python3 tools/minify.py "build/$SLUG"
+          python3 tools/blocks_manifest.py "build/$SLUG"
           rm -rf "build/$SLUG/tools" "build/$SLUG/.github"
           (cd build && zip -qr "../$SLUG.zip" "$SLUG")
           unzip -l "$SLUG.zip" | tail -1

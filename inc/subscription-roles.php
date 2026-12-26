@@ -11,21 +11,6 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action(
-	'admin_init',
-	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_sub_role_fix',
-			array(
-				'type'              => 'boolean',
-				'sanitize_callback' => static fn( $on ) => $on ? '1' : '',
-				'default'           => false,
-			)
-		);
-	}
-);
-
-add_action(
 	'init',
 	static function () {
 		$roles = array( 'wps_wsp_subsciber_user_role', 'wps_wsp_inactive_subscriber_role' );

@@ -16,6 +16,17 @@ function otv_asset_version( string $relative ): string {
 }
 
 /**
+ * Scheme, host and port of an http(s) address, or ''.
+ */
+function otv_url_origin( string $url ): string {
+	$parts = wp_parse_url( $url );
+	if ( ! $parts || empty( $parts['host'] ) || ! in_array( $parts['scheme'] ?? '', array( 'http', 'https' ), true ) ) {
+		return '';
+	}
+	return $parts['scheme'] . '://' . $parts['host'] . ( ! empty( $parts['port'] ) ? ':' . $parts['port'] : '' );
+}
+
+/**
  * Inline SVG icon from assets/images/icons.
  */
 function otv_icon( string $name, string $class = '' ): string {

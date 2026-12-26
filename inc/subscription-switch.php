@@ -11,21 +11,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action(
-	'admin_init',
-	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_switch_plans',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => static fn( $text ) => implode( "\n", array_map( static fn( $p, $id ) => $id . ' ' . implode( ' ', $p ), otv_switch_parse( (string) $text ), array_keys( otv_switch_parse( (string) $text ) ) ) ),
-				'default'           => '',
-			)
-		);
-	}
-);
-
 /** An amount the way the shop writes prices, as plain text. */
 function otv_sub_money( $amount ): string {
 	$args = floor( (float) $amount ) === (float) $amount ? array( 'decimals' => 0 ) : array();

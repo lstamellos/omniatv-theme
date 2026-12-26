@@ -13,21 +13,6 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action(
-	'admin_init',
-	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_subscription_form',
-			array(
-				'type'              => 'boolean',
-				'sanitize_callback' => static fn( $on ) => $on ? '1' : '',
-				'default'           => false,
-			)
-		);
-	}
-);
-
-add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		if ( ! get_option( 'otv_subscription_form' ) || ! function_exists( 'is_product' ) || ! is_product() ) {
