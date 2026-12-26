@@ -1021,7 +1021,8 @@ html { scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--
 :is(.otv-lay-posts--plain, .otv-posts--plain) .otv-card__title a { color: var(--otv-ink); }
 
 /* Editor: subtitle field under the post title. */
-.otv-subtitle-field { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 0; border: 0; background: transparent; resize: none; overflow: hidden; outline: none; }
+.otv-subtitle-field { display: block; width: 100%; box-sizing: border-box; margin: 20px 0 24px; padding: 14px 18px; border: 1px solid var(--ot-line, rgba(127, 127, 127, .3)); border-radius: 12px; background: var(--ot-tile, transparent); line-height: 1.45; resize: none; overflow: hidden; }
+.otv-subtitle-field:focus { border-color: var(--wp--preset--color--accent); box-shadow: 0 0 0 1px var(--wp--preset--color--accent); outline: none; }
 .otv-subtitle-field::placeholder { color: inherit; opacity: .55; }
 
 /* WooCommerce's own templates (product, cart...): the original's white page,
