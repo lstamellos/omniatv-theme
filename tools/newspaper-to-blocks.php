@@ -889,7 +889,7 @@ function otv_conv_element( string $tag, array $atts, string $content ): string {
 				array( 'showLabels' => true, 'openInNewTab' => true, 'className' => 'is-style-logos-only otv-lay-socials', 'layout' => array( 'type' => 'flex', 'justifyContent' => 'center' ) ),
 				"<ul class=\"wp-block-social-links has-visible-labels is-style-logos-only otv-lay-socials\">\n$links</ul>"
 			);
-			return '' !== $links && otv_conv_style( $atts, array( 'border' ) )['style'] ? otv_conv_wrap( 'group', 'otv-lay-socials-box', $links, $atts, array( 'border', 'background' ) ) : $links;
+			return '' !== $links && otv_conv_style( $atts, array( 'border' ) )['style'] ? otv_conv_wrap( 'group', 'otv-lay-socials-box', $links, $atts, array( 'padding', 'border', 'background' ) ) : $links;
 
 		case 'td_woo_products_block':
 			$args = array(

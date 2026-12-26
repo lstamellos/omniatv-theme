@@ -152,7 +152,7 @@ html[data-otv-resolved="dark"] .otv-lay-fancy > .wp-block-media-text__media img 
 .otv-lay-separator.otv-lay-separator--w70 { width: 70%; align-self: center; }
 .otv-lay-separator.otv-lay-separator--w80 { width: 80%; align-self: center; }
 .otv-lay-separator.otv-lay-separator--w90 { width: 90%; align-self: center; }
-.otv-lay-socials-box { border-radius: 10px; padding: 8px; }
+.otv-lay-socials-box { border-radius: 10px; }
 .otv-lay-playlist__title { margin-top: 1.5em; }
 
 /* Pricing boxes (and the boxes beside them): equal heights in a row, roomy
