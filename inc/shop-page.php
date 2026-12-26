@@ -31,3 +31,20 @@ add_action(
 		add_filter( 'page_template_hierarchy', static fn( $templates ) => array_merge( array( 'page-wide.php' ), (array) $templates ) );
 	}
 );
+
+/*
+ * The editor must show the same: WooCommerce gives the shop page its product
+ * list template, which has no place for the page's content, so the page opens
+ * empty. Say it uses the wide page template instead.
+ */
+add_filter(
+	'get_post_metadata',
+	static function ( $value, $post_id, $meta_key, $single ) {
+		if ( null !== $value || '_wp_page_template' !== $meta_key || ! get_option( 'otv_shop_page_content' ) || ! function_exists( 'wc_get_page_id' ) || (int) wc_get_page_id( 'shop' ) !== (int) $post_id ) {
+			return $value;
+		}
+		return $single ? 'page-wide' : array( 'page-wide' );
+	},
+	9, // Before WooCommerce, which only fills an empty value.
+	4
+);
