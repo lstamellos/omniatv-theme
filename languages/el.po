@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-26T03:00:52+00:00\n"
+"PO-Revision-Date: 2026-12-26T03:02:36+00:00\n"
 "POT-Creation-Date: 2026-12-08T02:54:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: OmniaTV theme\n"
@@ -37,7 +37,7 @@ msgid "https://github.com/lstamellos"
 msgstr ""
 
 #: blocks/account/render.php:20
-#: inc/site-options.php:162
+#: inc/site-options.php:174
 msgid "Sign in / Register"
 msgstr "Σύνδεση / Εγγραφή"
 
@@ -913,131 +913,131 @@ msgstr "Λογαριασμός Fediverse προς αναφορά"
 msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr "Προαιρετικό. Προστίθεται ως «via @λογαριασμός» στις κοινοποιήσεις στο Fediverse."
 
-#: inc/site-options.php:172
+#: inc/site-options.php:184
 msgid "Liveblogs: archive after (days)"
 msgstr "Liveblog: αρχειοθέτηση μετά από (ημέρες)"
 
-#: inc/site-options.php:175
+#: inc/site-options.php:187
 msgid "A liveblog ends on its own this many days after its last entry. 0: the plugin’s own default."
 msgstr "Ένα liveblog κλείνει μόνο του τόσες ημέρες μετά την τελευταία καταχώριση. 0: η προεπιλογή του plugin."
 
-#: inc/site-options.php:179
+#: inc/site-options.php:191
 msgid "Images"
 msgstr "Εικόνες"
 
-#: inc/site-options.php:181
+#: inc/site-options.php:193
 msgid "Make the generated image sizes WebP"
 msgstr "Τα μεγέθη εικόνων που δημιουργεί το WordPress να είναι WebP"
 
-#: inc/site-options.php:182
+#: inc/site-options.php:194
 msgid "JPEG and PNG uploads keep their own format; only the sizes WordPress generates become WebP, and the browser does not make the sizes itself."
 msgstr "Τα JPEG και PNG που ανεβαίνουν μένουν όπως είναι· μόνο τα μεγέθη που δημιουργεί το WordPress γίνονται WebP και τα μεγέθη δεν φτιάχνονται στον browser."
 
-#: inc/site-options.php:186
+#: inc/site-options.php:198
 msgid "Campaign product category"
 msgstr "Κατηγορία προϊόντων καμπανιών"
 
-#: inc/site-options.php:189
+#: inc/site-options.php:201
 msgid "Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them."
 msgstr "Slug κατηγορίας προϊόντων. Τα προϊόντα της παίρνουν τη διάταξη καμπάνιας ακόμα κι αν το crowdfunding είναι κλειστό σε αυτά."
 
-#: inc/site-options.php:193
+#: inc/site-options.php:205
 msgid "Matomo tracking code"
 msgstr "Κώδικας παρακολούθησης Matomo"
 
-#: inc/site-options.php:195
+#: inc/site-options.php:207
 msgid "Print the Matomo tracking code"
 msgstr "Εκτύπωση του κώδικα παρακολούθησης Matomo"
 
-#: inc/site-options.php:196
+#: inc/site-options.php:208
 msgid "Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it."
 msgstr "Χρησιμοποιεί το ID ιστότοπου Matomo που ορίστηκε παραπάνω. Αφήστε το κλειστό όπου το τυπώνει ήδη plugin cookies (Complianz)."
 
-#: inc/site-options.php:198
+#: inc/site-options.php:210
 msgid "Matomo address"
 msgstr "Διεύθυνση Matomo"
 
-#: inc/site-options.php:201
+#: inc/site-options.php:213
 msgid "Empty: /analytics/ on this website’s own domain."
 msgstr "Κενό: το /analytics/ στο ίδιο domain."
 
-#: inc/site-options.php:205
+#: inc/site-options.php:217
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: inc/site-options.php:207
+#: inc/site-options.php:219
 msgid "Leave wordCount out of the Article data"
 msgstr "Να λείπει το wordCount από τα δεδομένα Article"
 
-#: inc/site-options.php:208
+#: inc/site-options.php:220
 msgid "Yoast counts words with a function that cannot count Greek and would publish a wrong number."
 msgstr "Το Yoast μετράει λέξεις με συνάρτηση που δεν μετράει ελληνικά και θα δημοσίευε λάθος αριθμό."
 
-#: inc/site-options.php:212
+#: inc/site-options.php:224
 msgid "WooCommerce: product page"
 msgstr "WooCommerce: σελίδα προϊόντος"
 
-#: inc/site-options.php:214
+#: inc/site-options.php:226
 msgid "Subscription and open price products: amount first, duration as an optional extra"
 msgstr "Προϊόντα συνδρομής και ελεύθερης τιμής: πρώτα το ποσό, η διάρκεια ως προαιρετική επιλογή"
 
-#: inc/site-options.php:215
+#: inc/site-options.php:227
 msgid "For Subscriptions For WooCommerce and Product Open Pricing. The frequency choice becomes two buttons, the amount a large field, and the duration is closed under the button."
 msgstr "Για τα Subscriptions For WooCommerce και Product Open Pricing. Η επιλογή συχνότητας γίνεται δύο κουμπιά, το ποσό μεγάλο πεδίο και η διάρκεια μένει κλειστή κάτω από το κουμπί."
 
-#: inc/site-options.php:219
+#: inc/site-options.php:231
 msgid "WooCommerce: support product"
 msgstr "WooCommerce: προϊόν ενίσχυσης"
 
-#: inc/site-options.php:222
+#: inc/site-options.php:234
 msgid "ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it."
 msgstr "ID προϊόντος συνδρομής με ανοιχτή τιμή που πληρώνεται κάθε μήνα ή μια φορά. Προσθέτει την επιλογή στο προϊόν, το shortcode [otv_support_form] και φόρμα αλλαγής στο καλάθι και στο ταμείο."
 
-#: inc/site-options.php:223
+#: inc/site-options.php:235
 msgid "Plans offered a change to monthly"
 msgstr "Πακέτα που προτείνεται να γίνουν μηνιαία"
 
-#: inc/site-options.php:225
+#: inc/site-options.php:237
 msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
 msgstr "Ένα ανά γραμμή: ID προϊόντος, αριθμός, διάστημα (day, week, month, year), ποσό ανά περίοδο, νέο μηνιαίο ποσό. Για παράδειγμα: 123 3 month 12 4"
 
-#: inc/site-options.php:226
+#: inc/site-options.php:238
 msgid "The change is offered only for subscriptions paid with Stripe."
 msgstr "Η αλλαγή προσφέρεται μόνο σε συνδρομές που πληρώνονται με Stripe."
 
-#: inc/site-options.php:230
+#: inc/site-options.php:242
 msgid "WooCommerce: subscriber roles"
 msgstr "WooCommerce: ρόλοι συνδρομητών"
 
-#: inc/site-options.php:232
+#: inc/site-options.php:244
 msgid "Read the role “none” of Subscriptions For WooCommerce Pro as no role"
 msgstr "Ο ρόλος «none» του Subscriptions For WooCommerce Pro διαβάζεται ως κανένας ρόλος"
 
-#: inc/site-options.php:233
+#: inc/site-options.php:245
 msgid "The plugin stores “none” for “Choose any role” and then gives it to the subscriber as a role."
 msgstr "Το plugin αποθηκεύει «none» στην επιλογή «Choose any role» και μετά το δίνει στον συνδρομητή σαν ρόλο."
 
-#: inc/site-options.php:237
+#: inc/site-options.php:249
 msgid "WooCommerce: My Account"
 msgstr "WooCommerce: Ο λογαριασμός μου"
 
-#: inc/site-options.php:239
+#: inc/site-options.php:251
 msgid "Add “My cart” to the account menu, with the number of items in it"
 msgstr "Προσθήκη της επιλογής «Το καλάθι μου» στο μενού λογαριασμού, με τον αριθμό των προϊόντων"
 
-#: inc/site-options.php:240
+#: inc/site-options.php:252
 msgid "Signed out: one sign-in button instead of the login and register forms"
 msgstr "Χωρίς σύνδεση: ένα κουμπί σύνδεσης αντί για τις φόρμες σύνδεσης και εγγραφής"
 
-#: inc/site-options.php:241
+#: inc/site-options.php:253
 msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
 msgstr "Για sites όπου οι λογαριασμοί βρίσκονται σε εξωτερική σύνδεση (Keycloak και παρόμοια). Το wp-login.php μένει όπως είναι."
 
-#: inc/site-options.php:243
+#: inc/site-options.php:255
 msgid "Text above the button"
 msgstr "Κείμενο πάνω από το κουμπί"
 
-#: inc/site-options.php:246
+#: inc/site-options.php:258
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr "Απόκρυψη της κενής καρτέλας «Memberships» του Subscriptions For WooCommerce"
 

@@ -35,6 +35,18 @@ add_action(
 				)
 			);
 		}
+		/*
+		 * The address decides which script every page loads: changing it takes
+		 * the right to put scripts in pages (on a network, super admins).
+		 */
+		add_filter(
+			'pre_update_option_otv_matomo_url',
+			static function ( $value, $old ) {
+				return ! get_current_user_id() || current_user_can( 'unfiltered_html' ) ? $value : $old;
+			},
+			10,
+			2
+		);
 	}
 );
 
@@ -196,7 +208,7 @@ function otv_site_options_rows(): void {
 			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it.', 'omniatv-theme' ); ?></p>
 			<p>
 				<label for="otv-matomo-url"><?php esc_html_e( 'Matomo address', 'omniatv-theme' ); ?></label>
-				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
+				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" <?php wp_readonly( ! current_user_can( 'unfiltered_html' ) ); ?> value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
 			</p>
 			<p class="description"><?php esc_html_e( 'Empty: /analytics/ on this website’s own domain.', 'omniatv-theme' ); ?></p>
 		</td>

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T03:00:44+00:00\n"
+"POT-Creation-Date: 2026-12-26T03:02:28+00:00\n"
 "Project-Id-Version: OmniaTV 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
@@ -38,7 +38,7 @@ msgid "https://github.com/lstamellos"
 msgstr ""
 
 #: blocks/account/render.php:20
-#: inc/site-options.php:162
+#: inc/site-options.php:174
 msgid "Sign in / Register"
 msgstr ""
 
@@ -914,131 +914,131 @@ msgstr ""
 msgid "Optional. Added as \"via @account\" to posts shared on the Fediverse."
 msgstr ""
 
-#: inc/site-options.php:172
+#: inc/site-options.php:184
 msgid "Liveblogs: archive after (days)"
 msgstr ""
 
-#: inc/site-options.php:175
+#: inc/site-options.php:187
 msgid "A liveblog ends on its own this many days after its last entry. 0: the plugin’s own default."
 msgstr ""
 
-#: inc/site-options.php:179
+#: inc/site-options.php:191
 msgid "Images"
 msgstr ""
 
-#: inc/site-options.php:181
+#: inc/site-options.php:193
 msgid "Make the generated image sizes WebP"
 msgstr ""
 
-#: inc/site-options.php:182
+#: inc/site-options.php:194
 msgid "JPEG and PNG uploads keep their own format; only the sizes WordPress generates become WebP, and the browser does not make the sizes itself."
 msgstr ""
 
-#: inc/site-options.php:186
+#: inc/site-options.php:198
 msgid "Campaign product category"
 msgstr ""
 
-#: inc/site-options.php:189
+#: inc/site-options.php:201
 msgid "Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them."
 msgstr ""
 
-#: inc/site-options.php:193
+#: inc/site-options.php:205
 msgid "Matomo tracking code"
 msgstr ""
 
-#: inc/site-options.php:195
+#: inc/site-options.php:207
 msgid "Print the Matomo tracking code"
 msgstr ""
 
-#: inc/site-options.php:196
+#: inc/site-options.php:208
 msgid "Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it."
 msgstr ""
 
-#: inc/site-options.php:198
+#: inc/site-options.php:210
 msgid "Matomo address"
 msgstr ""
 
-#: inc/site-options.php:201
+#: inc/site-options.php:213
 msgid "Empty: /analytics/ on this website’s own domain."
 msgstr ""
 
-#: inc/site-options.php:205
+#: inc/site-options.php:217
 msgid "Yoast SEO"
 msgstr ""
 
-#: inc/site-options.php:207
+#: inc/site-options.php:219
 msgid "Leave wordCount out of the Article data"
 msgstr ""
 
-#: inc/site-options.php:208
+#: inc/site-options.php:220
 msgid "Yoast counts words with a function that cannot count Greek and would publish a wrong number."
 msgstr ""
 
-#: inc/site-options.php:212
+#: inc/site-options.php:224
 msgid "WooCommerce: product page"
 msgstr ""
 
-#: inc/site-options.php:214
+#: inc/site-options.php:226
 msgid "Subscription and open price products: amount first, duration as an optional extra"
 msgstr ""
 
-#: inc/site-options.php:215
+#: inc/site-options.php:227
 msgid "For Subscriptions For WooCommerce and Product Open Pricing. The frequency choice becomes two buttons, the amount a large field, and the duration is closed under the button."
 msgstr ""
 
-#: inc/site-options.php:219
+#: inc/site-options.php:231
 msgid "WooCommerce: support product"
 msgstr ""
 
-#: inc/site-options.php:222
+#: inc/site-options.php:234
 msgid "ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it."
 msgstr ""
 
-#: inc/site-options.php:223
+#: inc/site-options.php:235
 msgid "Plans offered a change to monthly"
 msgstr ""
 
-#: inc/site-options.php:225
+#: inc/site-options.php:237
 msgid "One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4"
 msgstr ""
 
-#: inc/site-options.php:226
+#: inc/site-options.php:238
 msgid "The change is offered only for subscriptions paid with Stripe."
 msgstr ""
 
-#: inc/site-options.php:230
+#: inc/site-options.php:242
 msgid "WooCommerce: subscriber roles"
 msgstr ""
 
-#: inc/site-options.php:232
+#: inc/site-options.php:244
 msgid "Read the role “none” of Subscriptions For WooCommerce Pro as no role"
 msgstr ""
 
-#: inc/site-options.php:233
+#: inc/site-options.php:245
 msgid "The plugin stores “none” for “Choose any role” and then gives it to the subscriber as a role."
 msgstr ""
 
-#: inc/site-options.php:237
+#: inc/site-options.php:249
 msgid "WooCommerce: My Account"
 msgstr ""
 
-#: inc/site-options.php:239
+#: inc/site-options.php:251
 msgid "Add “My cart” to the account menu, with the number of items in it"
 msgstr ""
 
-#: inc/site-options.php:240
+#: inc/site-options.php:252
 msgid "Signed out: one sign-in button instead of the login and register forms"
 msgstr ""
 
-#: inc/site-options.php:241
+#: inc/site-options.php:253
 msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
 msgstr ""
 
-#: inc/site-options.php:243
+#: inc/site-options.php:255
 msgid "Text above the button"
 msgstr ""
 
-#: inc/site-options.php:246
+#: inc/site-options.php:258
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
 

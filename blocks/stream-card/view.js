@@ -74,6 +74,7 @@
 			f.setAttribute( 'aria-hidden', 'true' );
 			f.allow = 'autoplay; encrypted-media; picture-in-picture';
 			f.referrerPolicy = 'strict-origin-when-cross-origin';
+			f.setAttribute( 'sandbox', 'allow-scripts allow-same-origin allow-presentation' );
 			if ( frame ) { frame.remove(); }
 			card.classList.remove( 'is-playing' );
 			frame = f;
