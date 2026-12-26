@@ -2005,6 +2005,25 @@ msgstr ""
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr ""
 
+#: inc/excerpt-fill.php
+msgid "Fill the space"
+msgstr ""
+
+#: assets/js/editor-schedule.js
+msgid "Scheduled display"
+msgstr ""
+
+#: assets/js/editor-schedule.js
+msgid "Show from"
+msgstr ""
+
+#: assets/js/editor-schedule.js
+msgid "Show until"
+msgstr ""
+
+#: assets/js/editor-schedule.js
+msgid "Site time. The editor always shows the block."
+
 #: inc/site-options.php
 msgid "Posts page"
 msgstr ""
