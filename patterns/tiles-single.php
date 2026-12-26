@@ -27,8 +27,12 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:omniatv/share {"position":"top","className":"otv-share--boxed"} /-->
 <!-- wp:omniatv/support {"variant":"card","className":"otv-article__support"} /-->
 <!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1192px"},"className":"otv-content-box"} /-->
-<!-- wp:omniatv/sidebar {"sidebar":"otv-article-after","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:omniatv/liveblog /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"otv-article-foot","layout":{"type":"default"}} -->
+<div class="wp-block-group otv-article-foot">
+<!-- wp:omniatv/sidebar {"sidebar":"otv-article-after","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:group {"className":"otv-article__terms","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-article__terms">
 <!-- wp:post-terms {"term":"post_tag","prefix":"<?php echo esc_html__( 'Topics:', 'omniatv-theme' ); ?> ","className":"otv-single-tags"} /-->
