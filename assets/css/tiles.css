@@ -1108,3 +1108,5 @@ body.otv-tiles .otv-front-content .otv-home-cols .wp-block-column:has(.is-style-
 @media (max-width: 700px) {
 	body.otv-tiles .otv-front-content .otv-home-cols .wp-block-column:has(.is-style-cards) .is-style-rows > li:first-child { margin-top: 4px !important; }
 }
+/* A row of boxes laid out without shared lines already has the column's own gap. */
+body.otv-tiles .otv-front-content .otv-home-cols:has(> .wp-block-column > .wp-block-query) .wp-block-column:has(.is-style-cards) .is-style-rows > li:first-child { margin-top: 4px !important; }
