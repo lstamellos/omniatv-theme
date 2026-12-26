@@ -49,6 +49,7 @@ function otv_settings_table(): array {
 		'otv_single_signin'         => $flag,
 		'otv_signin_text'           => $text,
 		'otv_hide_memberships'      => $flag,
+		'otv_shop_page_content'     => $flag,
 		/* WooCommerce. */
 		'otv_account_cart'          => $flag,
 		'otv_subscription_form'     => $flag,

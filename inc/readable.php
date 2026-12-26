@@ -65,8 +65,8 @@ function otv_mark_colors( string $html ): string {
 	}
 	$tag = new WP_HTML_Tag_Processor( $html );
 	while ( $tag->next_tag() ) {
-		// The page builder's own pieces are recolored by the style sheet.
-		if ( preg_match( '/(?:^|\s)otv-np-/', (string) $tag->get_attribute( 'class' ) ) ) {
+		// The layout's own pieces are recolored by the style sheet.
+		if ( preg_match( '/(?:^|\s)otv-lay-/', (string) $tag->get_attribute( 'class' ) ) ) {
 			continue;
 		}
 		$style      = (string) $tag->get_attribute( 'style' );

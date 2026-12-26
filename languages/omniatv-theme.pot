@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T03:14:06+00:00\n"
+"POT-Creation-Date: 2026-12-26T03:39:43+00:00\n"
 "Project-Id-Version: OmniaTV 0.9.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
@@ -647,12 +647,8 @@ msgstr ""
 msgid "All results"
 msgstr ""
 
-#: inc/newspaper-compat.php:113
+#: inc/newspaper-compat.php:115
 msgid "Article data"
-msgstr ""
-
-#: inc/newspaper-shortcodes.php:318
-msgid "Load more"
 msgstr ""
 
 #: inc/post-views.php:205
@@ -701,72 +697,72 @@ msgstr ""
 msgid "Optional. Full link of a podcast feed; overrides the automatic one."
 msgstr ""
 
-#: inc/settings.php:98
-#: inc/settings.php:108
+#: inc/settings.php:99
+#: inc/settings.php:109
 msgid "Theme settings"
 msgstr ""
 
-#: inc/settings.php:115
+#: inc/settings.php:116
 msgid "Fediverse instances to embed"
 msgstr ""
 
-#: inc/settings.php:118
+#: inc/settings.php:119
 msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
 msgstr ""
 
-#: inc/settings.php:122
+#: inc/settings.php:123
 msgid "Video platform address"
 msgstr ""
 
-#: inc/settings.php:125
+#: inc/settings.php:126
 msgid "Your PeerTube website. It adds “Video platform” to the account menu, and cards that link there can preview the live programme. Empty: neither."
 msgstr ""
 
-#: inc/settings.php:129
+#: inc/settings.php:130
 msgid "Live programme status URL"
 msgstr ""
 
-#: inc/settings.php:132
+#: inc/settings.php:133
 msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block."
 msgstr ""
 
-#: inc/settings.php:136
+#: inc/settings.php:137
 msgid "Live programme page"
 msgstr ""
 
-#: inc/settings.php:139
+#: inc/settings.php:140
 msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
 msgstr ""
 
-#: inc/settings.php:143
+#: inc/settings.php:144
 msgid "Feeds"
 msgstr ""
 
-#: inc/settings.php:145
+#: inc/settings.php:146
 msgid "Show the featured image and the subtitle above the text"
 msgstr ""
 
-#: inc/settings.php:146
+#: inc/settings.php:147
 msgid "Applies to feeds that carry the full text of articles."
 msgstr ""
 
-#: inc/settings.php:150
+#: inc/settings.php:151
 msgid "Matomo: views column"
 msgstr ""
 
-#: inc/settings.php:153
+#: inc/settings.php:154
 msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
 msgstr ""
 
-#: inc/settings.php:155
+#: inc/settings.php:156
 msgid "Matomo database"
 msgstr ""
 
-#: inc/settings.php:157
+#: inc/settings.php:158
 msgid "Table prefix"
 msgstr ""
 
-#: inc/settings.php:160
+#: inc/settings.php:161
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr ""
 
@@ -1016,26 +1012,38 @@ msgid "The plugin stores “none” for “Choose any role” and then gives it 
 msgstr ""
 
 #: inc/site-options.php:222
-msgid "WooCommerce: My Account"
+msgid "WooCommerce: shop page"
 msgstr ""
 
 #: inc/site-options.php:224
-msgid "Add “My cart” to the account menu, with the number of items in it"
+msgid "Show what is written on the shop page, instead of the product list"
 msgstr ""
 
 #: inc/site-options.php:225
-msgid "Signed out: one sign-in button instead of the login and register forms"
+msgid "Search results, paging and filters still show products."
 msgstr ""
 
-#: inc/site-options.php:226
-msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
-msgstr ""
-
-#: inc/site-options.php:228
-msgid "Text above the button"
+#: inc/site-options.php:229
+msgid "WooCommerce: My Account"
 msgstr ""
 
 #: inc/site-options.php:231
+msgid "Add “My cart” to the account menu, with the number of items in it"
+msgstr ""
+
+#: inc/site-options.php:232
+msgid "Signed out: one sign-in button instead of the login and register forms"
+msgstr ""
+
+#: inc/site-options.php:233
+msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
+msgstr ""
+
+#: inc/site-options.php:235
+msgid "Text above the button"
+msgstr ""
+
+#: inc/site-options.php:238
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
 
@@ -1439,6 +1447,10 @@ msgstr ""
 #: patterns/tiles-single.php:3
 msgctxt "Pattern title"
 msgid "Article (new design)"
+msgstr ""
+
+#: tools/newspaper-to-blocks.php:533
+msgid "Load more"
 msgstr ""
 
 #: assets/js/editor-video.js:25

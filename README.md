@@ -22,8 +22,14 @@ works on any WordPress site.
   cacheable.
 - **Newspaper (tagDiv) compatibility**: reads `td_post_video`,
   `td_post_theme_settings` (subtitle, source, primary category) as they are,
-  and unwraps leftover Composer shortcodes. A site can switch from Newspaper
-  without migrating data, and back.
+  and unwraps leftover Composer shortcodes so their text still shows. It does
+  not render Composer layouts: turn such pages into blocks once with
+  `wp eval-file tools/newspaper-to-blocks.php apply <id>…` (from a checkout of
+  this repository; see the file's header).
+- Page layouts from core blocks (full-width bands, rows, feature and price
+  boxes) with `otv-lay-` classes, styled only on pages that use them.
+- **Shop page content** (off by default): the WooCommerce shop page shows what
+  is written on it instead of the product list.
 - Cards, row lists, framed sections and badge titles as block styles and
   patterns; Query Loop extensions (`otvExcludeCategories`, `otvExcludeTerms`,
   `otvRelated`, `otvExcludeCurrent`).

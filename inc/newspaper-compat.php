@@ -9,7 +9,9 @@
  * - td_post_theme_settings[td_source|td_source_url|td_via|td_via_url]
  * - td_post_theme_settings[td_primary_cat] Category shown on cards.
  * - Leftover tagDiv Composer / WPBakery shortcodes are unwrapped so their
- *   text still shows and no raw [shortcode] tags reach visitors.
+ *   text still shows and no raw [shortcode] tags reach visitors. The theme
+ *   does not render them; tools/newspaper-to-blocks.php in the repository
+ *   turns such pages into blocks.
  *
  * @package omniatv-theme
  */
@@ -164,26 +166,9 @@ add_filter(
 		if ( ! preg_match( '/\[\/?(?:vc_|tdc_|tdm_|td_|tdb_)/', $content ) ) {
 			return $content;
 		}
-		// Raw HTML blocks hold base64 + urlencoded markup.
-		if ( ! shortcode_exists( 'vc_raw_html' ) ) {
-			$content = otv_np_replace_in_text(
-				'/\[vc_raw_html[^\]]*\](.*?)\[\/vc_raw_html\]/s',
-				static fn( $m ) => otv_np_raw_html( $m[1] ),
-				$content
-			);
-		}
-		// Builder layouts are not paragraphs: skip wpautop for this content only.
-		if ( shortcode_exists( 'vc_row' ) && str_contains( $content, '[vc_row' ) && false !== has_filter( 'the_content', 'wpautop' ) ) {
-			$priority = has_filter( 'the_content', 'wpautop' );
-			remove_filter( 'the_content', 'wpautop', $priority );
-			$restore = static function ( $html ) use ( &$restore, $priority ) {
-				add_filter( 'the_content', 'wpautop', $priority );
-				remove_filter( 'the_content', $restore, 999 );
-				return $html;
-			};
-			add_filter( 'the_content', $restore, 999 );
-		}
-		// Drop the tags nobody renders (see newspaper-shortcodes.php), keep what they enclosed.
+		// Raw HTML elements hold encoded markup, unreadable as text: left out.
+		$content = otv_np_replace_in_text( '/\[vc_raw_html[^\]]*\].*?\[\/vc_raw_html\]/s', '__return_empty_string', $content );
+		// Drop the builder's tags, keep what they enclosed.
 		return otv_np_replace_in_text(
 			'/\[\/?((?:vc_|tdc_|tdm_|td_|tdb_)[a-z0-9_]*)(?:\s[^\]]*)?\]/i',
 			static fn( $m ) => shortcode_exists( $m[1] ) ? $m[0] : '',

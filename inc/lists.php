@@ -247,9 +247,15 @@ add_filter(
 /* There the topics are already listed: a tag cloud written in the page would repeat them. */
 add_filter(
 	'render_block_core/tag-cloud',
-	static function ( $html ) {
-		return otv_is_tiles() && is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ? '' : $html;
-	}
+	static function ( $html, $block ) {
+		if ( ! otv_is_tiles() || ! is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ) {
+			return $html;
+		}
+		// An empty mark stays in a layout row, so that the row and its title are hidden with it.
+		return str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'otv-lay-terms' ) ? '<span class="otv-lay-terms" hidden></span>' : '';
+	},
+	10,
+	2
 );
 
 /* Topics under an article also say how many articles each has. */
@@ -299,11 +305,11 @@ function otv_list_tone( string $color ): string {
 }
 
 /*
- * On the topics page, a page-builder column made of a title and articles is
+ * On the topics page, a layout column made of a title and articles is
  * drawn as the front page's topic box: same title, link and articles.
  */
 function otv_list_topic_boxes( string $html ): string {
-	if ( ! class_exists( 'DOMDocument' ) || false === strpos( $html, 'otv-np-title' ) ) {
+	if ( ! class_exists( 'DOMDocument' ) || false === strpos( $html, 'otv-lay-title' ) ) {
 		return $html;
 	}
 	$dom      = new DOMDocument();
@@ -317,8 +323,8 @@ function otv_list_topic_boxes( string $html ): string {
 	$xpath = new DOMXPath( $dom );
 	$boxes = array();
 	$has   = static fn( string $name ): string => 'contains(concat(" ",normalize-space(@class)," ")," ' . $name . ' ")';
-	foreach ( iterator_to_array( $xpath->query( '//div[' . $has( 'otv-np-col' ) . '][*[' . $has( 'otv-np-title' ) . ']]' ) ) as $column ) {
-		$heading = $xpath->query( '*[' . $has( 'otv-np-title' ) . ']', $column )->item( 0 );
+	foreach ( iterator_to_array( $xpath->query( '//div[' . $has( 'otv-lay-col' ) . '][*[' . $has( 'otv-lay-title' ) . ']]' ) ) as $column ) {
+		$heading = $xpath->query( '*[' . $has( 'otv-lay-title' ) . ']', $column )->item( 0 );
 		$posts   = array();
 		foreach ( $xpath->query( './/li[' . $has( 'wp-block-post' ) . ']', $column ) as $item ) {
 			if ( preg_match( '/(?:^|\s)post-(\d+)(?:\s|$)/', $item->getAttribute( 'class' ), $m ) && get_post( (int) $m[1] ) ) {

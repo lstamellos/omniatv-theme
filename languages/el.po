@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-26T03:14:14+00:00\n"
+"PO-Revision-Date: 2026-12-26T03:39:50+00:00\n"
 "POT-Creation-Date: 2026-12-08T02:54:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: OmniaTV theme\n"
@@ -646,13 +646,9 @@ msgstr "Προτάσεις: %d"
 msgid "All results"
 msgstr "Όλα τα αποτελέσματα"
 
-#: inc/newspaper-compat.php:113
+#: inc/newspaper-compat.php:115
 msgid "Article data"
 msgstr "Στοιχεία άρθρου"
-
-#: inc/newspaper-shortcodes.php:318
-msgid "Load more"
-msgstr "Φόρτωση περισσότερων"
 
 #: inc/post-views.php:205
 msgid "Views"
@@ -700,72 +696,72 @@ msgstr "Λινκ του καναλιού ή της playlist. Για κανάλι
 msgid "Optional. Full link of a podcast feed; overrides the automatic one."
 msgstr "Προαιρετικό. Πλήρες λινκ feed podcast· υπερισχύει του αυτόματου."
 
-#: inc/settings.php:98
-#: inc/settings.php:108
+#: inc/settings.php:99
+#: inc/settings.php:109
 msgid "Theme settings"
 msgstr "Ρυθμίσεις θέματος"
 
-#: inc/settings.php:115
+#: inc/settings.php:116
 msgid "Fediverse instances to embed"
 msgstr "Instances του Fediverse για ενσωμάτωση"
 
-#: inc/settings.php:118
+#: inc/settings.php:119
 msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
 msgstr "Ένα ανά γραμμή (PeerTube, Mastodon και άλλα). Ένας σύνδεσμος προς βίντεο ή ανάρτηση αυτών των instances, σε δική του γραμμή μέσα στο άρθρο, εμφανίζεται ως player ή κάρτα. Προσθέστε μόνο instances που εμπιστεύεστε."
 
-#: inc/settings.php:122
+#: inc/settings.php:123
 msgid "Video platform address"
 msgstr "Διεύθυνση πλατφόρμας βίντεο"
 
-#: inc/settings.php:125
+#: inc/settings.php:126
 msgid "Your PeerTube website. It adds “Video platform” to the account menu, and cards that link there can preview the live programme. Empty: neither."
 msgstr "Η διεύθυνση του PeerTube σας. Προσθέτει την «Πλατφόρμα βίντεο» στο μενού λογαριασμού, και οι κάρτες που οδηγούν εκεί μπορούν να δείχνουν προεπισκόπηση του ζωντανού προγράμματος. Κενό: τίποτα από τα δύο."
 
-#: inc/settings.php:129
+#: inc/settings.php:130
 msgid "Live programme status URL"
 msgstr "Διεύθυνση status ζωντανού προγράμματος"
 
-#: inc/settings.php:132
+#: inc/settings.php:133
 msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block."
 msgstr "Η δημόσια διεύθυνση κατάστασης του plugin PeerTube Linear TV. Μια κάρτα που οδηγεί στην πλατφόρμα βίντεο (δες «Διεύθυνση πλατφόρμας βίντεο») παίζει τότε προεπισκόπηση του προγράμματος χωρίς ήχο, όπως και το block «Κάρτα ζωντανού προγράμματος»."
 
-#: inc/settings.php:136
+#: inc/settings.php:137
 msgid "Live programme page"
 msgstr "Σελίδα ζωντανού προγράμματος"
 
-#: inc/settings.php:139
+#: inc/settings.php:140
 msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
 msgstr "Πού οδηγεί το κλικ στην προεπισκόπηση του βίντεο. Αν μείνει κενό: η σελίδα /p/tv της παραπάνω διεύθυνσης status."
 
-#: inc/settings.php:143
+#: inc/settings.php:144
 msgid "Feeds"
 msgstr "Ροές (feeds)"
 
-#: inc/settings.php:145
+#: inc/settings.php:146
 msgid "Show the featured image and the subtitle above the text"
 msgstr "Εμφάνιση της κύριας εικόνας και του υπότιτλου πάνω από το κείμενο"
 
-#: inc/settings.php:146
+#: inc/settings.php:147
 msgid "Applies to feeds that carry the full text of articles."
 msgstr "Ισχύει για ροές που περιέχουν ολόκληρο το κείμενο των άρθρων."
 
-#: inc/settings.php:150
+#: inc/settings.php:151
 msgid "Matomo: views column"
 msgstr "Matomo: στήλη προβολών"
 
-#: inc/settings.php:153
+#: inc/settings.php:154
 msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
 msgstr "Το site id αυτού του ιστότοπου στο Matomo. Αν είναι πάνω από 0, η λίστα άρθρων δείχνει ταξινομήσιμη στήλη Προβολών με τις προβολές σελίδας του Matomo. Τα άρθρα αντιστοιχούν με τον αριθμό (id) στην αρχή της διεύθυνσής τους."
 
-#: inc/settings.php:155
+#: inc/settings.php:156
 msgid "Matomo database"
 msgstr "Βάση δεδομένων Matomo"
 
-#: inc/settings.php:157
+#: inc/settings.php:158
 msgid "Table prefix"
 msgstr "Πρόθεμα πινάκων"
 
-#: inc/settings.php:160
+#: inc/settings.php:161
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr "Κενή βάση: η βάση του WordPress. Ο χρήστης της βάσης του WordPress χρειάζεται δικαίωμα ανάγνωσης σε αυτήν."
 
@@ -1015,26 +1011,38 @@ msgid "The plugin stores “none” for “Choose any role” and then gives it 
 msgstr "Το plugin αποθηκεύει «none» στην επιλογή «Choose any role» και μετά το δίνει στον συνδρομητή σαν ρόλο."
 
 #: inc/site-options.php:222
+msgid "WooCommerce: shop page"
+msgstr "WooCommerce: σελίδα καταστήματος"
+
+#: inc/site-options.php:224
+msgid "Show what is written on the shop page, instead of the product list"
+msgstr "Να εμφανίζεται ό,τι είναι γραμμένο στη σελίδα του καταστήματος αντί για τη λίστα προϊόντων"
+
+#: inc/site-options.php:225
+msgid "Search results, paging and filters still show products."
+msgstr "Τα αποτελέσματα αναζήτησης, η σελιδοποίηση και τα φίλτρα συνεχίζουν να δείχνουν προϊόντα."
+
+#: inc/site-options.php:229
 msgid "WooCommerce: My Account"
 msgstr "WooCommerce: Ο λογαριασμός μου"
 
-#: inc/site-options.php:224
+#: inc/site-options.php:231
 msgid "Add “My cart” to the account menu, with the number of items in it"
 msgstr "Προσθήκη της επιλογής «Το καλάθι μου» στο μενού λογαριασμού, με τον αριθμό των προϊόντων"
 
-#: inc/site-options.php:225
+#: inc/site-options.php:232
 msgid "Signed out: one sign-in button instead of the login and register forms"
 msgstr "Χωρίς σύνδεση: ένα κουμπί σύνδεσης αντί για τις φόρμες σύνδεσης και εγγραφής"
 
-#: inc/site-options.php:226
+#: inc/site-options.php:233
 msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
 msgstr "Για sites όπου οι λογαριασμοί βρίσκονται σε εξωτερική σύνδεση (Keycloak και παρόμοια). Το wp-login.php μένει όπως είναι."
 
-#: inc/site-options.php:228
+#: inc/site-options.php:235
 msgid "Text above the button"
 msgstr "Κείμενο πάνω από το κουμπί"
 
-#: inc/site-options.php:231
+#: inc/site-options.php:238
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr "Απόκρυψη της κενής καρτέλας «Memberships» του Subscriptions For WooCommerce"
 
@@ -1439,6 +1447,10 @@ msgstr "Λίστα άρθρων (νέα εμφάνιση)"
 msgctxt "Pattern title"
 msgid "Article (new design)"
 msgstr "Άρθρο (νέα εμφάνιση)"
+
+#: tools/newspaper-to-blocks.php:533
+msgid "Load more"
+msgstr "Φόρτωση περισσότερων"
 
 #: assets/js/editor-video.js:25
 msgid "Featured video"

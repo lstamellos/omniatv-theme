@@ -219,6 +219,13 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: shop page', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_shop_page_content" value="1" <?php checked( (bool) get_option( 'otv_shop_page_content' ) ); ?>> <?php esc_html_e( 'Show what is written on the shop page, instead of the product list', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Search results, paging and filters still show products.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
 		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
 		<td>
 			<p><label><input type="checkbox" name="otv_account_cart" value="1" <?php checked( (bool) get_option( 'otv_account_cart' ) ); ?>> <?php esc_html_e( 'Add “My cart” to the account menu, with the number of items in it', 'omniatv-theme' ); ?></label></p>
