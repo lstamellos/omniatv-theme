@@ -2,7 +2,8 @@
 /**
  * Widgets and sidebars (widget areas).
  *
- * - Two areas of the theme, placed in the article template: before and after the article text.
+ * - Areas of the theme: before and after the article text (article template), and the end of
+ *   the topic menu row in the header of the new design.
  * - Areas made under Appearance → Sidebars (option otv_sidebars), placed anywhere
  *   with the Sidebar block in the site editor.
  * - Areas left by the previous theme that still exist in the widget settings stay
@@ -21,6 +22,7 @@ function otv_sidebars_builtin(): array {
 	return array(
 		'otv-article-before' => array( __( 'Before the article text', 'omniatv-theme' ), __( 'Shown on articles, between the share buttons and the text.', 'omniatv-theme' ) ),
 		'otv-article-after'  => array( __( 'After the article text', 'omniatv-theme' ), __( 'Shown on articles, after the text and before the share buttons.', 'omniatv-theme' ) ),
+		'otv-header-topics'  => array( __( 'Header: end of the topic menu row', 'omniatv-theme' ), __( 'Shown to the right of the topic menu on wider screens, in the new design. Meant for a Social Icons block.', 'omniatv-theme' ) ),
 	);
 }
 

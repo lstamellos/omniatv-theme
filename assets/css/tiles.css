@@ -622,6 +622,20 @@ body.otv-tiles .otv-content-box :is(h2, h3, h4) { font-weight: var(--ot-w-displa
 	.otv-header-stuck .otv-header--tiles .otv-header__topics { display: none; }
 }
 
+/* The end of the topic row: a widget area (social icons), plain in the text colour. */
+.otv-header--tiles .otv-header__topics:has(.otv-header__aside) { display: flex; align-items: center; gap: 16px; }
+.otv-header--tiles .otv-header__topics:has(.otv-header__aside) > :first-child { flex: 1 1 auto; min-width: 0; }
+.otv-header--tiles .otv-header__topics > .otv-header__aside { flex: 0 0 auto; overflow: visible; }
+.otv-header__aside .otv-widget { margin: 0; }
+.otv-header__aside .wp-block-social-links { flex-wrap: nowrap; justify-content: flex-end; gap: 2px; margin: 0; padding: 0; }
+body .otv-header__aside .wp-block-social-links .wp-social-link { margin: 0; background: none; color: inherit; }
+body .otv-header__aside .wp-block-social-links .wp-social-link a { padding: 6px; color: inherit; }
+.otv-header__aside .wp-block-social-links .wp-social-link svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 767px) {
+	/* Phones: the row is for the topics. */
+	.otv-header--tiles .otv-header__topics > .otv-header__aside { display: none; }
+}
+
 /* Footer: the whole main menu as one flat list, in two columns. */
 .otv-tfooter__cols { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); }
 .otv-tfooter .otv-menu--footer-sections { grid-column: span 2; }
