@@ -7,8 +7,8 @@
  * - Areas made under Appearance → Sidebars (option otv_sidebars), placed anywhere
  *   with the Sidebar block in the site editor.
  * - Areas left by the previous theme that still exist in the widget settings stay
- *   registered, so their widgets are kept when switching themes and their content
- *   shortcodes ([vc_widget_sidebar]) keep working. They can be renamed or removed.
+ *   registered, so their widgets are kept when switching themes and pages that
+ *   show them keep working. They can be renamed or removed.
  *
  * @package omniatv-theme
  */

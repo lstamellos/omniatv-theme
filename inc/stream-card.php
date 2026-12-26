@@ -128,7 +128,7 @@ function otv_stream_card_html( array $atts, string $fallback = '', string $body_
 		$link, // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above.
 		'' !== $body_html ? $body_html : $head, // phpcs:ignore WordPress.Security.EscapeOutput
 		'' !== $body_html ? '' : $body, // phpcs:ignore WordPress.Security.EscapeOutput
-		'' === $body_html && '' !== $btn ? '<span class="otv-np-btn otv-np-btn--outline otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
+		'' === $body_html && '' !== $btn ? '<span class="otv-sc__btn">' . esc_html( $btn ) . '</span>' : ''
 	);
 	return $staged ? '<div class="otv-sc-wrap"><div class="otv-sc-old">' . $fallback . '</div>' . $card . '</div>' : $card; // phpcs:ignore WordPress.Security.EscapeOutput -- Both parts are built above.
 }

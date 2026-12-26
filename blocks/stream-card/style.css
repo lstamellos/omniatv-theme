@@ -30,3 +30,4 @@
 .otv-sc__dot { width: 9px; height: 9px; border-radius: 50%; background: #e0242f; animation: otv-sc-pulse 1.8s ease-out infinite; }
 @keyframes otv-sc-pulse { 0% { box-shadow: 0 0 0 0 rgba(224, 36, 47, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(224, 36, 47, 0); } }
 @media (prefers-reduced-motion: reduce) { .otv-sc__dot { animation: none; } }
+.otv-sc__btn { align-self: flex-start; padding: 6px 14px; border: 2px solid var(--wp--preset--color--accent); color: var(--wp--preset--color--accent); font-size: 13px; line-height: 1.4; }
