@@ -339,12 +339,8 @@ msgstr ""
 msgid "Support button"
 msgstr ""
 
-#: inc/design.php:296
-msgid "Crowdfunding product ID"
-msgstr ""
-
 #: inc/design.php:299
-msgid "Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons."
+msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
 #. translators: %s: post title

@@ -360,15 +360,6 @@ add_action(
 				'default'           => '',
 			)
 		);
-		register_setting(
-			'otv_settings',
-			'otv_support_product',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 0,
-			)
-		);
 	}
 );
 
@@ -443,11 +434,7 @@ function otv_design_rows(): void {
 		<th scope="row"><label for="otv-support-url"><?php esc_html_e( 'Support button', 'omniatv-theme' ); ?></label></th>
 		<td>
 			<input id="otv-support-url" type="url" name="otv_support_url" class="regular-text" placeholder="https://example.org/support/" value="<?php echo esc_attr( (string) get_option( 'otv_support_url', '' ) ); ?>">
-			<p>
-				<label for="otv-support-product"><?php esc_html_e( 'Crowdfunding product ID', 'omniatv-theme' ); ?></label>
-				<input id="otv-support-product" type="number" min="0" name="otv_support_product" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_support_product', 0 ) ); ?>">
-			</p>
-			<p class="description"><?php esc_html_e( 'Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons.', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<?php

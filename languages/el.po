@@ -1479,11 +1479,8 @@ msgstr "Διεύθυνση εικόνας από τη βιβλιοθήκη πο�
 msgid "Support button"
 msgstr "Κουμπί υποστήριξης"
 
-msgid "Crowdfunding product ID"
-msgstr "ID προϊόντος crowdfunding"
-
-msgid "Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons."
-msgstr "Για τα κουμπιά υποστήριξης της νέας εμφάνισης. Με ID προϊόντος δείχνουν και την πρόοδο. Και τα δύο κενά: δεν εμφανίζονται."
+msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
+msgstr "Για τα κουμπιά υποστήριξης της νέας εμφάνισης. Με προϊόν ενίσχυσης (δες «WooCommerce: προϊόν ενίσχυσης») δείχνουν και την πρόοδο. Και τα δύο κενά: δεν εμφανίζονται."
 
 msgid "All"
 msgstr "Όλα"
