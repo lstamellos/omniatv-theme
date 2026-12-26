@@ -16,11 +16,23 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/*
+ * Whether reader views already take the subtitle shown on the page: they add a
+ * paragraph standing beside the text's box when it is longer than 80
+ * characters, or shorter with a full stop (Mozilla Readability, "siblings").
+ * A copy would then show it twice.
+ */
+function otv_reader_keeps( string $text ): bool {
+	$text   = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+	$length = mb_strlen( $text );
+	return $length > 80 || ( $length < 80 && 1 === preg_match( '/\.( |$)/', $text ) );
+}
+
 /* The hidden lines above the text: subtitle, picture, video link, date and categories. */
 function otv_reader_head( int $post_id ): string {
 	$lines    = '';
 	$subtitle = trim( wp_strip_all_tags( otv_get_subtitle( $post_id ) ) );
-	if ( '' !== $subtitle ) {
+	if ( '' !== $subtitle && ! otv_reader_keeps( $subtitle ) ) {
 		$lines .= '<p class="otv-reader-only"><span data-nosnippet>' . esc_html( $subtitle ) . '</span></p>';
 	}
 
