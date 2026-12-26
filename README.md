@@ -19,6 +19,10 @@ works on any WordPress site.
   topic carries the full text, folded after the first part, with the video or
   featured image on top and a link to the article first and last. For chosen
   articles or all of them.
+- **Reader view and printing** (off by default): reader views (Firefox,
+  Safari, Edge, read-later apps) get the whole article, with subtitle,
+  picture, date, categories, source and tags. Printing gets a clean page:
+  no menus, buttons, forms or related articles, light colours.
 - **In-app browser notice** (off by default): readers arriving from the built-in
   browser of Facebook, Instagram, TikTok, X and similar apps see a dismissible bar
   offering to open the page in the phone's browser (message, button, hint and icon

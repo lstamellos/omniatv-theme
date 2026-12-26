@@ -1991,3 +1991,15 @@ msgstr "Προσθήκη άρθρου (αναζήτηση στον τίτλο)"
 #: assets/js/editor-blocks.js
 msgid "not published, not shown"
 msgstr "αδημοσίευτο, δεν εμφανίζεται"
+
+#: inc/settings.php
+msgid "Reader view and printing"
+msgstr "Προβολή ανάγνωσης και εκτύπωση"
+
+#: inc/settings.php
+msgid "Complete articles in reader views, and clean printing"
+msgstr "Πλήρη άρθρα στην προβολή ανάγνωσης και καθαρή εκτύπωση"
+
+#: inc/settings.php
+msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
+msgstr "Η προβολή ανάγνωσης του φυλλομετρητή παίρνει και τον υπότιτλο, την εικόνα, την ημερομηνία, τις κατηγορίες, την πηγή και τις ετικέτες. Η εκτυπωμένη σελίδα αφήνει έξω μενού, κουμπιά, φόρμες και σχετικά άρθρα και χρησιμοποιεί τα φωτεινά χρώματα."

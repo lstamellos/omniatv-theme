@@ -7,7 +7,7 @@
 	/* Posts: every picture of the article. Pages: only pictures that link to their own file. */
 	var all = !! t.all;
 	var AREAS = '.otv-featured-image img, .wp-block-post-content img, .liveblog-entry-content img';
-	var SKIP = '.otv-thumb__bg, .emoji, .wp-smiley, .avatar, .otv-video *, .wp-block-embed *, .wp-block-post-template *, button *, form *';
+	var SKIP = '.otv-thumb__bg, .otv-reader-only img, .emoji, .wp-smiley, .avatar, .otv-video *, .wp-block-embed *, .wp-block-post-template *, button *, form *';
 	var FILE = /\.(?:jpe?g|png|gif|webp|avif)(?:[?#].*)?$/i;
 	var box, big, caption, counter, items = [], current = 0, touch = null, drag = null, dragged = false, turn = 0;
 	var still = window.matchMedia( '(prefers-reduced-motion: reduce)' );
