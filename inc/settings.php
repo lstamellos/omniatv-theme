@@ -50,6 +50,7 @@ function otv_settings_table(): array {
 		'otv_single_signin'         => $flag,
 		'otv_signin_text'           => $text,
 		'otv_hide_memberships'      => $flag,
+		'otv_posts_no_sticky'       => $flag,
 		'otv_shop_page_content'     => $flag,
 		/* Forum (WP Discourse). */
 		'otv_forum_full'            => array( 'string', static fn( $v ) => in_array( $v, array( 'chosen', 'all' ), true ) ? $v : '', '' ),

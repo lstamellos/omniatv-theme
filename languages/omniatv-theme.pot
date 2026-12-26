@@ -2004,3 +2004,15 @@ msgstr ""
 #: inc/settings.php
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr ""
+
+#: inc/site-options.php
+msgid "Posts page"
+msgstr ""
+
+#: inc/site-options.php
+msgid "List by date only: sticky posts are not moved to the top"
+msgstr ""
+
+#: inc/site-options.php
+msgid "For the separate page that lists the latest posts. Sticky posts stay sticky everywhere else."
+msgstr ""

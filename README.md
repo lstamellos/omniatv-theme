@@ -58,7 +58,8 @@ works on any WordPress site.
   friendly, loaded only when used; uses ElasticPress when active). Turn it off
   with the `otv_live_search` filter.
 - Small site switches under Appearance > Theme settings, all off until set:
-  liveblog auto-archive days, WebP for generated image sizes, a campaign
+  a posts page listed by date only (no sticky posts on top), liveblog
+  auto-archive days, WebP for generated image sizes, a campaign
   product category, the Matomo tracking code, Yoast's Greek word count, and a
   single sign-in button on the signed-out My Account page.
 - Classic menu locations, so existing menus keep working.
