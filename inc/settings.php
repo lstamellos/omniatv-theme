@@ -53,6 +53,7 @@ function otv_settings_table(): array {
 		/* Forum (WP Discourse). */
 		'otv_forum_full'            => array( 'string', static fn( $v ) => in_array( $v, array( 'chosen', 'all' ), true ) ? $v : '', '' ),
 		'otv_forum_full_posts'      => array( 'string', static fn( $list ) => implode( "\n", otv_forum_ids( (string) $list ) ), '' ),
+		'otv_forum_since'           => array( 'string', static fn( $day ) => preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $day ) ? (string) $day : '', '' ),
 		/* WooCommerce. */
 		'otv_account_cart'          => $flag,
 		'otv_subscription_form'     => $flag,

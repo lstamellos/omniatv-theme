@@ -1971,3 +1971,11 @@ msgstr "Τα θέματα του WP Discourse περιέχουν όλο το κ�
 #: inc/forum-topic.php
 msgid "Article addresses or ids, one per line."
 msgstr "Διευθύνσεις ή αριθμοί άρθρων, ένα ανά γραμμή."
+
+#: inc/forum-topic.php
+msgid "No forum topics for articles older than"
+msgstr "Χωρίς θέμα στο φόρουμ για άρθρα πριν από"
+
+#: inc/forum-topic.php
+msgid "Saving an article published before this date does not create a topic. Empty: no limit."
+msgstr "Η αποθήκευση άρθρου που δημοσιεύτηκε πριν από αυτή την ημερομηνία δεν δημιουργεί θέμα. Κενό: χωρίς όριο."

@@ -51,4 +51,7 @@ $in   = array( 'out' => '<blockquote><p>' . str_repeat( 'q', 900 ) . '<img src="
 $t    = otv_forum_assemble( array_merge( array_fill( 0, 50, $p( 1000 ) ), array( $pic, $in ) ), $args );
 check( 'images after the cut stay', false !== strpos( $t, $pic['out'] ) && false !== strpos( $t, '<p><img src="https://e.org/quoted.jpg" alt=""></p>' ) && strpos( $t, 'late.jpg' ) < strpos( $t, 'REST' ) && mb_strlen( $t ) <= OTV_FORUM_MAX );
 
+check( 'older than the date', otv_forum_too_old( '2026-12-25 23:59:59', '2026-12-26' ) );
+check( 'the date itself and later are new', ! otv_forum_too_old( '2026-12-26 00:10:00', '2026-12-26' ) && ! otv_forum_too_old( '2011-01-01 00:00:00', '' ) );
+
 exit( $failed ? 1 : 0 );

@@ -1972,3 +1972,11 @@ msgstr ""
 #: inc/forum-topic.php
 msgid "Article addresses or ids, one per line."
 msgstr ""
+
+#: inc/forum-topic.php
+msgid "No forum topics for articles older than"
+msgstr ""
+
+#: inc/forum-topic.php
+msgid "Saving an article published before this date does not create a topic. Empty: no limit."
+msgstr ""
