@@ -48,6 +48,15 @@ add_action(
 	}
 );
 
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		wp_enqueue_script( 'omniatv-editor-schedule', OTV_URI . '/assets/js/editor-schedule.js', array( 'wp-hooks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-compose', 'wp-i18n' ), otv_asset_version( 'assets/js/editor-schedule.js' ), false );
+		wp_set_script_translations( 'omniatv-editor-schedule', 'omniatv-theme', OTV_DIR . '/languages' );
+	},
+	1
+);
+
 /**
  * The editor script's block definitions: titles, icons and sidebar controls.
  * Built only for the block editor, not on every page view.

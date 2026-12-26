@@ -37,6 +37,8 @@ require_once OTV_DIR . '/inc/reading.php';
 require_once OTV_DIR . '/inc/liveblog.php';
 require_once OTV_DIR . '/inc/widgets.php';
 require_once OTV_DIR . '/inc/query.php';
+require_once OTV_DIR . '/inc/schedule.php';
+require_once OTV_DIR . '/inc/excerpt-fill.php';
 require_once OTV_DIR . '/inc/color-scheme.php';
 require_once OTV_DIR . '/inc/integrations.php';
 require_once OTV_DIR . '/inc/campaign.php';

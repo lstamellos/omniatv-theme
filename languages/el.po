@@ -2003,3 +2003,23 @@ msgstr "Πλήρη άρθρα στην προβολή ανάγνωσης και 
 #: inc/settings.php
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr "Η προβολή ανάγνωσης του φυλλομετρητή παίρνει και τον υπότιτλο, την εικόνα, την ημερομηνία, τις κατηγορίες, την πηγή και τις ετικέτες. Η εκτυπωμένη σελίδα αφήνει έξω μενού, κουμπιά, φόρμες και σχετικά άρθρα και χρησιμοποιεί τα φωτεινά χρώματα."
+
+#: inc/excerpt-fill.php
+msgid "Fill the space"
+msgstr "Γέμισμα του χώρου"
+
+#: assets/js/editor-schedule.js
+msgid "Scheduled display"
+msgstr "Προγραμματισμένη εμφάνιση"
+
+#: assets/js/editor-schedule.js
+msgid "Show from"
+msgstr "Εμφάνιση από"
+
+#: assets/js/editor-schedule.js
+msgid "Show until"
+msgstr "Εμφάνιση έως"
+
+#: assets/js/editor-schedule.js
+msgid "Site time. The editor always shows the block."
+msgstr "Ώρα του ιστότοπου. Ο επεξεργαστής δείχνει πάντα το μπλοκ."

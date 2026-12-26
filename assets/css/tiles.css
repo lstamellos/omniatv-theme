@@ -1152,6 +1152,22 @@ body.otv-tiles .otv-front-content .otv-card__title { min-height: 0; }
 body.otv-tiles .otv-front-content .is-style-cards .otv-card__meta { margin-top: auto; padding-top: 8px; }
 
 /*
+ * A column with a "Fill the space" excerpt: the card takes the column's height
+ * and the excerpt what is left of it, in whole lines (text that does not fit
+ * flows into a second column, out of sight). The column keeps its own layout,
+ * also where its neighbours share their rows.
+ */
+body.otv-tiles .otv-front-content .otv-home-cols > .wp-block-column:has(.is-style-fill) { display: flex !important; flex-direction: column; }
+body.otv-tiles .otv-front-content .otv-home-cols > .wp-block-column:has(.is-style-fill) :is(.wp-block-group.is-style-frame, .wp-block-query, .wp-block-post-template, .wp-block-post, .otv-card, .otv-card__body) { display: flex !important; flex-direction: column; flex: 1 0 auto; height: auto; margin-bottom: 0; }
+body.otv-tiles .otv-front-content .otv-home-cols .wp-block-post-excerpt.is-style-fill { position: relative; flex: 1 1 0; min-height: 6lh; margin: 12px 0 0; overflow: hidden; font: 400 15px/1.5 var(--ot-font); }
+body.otv-tiles .otv-front-content .otv-home-cols .wp-block-post-excerpt.is-style-fill .wp-block-post-excerpt__excerpt { position: absolute; top: 0; left: 0; width: 100%; height: 100%; height: round(down, 100%, 1lh); margin: 0; column-count: 1; column-gap: 100px; column-fill: auto; orphans: 1; widows: 1; mask-image: linear-gradient(#000 calc(100% - 1.5lh), rgb(0 0 0 / 30%)); }
+body.otv-tiles .otv-front-content .otv-home-cols .wp-block-omniatv-term-description { margin: -6px 0 14px; font: 400 14px/1.5 var(--ot-font); }
+body.otv-tiles .otv-front-content .otv-home-cols .wp-block-omniatv-term-description p { margin: 0 0 6px; }
+@media (max-width: 700px) {
+	body.otv-tiles .otv-front-content .otv-home-cols .wp-block-post-excerpt.is-style-fill { min-height: 9lh; }
+}
+
+/*
  * The leading article is a card like the others: the whole picture above (the
  * space around it filled with a blurred copy), the title at the foot.
  */

@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "omniatv/term-description",
+	"title": "Topic description",
+	"category": "theme",
+	"icon": "editor-alignleft",
+	"description": "The description of a tag or category you name, on any page.",
+	"attributes": {
+		"term": { "type": "string", "default": "", "label": "Tag or category: name, slug or ID" }
+	},
+	"supports": { "color": { "text": true }, "spacing": { "margin": true }, "typography": { "fontSize": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}
