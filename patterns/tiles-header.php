@@ -28,7 +28,7 @@ $otv_main = has_nav_menu( 'header-main' ) ? 'header-main' : 'mobile';
 <!-- wp:group {"className":"otv-header__topics","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-header__topics">
 <!-- wp:omniatv/menu {"location":"primary","className":"otv-header__nav otv-header__topicnav"} /-->
-<!-- wp:omniatv/sidebar {"sidebar":"otv-header-topics","className":"otv-header__aside"} /-->
+<!-- wp:omniatv/sidebar {"sidebar":"otv-social","className":"otv-header__aside"} /-->
 </div>
 <!-- /wp:group -->
 </div>

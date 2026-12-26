@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group otv-tfooter__brand">
 <!-- wp:site-logo {"width":150,"shouldSyncIcon":false,"className":"otv-logo"} /-->
 <!-- wp:site-tagline /-->
+<!-- wp:omniatv/sidebar {"sidebar":"otv-social","className":"otv-tfooter__social"} /-->
 </div>
 <!-- /wp:group -->
 <!-- wp:omniatv/menu {"location":"footer-sections","variant":"vertical","depth":-1} /-->
