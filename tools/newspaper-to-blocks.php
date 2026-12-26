@@ -346,7 +346,9 @@ function otv_conv_raw_html( string $encoded ): string {
 	if ( ! $author || ! ( user_can( $author, 'unfiltered_html' ) || user_can( $author, 'edit_others_posts' ) ) ) {
 		$html = wp_kses_post( $html );
 	}
-	return otv_conv_block( 'html', array(), $html );
+	// Its own box, as the element had: consent tools put their placeholder on an
+	// iframe's parent.
+	return otv_conv_block( 'html', array(), "<div class=\"otv-lay-html\">\n$html\n</div>" );
 }
 
 function otv_conv_button( array $atts, bool $center ): string {

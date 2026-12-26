@@ -180,13 +180,13 @@ html[data-otv-resolved="dark"] .otv-lay-shop .otv-main { background-color: var(-
 /* Reversed rows keep their reading order when they stack on phones. */
 .otv-lay-row--reverse { flex-direction: row-reverse; }
 @media (max-width: 767px) {
-	.otv-lay-row--reverse { flex-direction: column-reverse; flex-wrap: nowrap; }
-	.otv-lay-row--reverse > .otv-lay-col { flex-basis: auto; }
+	.otv-lay-row--reverse.wp-block-columns { flex-direction: column-reverse; flex-wrap: nowrap !important; }
+	.otv-lay-row--reverse > .otv-lay-col.wp-block-column { flex-basis: auto !important; }
 }
 @media (max-width: 767px) {
-	.otv-lay-row--inner:has(> .otv-lay-col > .otv-lay-pricing) { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+	.otv-lay-row--inner:has(> .otv-lay-col > .otv-lay-pricing) { flex-direction: column; flex-wrap: nowrap !important; align-items: center; }
 	.otv-lay-row--inner.otv-lay-row--reverse:has(> .otv-lay-col > .otv-lay-pricing) { flex-direction: column-reverse; }
-	.otv-lay-row--inner:has(> .otv-lay-col > .otv-lay-pricing) > .otv-lay-col { flex-basis: auto; width: 100% !important; max-width: 360px; }
+	.otv-lay-row--inner:has(> .otv-lay-col > .otv-lay-pricing) > .otv-lay-col { flex-basis: auto !important; width: 100% !important; max-width: 360px; }
 }
 /* Core block styles must not take these spaces away. */
 :root .otv-lay-col > .otv-lay-block { margin-bottom: 33px; }
