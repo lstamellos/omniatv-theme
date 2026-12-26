@@ -127,10 +127,13 @@ html[data-otv-resolved="dark"] .otv-lay-fancy > .wp-block-media-text__media img 
 :where(.otv-lay-list) { margin: 0; padding: 0; }
 .otv-lay-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .otv-lay-list { font-size: 13px; font-family: var(--otv-font-light); }
-/* An item is as wide as its text, so its mark stays beside it in a centred box. */
-.otv-lay-list li { position: relative; width: fit-content; max-width: 100%; margin: 0; padding-left: 28px; line-height: 1.5; }
+/* The bullet sits at the item's left edge, so a centred column must not centre the text: centre the whole list instead. */
+.otv-lay-list:not(.otv-lay-list--center) { text-align: left; }
+.otv-lay-center > .otv-lay-list:not(.otv-lay-list--center) { align-self: center; }
+.otv-lay-list li { position: relative; margin: 0; padding-left: 28px; line-height: 1.5; }
 .otv-lay-list li::before { content: "\2192"; position: absolute; top: 1px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--otv-lay-icon, var(--wp--preset--color--accent)); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
 .otv-lay-list--center { align-items: center; text-align: center; }
+.otv-lay-list--center li { width: fit-content; max-width: 100%; text-align: left; }
 .otv-lay-pricing { display: flex; flex-direction: column; gap: 20px; padding-top: 10px; text-align: center; align-items: center; }
 .otv-lay-pricing__title { margin: 0; font-family: var(--otv-font-light); font-size: 20px; font-weight: 400; text-transform: uppercase; color: var(--otv-ink); }
 .otv-lay-pricing__price { margin: 0; display: flex; align-items: flex-start; justify-content: center; gap: 2px; font-family: var(--otv-font-heading); font-weight: 700; color: var(--otv-ink); }
