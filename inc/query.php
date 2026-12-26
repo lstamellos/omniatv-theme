@@ -7,7 +7,7 @@
  * - "otvExcludeTerms": {"post_tag": [ids]} Leave out posts with these terms.
  * - "otvRelated": "tags"|"category" Posts related to the current single post.
  * - "otvExcludeCurrent": true      Leave out the post being viewed.
- * - "otvPostIn": [ids]             Only these posts, in this order.
+ * - "otvPostIn": [ids]             Only these posts, in this order (no pinned extras).
  * - "otvOrderBy": "rand"|"comment_count" Extra sort orders.
  * - "otvIncludeChildren": true     Category filters also match subcategories.
  * - "otvUnique": true              Skip posts already shown by an earlier
@@ -81,6 +81,8 @@ add_filter(
 		if ( ! empty( $q['otvPostIn'] ) ) {
 			$vars['post__in'] = array_map( 'absint', (array) $q['otvPostIn'] );
 			$vars['orderby']  = 'post__in';
+			// Pinned posts would otherwise be put on top, though not in the list.
+			$vars['ignore_sticky_posts'] = true;
 		}
 
 		if ( ! empty( $q['otvOrderBy'] ) && in_array( $q['otvOrderBy'], array( 'rand', 'comment_count' ), true ) ) {

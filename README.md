@@ -37,6 +37,8 @@ works on any WordPress site.
 - Cards, row lists, framed sections and badge titles as block styles and
   patterns; Query Loop extensions (`otvExcludeCategories`, `otvExcludeTerms`,
   `otvRelated`, `otvExcludeCurrent`).
+- **Selected posts** block: cards of posts you pick yourself, searched by title
+  and reordered in the editor; pinned posts are not mixed in.
 - Theme blocks: featured video/image, category badge, author and date,
   byline with avatar (Molongui Authorship and Co-Authors Plus aware),
   subtitle, share buttons, menu by location (incl. off-canvas mobile menu),

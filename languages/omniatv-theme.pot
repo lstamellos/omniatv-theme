@@ -1984,3 +1984,11 @@ msgstr ""
 #: inc/query.php
 msgid "Join the community"
 msgstr ""
+
+#: assets/js/editor-blocks.js
+msgid "Add a post (search by title)"
+msgstr ""
+
+#: assets/js/editor-blocks.js
+msgid "not published, not shown"
+msgstr ""
