@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T03:39:43+00:00\n"
+"POT-Creation-Date: 2026-12-26T11:13:54+00:00\n"
 "Project-Id-Version: OmniaTV 0.9.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
@@ -330,111 +330,111 @@ msgid "End new design preview"
 msgstr ""
 
 #: inc/design.php:70
-#: inc/design.php:300
+#: inc/design.php:331
 msgid "Preview new design"
 msgstr ""
 
-#: inc/design.php:258
+#: inc/design.php:289
 msgid "Header: main menu (new design)"
 msgstr ""
 
-#: inc/design.php:259
+#: inc/design.php:290
 msgid "Lists: category filters (new design)"
 msgstr ""
 
-#: inc/design.php:260
+#: inc/design.php:291
 msgid "Front page: topic chips (new design)"
 msgstr ""
 
-#: inc/design.php:261
+#: inc/design.php:292
 msgid "Footer: legal pages (new design)"
 msgstr ""
 
-#: inc/design.php:292
+#: inc/design.php:323
 msgid "Design"
 msgstr ""
 
-#: inc/design.php:295
+#: inc/design.php:326
 msgid "Classic"
 msgstr ""
 
-#: inc/design.php:296
+#: inc/design.php:327
 msgid "New (tiles)"
 msgstr ""
 
-#: inc/design.php:299
+#: inc/design.php:330
 msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
 msgstr ""
 
-#: inc/design.php:305
+#: inc/design.php:336
 msgid "Tags in the topic strip"
 msgstr ""
 
-#: inc/design.php:310
+#: inc/design.php:341
 msgid "Most articles overall"
 msgstr ""
 
-#: inc/design.php:311
+#: inc/design.php:342
 msgid "Most articles, among the recently active"
 msgstr ""
 
-#: inc/design.php:312
+#: inc/design.php:343
 msgid "Latest articles, with a minimum number"
 msgstr ""
 
-#: inc/design.php:313
+#: inc/design.php:344
 msgid "Chosen by hand"
 msgstr ""
 
-#: inc/design.php:321
+#: inc/design.php:352
 msgid "Recently active: days"
 msgstr ""
 
-#: inc/design.php:325
+#: inc/design.php:356
 msgid "Latest articles: minimum number"
 msgstr ""
 
-#: inc/design.php:329
+#: inc/design.php:360
 msgid "Chosen by hand: tags"
 msgstr ""
 
-#: inc/design.php:332
+#: inc/design.php:363
 msgid "Names, slugs or IDs, comma separated, shown in this order."
 msgstr ""
 
-#: inc/design.php:336
+#: inc/design.php:367
 msgid "Tags to leave out of the topic tiles"
 msgstr ""
 
-#: inc/design.php:339
+#: inc/design.php:370
 msgid "Names, slugs or IDs, comma separated. They are left out of the topic tiles only; everywhere else they show as usual."
 msgstr ""
 
-#: inc/design.php:343
+#: inc/design.php:374
 msgid "Topics page"
 msgstr ""
 
-#: inc/design.php:345
+#: inc/design.php:376
 msgid "— none —"
 msgstr ""
 
-#: inc/design.php:346
+#: inc/design.php:377
 msgid "In the new design this page starts with the topics that have the most articles, then all the others."
 msgstr ""
 
-#: inc/design.php:350
+#: inc/design.php:381
 msgid "Logo for light backgrounds"
 msgstr ""
 
-#: inc/design.php:353
+#: inc/design.php:384
 msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
 msgstr ""
 
-#: inc/design.php:357
+#: inc/design.php:388
 msgid "Support button"
 msgstr ""
 
-#: inc/design.php:360
+#: inc/design.php:391
 msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
@@ -697,72 +697,72 @@ msgstr ""
 msgid "Optional. Full link of a podcast feed; overrides the automatic one."
 msgstr ""
 
-#: inc/settings.php:99
-#: inc/settings.php:109
+#: inc/settings.php:100
+#: inc/settings.php:110
 msgid "Theme settings"
 msgstr ""
 
-#: inc/settings.php:116
+#: inc/settings.php:117
 msgid "Fediverse instances to embed"
 msgstr ""
 
-#: inc/settings.php:119
+#: inc/settings.php:120
 msgid "One per line (PeerTube, Mastodon and others). A link to a video or post of these instances, on its own line in an article, shows as a player or card. Add only instances you trust."
 msgstr ""
 
-#: inc/settings.php:123
+#: inc/settings.php:124
 msgid "Video platform address"
 msgstr ""
 
-#: inc/settings.php:126
+#: inc/settings.php:127
 msgid "Your PeerTube website. It adds “Video platform” to the account menu, and cards that link there can preview the live programme. Empty: neither."
 msgstr ""
 
-#: inc/settings.php:130
+#: inc/settings.php:131
 msgid "Live programme status URL"
 msgstr ""
 
-#: inc/settings.php:133
+#: inc/settings.php:134
 msgid "Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block."
 msgstr ""
 
-#: inc/settings.php:137
+#: inc/settings.php:138
 msgid "Live programme page"
 msgstr ""
 
-#: inc/settings.php:140
+#: inc/settings.php:141
 msgid "Where a click on the video preview leads. Empty: the /p/tv page of the status address above."
 msgstr ""
 
-#: inc/settings.php:144
+#: inc/settings.php:145
 msgid "Feeds"
 msgstr ""
 
-#: inc/settings.php:146
+#: inc/settings.php:147
 msgid "Show the featured image and the subtitle above the text"
 msgstr ""
 
-#: inc/settings.php:147
+#: inc/settings.php:148
 msgid "Applies to feeds that carry the full text of articles."
 msgstr ""
 
-#: inc/settings.php:151
+#: inc/settings.php:152
 msgid "Matomo: views column"
 msgstr ""
 
-#: inc/settings.php:154
+#: inc/settings.php:155
 msgid "Matomo site id of this site. Above 0, Posts shows a sortable Views column with the page views Matomo counted. Articles are matched by the post id at the start of their address."
 msgstr ""
 
-#: inc/settings.php:156
+#: inc/settings.php:157
 msgid "Matomo database"
 msgstr ""
 
-#: inc/settings.php:158
+#: inc/settings.php:159
 msgid "Table prefix"
 msgstr ""
 
-#: inc/settings.php:161
+#: inc/settings.php:162
 msgid "Empty database: the WordPress one. The WordPress database user needs read access to it."
 msgstr ""
 
@@ -1024,26 +1024,38 @@ msgid "Search results, paging and filters still show products."
 msgstr ""
 
 #: inc/site-options.php:229
-msgid "WooCommerce: My Account"
+msgid "WooCommerce: end of subscriptions"
 msgstr ""
 
 #: inc/site-options.php:231
-msgid "Add “My cart” to the account menu, with the number of items in it"
+msgid "Close ended subscriptions before charging renewals"
 msgstr ""
 
 #: inc/site-options.php:232
-msgid "Signed out: one sign-in button instead of the login and register forms"
+msgid "For Subscriptions For WooCommerce: without it a subscription with a duration can be charged once more after its end."
 msgstr ""
 
-#: inc/site-options.php:233
-msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
-msgstr ""
-
-#: inc/site-options.php:235
-msgid "Text above the button"
+#: inc/site-options.php:236
+msgid "WooCommerce: My Account"
 msgstr ""
 
 #: inc/site-options.php:238
+msgid "Add “My cart” to the account menu, with the number of items in it"
+msgstr ""
+
+#: inc/site-options.php:239
+msgid "Signed out: one sign-in button instead of the login and register forms"
+msgstr ""
+
+#: inc/site-options.php:240
+msgid "For sites where accounts live in an external sign-in (Keycloak and the like). wp-login.php stays as it is."
+msgstr ""
+
+#: inc/site-options.php:242
+msgid "Text above the button"
+msgstr ""
+
+#: inc/site-options.php:245
 msgid "Hide the empty “Memberships” tab of Subscriptions For WooCommerce"
 msgstr ""
 
@@ -1447,10 +1459,6 @@ msgstr ""
 #: patterns/tiles-single.php:3
 msgctxt "Pattern title"
 msgid "Article (new design)"
-msgstr ""
-
-#: tools/newspaper-to-blocks.php:533
-msgid "Load more"
 msgstr ""
 
 #: assets/js/editor-video.js:25
