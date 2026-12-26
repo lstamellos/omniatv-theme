@@ -79,7 +79,8 @@
 		}
 		function fit() {
 			field.style.height = 'auto';
-			field.style.height = field.scrollHeight + 'px';
+			// scrollHeight leaves out the border, which the height includes.
+			field.style.height = field.scrollHeight + field.offsetHeight - field.clientHeight + 'px';
 		}
 		function canvas() {
 			var frame = document.querySelector( 'iframe[name="editor-canvas"]' );
@@ -112,6 +113,9 @@
 			} );
 			title.insertAdjacentElement( 'afterend', field );
 			fit();
+			// The lines wrap differently when the canvas is resized or the font arrives.
+			doc.defaultView.addEventListener( 'resize', fit );
+			doc.fonts.ready.then( fit );
 		}
 
 		var queued = false;

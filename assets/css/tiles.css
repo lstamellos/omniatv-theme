@@ -438,7 +438,7 @@ body.otv-tiles .otv-pagination .page-numbers.current { background: var(--ot-dark
 
 /* Buttons and form fields (also those of plugins) */
 body.otv-tiles :is(.wp-element-button, a.button, button.button, input.button, input[type="submit"].button, a.woocommerce-button, button.woocommerce-button, #respond input#submit, .wc-block-components-button:not(.is-link)) { border-radius: 999px; padding: 11px 22px; font-family: var(--ot-strong); font-weight: var(--ot-w-strong); }
-body.otv-tiles :is(input[type="text"], input[type="email"], input[type="url"], input[type="search"], input[type="password"], input[type="tel"], input[type="number"], select, textarea):not(.otv-search-wide input):not(.otv-header-search input) { border: 1px solid var(--ot-line); border-radius: 12px; background: var(--ot-tile); color: var(--ot-ink); }
+body.otv-tiles :is(input[type="text"], input[type="email"], input[type="url"], input[type="search"], input[type="password"], input[type="tel"], input[type="number"], select, textarea):not(.otv-search-wide input):not(.otv-header-search input):not(.otv-subtitle-field) { border: 1px solid var(--ot-line); border-radius: 12px; background: var(--ot-tile); color: var(--ot-ink); }
 
 /* ---------- Page frame ---------- */
 body.otv-tiles .otv-main { padding-bottom: 8px; background-color: var(--ot-bg) !important; }
@@ -452,7 +452,8 @@ body.otv-tiles main.otv-main.otv-page > * { max-width: 920px; }
 .otv-article { display: flex; flex-direction: column; gap: 18px; }
 .otv-article > * { margin: 0 !important; width: 100%; max-width: 100%; box-sizing: border-box; }
 body.otv-tiles .otv-article .otv-single-title { margin: 0 !important; font-size: clamp(30px, 5.2vw, 52px); line-height: 1.08; letter-spacing: -.035em; }
-body.otv-tiles .otv-article .otv-subtitle { color: var(--ot-muted); font-style: normal; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; }
+body.otv-tiles .otv-article .otv-subtitle,
+body.otv-tiles .otv-subtitle-field { color: var(--ot-muted); font-style: normal; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; }
 .otv-article__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .otv-article__meta .otv-byline { font-family: var(--ot-strong); font-size: 15px; font-weight: var(--ot-w-strong); }
 body.otv-tiles .otv-article__meta .otv-single-date { color: var(--ot-muted); font-size: 14px; }
@@ -591,6 +592,7 @@ body.otv-tiles .otv-content-box .otv-stories a { color: var(--ot-ink); }
 
 /* Standfirsts in the light face, headings of articles in the heading face. */
 body.otv-tiles .otv-article .otv-subtitle,
+body.otv-tiles .otv-subtitle-field,
 body.otv-tiles .otv-term-head__desc,
 body.otv-tiles .otv-st-lead__card .otv-st__meta,
 body.otv-tiles .otv-tfooter .wp-block-site-tagline,
