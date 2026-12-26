@@ -1,0 +1,58 @@
+/*
+ * Printing (media="print"), when "Reader view and printing" is on: the article
+ * on white paper, without what is only of use on a screen.
+ */
+
+@page { margin: 14mm 12mm; }
+
+html, body { background: #fff !important; color: #000 !important; }
+
+/* Site chrome, controls, forms and lists of other articles. */
+#wpadminbar,
+header.wp-block-template-part,
+footer.wp-block-template-part,
+.otv-header,
+.otv-footer,
+.otv-scheme,
+.otv-totop,
+.otv-share,
+.otv-series-links,
+.otv-sidebar,
+.otv-article__support,
+.otv-comments,
+.otv-related,
+.otv-postnav,
+.otv-lb__manage,
+.otv-play-ico,
+.skip-link,
+#otv-inapp,
+#cmplz-cookiebanner-container,
+.cmplz-manage-consent,
+dialog { display: none !important; }
+
+/* One column over the whole sheet. */
+.otv-main,
+.otv-main .wp-block-columns,
+.otv-main .wp-block-column,
+.otv-single-cols,
+.otv-article,
+.otv-article-foot { display: block !important; width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
+
+.otv-main *,
+.otv-main {
+	background-color: transparent !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+
+.otv-content-box { border: 0 !important; margin: 6mm 0 0 !important; padding: 0 !important; font-size: 11.5pt; line-height: 1.55; }
+.otv-content-box > * { max-width: none !important; margin-inline: 0 !important; }
+
+/* Pictures fit the sheet; nothing is cut across two pages where it can be helped. */
+img, video { max-width: 100% !important; }
+.otv-featured-media img { max-height: 110mm; }
+figure, img, blockquote, pre, table tr, .otv-video { break-inside: avoid; }
+h1, h2, h3, h4, h5, h6, .otv-subtitle { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+a { color: inherit !important; }
+.otv-content-box a, .otv-source a { text-decoration: underline; }

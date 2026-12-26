@@ -1992,3 +1992,15 @@ msgstr ""
 #: assets/js/editor-blocks.js
 msgid "not published, not shown"
 msgstr ""
+
+#: inc/settings.php
+msgid "Reader view and printing"
+msgstr ""
+
+#: inc/settings.php
+msgid "Complete articles in reader views, and clean printing"
+msgstr ""
+
+#: inc/settings.php
+msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
+msgstr ""

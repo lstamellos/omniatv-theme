@@ -30,7 +30,8 @@ function otv_settings_table(): array {
 		'otv_logo_light'            => $url,
 		'otv_support_url'           => $url,
 		'otv_support_product'       => $id,
-		/* Video, embeds, feeds. */
+		/* Video, embeds, feeds, reading. */
+		'otv_reading'               => $flag,
 		'otv_oembed_instances'      => array( 'string', static fn( $list ) => implode( "\n", otv_share_domains( (string) $list ) ), '' ),
 		'otv_peertube_url'          => $url,
 		'otv_stream_status_url'     => $url,
@@ -150,6 +151,13 @@ function otv_settings_page(): void {
 					<td>
 						<label><input type="checkbox" name="otv_feed_media" value="1" <?php checked( (bool) get_option( 'otv_feed_media' ) ); ?>> <?php esc_html_e( 'Show the featured image and the subtitle above the text', 'omniatv-theme' ); ?></label>
 						<p class="description"><?php esc_html_e( 'Applies to feeds that carry the full text of articles.', 'omniatv-theme' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Reader view and printing', 'omniatv-theme' ); ?></th>
+					<td>
+						<label><input type="checkbox" name="otv_reading" value="1" <?php checked( (bool) get_option( 'otv_reading' ) ); ?>> <?php esc_html_e( 'Complete articles in reader views, and clean printing', 'omniatv-theme' ); ?></label>
+						<p class="description"><?php esc_html_e( 'The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours.', 'omniatv-theme' ); ?></p>
 					</td>
 				</tr>
 				<tr>
