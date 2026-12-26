@@ -261,19 +261,33 @@ function otv_forum_assemble( array $blocks, array $args ): string {
 	$text = static fn( $b ) => $b['url'] ?? $b['out'];
 	// Room left for the article once the fixed lines and the fold's tags are counted.
 	$room = $args['max'] - 2 * mb_strlen( $args['head'] ) - mb_strlen( $args['media'] . $args['fold'] . $args['rest'] ) - 100;
-	$cut  = false;
-	$fit  = static function ( array $list ) use ( &$room, &$cut, $text ) {
+	// The images of a block, to keep when its text does not fit under the limit.
+	$pictures = static function ( array $b ) use ( $text ) {
+		if ( 0 === strpos( $text( $b ), '<p><img' ) ) {
+			return $text( $b );
+		}
+		return preg_match_all( '/<img [^>]*>/', $text( $b ), $m ) ? '<p>' . implode( '', $m[0] ) . '</p>' : '';
+	};
+	foreach ( array_merge( $first, $later ) as $block ) {
+		$picture = $pictures( $block );
+		$room   -= '' === $picture ? 0 : mb_strlen( $picture ) + 2;
+	}
+	$cut = false;
+	$fit = static function ( array $list ) use ( &$room, &$cut, $text, $pictures ) {
 		$kept = array();
 		foreach ( $list as $block ) {
-			$size = mb_strlen( $text( $block ) ) + 2;
-			if ( $cut || $size > $room ) {
-				$cut = true;
-				break;
+			$picture  = $pictures( $block );
+			$reserved = '' === $picture ? 0 : mb_strlen( $picture ) + 2;
+			$size     = mb_strlen( $text( $block ) ) + 2;
+			if ( ! $cut && $size <= $room + $reserved ) {
+				$room  -= $size - $reserved;
+				$kept[] = $text( $block );
+				continue;
 			}
-			$room  -= $size;
-			$kept[] = $text( $block );
+			$cut    = true;
+			$kept[] = $picture;
 		}
-		return $kept;
+		return array_values( array_filter( $kept, 'strlen' ) );
 	};
 	$first = $fit( $first );
 	$later = $fit( $later );

@@ -46,4 +46,9 @@ check( 'long-read cut under the limit', mb_strlen( $t ) <= OTV_FORUM_MAX && fals
 $t = otv_forum_assemble( array( $p( 40000 ) ), $args );
 check( 'one huge block: link instead', "HEAD\n\nMEDIA\n\nREST\n\n<hr>\n\nHEAD" === $t );
 
+$pic  = array( 'out' => '<p><img src="https://e.org/late.jpg" alt=""><br><em>Cap</em></p>', 'chars' => 3 );
+$in   = array( 'out' => '<blockquote><p>' . str_repeat( 'q', 900 ) . '<img src="https://e.org/quoted.jpg" alt=""></p></blockquote>', 'chars' => 900 );
+$t    = otv_forum_assemble( array_merge( array_fill( 0, 50, $p( 1000 ) ), array( $pic, $in ) ), $args );
+check( 'images after the cut stay', false !== strpos( $t, $pic['out'] ) && false !== strpos( $t, '<p><img src="https://e.org/quoted.jpg" alt=""></p>' ) && strpos( $t, 'late.jpg' ) < strpos( $t, 'REST' ) && mb_strlen( $t ) <= OTV_FORUM_MAX );
+
 exit( $failed ? 1 : 0 );
