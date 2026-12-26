@@ -107,6 +107,18 @@ function otv_liveblog_css_text( string $value ): string {
  * the plugin's container into the block and sets the page size. The plugin
  * registers its script after the template is built, so attach to it once it is there.
  */
+/**
+ * A value of this request only, which marks the block's own element: article
+ * text written earlier cannot pass for it.
+ */
+function otv_liveblog_key(): string {
+	static $key = '';
+	if ( '' === $key ) {
+		$key = wp_generate_password( 16, false );
+	}
+	return $key;
+}
+
 function otv_liveblog_attach_script(): void {
 	static $done = false;
 	if ( $done ) {
@@ -122,6 +134,7 @@ function otv_liveblog_attach_script(): void {
 	$done = true;
 	$file = OTV_DIR . '/blocks/liveblog/view.js';
 	if ( is_readable( $file ) ) {
+		wp_add_inline_script( 'liveblog', 'window.otvLbKey=' . wp_json_encode( otv_liveblog_key() ) . ';', 'before' );
 		wp_add_inline_script( 'liveblog', (string) file_get_contents( $file ), 'before' );
 	}
 }

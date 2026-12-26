@@ -3,7 +3,7 @@
 	'use strict';
 
 	var doc = document;
-	var slot = doc.querySelector( '[data-otv-lb]' );
+	var slot = doc.querySelector( '[data-otv-lb-key="' + window.otvLbKey + '"]' );
 	var cfg;
 	try { cfg = JSON.parse( slot.getAttribute( 'data-otv-lb' ) ); } catch ( err ) { return; }
 

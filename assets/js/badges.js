@@ -19,11 +19,11 @@
 	function paint( counts ) {
 		doc.querySelectorAll( '[data-otv-badge]' ).forEach( function ( link ) {
 			var n = counts[ link.getAttribute( 'data-otv-badge' ) ] | 0;
-			if ( n < 1 || link.querySelector( '.otv-badge' ) ) {
+			if ( n < 1 || link.querySelector( '.otv-unread' ) ) {
 				return;
 			}
 			var badge = doc.createElement( 'span' );
-			badge.className = 'otv-badge';
+			badge.className = 'otv-unread';
 			badge.textContent = n > 99 ? '99+' : n;
 			badge.appendChild( hidden( ' ' + cfg.label ) );
 			link.appendChild( badge );

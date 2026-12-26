@@ -11,7 +11,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Check that the tag matches the theme version
         run: |
@@ -28,6 +28,7 @@ jobs:
           mkdir -p build
           git archive --format=tar --prefix="$SLUG/" HEAD | tar xf - -C build
           python3 tools/minify.py "build/$SLUG"
+          python3 tools/blocks_manifest.py "build/$SLUG"
           rm -rf "build/$SLUG/tools" "build/$SLUG/.github"
           (cd build && zip -qr "../$SLUG.zip" "$SLUG")
           unzip -l "$SLUG.zip" | tail -1

@@ -120,13 +120,18 @@ add_filter(
  * instead of the ones it comes with.
  */
 function otv_has_own_fonts(): bool {
-	foreach ( array( 'body', 'heading' ) as $role ) {
-		$path = array( 'custom', 'font', $role );
-		if ( wp_get_global_settings( $path ) !== wp_get_global_settings( $path, array( 'origin' => 'base' ) ) ) {
-			return true;
+	static $own = null;
+	if ( null === $own ) {
+		$own = false;
+		foreach ( array( 'body', 'heading' ) as $role ) {
+			$path = array( 'custom', 'font', $role );
+			if ( wp_get_global_settings( $path ) !== wp_get_global_settings( $path, array( 'origin' => 'base' ) ) ) {
+				$own = true;
+				break;
+			}
 		}
 	}
-	return false;
+	return $own;
 }
 
 /*
@@ -200,7 +205,7 @@ add_filter(
 	'pre_render_block',
 	static function ( $html, $block ) {
 		$class = (string) ( $block['attrs']['className'] ?? '' );
-		return ! otv_is_tiles() && ! is_admin() && preg_match( '/(?:^|\s)otv-new-only(?:\s|$)/', $class ) ? '' : $html;
+		return preg_match( '/(?:^|\s)otv-new-only(?:\s|$)/', $class ) && ! otv_is_tiles() && ! is_admin() ? '' : $html;
 	},
 	10,
 	2
@@ -268,109 +273,18 @@ function otv_crowdfunding_percent( int $product_id ): ?float {
 		|| (float) get_post_meta( $product_id, '_alg_crowdfunding_goal_sum', true ) <= 0 ) {
 		return null;
 	}
+	// The plugin adds up the orders each time: keep the answer for five minutes.
+	$key    = 'otv_cfb_pct_' . $product_id;
+	$cached = get_transient( $key );
+	if ( is_array( $cached ) ) {
+		return $cached[0];
+	}
 	$raw = do_shortcode( sprintf( '[product_crowdfunding_total_sum product_id="%d" type="percent" round_precision="0" show_if_zero="yes"]', $product_id ) );
 	$raw = str_replace( ',', '.', trim( html_entity_decode( wp_strip_all_tags( (string) $raw ), ENT_QUOTES ) ) );
-	return preg_match( '/-?\d+(?:\.\d+)?/', $raw, $m ) ? max( 0.0, (float) $m[0] ) : null;
+	$percent = preg_match( '/-?\d+(?:\.\d+)?/', $raw, $m ) ? max( 0.0, (float) $m[0] ) : null;
+	set_transient( $key, array( $percent ), 5 * MINUTE_IN_SECONDS );
+	return $percent;
 }
-
-/* Settings. */
-add_action(
-	'admin_init',
-	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_design',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => static fn( $v ) => 'tiles' === $v ? 'tiles' : '',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_topics_mode',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => static fn( $v ) => in_array( $v, array( 'total', 'active', 'recent', 'manual' ), true ) ? $v : 'active',
-				'default'           => 'active',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_topics_days',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 90,
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_topics_min',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 5,
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_topics_manual',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_hidden_topics',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
-				'default'           => '',
-			)
-		);
-		foreach ( array( 'otv_topics_page' ) as $otv_id_option ) {
-			register_setting(
-				'otv_settings',
-				$otv_id_option,
-				array(
-					'type'              => 'integer',
-					'sanitize_callback' => 'absint',
-					'default'           => 0,
-				)
-			);
-		}
-		register_setting(
-			'otv_settings',
-			'otv_logo_light',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'esc_url_raw',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_support_url',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'esc_url_raw',
-				'default'           => '',
-			)
-		);
-		register_setting(
-			'otv_settings',
-			'otv_support_product',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 0,
-			)
-		);
-	}
-);
 
 function otv_design_rows(): void {
 	?>
@@ -443,11 +357,7 @@ function otv_design_rows(): void {
 		<th scope="row"><label for="otv-support-url"><?php esc_html_e( 'Support button', 'omniatv-theme' ); ?></label></th>
 		<td>
 			<input id="otv-support-url" type="url" name="otv_support_url" class="regular-text" placeholder="https://example.org/support/" value="<?php echo esc_attr( (string) get_option( 'otv_support_url', '' ) ); ?>">
-			<p>
-				<label for="otv-support-product"><?php esc_html_e( 'Crowdfunding product ID', 'omniatv-theme' ); ?></label>
-				<input id="otv-support-product" type="number" min="0" name="otv_support_product" class="small-text" value="<?php echo esc_attr( (string) (int) get_option( 'otv_support_product', 0 ) ); ?>">
-			</p>
-			<p class="description"><?php esc_html_e( 'Used by the support buttons of the new design. With a product ID they also show the funding progress. Both empty: no support buttons.', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<?php

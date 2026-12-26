@@ -115,7 +115,8 @@ if ( ! empty( $otv_a['keyEvents'] ) && ! did_action( 'otv_liveblog_keys' ) ) {
 }
 
 $otv_out .= sprintf(
-	'<div class="otv-lb__slot" data-otv-lb="%s">%s</div>',
+	'<div class="otv-lb__slot" data-otv-lb-key="%s" data-otv-lb="%s">%s</div>',
+	esc_attr( otv_liveblog_key() ),
 	esc_attr( wp_json_encode( array( 'post' => $otv_post_id, 'perPage' => $otv_per ) ) ),
 	$otv_slot
 );

@@ -288,8 +288,9 @@ add_action(
  * When a video is set and the post has no featured image, download the
  * provider's thumbnail and use it, like Newspaper did. Runs once per URL.
  */
+// After the meta: the block editor saves it through REST, later than save_post.
 add_action(
-	'save_post',
+	'wp_after_insert_post',
 	static function ( $post_id, $post ) {
 		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || 'trash' === $post->post_status ) {
 			return;

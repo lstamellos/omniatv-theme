@@ -11,29 +11,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/*
+ * The form of [otv_support_form] sits in cached pages, where a nonce of the
+ * subscriptions plugin goes stale and the plugin then drops the addition to the
+ * cart without a word. It gets a fresh one here, when the form arrives. Adding
+ * to the cart has no nonce in WooCommerce either.
+ */
 add_action(
-	'admin_init',
+	'wp_loaded',
 	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_support_product',
-			array(
-				'type'              => 'integer',
-				'sanitize_callback' => 'absint',
-				'default'           => 0,
-			)
-		);
-	}
+		if ( isset( $_POST['otv_support_form'], $_POST['add-to-cart'] ) && absint( $_POST['add-to-cart'] ) === otv_sub_product_id() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$_POST['wps_wsp_before_atc_nonce']    = wp_create_nonce( 'wps_wsp_before_atc_nonce' );
+			$_REQUEST['wps_wsp_before_atc_nonce'] = $_POST['wps_wsp_before_atc_nonce'];
+		}
+	},
+	5
 );
 
 /** The product, or 0. */
 function otv_sub_product_id(): int {
 	return absint( get_option( 'otv_support_product', 0 ) );
-}
-
-/* A must-use plugin of a site that did this before the theme did wins. */
-if ( defined( 'OTV_OPEN_SUB_PRODUCT' ) ) {
-	return;
 }
 
 add_action(
@@ -96,7 +93,7 @@ add_action(
 		add_filter(
 			'wps_sfw_check_subscription_product_type',
 			static function ( $is_subscription, $product ) {
-				return empty( $product->otv_once ) ? $is_subscription : false;
+				return $product instanceof WC_Product && $product->get_meta( '_otv_once' ) ? false : $is_subscription;
 			},
 			20,
 			2
@@ -183,7 +180,8 @@ function otv_sub_is_once( $item ): bool {
 /** Marks a one-off cart item so the subscriptions plugin leaves it alone. */
 function otv_sub_mark_once( $item ) {
 	if ( isset( $item['data'] ) && otv_sub_is_once( $item ) ) {
-		$item['data']->otv_once = true;
+		// Meta on this cart object only (copied with it, never saved): PHP 8.2 deprecates new properties.
+		$item['data']->update_meta_data( '_otv_once', '1' );
 	}
 	return $item;
 }
@@ -226,14 +224,14 @@ function otv_sub_support_form( $atts = array() ): string {
 			. ' <input type="number" name="wps_wsp_expiry_number" min="1" step="1" placeholder="' . esc_attr__( 'no end', 'omniatv-theme' ) . '"> '
 			. esc_html__( 'months', 'omniatv-theme' ) . '</label>'
 			. '<input type="hidden" name="wps_wsp_expiry_number_interval" value="month">'
-			. '<input type="hidden" name="wps_wsp_before_atc_nonce" value="' . esc_attr( wp_create_nonce( 'wps_wsp_before_atc_nonce' ) ) . '">'
+			. '<input type="hidden" name="otv_support_form" value="1">'
 			. '</details>';
 	}
 
 	return '<form class="otv-sf" method="post" action="' . esc_url( get_permalink( $id ) ) . '">'
 		. '<input type="hidden" name="quantity" value="1">'
-		. '<span><label class="screen-reader-text" for="' . esc_attr( $field ) . '">' . esc_html__( 'Amount in euros', 'omniatv-theme' ) . '</label>'
-		. '<input type="number" id="' . esc_attr( $field ) . '" name="alg_open_price" required step="1" min="' . esc_attr( $min ? $min : 1 ) . '" value="' . esc_attr( $default ? $default : 10 ) . '"> &euro;</span>'
+		. '<span><label class="screen-reader-text" for="' . esc_attr( $field ) . '">' . esc_html__( 'Amount', 'omniatv-theme' ) . '</label>'
+		. '<input type="number" id="' . esc_attr( $field ) . '" name="alg_open_price" required step="1" min="' . esc_attr( $min ? $min : 1 ) . '" value="' . esc_attr( $default ? $default : 10 ) . '"> ' . esc_html( get_woocommerce_currency_symbol() ) . '</span>'
 		. '<fieldset class="otv-seg"><legend class="screen-reader-text">' . esc_html__( 'Frequency', 'omniatv-theme' ) . '</legend>'
 		. '<label><input type="radio" name="otv_frequency" value="once" required><span>' . esc_html__( 'Once', 'omniatv-theme' ) . '</span></label>'
 		. '<label><input type="radio" name="otv_frequency" value="month" required checked><span>' . esc_html__( 'Every month', 'omniatv-theme' ) . '</span></label>'

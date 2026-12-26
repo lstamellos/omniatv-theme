@@ -12,21 +12,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action(
-	'admin_init',
-	static function () {
-		register_setting(
-			'otv_settings',
-			'otv_account_cart',
-			array(
-				'type'              => 'boolean',
-				'sanitize_callback' => static fn( $on ) => $on ? '1' : '',
-				'default'           => false,
-			)
-		);
-	}
-);
-
 function otv_cart_link_enabled(): bool {
 	return (bool) get_option( 'otv_account_cart' ) && function_exists( 'WC' ) && function_exists( 'wc_get_cart_url' );
 }

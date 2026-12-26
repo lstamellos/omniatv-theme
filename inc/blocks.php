@@ -20,6 +20,10 @@ add_action(
 			otv_asset_version( 'assets/js/editor-blocks.js' ),
 			true
 		);
+		// Releases carry all block.json files as one PHP array (tools/blocks_manifest.py).
+		if ( is_readable( OTV_DIR . '/blocks/blocks-manifest.php' ) ) {
+			wp_register_block_metadata_collection( OTV_DIR . '/blocks', OTV_DIR . '/blocks/blocks-manifest.php' );
+		}
 		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
 			$type = register_block_type( dirname( $file ) );
 			// Files of a block served with the theme's version, not WordPress's: a changed file is fetched again after an update.

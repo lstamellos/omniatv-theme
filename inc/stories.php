@@ -294,7 +294,7 @@ function otv_stories_render( array $a ): string {
 					'' !== $intro ? wp_trim_words( $intro, 30 ) : '',
 					$names,
 					/* translators: %d: minutes of reading. */
-					sprintf( _n( '%d minute', '%d minutes', otv_stories_minutes( $post ), 'omniatv-theme' ), otv_stories_minutes( $post ) ),
+					otv_minutes_label( $post ),
 				)
 			);
 			$big = '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
@@ -314,8 +314,7 @@ function otv_stories_render( array $a ): string {
 				return '';
 			}
 			if ( '' === $url ) {
-				$page = (int) get_option( 'page_for_posts' );
-				$url  = $page ? (string) get_permalink( $page ) : '';
+				$url = otv_posts_page_url();
 			}
 			$items = '';
 			foreach ( $posts as $post ) {
@@ -400,8 +399,7 @@ function otv_stories_render( array $a ): string {
 					$date = '<span class="otv-st__meta">' . esc_html( sprintf( __( 'Latest article %s', 'omniatv-theme' ), wp_date( _x( 'd/m', 'short date', 'omniatv-theme' ), $dates[ $term->term_id ] ) ) ) . '</span>';
 				}
 				$number = number_format_i18n( $term->count );
-				/* translators: %s: number of articles. */
-				$spoken = sprintf( _n( '%s article', '%s articles', $term->count, 'omniatv-theme' ), $number );
+				$spoken = otv_articles_label( $term->count );
 				$total  = '<span class="otv-st__count"><span aria-hidden="true">' . esc_html( $number ) . '</span><span class="screen-reader-text">' . esc_html( $spoken ) . '</span></span>';
 				$items .= '<li><a class="otv-tile" href="' . esc_url( $link ) . '">' . $total . '<span class="otv-st__title">' . esc_html( $term->name ) . '</span>' . $date . '</a></li>';
 			}
@@ -418,8 +416,7 @@ function otv_stories_render( array $a ): string {
 				if ( is_wp_error( $link ) ) {
 					continue;
 				}
-				/* translators: %s: number of articles. */
-				$number = sprintf( _n( '%s article', '%s articles', $term->count, 'omniatv-theme' ), number_format_i18n( $term->count ) );
+				$number = otv_articles_label( $term->count );
 				$items .= '<li><a class="otv-tile" href="' . esc_url( $link ) . '"><span class="otv-st__title">' . esc_html( $term->name ) . '</span><span class="otv-st__meta">' . esc_html( $number ) . '</span></a></li>';
 			}
 			return $items ? '<section class="otv-st-index">' . otv_stories_head( $title, $url, $more ) . '<ul>' . $items . '</ul></section>' : '';

@@ -28,42 +28,6 @@ function otv_inapp_icons(): array {
 	);
 }
 
-add_action(
-	'admin_init',
-	static function () {
-		$text = array( 'string', 'sanitize_text_field', '' );
-		$flag = array( 'boolean', static fn( $on ) => $on ? '1' : '', false );
-		$icon = array(
-			'string',
-			static function ( $value ) {
-				$value = sanitize_key( (string) $value );
-				return ( 'custom' === $value || isset( otv_inapp_icons()[ $value ] ) ) ? $value : '';
-			},
-			'external',
-		);
-		$fields = array(
-			'otv_inapp_banner'    => $flag,
-			'otv_inapp_account'   => $flag,
-			'otv_inapp_message'   => $text,
-			'otv_inapp_button'    => $text,
-			'otv_inapp_hint'      => $text,
-			'otv_inapp_icon'      => $icon,
-			'otv_inapp_icon_id'   => array( 'integer', 'absint', 0 ),
-		);
-		foreach ( $fields as $name => $field ) {
-			register_setting(
-				'otv_settings',
-				$name,
-				array(
-					'type'              => $field[0],
-					'sanitize_callback' => $field[1],
-					'default'           => $field[2],
-				)
-			);
-		}
-	}
-);
-
 /** The pages the notice may appear on: all, or only sign-in / account / checkout. */
 function otv_inapp_applies(): bool {
 	if ( ! get_option( 'otv_inapp_banner' ) || is_admin() || is_feed() || is_embed() || is_customize_preview() ) {

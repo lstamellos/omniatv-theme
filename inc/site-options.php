@@ -10,32 +10,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action(
-	'admin_init',
-	static function () {
-		$fields = array(
-			'otv_liveblog_archive_days' => array( 'integer', 'absint', 0 ),
-			'otv_webp_sizes'            => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_campaign_category'     => array( 'string', 'sanitize_title', '' ),
-			'otv_matomo_tracking'       => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_matomo_url'            => array( 'string', 'esc_url_raw', '' ),
-			'otv_yoast_no_wordcount'    => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_single_signin'         => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-			'otv_signin_text'           => array( 'string', 'sanitize_text_field', '' ),
-			'otv_hide_memberships'      => array( 'boolean', static fn( $on ) => $on ? '1' : '', false ),
-		);
-		foreach ( $fields as $name => $field ) {
-			register_setting(
-				'otv_settings',
-				$name,
-				array(
-					'type'              => $field[0],
-					'sanitize_callback' => $field[1],
-					'default'           => $field[2],
-				)
-			);
-		}
-	}
+/*
+ * The address decides which script every page loads: changing it takes
+ * the right to put scripts in pages (on a network, super admins).
+ */
+add_filter(
+	'pre_update_option_otv_matomo_url',
+	static function ( $value, $old ) {
+		return ! get_current_user_id() || current_user_can( 'unfiltered_html' ) ? $value : $old;
+	},
+	10,
+	2
 );
 
 /* Liveblogs end on their own this many days after the last entry. */
@@ -86,7 +71,7 @@ add_action(
 		}
 		$url = (string) get_option( 'otv_matomo_url', '' );
 		if ( '' === $url ) {
-			$url = preg_replace( '~^(https?://[^/]+).*$~', '$1', home_url( '/' ) ) . '/analytics/';
+			$url = otv_url_origin( home_url( '/' ) ) . '/analytics/';
 		}
 		printf(
 			"<script>var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u=%s;_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','%d']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s)})();</script>\n",
@@ -196,7 +181,7 @@ function otv_site_options_rows(): void {
 			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it.', 'omniatv-theme' ); ?></p>
 			<p>
 				<label for="otv-matomo-url"><?php esc_html_e( 'Matomo address', 'omniatv-theme' ); ?></label>
-				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
+				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" <?php wp_readonly( ! current_user_can( 'unfiltered_html' ) ); ?> value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
 			</p>
 			<p class="description"><?php esc_html_e( 'Empty: /analytics/ on this website’s own domain.', 'omniatv-theme' ); ?></p>
 		</td>
@@ -223,6 +208,14 @@ function otv_site_options_rows(): void {
 			<p><label for="otv-switch-plans"><?php esc_html_e( 'Plans offered a change to monthly', 'omniatv-theme' ); ?></label><br>
 			<textarea id="otv-switch-plans" name="otv_switch_plans" rows="4" class="regular-text code"><?php echo esc_textarea( (string) get_option( 'otv_switch_plans', '' ) ); ?></textarea></p>
 			<p class="description"><?php esc_html_e( 'One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'The change is offered only for subscriptions paid with Stripe.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: subscriber roles', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_sub_role_fix" value="1" <?php checked( (bool) get_option( 'otv_sub_role_fix' ) ); ?>> <?php esc_html_e( 'Read the role “none” of Subscriptions For WooCommerce Pro as no role', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'The plugin stores “none” for “Choose any role” and then gives it to the subscriber as a role.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>

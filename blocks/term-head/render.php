@@ -43,7 +43,7 @@ if ( $otv_term instanceof WP_Term ) {
 $otv_meta = array();
 if ( ! empty( $attributes['showCount'] ) ) {
 	/* translators: %s: number of articles. */
-	$otv_meta[] = '<span class="otv-term-head__count">' . esc_html( sprintf( _n( '%s article', '%s articles', $otv_count, 'omniatv-theme' ), number_format_i18n( $otv_count ) ) ) . '</span>';
+	$otv_meta[] = '<span class="otv-term-head__count">' . esc_html( otv_articles_label( $otv_count ) ) . '</span>';
 }
 if ( ! empty( $attributes['showRss'] ) && $otv_feed ) {
 	$otv_meta[] = '<a class="otv-term-head__rss" href="' . esc_url( $otv_feed ) . '">RSS</a>';
