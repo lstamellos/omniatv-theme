@@ -123,6 +123,20 @@ function otv_conv_style( array $atts, array $supports ): array {
 	return array( 'style' => $style, 'css' => implode( ';', $css ), 'classes' => implode( ' ', $classes ) );
 }
 
+/**
+ * The bottom margin of a row's only column, '' when there is none or the row
+ * has several. The column block has no margin setting, so the row carries it.
+ */
+function otv_conv_column_margin( string $row ): string {
+	if ( 1 !== preg_match_all( '/\[vc_column(?:_inner)?(?=[\s\]])([^\]]*)\]/', preg_replace( '/\[vc_row_inner.*?\[\/vc_row_inner\]/s', '', $row ), $m ) ) {
+		return '';
+	}
+	$data  = otv_conv_decode( (string) ( shortcode_parse_atts( $m[1][0] )['tdc_css'] ?? '' ) );
+	$value = is_array( $data ) ? trim( (string) ( $data['all']['margin-bottom'] ?? '' ) ) : '';
+	$value = is_numeric( $value ) ? $value . 'px' : $value;
+	return preg_match( '/^-?[\d.]+(px|%|em|rem)$/', $value ) && (float) $value ? $value : '';
+}
+
 /** The class for a box whose builder settings center its content. */
 function otv_conv_align_class( array $atts ): string {
 	$data = otv_conv_decode( (string) ( $atts['tdc_css'] ?? '' ) );
@@ -147,7 +161,7 @@ function otv_conv_wrap( string $name, string $class, string $inner, array $atts,
 	$s     = otv_conv_style( $atts, $supports );
 	$block = array_filter( array( 'className' => $class ) ) + $attrs;
 	if ( $s['style'] ) {
-		$block['style'] = $s['style'];
+		$block['style'] = array_replace_recursive( $block['style'] ?? array(), $s['style'] );
 	}
 	if ( 'group' === $name ) {
 		$block['layout'] = array( 'type' => 'default' );
@@ -351,7 +365,7 @@ function otv_conv_raw_html( string $encoded ): string {
 	return otv_conv_block( 'html', array(), "<div class=\"otv-lay-html\">\n$html\n</div>" );
 }
 
-function otv_conv_button( array $atts, bool $center ): string {
+function otv_conv_button( array $atts, bool $center, bool $spaced = false ): string {
 	$url  = (string) ( $atts['button_url'] ?? '' );
 	$text = otv_conv_text( $atts['button_text'] ?? '' );
 	if ( '' === $url || '' === $text ) {
@@ -380,7 +394,12 @@ function otv_conv_button( array $atts, bool $center ): string {
 	if ( $center ) {
 		$group['layout'] = array( 'type' => 'flex', 'justifyContent' => 'center' );
 	}
-	return otv_conv_block( 'buttons', $group, "<div class=\"wp-block-buttons otv-lay-button\">\n$button</div>" );
+	$s = $spaced ? otv_conv_style( $atts, array( 'margin', 'padding' ) ) : array( 'style' => array(), 'css' => '' );
+	if ( $s['style'] ) {
+		$group['style'] = $s['style'];
+	}
+	$css = $s['css'] ? ' style="' . esc_attr( $s['css'] ) . '"' : '';
+	return otv_conv_block( 'buttons', $group, "<div class=\"wp-block-buttons otv-lay-button\"$css>\n$button</div>" );
 }
 
 function otv_conv_image( int $id, array $atts, string $url = '', int $height = 0, string $class = '', array $spacing = array() ): string {
@@ -546,9 +565,10 @@ function otv_conv_query( array $atts, int $cols, string $variant = '' ): string 
 	}
 
 	$template = otv_conv_class( $rows ? 'is-style-rows otv-lay-rows' : 'is-style-cards', 'otv-cols-' . $cols, $variant ? 'otv-lay-posts--' . $variant : '' );
-	// The element's own classes stay, for any custom CSS written against them.
-	$own      = array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( $atts['el_class'] ?? '' ) ) );
-	$wrapper  = otv_conv_class( 'otv-lay-posts', ...$own );
+	// The element's own classes stay, with the old list class beside them: custom
+	// CSS written for the previous renderer keeps matching.
+	$own     = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( $atts['el_class'] ?? '' ) ) ) );
+	$wrapper = otv_conv_class( 'otv-lay-posts', $own ? 'otv-np-posts' : '', ...array_values( $own ) );
 	$attrs    = array( 'queryId' => $query_id, 'query' => $query, 'className' => $wrapper );
 	if ( $nav ) {
 		$attrs['enhancedPagination'] = true;
@@ -634,7 +654,8 @@ function otv_conv_element( string $tag, array $atts, string $content ): string {
 			if ( in_array( $justify, array( 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly' ), true ) ) {
 				$row .= ' otv-lay-row--' . $justify;
 			}
-			return otv_conv_wrap( 'columns', otv_conv_class( $row, $class ), $body, $atts, array( 'margin', 'padding', 'background', 'border' ) );
+			$below = otv_conv_column_margin( $content );
+			return otv_conv_wrap( 'columns', otv_conv_class( $row, $class ), $body, $atts, array( 'margin', 'padding', 'background', 'border' ), $below ? array( 'style' => array( 'spacing' => array( 'margin' => array( 'bottom' => $below ) ) ) ) : array(), $below ? 'margin-bottom:' . $below : '' );
 
 		case 'vc_column':
 		case 'vc_column_inner':
@@ -733,7 +754,7 @@ function otv_conv_element( string $tag, array $atts, string $content ): string {
 			return '';
 
 		case 'tdm_block_button':
-			return otv_conv_button( $atts, $center );
+			return otv_conv_button( $atts, $center, true );
 
 		case 'tdm_block_fancy_text_image':
 			$title = '';

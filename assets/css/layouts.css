@@ -60,6 +60,8 @@
 .otv-lay-row--max-1600 { --otv-lay-max: 1600px; }
 .otv-lay-row--max-1800 { --otv-lay-max: 1800px; }
 .otv-lay-zone { padding-bottom: 1px; }
+/* Rows keep their own spacing, not the block gap between them. */
+.otv-lay-zone > * { margin-block: 0; }
 .otv-lay-col > * { margin-block: 0; }
 .otv-lay-block { margin-bottom: 33px; }
 .otv-lay-block .wp-block-post-template.is-style-cards { gap: 20px; }
