@@ -92,6 +92,9 @@ built from the same blocks. Light, dark and automatic colours all work.
   topic tiles; the classic design leaves it out). A topic box or the topic
   strip with no topics set picks the recently active ones. A front page that
   lists posts is the design's posts list.
+  A heading of style "Badge title" right above a Query Loop links to that
+  list's page and, on this front page, gets an "All →" link at its side. When
+  the lists under it lead to different pages, link the heading by hand.
 - Support button address, crowdfunding product and a logo for light
   backgrounds are theme settings.
 - Checkout and plain pages keep their content, inside the new header and footer.

@@ -257,35 +257,43 @@ function otv_block_queries( array $block ): ?array {
 
 /**
  * Link each badge heading to the archive of the Query Loop(s) right after it.
- * Headings that already contain a link are left as they are.
+ * Headings that already contain a link keep it. With $more, a heading that
+ * leads somewhere also gets an "All →" link at its side.
  *
  * @param array $blocks Sibling blocks, as parsed.
+ * @param bool  $more   Add the "All →" link.
  */
-function otv_link_block_titles( array $blocks ): array {
+function otv_link_block_titles( array $blocks, bool $more = false ): array {
 	$heading = null; // Index of a badge heading waiting for its list.
 	foreach ( $blocks as $i => $block ) {
 		if ( null === $block['blockName'] && '' === trim( $block['innerHTML'] ) ) {
 			continue; // Whitespace between blocks.
 		}
 		if ( null !== $heading ) {
-			$urls = array_unique( array_map( 'otv_query_archive_url', (array) otv_block_queries( $block ) ) );
-			if ( 1 === count( $urls ) && '' !== $urls[0] ) {
+			$queries = (array) otv_block_queries( $block );
+			$html    = $blocks[ $heading ]['innerHTML'];
+			$urls    = array_unique( array_map( 'otv_query_archive_url', $queries ) );
+			if ( ! str_contains( $html, '<a ' ) && 1 === count( $urls ) && '' !== $urls[0] ) {
 				$html = preg_replace_callback(
 					'~(<h([1-6])\b[^>]*>)(.*?)(</h\2>)~s',
 					static fn( $m ) => $m[1] . '<a href="' . esc_url( $urls[0] ) . '">' . $m[3] . '</a>' . $m[4],
-					$blocks[ $heading ]['innerHTML'],
+					$html,
 					1
 				);
-				$blocks[ $heading ]['innerHTML']    = $html;
-				$blocks[ $heading ]['innerContent'] = array( $html );
 			}
+			// The title's own link, set by hand or just above, is where "All" leads.
+			if ( $more && $queries && preg_match( '~<a\s[^>]*?href="([^"]+)"~', $html, $link ) ) {
+				$all  = '<a class="otv-badge-more" href="' . esc_url( html_entity_decode( $link[1] ) ) . '">' . esc_html__( 'All', 'omniatv-theme' ) . ' <span aria-hidden="true">→</span></a>';
+				$html = preg_replace_callback( '~</h[1-6]>~', static fn( $m ) => ' ' . $all . $m[0], $html, 1 );
+			}
+			$blocks[ $heading ]['innerHTML']    = $html;
+			$blocks[ $heading ]['innerContent'] = array( $html );
 		}
 		$heading = 'core/heading' === $block['blockName']
-			&& str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-badge' )
-			&& ! str_contains( $block['innerHTML'], '<a ' ) ? $i : null;
+			&& str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-badge' ) ? $i : null;
 
 		if ( $block['innerBlocks'] ) {
-			$blocks[ $i ]['innerBlocks'] = otv_link_block_titles( $block['innerBlocks'] );
+			$blocks[ $i ]['innerBlocks'] = otv_link_block_titles( $block['innerBlocks'], $more );
 		}
 	}
 	return $blocks;
@@ -298,7 +306,9 @@ add_filter(
 		if ( ! str_contains( $content, 'is-style-badge' ) || ! str_contains( $content, '<!-- wp:query ' ) ) {
 			return $content;
 		}
-		return serialize_blocks( otv_link_block_titles( parse_blocks( $content ) ) );
+		// The front page of the new design shows "All →" beside its section titles, as its own blocks do.
+		$more = is_front_page() && otv_is_tiles();
+		return serialize_blocks( otv_link_block_titles( parse_blocks( $content ), $more ) );
 	},
 	8
 );
