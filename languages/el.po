@@ -1979,3 +1979,7 @@ msgstr "Χωρίς θέμα στο φόρουμ για άρθρα πριν απ�
 #: inc/forum-topic.php
 msgid "Saving an article published before this date does not create a topic. Empty: no limit."
 msgstr "Η αποθήκευση άρθρου που δημοσιεύτηκε πριν από αυτή την ημερομηνία δεν δημιουργεί θέμα. Κενό: χωρίς όριο."
+
+#: inc/query.php
+msgid "Join the community"
+msgstr "Μπείτε στην Κοινότητα"

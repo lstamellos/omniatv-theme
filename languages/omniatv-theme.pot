@@ -1980,3 +1980,7 @@ msgstr ""
 #: inc/forum-topic.php
 msgid "Saving an article published before this date does not create a topic. Empty: no limit."
 msgstr ""
+
+#: inc/query.php
+msgid "Join the community"
+msgstr ""

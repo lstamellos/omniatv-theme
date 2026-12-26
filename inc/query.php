@@ -256,9 +256,53 @@ function otv_block_queries( array $block ): ?array {
 }
 
 /**
+ * Whether a block is, or holds, a list of forum topics: a Discourse topics
+ * block or the forum's <d-topics-list> embed. False for a section with a
+ * heading of its own.
+ */
+function otv_block_has_forum_list( array $block ): bool {
+	$name = (string) $block['blockName'];
+	if ( 'core/heading' === $name ) {
+		return false;
+	}
+	if ( ( str_contains( $name, 'discourse' ) && str_contains( $name, 'topics' ) ) || str_contains( (string) $block['innerHTML'], '<d-topics-list' ) ) {
+		return true;
+	}
+	foreach ( $block['innerBlocks'] as $inner ) {
+		if ( otv_block_has_forum_list( $inner ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Forum list blocks without their own "more" link under the list, for a section
+ * whose title already has the link at its side.
+ */
+function otv_block_without_forum_more( array $block ): array {
+	$name = (string) $block['blockName'];
+	if ( str_contains( $name, 'discourse' ) && str_contains( $name, 'topics' ) ) {
+		$block['attrs']['moreText'] = '';
+	}
+	foreach ( $block['innerBlocks'] as $i => $inner ) {
+		$block['innerBlocks'][ $i ] = otv_block_without_forum_more( $inner );
+	}
+	return $block;
+}
+
+/**
+ * The link at the side of a section title.
+ */
+function otv_badge_more( string $url, string $label ): string {
+	return '<a class="otv-badge-more" href="' . esc_url( $url ) . '">' . esc_html( $label ) . ' <span aria-hidden="true">→</span></a>';
+}
+
+/**
  * Link each badge heading to the archive of the Query Loop(s) right after it.
  * Headings that already contain a link keep it. With $more, a heading that
- * leads somewhere also gets an "All →" link at its side.
+ * leads somewhere also gets an "All →" link at its side, and one above a list
+ * of forum topics gets "Join the community →".
  *
  * @param array $blocks Sibling blocks, as parsed.
  * @param bool  $more   Add the "All →" link.
@@ -282,9 +326,16 @@ function otv_link_block_titles( array $blocks, bool $more = false ): array {
 				);
 			}
 			// The title's own link, set by hand or just above, is where "All" leads.
+			$side = '';
 			if ( $more && $queries && preg_match( '~<a\s[^>]*?href="([^"]+)"~', $html, $link ) ) {
-				$all  = '<a class="otv-badge-more" href="' . esc_url( html_entity_decode( $link[1] ) ) . '">' . esc_html__( 'All', 'omniatv-theme' ) . ' <span aria-hidden="true">→</span></a>';
-				$html = preg_replace_callback( '~</h[1-6]>~', static fn( $m ) => ' ' . $all . $m[0], $html, 1 );
+				$side = otv_badge_more( html_entity_decode( $link[1] ), __( 'All', 'omniatv-theme' ) );
+			} elseif ( $more && ! $queries && otv_block_has_forum_list( $block ) && '' !== otv_forum_address() ) {
+				$side         = otv_badge_more( otv_forum_address(), __( 'Join the community', 'omniatv-theme' ) );
+				$blocks[ $i ] = otv_block_without_forum_more( $block );
+				$block        = $blocks[ $i ]; // The walk below goes on from the changed block.
+			}
+			if ( $side ) {
+				$html = preg_replace_callback( '~</h[1-6]>~', static fn( $m ) => ' ' . $side . $m[0], $html, 1 );
 			}
 			$blocks[ $heading ]['innerHTML']    = $html;
 			$blocks[ $heading ]['innerContent'] = array( $html );
@@ -303,7 +354,7 @@ function otv_link_block_titles( array $blocks, bool $more = false ): array {
 add_filter(
 	'the_content',
 	static function ( $content ) {
-		if ( ! str_contains( $content, 'is-style-badge' ) || ! str_contains( $content, '<!-- wp:query ' ) ) {
+		if ( ! str_contains( $content, 'is-style-badge' ) || ( ! str_contains( $content, '<!-- wp:query ' ) && ! str_contains( $content, 'discourse' ) && ! str_contains( $content, '<d-topics-list' ) ) ) {
 			return $content;
 		}
 		// The front page of the new design shows "All →" beside its section titles, as its own blocks do.
