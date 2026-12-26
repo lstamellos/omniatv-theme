@@ -199,7 +199,6 @@ html[data-otv-resolved="dark"] .otv-lay-shop .otv-main { background-color: var(-
 /* Core block styles must not take these spaces away. */
 :root .otv-lay-col > .otv-lay-block { margin-bottom: 33px; }
 :root .otv-lay-col > .wp-block-image { margin: 0; }
-:root .otv-lay-col > .otv-support { margin-block: 0; }
 .otv-lay-posts.is-style-cards .otv-card__title, .otv-lay-posts .is-style-cards .otv-card__title { min-height: 0; }
 .otv-lay-image--fixed img { max-width: 100%; }
 /* The banner's title and button keep the room around them. */
