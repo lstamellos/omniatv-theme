@@ -2049,8 +2049,8 @@ msgid "Author names"
 msgstr "Ονόματα συντακτών"
 
 #: inc/author-names.php
-msgid "Allow a different author name for this site"
-msgstr "Διαφορετικό όνομα συντάκτη για αυτό το σάιτ"
+msgid "Allow a different author name for this site, and show user pictures chosen on other sites"
+msgstr "Διαφορετικό όνομα συντάκτη για αυτό το σάιτ, και εμφάνιση των φωτογραφιών χρηστών που ορίστηκαν σε άλλα σάιτ"
 
 #: inc/author-names.php
 msgid "For a network with a site per language: each user’s profile then has a name field per site. Old guest author addresses of people who became users lead to their author page."

@@ -2049,7 +2049,7 @@ msgid "Author names"
 msgstr ""
 
 #: inc/author-names.php
-msgid "Allow a different author name for this site"
+msgid "Allow a different author name for this site, and show user pictures chosen on other sites"
 msgstr ""
 
 #: inc/author-names.php

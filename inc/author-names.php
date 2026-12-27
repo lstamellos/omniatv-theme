@@ -188,6 +188,57 @@ add_action(
 	1
 );
 
+/**
+ * The site whose media library holds a user's Molongui picture. Molongui keeps
+ * the attachment number with the user, for the whole network, but the number
+ * means something only in the library it was chosen from.
+ */
+function otv_author_picture_site( int $image_id, string $url ): int {
+	$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+	if ( '' === $path ) {
+		return 0;
+	}
+	/* The main site's uploads have no sites/N folder, every other site's do. */
+	$folder = preg_match( '~/uploads/sites/(\d+)/~', $path, $match ) ? (int) $match[1] : get_main_site_id();
+	switch_to_blog( $folder );
+	$file = (string) get_post_meta( $image_id, '_wp_attached_file', true );
+	restore_current_blog();
+	return '' !== $file && str_ends_with( $path, '/' . $file ) ? $folder : 0;
+}
+
+/* A picture chosen on another site of the network, shown here too. */
+add_filter(
+	'molongui_authorship/get_author_avatar',
+	static function ( $value, $id, $type, $size = array(), $context = 'screen' ) {
+		if ( 'user' !== $type || ! is_multisite() || ! get_option( 'otv_site_author_names' ) ) {
+			return $value;
+		}
+		$image_id = absint( get_user_meta( (int) $id, 'molongui_author_image_id', true ) );
+		if ( ! $image_id ) {
+			return $value;
+		}
+		static $sites = array();
+		$url = (string) get_user_meta( (int) $id, 'molongui_author_image_url', true );
+		$sites[ $image_id . $url ] ??= otv_author_picture_site( $image_id, $url );
+		$site = $sites[ $image_id . $url ];
+		if ( ! $site || get_current_blog_id() === $site ) {
+			return $value;
+		}
+		$size = is_array( $size ) && 2 === count( $size ) && $size[0] ? array_map( 'intval', array_values( $size ) ) : 'full';
+		switch_to_blog( $site );
+		$picture = 'url' === $context
+			? (string) wp_get_attachment_image_url( $image_id, $size )
+			: (string) wp_get_attachment_image( $image_id, $size );
+		/* Core builds a switched site's upload address from this request's site: use the stored one. */
+		$wrong = dirname( (string) wp_get_attachment_url( $image_id ) );
+		restore_current_blog();
+		$picture = str_replace( $wrong . '/', set_url_scheme( dirname( $url ) ) . '/', $picture );
+		return '' !== $picture ? $picture : $value;
+	},
+	20,
+	5
+);
+
 /** Sites of the network where the names are on. */
 function otv_author_name_sites(): array {
 	$sites = get_sites( array( 'number' => 50, 'archived' => 0, 'deleted' => 0 ) );
@@ -268,7 +319,7 @@ function otv_author_names_rows(): void {
 	<tr>
 		<th scope="row"><?php esc_html_e( 'Author names', 'omniatv-theme' ); ?></th>
 		<td>
-			<label><input type="checkbox" name="otv_site_author_names" value="1" <?php checked( (bool) get_option( 'otv_site_author_names' ) ); ?>> <?php esc_html_e( 'Allow a different author name for this site', 'omniatv-theme' ); ?></label>
+			<label><input type="checkbox" name="otv_site_author_names" value="1" <?php checked( (bool) get_option( 'otv_site_author_names' ) ); ?>> <?php esc_html_e( 'Allow a different author name for this site, and show user pictures chosen on other sites', 'omniatv-theme' ); ?></label>
 			<p class="description"><?php esc_html_e( 'For a network with a site per language: each user’s profile then has a name field per site. Old guest author addresses of people who became users lead to their author page.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
