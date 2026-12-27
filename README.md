@@ -22,6 +22,9 @@ works on any WordPress site.
 - **Forum replies under articles** (off by default, with WP Discourse): round
   pictures, full names, quotes and link previews in the site's style, light and
   dark.
+- **Forum reply form** (off by default, with WP Discourse): signed-in readers
+  reply to the article's topic from the page, with a quote of the comment they
+  answer. Optional featured image on new topics.
 - **Reader view and printing** (off by default): reader views (Firefox,
   Safari, Edge, read-later apps) get the whole article, with subtitle,
   picture, date, categories, source and tags. Printing gets a clean page:

@@ -432,7 +432,7 @@ add_filter(
 function otv_forum_rows(): void {
 	$mode  = (string) get_option( 'otv_forum_full', '' );
 	$since = (string) get_option( 'otv_forum_since', '' );
-	if ( ! class_exists( '\WPDiscourse\Discourse\Discourse' ) && ! defined( 'WPDISCOURSE_VERSION' ) && '' === $mode && '' === $since && ! otv_forum_comments_on() ) {
+	if ( ! class_exists( '\WPDiscourse\Discourse\Discourse' ) && ! defined( 'WPDISCOURSE_VERSION' ) && '' === $mode && '' === $since && ! otv_forum_comments_on() && ! get_option( 'otv_forum_reply' ) && ! get_option( 'otv_forum_topic_image' ) ) {
 		return;
 	}
 	?>
@@ -441,6 +441,19 @@ function otv_forum_rows(): void {
 		<td>
 			<label><input type="checkbox" name="otv_forum_comments" value="1" <?php checked( otv_forum_comments_on() ); ?>> <?php esc_html_e( 'Show them in the site’s style', 'omniatv-theme' ); ?></label>
 			<p class="description"><?php esc_html_e( 'Round pictures, full names (the username when there is no name), dates linking to the reply in the forum. Replies already cached by WP Discourse change within ten minutes.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Reply form under articles', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_forum_reply" value="1" <?php checked( (bool) get_option( 'otv_forum_reply' ) ); ?>> <?php esc_html_e( 'Signed-in readers reply to the forum topic from the article', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Needs WP Discourse with replies shown under articles, DiscourseConnect with WordPress as the provider and an API key for all users. “Reply” under a comment quotes it.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Featured image in forum topics', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_forum_topic_image" value="1" <?php checked( (bool) get_option( 'otv_forum_topic_image' ) ); ?>> <?php esc_html_e( 'New topics start with the article’s featured image', 'omniatv-theme' ); ?></label>
 		</td>
 	</tr>
 	<tr>

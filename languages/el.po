@@ -2067,3 +2067,79 @@ msgstr "Εμφάνιση στο ύφος του ιστότοπου"
 #: inc/forum-topic.php
 msgid "Round pictures, full names (the username when there is no name), dates linking to the reply in the forum. Replies already cached by WP Discourse change within ten minutes."
 msgstr "Στρογγυλές φωτογραφίες, πλήρη ονόματα (το όνομα χρήστη όταν δεν υπάρχει όνομα), ημερομηνίες με σύνδεσμο στην απάντηση στο forum. Οι απαντήσεις που έχει ήδη στην κρυφή μνήμη το WP Discourse αλλάζουν μέσα σε δέκα λεπτά."
+
+#: inc/forum-reply.php
+msgid "Write a comment"
+msgstr "Γράψτε ένα σχόλιο"
+
+#: inc/forum-reply.php
+msgid "Your comment…"
+msgstr "Το σχόλιό σας…"
+
+#: inc/forum-reply.php
+msgid "Posted to the forum under your account. Markdown is supported."
+msgstr "Δημοσιεύεται στην Κοινότητα με τον λογαριασμό σας. Υποστηρίζεται Markdown."
+
+#: inc/forum-reply.php
+msgid "Post comment"
+msgstr "Δημοσίευση"
+
+#: inc/forum-reply.php
+msgid "Sending…"
+msgstr "Αποστολή…"
+
+#: inc/forum-reply.php
+msgid "Reply"
+msgstr "Απάντηση"
+
+#: inc/forum-reply.php
+msgid "Replying to %s"
+msgstr "Απάντηση σε %s"
+
+#: inc/forum-reply.php
+msgid "Sign in to comment"
+msgstr "Συνδεθείτε για να σχολιάσετε"
+
+#: inc/forum-reply.php
+msgid "Your comment was posted."
+msgstr "Το σχόλιό σας δημοσιεύτηκε."
+
+#: inc/forum-reply.php
+msgid "See it in the forum"
+msgstr "Δείτε το στην Κοινότητα"
+
+#: inc/forum-reply.php
+msgid "Your comment will appear once the moderators approve it."
+msgstr "Το σχόλιό σας θα εμφανιστεί μόλις εγκριθεί από τη συντονιστική ομάδα."
+
+#: inc/forum-reply.php
+msgid "The comment was not sent. Please try again in a while."
+msgstr "Το σχόλιο δεν στάλθηκε. Δοκιμάστε ξανά σε λίγο."
+
+#: inc/forum-reply.php
+msgid "Please wait a little before sending another comment."
+msgstr "Περιμένετε λίγο πριν στείλετε νέο σχόλιο."
+
+#: inc/forum-reply.php
+msgid "Your forum account was not found. Sign in there once and try again."
+msgstr "Δεν βρέθηκε ο λογαριασμός σας στην Κοινότητα. Συνδεθείτε μία φορά εκεί και δοκιμάστε ξανά."
+
+#: inc/forum-reply.php
+msgid "Reply form under articles"
+msgstr "Φόρμα απάντησης κάτω από τα άρθρα"
+
+#: inc/forum-reply.php
+msgid "Signed-in readers reply to the forum topic from the article"
+msgstr "Οι συνδεδεμένοι αναγνώστες απαντούν στο θέμα του forum από το άρθρο"
+
+#: inc/forum-reply.php
+msgid "Needs WP Discourse with replies shown under articles, DiscourseConnect with WordPress as the provider and an API key for all users. “Reply” under a comment quotes it."
+msgstr "Απαιτεί WP Discourse με εμφάνιση απαντήσεων κάτω από τα άρθρα, DiscourseConnect με πάροχο το WordPress και κλειδί API για όλους τους χρήστες. Η «Απάντηση» κάτω από ένα σχόλιο βάζει παράθεμά του."
+
+#: inc/forum-reply.php
+msgid "Featured image in forum topics"
+msgstr "Προβεβλημένη εικόνα στα θέματα του forum"
+
+#: inc/forum-reply.php
+msgid "New topics start with the article’s featured image"
+msgstr "Τα νέα θέματα ξεκινούν με την προβεβλημένη εικόνα του άρθρου"

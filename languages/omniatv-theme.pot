@@ -2067,3 +2067,79 @@ msgstr ""
 #: inc/forum-topic.php
 msgid "Round pictures, full names (the username when there is no name), dates linking to the reply in the forum. Replies already cached by WP Discourse change within ten minutes."
 msgstr ""
+
+#: inc/forum-reply.php
+msgid "Write a comment"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Your comment…"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Posted to the forum under your account. Markdown is supported."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Post comment"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Sending…"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Reply"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Replying to %s"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Sign in to comment"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Your comment was posted."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "See it in the forum"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Your comment will appear once the moderators approve it."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "The comment was not sent. Please try again in a while."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Please wait a little before sending another comment."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Your forum account was not found. Sign in there once and try again."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Reply form under articles"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Signed-in readers reply to the forum topic from the article"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Needs WP Discourse with replies shown under articles, DiscourseConnect with WordPress as the provider and an API key for all users. “Reply” under a comment quotes it."
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "Featured image in forum topics"
+msgstr ""
+
+#: inc/forum-reply.php
+msgid "New topics start with the article’s featured image"
+msgstr ""
