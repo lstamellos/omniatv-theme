@@ -41,6 +41,24 @@ function otv_color_luminance( string $color ): ?float {
 	return 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
 }
 
+/* Whether a hand-picked background is a light grey or white: a box, not a color that says something. */
+function otv_is_gray_box( WP_HTML_Tag_Processor $tag, string $style ): bool {
+	$class = (string) $tag->get_attribute( 'class' );
+	if ( ! preg_match( '/(?:^|\s)wp-block-(?!table)/', $class )
+		|| preg_match( '/(?:^|;)\s*color\s*:/i', $style ) || preg_match( '/(?:^|\s)has-text-color(?:\s|$)/', $class ) ) {
+		return false;
+	}
+	if ( preg_match( '/(?:^|\s)has-white-background-color(?:\s|$)/', $class ) ) {
+		return true;
+	}
+	if ( ! preg_match( '/(?:^|;)\s*background(?:-color)?\s*:\s*#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/i', $style, $m ) ) {
+		return false;
+	}
+	$hex = 3 === strlen( $m[1] ) ? $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2] : $m[1];
+	$rgb = array_map( 'hexdec', str_split( $hex, 2 ) );
+	return min( $rgb ) >= 0xd0 && max( $rgb ) - min( $rgb ) <= 12;
+}
+
 /* The background color an element was given by hand, if any. */
 function otv_own_background( WP_HTML_Tag_Processor $tag, string $style ): ?float {
 	if ( preg_match( '/(?:^|;)\s*background(?:-color)?\s*:\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|[a-z]+)/i', $style, $m ) ) {
@@ -72,7 +90,8 @@ function otv_mark_colors( string $html ): string {
 		$style      = (string) $tag->get_attribute( 'style' );
 		$background = otv_own_background( $tag, $style );
 		if ( null !== $background ) {
-			$tag->add_class( $background > 0.25 ? 'otv-onlight' : 'otv-ondark' );
+			$light = otv_is_gray_box( $tag, $style ) ? 'otv-graybox' : 'otv-onlight';
+			$tag->add_class( $background > 0.25 ? $light : 'otv-ondark' );
 			continue;
 		}
 		if ( preg_match( '/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\)|[a-z]+)/i', $style, $m ) ) {
