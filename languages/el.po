@@ -2055,3 +2055,15 @@ msgstr "Διαφορετικό όνομα συντάκτη για αυτό το 
 #: inc/author-names.php
 msgid "For a network with a site per language: each user’s profile then has a name field per site. Old guest author addresses of people who became users lead to their author page."
 msgstr "Για δίκτυο με ένα σάιτ ανά γλώσσα: το προφίλ κάθε χρήστη αποκτά πεδίο ονόματος ανά σάιτ. Οι παλιές διευθύνσεις guest author όσων έγιναν χρήστες οδηγούν στη σελίδα συντάκτη τους."
+
+#: inc/forum-topic.php
+msgid "Forum replies under articles"
+msgstr "Απαντήσεις του forum κάτω από τα άρθρα"
+
+#: inc/forum-topic.php
+msgid "Show them in the site’s style"
+msgstr "Εμφάνιση στο ύφος του ιστότοπου"
+
+#: inc/forum-topic.php
+msgid "Round pictures, full names (the username when there is no name), dates linking to the reply in the forum. Replies already cached by WP Discourse change within ten minutes."
+msgstr "Στρογγυλές φωτογραφίες, πλήρη ονόματα (το όνομα χρήστη όταν δεν υπάρχει όνομα), ημερομηνίες με σύνδεσμο στην απάντηση στο forum. Οι απαντήσεις που έχει ήδη στην κρυφή μνήμη το WP Discourse αλλάζουν μέσα σε δέκα λεπτά."

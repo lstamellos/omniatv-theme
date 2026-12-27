@@ -432,10 +432,17 @@ add_filter(
 function otv_forum_rows(): void {
 	$mode  = (string) get_option( 'otv_forum_full', '' );
 	$since = (string) get_option( 'otv_forum_since', '' );
-	if ( ! class_exists( '\WPDiscourse\Discourse\Discourse' ) && ! defined( 'WPDISCOURSE_VERSION' ) && '' === $mode && '' === $since ) {
+	if ( ! class_exists( '\WPDiscourse\Discourse\Discourse' ) && ! defined( 'WPDISCOURSE_VERSION' ) && '' === $mode && '' === $since && ! otv_forum_comments_on() ) {
 		return;
 	}
 	?>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Forum replies under articles', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_forum_comments" value="1" <?php checked( otv_forum_comments_on() ); ?>> <?php esc_html_e( 'Show them in the site’s style', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Round pictures, full names (the username when there is no name), dates linking to the reply in the forum. Replies already cached by WP Discourse change within ten minutes.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
 	<tr>
 		<th scope="row"><label for="otv-forum-full"><?php esc_html_e( 'Whole article in the forum topic', 'omniatv-theme' ); ?></label></th>
 		<td>
