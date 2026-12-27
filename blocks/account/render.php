@@ -84,7 +84,7 @@ printf(
 	'<div %1$s><details class="otv-account__menu"><summary>%2$s<span class="otv-account__name">%3$s</span>%4$s</summary><nav class="otv-account__links" aria-label="%5$s">%6$s</nav></details></div>',
 	$otv_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
 	get_avatar( $otv_user->ID, 26 ),
-	esc_html( $otv_user->display_name ),
+	esc_html( otv_localized_name( $otv_user->display_name, $otv_user->ID ) ),
 	otv_icon( 'chevron-down' ), // phpcs:ignore WordPress.Security.EscapeOutput
 	esc_attr__( 'Account', 'omniatv-theme' ),
 	$otv_links // phpcs:ignore WordPress.Security.EscapeOutput

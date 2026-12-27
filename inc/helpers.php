@@ -202,7 +202,7 @@ function otv_queried_author_profile( int $size ): ?array {
 			return null;
 		}
 		$profile = array(
-			'name'   => (string) $user->display_name,
+			'name'   => (string) otv_localized_name( $user->display_name, $id ),
 			'avatar' => get_option( 'show_avatars' ) ? (string) get_avatar( $id, $size, '', '', $attr ) : '',
 			'bio'    => (string) get_the_author_meta( 'description', $id ),
 		);
