@@ -1,0 +1,15 @@
+/* Reply form under an article (WP Discourse). See inc/forum-reply.php. */
+.otv-dr{margin:0 0 20px}
+.otv-dr__h{font-size:18px;margin:0 0 10px}
+.otv-dr__to{font-size:13px;color:var(--otv-muted,#767676);margin:0 0 6px}
+.otv-dr__to button,.otv-dr-reply{background:none;border:0;padding:0;color:var(--wp--preset--color--accent,#00a1b9);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.otv-dr textarea{min-height:110px;resize:vertical;display:block}
+.otv-dr__bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+.otv-dr__hint{font-size:12px;color:var(--otv-muted,#767676);margin:0;flex:1 1 240px}
+.otv-dr__btn{background:#222;color:#fff;border:0;border-radius:3px;padding:10px 14px;font-family:var(--otv-font-heading,inherit);font-size:13px;cursor:pointer}
+.otv-dr__btn[disabled]{opacity:.6;cursor:wait}
+.otv-dr__msg{font-size:14px;margin:8px 0 0}
+.otv-dr__msg.is-error{color:#c00}
+.otv-dr__login{display:inline-block}
+.otv-dr+#reply-title,.otv-dr~#reply-title{font-size:14px;font-weight:400}
+.otv-dr-reply{margin-top:4px}

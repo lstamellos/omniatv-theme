@@ -19,6 +19,12 @@ works on any WordPress site.
   topic carries the full text, folded after the first part, with the video or
   featured image on top and a link to the article first and last. For chosen
   articles or all of them.
+- **Forum replies under articles** (off by default, with WP Discourse): round
+  pictures, full names, quotes and link previews in the site's style, light and
+  dark.
+- **Forum reply form** (off by default, with WP Discourse): signed-in readers
+  reply to the article's topic from the page, with a quote of the comment they
+  answer. Optional featured image on new topics.
 - **Reader view and printing** (off by default): reader views (Firefox,
   Safari, Edge, read-later apps) get the whole article, with subtitle,
   picture, date, categories, source and tags. Printing gets a clean page:
