@@ -38,7 +38,8 @@ works on any WordPress site.
   boxes) with `otv-lay-` classes, styled only on pages that use them.
 - **Author names per site** (off by default, networks only): a user can have a
   different author name on each site, e.g. per language; the account, addresses
-  and posts do not change.
+  and posts do not change. User pictures chosen on another site of the network
+  are shown too (Molongui).
 - **Shop page content** (off by default): the WooCommerce shop page shows what
   is written on it instead of the product list.
 - Cards, row lists, framed sections and badge titles as block styles and
