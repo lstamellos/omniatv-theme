@@ -37,6 +37,43 @@ add_filter(
 );
 
 /*
+ * ActivityPub with Molongui Authorship: Molongui points author links at the
+ * primary author of the current post, which may be a guest or another user.
+ * ActivityPub uses that link as the identity of the WordPress user (actor id,
+ * signing key, "attributedTo"), so there the user's own link must stay.
+ * Bylines on normal pages are not affected.
+ */
+add_filter(
+	'authorship/pre_author_link',
+	static function ( $pre, $link, $author_id ) {
+		return otv_keep_own_author_link( (int) $author_id ) ? $link : $pre;
+	},
+	20,
+	3
+);
+
+/**
+ * Whether the author link of this user is needed as it is (see above).
+ *
+ * @param int $author_id User ID.
+ */
+function otv_keep_own_author_link( int $author_id ): bool {
+	if ( ! function_exists( '\Activitypub\is_activitypub_request' ) ) {
+		return false;
+	}
+	// The user's own archive page: its Link header and alternate tag.
+	if ( did_action( 'wp' ) && is_author() && ! in_the_loop() && get_queried_object_id() === $author_id ) {
+		return true;
+	}
+	// Delivery to followers and the REST API.
+	if ( wp_doing_cron() || wp_is_serving_rest_request() ) {
+		return true;
+	}
+	// ActivityPub caches its first answer, so only ask once the query is set up.
+	return did_action( 'wp' ) && \Activitypub\is_activitypub_request();
+}
+
+/*
  * WooCommerce: block themes do not need the classic product gallery effects.
  */
 add_action(
