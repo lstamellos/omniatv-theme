@@ -75,6 +75,18 @@ add_filter(
 	20
 );
 
+/* Core takes the title of an author archive straight from the account. */
+add_filter(
+	'document_title_parts',
+	static function ( $parts ) {
+		$author = is_author() ? get_queried_object() : null;
+		if ( $author instanceof WP_User && isset( $parts['title'] ) ) {
+			$parts['title'] = otv_localized_name( $parts['title'], (int) $author->ID );
+		}
+		return $parts;
+	}
+);
+
 /* Yoast SEO: the person in the schema and the author meta tag. */
 add_filter(
 	'wpseo_schema_person_data',
