@@ -40,37 +40,33 @@ add_filter(
  * ActivityPub with Molongui Authorship: Molongui points author links at the
  * primary author of the current post, which may be a guest or another user.
  * ActivityPub uses that link as the identity of the WordPress user (actor id,
- * signing key, "attributedTo"), so there the user's own link must stay.
- * Bylines on normal pages are not affected.
+ * signing key, "attributedTo"), so when ActivityPub itself asks for it, the
+ * user's own link must stay. All other links are not affected.
  */
 add_filter(
 	'authorship/pre_author_link',
-	static function ( $pre, $link, $author_id ) {
-		return otv_keep_own_author_link( (int) $author_id ) ? $link : $pre;
+	static function ( $pre, $link ) {
+		return otv_called_by_activitypub() ? $link : $pre;
 	},
 	20,
-	3
+	2
 );
 
 /**
- * Whether the author link of this user is needed as it is (see above).
- *
- * @param int $author_id User ID.
+ * Whether the current call comes from the code of the ActivityPub plugin.
+ * Looking at the caller works the same for its pages, requests and cron jobs.
  */
-function otv_keep_own_author_link( int $author_id ): bool {
-	if ( ! function_exists( '\Activitypub\is_activitypub_request' ) ) {
+function otv_called_by_activitypub(): bool {
+	if ( ! defined( 'ACTIVITYPUB_PLUGIN_VERSION' ) ) {
 		return false;
 	}
-	// The user's own archive page: its Link header and alternate tag.
-	if ( did_action( 'wp' ) && is_author() && ! in_the_loop() && get_queried_object_id() === $author_id ) {
-		return true;
+	// Enough frames to get past the hooks to whoever called get_author_posts_url().
+	foreach ( debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 15 ) as $frame ) { // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+		if ( 0 === strpos( $frame['class'] ?? $frame['function'], 'Activitypub\\' ) ) {
+			return true;
+		}
 	}
-	// Delivery to followers and the REST API.
-	if ( wp_doing_cron() || wp_is_serving_rest_request() ) {
-		return true;
-	}
-	// ActivityPub caches its first answer, so only ask once the query is set up.
-	return did_action( 'wp' ) && \Activitypub\is_activitypub_request();
+	return false;
 }
 
 /*
