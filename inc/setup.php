@@ -16,7 +16,7 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'editor-styles' );
 		add_theme_support( 'woocommerce' );
-		add_editor_style( array( 'assets/css/theme.css', 'assets/css/layouts.css' ) );
+		add_editor_style( array( 'assets/css/theme.css', 'assets/css/theme-inner.css', 'assets/css/layouts.css' ) );
 
 		/*
 		 * Classic menu locations. They keep the Appearance > Menus screen
@@ -36,6 +36,38 @@ add_action(
 	}
 );
 
+/** Whether this page rendered a block that needs the inner-page rules (set as it renders). */
+function otv_inner_blocks_used( bool $set = false ): bool {
+	static $used = false;
+	$used = $used || $set;
+	return $used;
+}
+
+add_filter(
+	'render_block',
+	static function ( $html, $block ) {
+		$inner = array( 'omniatv/share', 'omniatv/series-links', 'omniatv/byline', 'omniatv/author-profile', 'omniatv/featured-media', 'omniatv/subtitle', 'omniatv/term-head', 'omniatv/term-children' );
+		if ( '' !== $html && in_array( $block['blockName'], $inner, true ) ) {
+			otv_inner_blocks_used( true );
+		}
+		return $html;
+	},
+	10,
+	2
+);
+
+/**
+ * The rules for articles, lists, pages and sharing are in *-inner.css. A static
+ * front page of the tiles design shows none of them, so it does not wait for
+ * them, unless one of the blocks or page layouts on it does. Block themes
+ * render the page before <head>, so by wp_enqueue_scripts the answer is known.
+ */
+function otv_needs_inner_css(): bool {
+	$needed = ! ( otv_is_tiles() && is_front_page() && is_page() && ! is_paged() )
+		|| otv_inner_blocks_used() || otv_layouts_used();
+	return (bool) apply_filters( 'otv_needs_inner_css', $needed );
+}
+
 /**
  * Front-end stylesheet and small scripts.
  */
@@ -43,6 +75,9 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		wp_enqueue_style( 'omniatv-theme', OTV_URI . '/assets/css/theme.css', array(), otv_asset_version( 'assets/css/theme.css' ) );
+		if ( otv_needs_inner_css() ) {
+			wp_enqueue_style( 'omniatv-theme-inner', OTV_URI . '/assets/css/theme-inner.css', array( 'omniatv-theme' ), otv_asset_version( 'assets/css/theme-inner.css' ) );
+		}
 		wp_enqueue_script( 'omniatv-theme', OTV_URI . '/assets/js/theme.js', array(), otv_asset_version( 'assets/js/theme.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		if ( apply_filters( 'otv_live_search', true ) ) {
 			$files = array(

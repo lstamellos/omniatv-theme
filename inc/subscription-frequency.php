@@ -196,6 +196,8 @@ function otv_sub_style(): void {
 	}
 	$path = 'assets/css/subscription-box.css';
 	wp_enqueue_style( 'omniatv-subscription-box', OTV_URI . '/' . $path, array( 'omniatv-theme' ), otv_asset_version( $path ) );
+	// Small: WordPress may print it in the page instead of linking to it.
+	wp_style_add_data( 'omniatv-subscription-box', 'path', OTV_DIR . '/' . $path );
 }
 
 /**
