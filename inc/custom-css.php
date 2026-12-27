@@ -34,7 +34,9 @@ add_action(
 		}
 		$css = trim( (string) get_post_meta( get_queried_object_id(), 'otv_custom_css', true ) );
 		if ( '' !== $css ) {
-			wp_add_inline_style( 'omniatv-theme', wp_strip_all_tags( $css ) );
+			// After the theme's last stylesheet, so the post's rules win over both.
+			$handle = wp_style_is( 'omniatv-theme-inner' ) ? 'omniatv-theme-inner' : 'omniatv-theme';
+			wp_add_inline_style( $handle, wp_strip_all_tags( $css ) );
 		}
 	},
 	30

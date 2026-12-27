@@ -82,6 +82,7 @@ add_action(
 		// Blocks of the design name this as their style, which the editor always loads: nothing there while the classic design is in use.
 		$src = is_admin() && 'tiles' !== get_option( 'otv_design' ) ? false : OTV_URI . '/assets/css/tiles.css';
 		wp_register_style( 'omniatv-tiles', $src, array(), otv_asset_version( 'assets/css/tiles.css' ) );
+		wp_register_style( 'omniatv-tiles-inner', OTV_URI . '/assets/css/tiles-inner.css', array(), otv_asset_version( 'assets/css/tiles-inner.css' ) );
 	},
 	5
 );
@@ -112,7 +113,8 @@ add_filter(
 
 function otv_design_editor_css( bool $front ): string {
 	// phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
-	$css   = (string) file_get_contents( OTV_DIR . '/assets/css/tiles.css' );
+	$css   = (string) file_get_contents( OTV_DIR . '/assets/css/tiles.css' )
+		. (string) file_get_contents( OTV_DIR . '/assets/css/tiles-inner.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$fonts = otv_has_own_fonts() ? array( '.otv-site-fonts', ':not(.otv-site-fonts)' ) : array( ':not(.otv-site-fonts)', '.otv-site-fonts' );
 	$css   = str_replace( 'body.otv-tiles' . $fonts[0], 'body', $css );
 	$css   = str_replace( 'body.otv-tiles' . $fonts[1], 'body.otv-never', $css );
@@ -132,6 +134,22 @@ add_action(
 		}
 	},
 	20
+);
+/*
+ * The inner pages' part of the design goes right after tiles.css, wherever that
+ * is in the queue: the design's blocks ask for it while the page renders, which
+ * puts it ahead of the theme's own stylesheet, and the two halves keep together.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$styles = wp_styles();
+		$at     = array_search( 'omniatv-tiles', $styles->queue, true );
+		if ( false !== $at && otv_needs_inner_css() && ! in_array( 'omniatv-tiles-inner', $styles->queue, true ) ) {
+			array_splice( $styles->queue, $at + 1, 0, 'omniatv-tiles-inner' );
+		}
+	},
+	21
 );
 add_filter(
 	'body_class',
