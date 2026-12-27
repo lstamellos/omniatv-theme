@@ -174,7 +174,14 @@ add_action(
 			}
 		}
 		if ( $user && is_user_member_of_blog( $user->ID ) ) {
-			wp_safe_redirect( get_author_posts_url( $user->ID, $user->user_nicename ), 301 );
+			/*
+			 * Molongui rewrites get_author_posts_url() to the author of the
+			 * post at hand; its Author object gives this user's own address.
+			 */
+			$url = class_exists( '\Molongui\Authorship\Author' )
+				? (string) ( new \Molongui\Authorship\Author( $user->ID, 'user' ) )->get_archive_url()
+				: '';
+			wp_safe_redirect( '' !== $url ? $url : get_author_posts_url( $user->ID, $user->user_nicename ), 301 );
 			exit;
 		}
 	},
