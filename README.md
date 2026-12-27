@@ -36,6 +36,9 @@ works on any WordPress site.
   this repository; see the file's header).
 - Page layouts from core blocks (full-width bands, rows, feature and price
   boxes) with `otv-lay-` classes, styled only on pages that use them.
+- **Author names per site** (off by default, networks only): a user can have a
+  different author name on each site, e.g. per language; the account, addresses
+  and posts do not change.
 - **Shop page content** (off by default): the WooCommerce shop page shows what
   is written on it instead of the product list.
 - Cards, row lists, framed sections and badge titles as block styles and

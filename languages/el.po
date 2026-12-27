@@ -2035,3 +2035,23 @@ msgstr "Μόνο με σειρά ημερομηνίας: τα καρφιτσωμ
 #: inc/site-options.php
 msgid "For the separate page that lists the latest posts. Sticky posts stay sticky everywhere else."
 msgstr "Για τη χωριστή σελίδα με τα πιο πρόσφατα άρθρα. Παντού αλλού τα καρφιτσωμένα μένουν καρφιτσωμένα."
+
+#: inc/author-names.php
+msgid "Author name per site"
+msgstr "Όνομα συντάκτη ανά σάιτ"
+
+#: inc/author-names.php
+msgid "The name shown with this user’s posts on each site. Empty: the display name of the account."
+msgstr "Το όνομα που εμφανίζεται στα άρθρα του χρήστη σε κάθε σάιτ. Κενό: το εμφανιζόμενο όνομα του λογαριασμού."
+
+#: inc/author-names.php
+msgid "Author names"
+msgstr "Ονόματα συντακτών"
+
+#: inc/author-names.php
+msgid "Allow a different author name for this site"
+msgstr "Διαφορετικό όνομα συντάκτη για αυτό το σάιτ"
+
+#: inc/author-names.php
+msgid "For a network with a site per language: each user’s profile then has a name field per site. Old guest author addresses of people who became users lead to their author page."
+msgstr "Για δίκτυο με ένα σάιτ ανά γλώσσα: το προφίλ κάθε χρήστη αποκτά πεδίο ονόματος ανά σάιτ. Οι παλιές διευθύνσεις guest author όσων έγιναν χρήστες οδηγούν στη σελίδα συντάκτη τους."
