@@ -140,6 +140,15 @@
 	/* Color scheme. */
 	var KEY = root.getAttribute( 'data-otv-scheme-key' ) || 'otv-color-scheme';
 	var mq = window.matchMedia ? window.matchMedia( '(prefers-color-scheme: dark)' ) : null;
+	/* Embedded posts cannot read the choice (sandboxed iframe): tell them. */
+	function tell( win ) {
+		win.postMessage( { otvScheme: root.getAttribute( 'data-otv-resolved' ) }, '*' );
+	}
+	window.addEventListener( 'message', function ( e ) {
+		if ( e.data && 'scheme?' === e.data.otv && e.source ) {
+			tell( e.source );
+		}
+	} );
 	function apply( pref ) {
 		var dark = pref === 'dark' || ( pref === 'auto' && mq && mq.matches );
 		root.setAttribute( 'data-otv-scheme', pref );
@@ -147,6 +156,7 @@
 		doc.querySelectorAll( '.otv-scheme__menu [data-scheme]' ).forEach( function ( b ) {
 			b.setAttribute( 'aria-pressed', b.getAttribute( 'data-scheme' ) === pref ? 'true' : 'false' );
 		} );
+		doc.querySelectorAll( 'iframe.wp-embedded-content' ).forEach( function ( f ) { tell( f.contentWindow ); } );
 	}
 	apply( root.getAttribute( 'data-otv-scheme' ) || 'auto' );
 	if ( mq && mq.addEventListener ) {
