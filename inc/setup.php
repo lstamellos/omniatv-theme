@@ -89,6 +89,42 @@ add_action(
 	}
 );
 
+/*
+ * A front page without the inner-page rules waits for few stylesheets. WordPress
+ * prints block and theme styles inline up to styles_inline_size_limit (40 000
+ * bytes, smallest first), so one more small file there can push a block's
+ * stylesheet out to a request of its own. The front page gets room for those,
+ * and for the small files of Complianz (blocked content) and Newsletter.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( otv_needs_inner_css() ) {
+			return;
+		}
+		$content = trailingslashit( content_url() );
+		foreach ( array( 'cmplz-general', 'newsletter' ) as $handle ) {
+			$src = wp_styles()->registered[ $handle ]->src ?? null;
+			if ( ! is_string( $src ) || ! str_starts_with( $src, $content ) ) {
+				continue;
+			}
+			$path = WP_CONTENT_DIR . '/' . strtok( substr( $src, strlen( $content ) ), '?' );
+			if ( is_file( $path ) ) {
+				wp_style_add_data( $handle, 'path', $path );
+			}
+		}
+	},
+	100
+);
+
+add_filter(
+	'styles_inline_size_limit',
+	static function ( $limit ) {
+		// Before the main query (the editor, REST) there is no front page to ask about.
+		return did_action( 'wp' ) && ! otv_needs_inner_css() ? max( (int) $limit, 60000 ) : $limit;
+	}
+);
+
 /**
  * Pattern categories.
  */

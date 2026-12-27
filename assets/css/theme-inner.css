@@ -1,6 +1,7 @@
 /*
- * The rules of theme.css for articles, lists, search, pages and sharing: what a
- * static front page of the tiles design never shows (otv_needs_inner_css() in
+ * The rules of theme.css for articles, lists, search, pages, sharing and the
+ * classic header and footer: what a static front page of the tiles design never
+ * shows (otv_needs_inner_css() in
  * inc/setup.php). Loaded right after theme.css.
  */
 
@@ -334,3 +335,91 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 .otv-series-links__btn--peertube { background: #c24d08; }
 .otv-series-links__btn--rss { background: #8a5a00; }
 .otv-main--single .otv-series-links { justify-content: flex-start; }
+
+/* ---------- The classic design's header and footer ---------- */
+.otv-brand { gap: 0; align-items: center; }
+.otv-brand .wp-block-site-logo img { display: block; height: auto; }
+.otv-tagline {
+	max-width: 162px;
+	margin: 0;
+	color: var(--wp--preset--color--light);
+	font-family: var(--otv-font-light);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 1.8px;
+}
+
+.otv-header__main {
+	padding: 5px 24px;
+	align-items: center;
+	gap: 0;
+	min-height: 58px;
+}
+.otv-header__main > .otv-menu-main { flex: 1 1 auto; min-width: 0; }
+
+.otv-menu--top .otv-menu__list { justify-content: center; gap: 0 18px; }
+.otv-menu--top a {
+	color: #fff;
+	font-family: var(--otv-font-light);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 41px;
+}
+.otv-menu--top a:hover { color: var(--wp--preset--color--accent); }
+
+/* Social icons */
+.otv-social.wp-block-social-links { gap: 0 !important; margin: 0; }
+.otv-social .wp-social-link { background: transparent !important; color: #fff !important; }
+.otv-social .wp-social-link a { padding: 6.5px; }
+.otv-social .wp-social-link svg { width: 18px; height: 18px; }
+.otv-social .wp-social-link:hover { color: var(--wp--preset--color--badge) !important; transform: none; }
+
+/* ---------- Footer ---------- */
+.otv-footer { padding: 0 24px; color: var(--wp--preset--color--light); }
+.otv-footer a { color: #fff; text-decoration: none; }
+.otv-footer a:hover { color: var(--wp--preset--color--accent); }
+.otv-footer__cols { max-width: var(--wp--style--global--wide-size); margin-inline: auto; gap: 48px !important; padding: 0 0 20px; }
+@media (max-width: 1018px) { .otv-footer__cols { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; } }
+.otv-footer .otv-brand .wp-block-site-logo { margin: 0; }
+.otv-footer .otv-tagline { max-width: 80px; }
+.otv-footer p { font-size: 14px; line-height: 1.1; }
+.otv-footer .otv-menu--vertical .otv-menu__list > li > a { display: block; font-size: 18px; line-height: 30px; }
+.otv-footer .otv-menu--vertical .sub-menu { padding-left: 22px; }
+.otv-footer .otv-menu--vertical .sub-menu a { display: block; font-size: 13px; line-height: 30px; }
+.otv-footer .otv-social { justify-content: flex-end; }
+.otv-footer-search { margin-top: 10px; }
+.otv-footer-search .wp-block-search__inside-wrapper { border: 1px solid #e1e1e1; border-radius: 10px; background: #fff; padding: 0; overflow: hidden; }
+.otv-footer-search .wp-block-search__input { border: 0; height: 32px; padding: 3px 9px; font-size: 12px; background: #fff; color: #111; }
+.otv-footer-search .wp-block-search__button { margin: 0; border-radius: 10px; padding: 0 15px; background: var(--wp--preset--color--accent); color: #fff; border: 0; }
+.otv-footer-search .wp-block-search__button svg { width: 18px; height: 18px; fill: currentColor; }
+.otv-footer .is-style-box { background: var(--wp--preset--color--footer-panel); border-radius: 15px; padding: 10px; color: #fff; }
+.otv-footer__bottom { max-width: var(--wp--style--global--wide-size); margin-inline: auto; padding: 10px 0 30px; color: #666; }
+.otv-footer__bottom p { font-size: 16px; line-height: 28px; color: #666; }
+@media (max-width: 767px) { .otv-footer__bottom { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; } }
+.otv-footer__bottom a { overflow-wrap: anywhere; }
+@media (min-width: 1019px) and (max-width: 1279px) {
+	.otv-header__main .otv-social .wp-social-link a { padding: 6.5px 5px; }
+}
+@media (min-width: 768px) and (max-width: 1018px) {
+	.otv-header__top > .otv-brand { flex: 0 0 100%; justify-content: center; margin-bottom: 10px; }
+	.otv-header__top > .otv-menu--top { flex: 0 1 auto; }
+	.otv-header__main { flex-wrap: nowrap; align-items: flex-start !important; padding-top: 5px; padding-bottom: 5px; }
+	.otv-header__main .otv-menu--primary .otv-menu__list { flex-wrap: wrap; }
+	.otv-header__main .otv-social { flex-wrap: wrap !important; justify-content: flex-end; max-width: 190px; }
+	.otv-header__main .otv-social .wp-social-link a { padding: 13px; }
+	.otv-menu--top a { font-size: 11px; }
+	.otv-header__main .otv-menu--primary > .otv-menu__list > li > a { font-size: 11px; padding: 0 12px; }
+}
+@media (max-width: 767px) {
+	.otv-header__top > .otv-brand { flex: 1 1 auto; justify-content: center; }
+	.otv-header__top .otv-tagline { display: none; }
+	.otv-header__main { padding: 0 12px; min-height: 0; }
+}
+@media (min-width: 768px) {
+	.otv-header-stuck .otv-header__top .otv-tagline { display: none; }
+	.otv-header-stuck .otv-header__top > .otv-brand { flex-basis: 0 !important; margin-bottom: 0; justify-content: flex-start; }
+}
+@media (min-width: 768px) and (max-width: 1018px) {
+	.otv-header-stuck .otv-header__top > .otv-menu--top { flex: 1 1 auto; text-align: center; }
+}
