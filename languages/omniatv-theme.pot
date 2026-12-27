@@ -2035,3 +2035,23 @@ msgstr ""
 #: inc/site-options.php
 msgid "For the separate page that lists the latest posts. Sticky posts stay sticky everywhere else."
 msgstr ""
+
+#: inc/author-names.php
+msgid "Author name per site"
+msgstr ""
+
+#: inc/author-names.php
+msgid "The name shown with this user’s posts on each site. Empty: the display name of the account."
+msgstr ""
+
+#: inc/author-names.php
+msgid "Author names"
+msgstr ""
+
+#: inc/author-names.php
+msgid "Allow a different author name for this site"
+msgstr ""
+
+#: inc/author-names.php
+msgid "For a network with a site per language: each user’s profile then has a name field per site. Old guest author addresses of people who became users lead to their author page."
+msgstr ""
