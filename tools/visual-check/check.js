@@ -50,6 +50,8 @@ const sections = () => [ ...document.querySelectorAll( '.wp-block-omniatv-storie
 	await local( editor );
 	const site = await visitor.newPage();
 	const admin = await editor.newPage();
+	admin.setDefaultTimeout( 90000 );
+	site.setDefaultTimeout( 90000 );
 	await admin.goto( base + '/wp-login.php' );
 	await admin.fill( '#user_login', 'admin' );
 	await admin.fill( '#user_pass', 'pass' );
@@ -61,9 +63,12 @@ const sections = () => [ ...document.querySelectorAll( '.wp-block-omniatv-storie
 		await admin.waitForFunction( () => window.wp && wp.data && wp.data.select( 'core/block-editor' ).getBlocks().length );
 		await admin.evaluate( () => wp.data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'welcomeGuide', false ) );
 		const frame = await ( await admin.waitForSelector( 'iframe[name="editor-canvas"]' ) ).contentFrame();
-		// Wait for the server-rendered previews to arrive.
-		await admin.waitForLoadState( 'networkidle' );
-		await admin.waitForTimeout( 3000 );
+		// Wait for the server-rendered previews to arrive: no spinner left for a few
+		// seconds. (The editor never goes network-idle on a slow machine.)
+		for ( let quiet = 0, tries = 0; quiet < 3 && tries < 90; tries++ ) {
+			await admin.waitForTimeout( 1000 );
+			quiet = ( await frame.$( '.components-spinner' ) ) ? 0 : quiet + 1;
+		}
 		return frame;
 	}
 
