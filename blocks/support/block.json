@@ -6,12 +6,14 @@
 	"title": "Support call",
 	"category": "theme",
 	"icon": "heart",
-	"description": "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from Theme settings.",
+	"description": "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from the block, else from Theme settings.",
 	"attributes": {
-		"variant": { "type": "string", "enum": [ "pill", "card", "band" ], "default": "card", "label": "Shape" },
+		"variant": { "type": "string", "enum": [ "pill", "card", "band" ], "default": "card", "label": "Shape", "labels": { "pill": "Button", "card": "Box", "band": "Band" } },
 		"title": { "type": "string", "default": "", "label": "Headline (empty = default)" },
 		"text": { "type": "string", "default": "", "label": "Text under the headline (band)" },
-		"button": { "type": "string", "default": "", "label": "Button text (empty = default)" }
+		"button": { "type": "string", "default": "", "label": "Button text (empty = default)" },
+		"url": { "type": "string", "default": "", "label": "Support page address (empty = theme setting)" },
+		"product": { "type": "integer", "default": 0, "label": "WooCommerce product ID (0 = theme setting)" }
 	},
 	"supports": { "spacing": { "margin": true } },
 	"style": "omniatv-tiles",

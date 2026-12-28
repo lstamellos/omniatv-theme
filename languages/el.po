@@ -53,10 +53,6 @@ msgstr "Αποσύνδεση"
 msgid "Account"
 msgstr "Λογαριασμός"
 
-#: blocks/back-to-top/render.php:13
-msgid "Back to top"
-msgstr "Επιστροφή στην κορυφή"
-
 #: blocks/color-scheme-toggle/render.php:17
 msgid "Color scheme"
 msgstr "Χρώματα"
@@ -244,11 +240,6 @@ msgstr "Κατηγορία"
 msgid "Latest"
 msgstr "Τα νεότερα"
 
-#: blocks/term-head/render.php:32
-#: inc/calendar.php:118
-msgid "Archive calendar"
-msgstr "Ημερολογιακό αρχείο"
-
 #: blocks/term-head/render.php:36
 msgctxt "day of the archive"
 msgid "j F Y"
@@ -383,15 +374,15 @@ msgstr "Ετικέτες στη λωρίδα θεμάτων"
 
 #: inc/design.php:341
 msgid "Most articles overall"
-msgstr "Με τα περισσότερα άρθρα συνολικά"
+msgstr "Περισσότερα άρθρα συνολικά"
 
 #: inc/design.php:342
 msgid "Most articles, among the recently active"
-msgstr "Με τα περισσότερα άρθρα, από όσες έχουν πρόσφατες αναρτήσεις"
+msgstr "Περισσότερα άρθρα, από τις πρόσφατα ενεργές"
 
 #: inc/design.php:343
 msgid "Latest articles, with a minimum number"
-msgstr "Με τα πιο πρόσφατα άρθρα και ελάχιστο αριθμό αναρτήσεων"
+msgstr "Πιο πρόσφατα άρθρα, με ελάχιστο αριθμό"
 
 #: inc/design.php:344
 msgid "Chosen by hand"
@@ -1590,7 +1581,7 @@ msgstr "Μέρη λίστας"
 #: blocks/list-part/block.json
 msgctxt "block description"
 msgid "Pieces of the article lists: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
-msgstr "Κομμάτια των λιστών άρθρων της νέας εμφάνισης: ημερομηνία και ώρα ή ετικέτες μιας γραμμής, φίλτρα, πλαϊνά κουτιά, η σελίδα θεμάτων, ο χρόνος ανάγνωσης και το απόσπασμα μιας γραμμής."
+msgstr "Κομμάτια των λιστών άρθρων: ημερομηνία και ώρα ή ετικέτες μιας γραμμής, φίλτρα, πλαϊνά κουτιά, η σελίδα θεμάτων, ο χρόνος ανάγνωσης και το απόσπασμα μιας γραμμής."
 
 #: blocks/liveblog/block.json
 msgctxt "block title"
@@ -1680,7 +1671,7 @@ msgstr "Άρθρα (πλακίδια)"
 #: blocks/stories/block.json
 msgctxt "block description"
 msgid "A section of articles: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
-msgstr "Ενότητα άρθρων της νέας εμφάνισης: κεντρικό θέμα, πρόσφατα, κουτί θέματος, κάρτες, απόψεις, λωρίδα θεμάτων, ζώνη βίντεο, ροή RSS ή ευρετήριο θεμάτων."
+msgstr "Ενότητα άρθρων: κεντρικό θέμα, πρόσφατα, κουτί θέματος, κάρτες, απόψεις, λωρίδα θεμάτων, ζώνη βίντεο, ροή RSS ή ευρετήριο θεμάτων."
 
 #: blocks/stream-card/block.json
 msgctxt "block title"
@@ -1706,11 +1697,6 @@ msgstr "Ο υπότιτλος του άρθρου (πλαίσιο «Υπότιτ
 msgctxt "block title"
 msgid "Support call"
 msgstr "Κάλεσμα υποστήριξης"
-
-#: blocks/support/block.json
-msgctxt "block description"
-msgid "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from Theme settings."
-msgstr "Κουμπί, κουτί ή λωρίδα ενίσχυσης, με την πρόοδο ενός προϊόντος crowdfunding. Η διεύθυνση και το προϊόν ορίζονται στις ρυθμίσεις του θέματος."
 
 #: blocks/term-children/block.json
 msgctxt "block title"
@@ -2227,22 +2213,6 @@ msgstr "Σελίδα θεμάτων"
 msgid "%s: nothing to show here yet."
 msgstr "%s: δεν υπάρχει ακόμη κάτι να εμφανιστεί εδώ."
 
-#: blocks/selected-posts/block.json
-msgid "Selected posts"
-msgstr "Επιλεγμένα άρθρα"
-
-#: blocks/selected-posts/block.json
-msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
-msgstr "Άρθρα που διαλέγετε εσείς, με τη δική σας σειρά, σε κάρτες. Τα καρφιτσωμένα άρθρα δεν προστίθενται σε αυτά."
-
-#: blocks/term-description/block.json
-msgid "Topic description"
-msgstr "Περιγραφή θέματος"
-
-#: blocks/term-description/block.json
-msgid "The description of a tag or category you name, on any page."
-msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."
-
 #: inc/maintenance.php
 msgid "Maintenance"
 msgstr "Συντήρηση"
@@ -2311,3 +2281,465 @@ msgstr "Γραμμές"
 msgctxt "Color name"
 msgid "Text"
 msgstr "Κείμενο"
+
+#: inc/block-labels.php
+msgid "Button text (empty = default)"
+msgstr "Κείμενο κουμπιού (κενό = το προεπιλεγμένο)"
+
+#: inc/block-labels.php
+msgid "Show picture"
+msgstr "Εμφάνιση φωτογραφίας"
+
+#: inc/block-labels.php
+msgid "Picture size (px)"
+msgstr "Μέγεθος φωτογραφίας (px)"
+
+#: inc/block-labels.php
+msgid "Show biography"
+msgstr "Εμφάνιση βιογραφικού"
+
+#: inc/block-labels.php
+msgid "Avatar size (px)"
+msgstr "Μέγεθος avatar (px)"
+
+#: inc/block-labels.php
+msgid "Floating button at the left edge"
+msgstr "Αιωρούμενο κουμπί στην αριστερή άκρη"
+
+#: inc/block-labels.php
+msgid "WooCommerce product ID"
+msgstr "ID προϊόντος WooCommerce"
+
+#: inc/block-labels.php
+msgid "Label above the banner"
+msgstr "Ετικέτα πάνω από το banner"
+
+#: inc/block-labels.php
+msgid "Title (empty = product name)"
+msgstr "Τίτλος (κενό = το όνομα του προϊόντος)"
+
+#: inc/block-labels.php
+msgid "Secondary link text"
+msgstr "Κείμενο δεύτερου συνδέσμου"
+
+#: inc/block-labels.php
+msgid "Secondary link URL (empty = product page)"
+msgstr "Διεύθυνση δεύτερου συνδέσμου (κενό = σελίδα προϊόντος)"
+
+#: inc/block-labels.php
+msgid "Show funding progress (Crowdfunding for WooCommerce)"
+msgstr "Εμφάνιση προόδου χρηματοδότησης (Crowdfunding for WooCommerce)"
+
+#: inc/block-labels.php
+msgid "Background image URL (empty = product image)"
+msgstr "Διεύθυνση εικόνας φόντου (κενό = εικόνα προϊόντος)"
+
+#: inc/block-labels.php
+msgid "Aspect ratio"
+msgstr "Αναλογία διαστάσεων"
+
+#: inc/block-labels.php
+msgid "Overlay opacity (0-100)"
+msgstr "Αδιαφάνεια επικάλυψης (0-100)"
+
+#: inc/block-labels.php
+msgid "Show image caption"
+msgstr "Εμφάνιση λεζάντας εικόνας"
+
+#: inc/block-labels.php
+msgid "Part"
+msgstr "Κομμάτι"
+
+#: inc/block-labels.php
+msgid "Excerpt of a row: words (0 = none)"
+msgstr "Απόσπασμα σειράς: λέξεις (0 = κανένα)"
+
+#: inc/block-labels.php
+msgid "Title (empty = \"Live updates\"; a single space hides it)"
+msgstr "Τίτλος (κενό = «Ζωντανή ενημέρωση», ένα κενό διάστημα τον κρύβει)"
+
+#: inc/block-labels.php
+msgid "Entries per page (1-100)"
+msgstr "Καταχωρίσεις ανά σελίδα (1-100)"
+
+#: inc/block-labels.php
+msgid "Notice when the coverage has ended (empty = default text)"
+msgstr "Ειδοποίηση όταν τελειώσει η κάλυψη (κενό = το προεπιλεγμένο κείμενο)"
+
+#: inc/block-labels.php
+msgid "Key points summary"
+msgstr "Σύνοψη βασικών σημείων"
+
+#: inc/block-labels.php
+msgid "Key points title (empty = \"Key points\")"
+msgstr "Τίτλος βασικών σημείων (κενό = «Βασικά σημεία»)"
+
+#: inc/block-labels.php
+msgid "Highlight key entries"
+msgstr "Τονισμός βασικών καταχωρίσεων"
+
+#: inc/block-labels.php
+msgid "Label on key entries (empty = \"Key point\"; a single space hides it)"
+msgstr "Ετικέτα βασικών καταχωρίσεων (κενό = «Βασικό σημείο», ένα κενό διάστημα την κρύβει)"
+
+#: inc/block-labels.php
+msgid "Author name"
+msgstr "Όνομα συντάκτη"
+
+#: inc/block-labels.php
+msgid "Author picture"
+msgstr "Φωτογραφία συντάκτη"
+
+#: inc/block-labels.php
+msgid "Time"
+msgstr "Ώρα"
+
+#: inc/block-labels.php
+msgid "Time shown as"
+msgstr "Μορφή ώρας"
+
+#: inc/block-labels.php
+msgid "Time and author: on one line or stacked"
+msgstr "Ώρα και συντάκτης: σε μία σειρά ή σε δύο"
+
+#: inc/block-labels.php
+msgid "Time and author: above or below the text"
+msgstr "Ώρα και συντάκτης: πάνω ή κάτω από το κείμενο"
+
+#: inc/block-labels.php
+msgid "Order"
+msgstr "Σειρά"
+
+#: inc/block-labels.php
+msgid "Alignment"
+msgstr "Στοίχιση"
+
+#: inc/block-labels.php
+msgid "Separator between time and author (one line only)"
+msgstr "Διαχωριστικό ώρας και συντάκτη (μόνο σε μία σειρά)"
+
+#: inc/block-labels.php
+msgid "Symbol before the time"
+msgstr "Σύμβολο πριν από την ώρα"
+
+#: inc/block-labels.php
+msgid "Symbol before the author"
+msgstr "Σύμβολο πριν από τον συντάκτη"
+
+#: inc/block-labels.php
+msgid "Timeline line"
+msgstr "Γραμμή χρονολογίου"
+
+#: inc/block-labels.php
+msgid "Title colour (palette name, e.g. red, or a CSS colour)"
+msgstr "Χρώμα τίτλου (όνομα παλέτας, π.χ. red, ή χρώμα CSS)"
+
+#: inc/block-labels.php
+msgid "Entries and timeline colour"
+msgstr "Χρώμα καταχωρίσεων και χρονολογίου"
+
+#: inc/block-labels.php
+msgid "Key entry and notice colour"
+msgstr "Χρώμα βασικών καταχωρίσεων και ειδοποίησης"
+
+#: inc/block-labels.php
+msgid "Corner radius (px)"
+msgstr "Στρογγύλεμα γωνιών (px)"
+
+#: inc/block-labels.php
+msgid "Menu location"
+msgstr "Θέση μενού"
+
+#: inc/block-labels.php
+msgid "Display"
+msgstr "Εμφάνιση"
+
+#: inc/block-labels.php
+msgid "Depth (0 = all levels)"
+msgstr "Βάθος (0 = όλα τα επίπεδα)"
+
+#: inc/block-labels.php
+msgid "Show all categories"
+msgstr "Εμφάνιση όλων των κατηγοριών"
+
+#: inc/block-labels.php
+msgid "Also show the first topic"
+msgstr "Εμφάνιση και του πρώτου θέματος"
+
+#: inc/block-labels.php
+msgid "Overlay at the bottom of the image above"
+msgstr "Πάνω στο κάτω μέρος της εικόνας που προηγείται"
+
+#: inc/block-labels.php
+msgid "Show author"
+msgstr "Εμφάνιση συντάκτη"
+
+#: inc/block-labels.php
+msgid "Show date"
+msgstr "Εμφάνιση ημερομηνίας"
+
+#: inc/block-labels.php
+msgid "Date format (PHP)"
+msgstr "Μορφή ημερομηνίας (PHP)"
+
+#: inc/block-labels.php
+msgid "Link author"
+msgstr "Σύνδεσμος στον συντάκτη"
+
+#: inc/block-labels.php
+msgid "Label (empty = “Source:”)"
+msgstr "Ετικέτα (κενό = «Πηγή:»)"
+
+#: inc/block-labels.php
+msgid "Columns"
+msgstr "Στήλες"
+
+#: inc/block-labels.php
+msgid "Label (empty = “Follow the series:”)"
+msgstr "Ετικέτα (κενό = «Ακολουθήστε τη σειρά:»)"
+
+#: inc/block-labels.php
+msgid "Position (top and bottom follow the site settings)"
+msgstr "Θέση (πάνω και κάτω ακολουθούν τις ρυθμίσεις του ιστότοπου)"
+
+#: inc/block-labels.php
+msgid "Own buttons (comma separated; empty uses the site settings): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, qr, native"
+msgstr "Δικά του κουμπιά (με κόμμα, κενό = ρυθμίσεις ιστότοπου): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, qr, native"
+
+#: inc/block-labels.php
+msgid "Layout"
+msgstr "Διάταξη"
+
+#: inc/block-labels.php
+msgid "Lead articles"
+msgstr "Κεντρικά άρθρα"
+
+#: inc/block-labels.php
+msgid "Recent list"
+msgstr "Λίστα πρόσφατων"
+
+#: inc/block-labels.php
+msgid "Topic box"
+msgstr "Πλαίσιο θέματος"
+
+#: inc/block-labels.php
+msgid "Opinion cards"
+msgstr "Κάρτες απόψεων"
+
+#: inc/block-labels.php
+msgid "Topic strip"
+msgstr "Λωρίδα θεμάτων"
+
+#: inc/block-labels.php
+msgid "Video band"
+msgstr "Ζώνη βίντεο"
+
+#: inc/block-labels.php
+msgid "RSS feed"
+msgstr "Ροή RSS"
+
+#: inc/block-labels.php
+msgid "Index of all topics"
+msgstr "Ευρετήριο όλων των θεμάτων"
+
+#: inc/block-labels.php
+msgid "Heading (empty = the topic name)"
+msgstr "Επικεφαλίδα (κενό = το όνομα του θέματος)"
+
+#: inc/block-labels.php
+msgid "Topics or categories: names, slugs or IDs, comma separated (empty = all; topic box: the recently active topics; strip: the topics with the most articles)"
+msgstr "Θέματα ή κατηγορίες: ονόματα, slugs ή ID με κόμμα (κενό = όλα, πλαίσιο θέματος: τα πρόσφατα ενεργά, λωρίδα: όσα έχουν τα περισσότερα άρθρα)"
+
+#: inc/block-labels.php
+msgid "How many (0 = the layout's own number)"
+msgstr "Πόσα (0 = ο αριθμός της διάταξης)"
+
+#: inc/block-labels.php
+msgid "Topic strip: which tags"
+msgstr "Λωρίδα θεμάτων: ποιες ετικέτες"
+
+#: inc/block-labels.php
+msgid "As in the theme settings"
+msgstr "Όπως στις ρυθμίσεις θέματος"
+
+#: inc/block-labels.php
+msgid "The tags chosen in the theme settings"
+msgstr "Οι ετικέτες των ρυθμίσεων θέματος"
+
+#: inc/block-labels.php
+msgid "Topic strip: recently active means the last N days (0 = theme setting)"
+msgstr "Λωρίδα θεμάτων: πρόσφατα ενεργό σημαίνει τις τελευταίες Ν ημέρες (0 = ρύθμιση θέματος)"
+
+#: inc/block-labels.php
+msgid "Topic strip: minimum number of articles for the latest (0 = theme setting)"
+msgstr "Λωρίδα θεμάτων: ελάχιστα άρθρα για τα πιο πρόσφατα (0 = ρύθμιση θέματος)"
+
+#: inc/block-labels.php
+msgid "Topic strip: tags to leave out (names, slugs or IDs, comma separated)"
+msgstr "Λωρίδα θεμάτων: ετικέτες που εξαιρούνται (ονόματα, slugs ή ID με κόμμα)"
+
+#: inc/block-labels.php
+msgid "Lead: pinned (sticky) posts first"
+msgstr "Κεντρικά: πρώτα τα καρφιτσωμένα"
+
+#: inc/block-labels.php
+msgid "Lead: only pinned (sticky) posts"
+msgstr "Κεντρικά: μόνο καρφιτσωμένα"
+
+#: inc/block-labels.php
+msgid "Yes"
+msgstr "Ναι"
+
+#: inc/block-labels.php
+msgid "No"
+msgstr "Όχι"
+
+#: inc/block-labels.php
+msgid "Colour of the topic box"
+msgstr "Χρώμα του πλαισίου θέματος"
+
+#: inc/block-labels.php
+msgid "Link text to all (empty = default)"
+msgstr "Κείμενο συνδέσμου «όλα» (κενό = το προεπιλεγμένο)"
+
+#: inc/block-labels.php
+msgid "Link to all (empty = the topic's page)"
+msgstr "Σύνδεσμος «όλα» (κενό = η σελίδα του θέματος)"
+
+#: inc/block-labels.php
+msgid "RSS feed address (feed layout)"
+msgstr "Διεύθυνση ροής RSS (διάταξη ροής)"
+
+#: inc/block-labels.php
+msgid "Programme status URL (Linear TV plugin; empty = Theme settings)"
+msgstr "Διεύθυνση κατάστασης προγράμματος (πρόσθετο Linear TV, κενό = ρυθμίσεις θέματος)"
+
+#: inc/block-labels.php
+msgid "Or a fixed video / live ID (used when there is no status URL)"
+msgstr "Ή σταθερό ID βίντεο / ζωντανής μετάδοσης (όταν δεν υπάρχει διεύθυνση κατάστασης)"
+
+#: inc/block-labels.php
+msgid "PeerTube address (empty = from the status URL or the video platform setting)"
+msgstr "Διεύθυνση PeerTube (κενό = από τη διεύθυνση κατάστασης ή τη ρύθμιση βίντεο)"
+
+#: inc/block-labels.php
+msgid "Link (empty = the PeerTube address)"
+msgstr "Σύνδεσμος (κενό = η διεύθυνση PeerTube)"
+
+#: inc/block-labels.php
+msgid "Title"
+msgstr "Τίτλος"
+
+#: inc/block-labels.php
+msgid "Text under the title"
+msgstr "Κείμενο κάτω από τον τίτλο"
+
+#: inc/block-labels.php
+msgid "Picture (shown first and as fallback)"
+msgstr "Εικόνα (εμφανίζεται πρώτη και ως εναλλακτική)"
+
+#: inc/block-labels.php
+msgid "HTML tag"
+msgstr "Ετικέτα HTML"
+
+#: inc/block-labels.php
+msgid "Shape"
+msgstr "Μορφή"
+
+#: inc/block-labels.php
+msgid "Button"
+msgstr "Κουμπί"
+
+#: inc/block-labels.php
+msgid "Box"
+msgstr "Κάρτα"
+
+#: inc/block-labels.php
+msgid "Band"
+msgstr "Λωρίδα"
+
+#: inc/block-labels.php
+msgid "Headline (empty = default)"
+msgstr "Τίτλος (κενό = ο προεπιλεγμένος)"
+
+#: inc/block-labels.php
+msgid "Text under the headline (band)"
+msgstr "Κείμενο κάτω από τον τίτλο (λωρίδα)"
+
+#: inc/block-labels.php
+msgid "Support page address (empty = theme setting)"
+msgstr "Διεύθυνση σελίδας υποστήριξης (κενό = ρύθμιση θέματος)"
+
+#: inc/block-labels.php
+msgid "WooCommerce product ID (0 = theme setting)"
+msgstr "ID προϊόντος WooCommerce (0 = ρύθμιση θέματος)"
+
+#: inc/block-labels.php
+msgid "Show siblings when there are no sub-categories"
+msgstr "Εμφάνιση αδελφών όταν δεν υπάρχουν υποκατηγορίες"
+
+#: inc/block-labels.php
+msgid "Tag or category: name, slug or ID"
+msgstr "Ετικέτα ή κατηγορία: όνομα, slug ή ID"
+
+#: inc/block-labels.php
+msgid "Paragraphs to show (0 = all)"
+msgstr "Παράγραφοι που εμφανίζονται (0 = όλες)"
+
+#: inc/block-labels.php
+msgid "Show the number of articles"
+msgstr "Εμφάνιση αριθμού άρθρων"
+
+#: inc/block-labels.php
+msgid "Show the RSS link"
+msgstr "Εμφάνιση συνδέσμου RSS"
+
+#: blocks/selected-posts/block.json
+msgctxt "block title"
+msgid "Selected posts"
+msgstr "Επιλεγμένα άρθρα"
+
+#: blocks/selected-posts/block.json
+msgctxt "block description"
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr "Άρθρα που διαλέγετε εσείς, με τη δική σας σειρά, σε κάρτες. Τα καρφιτσωμένα άρθρα δεν προστίθενται σε αυτά."
+
+#: blocks/support/block.json
+msgctxt "block description"
+msgid "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from the block, else from Theme settings."
+msgstr "Κουμπί, κάρτα ή λωρίδα υποστήριξης, με την πρόοδο χρηματοδότησης ενός προϊόντος crowdfunding. Διεύθυνση και προϊόν ορίζονται στο block, αλλιώς στις ρυθμίσεις θέματος."
+
+#: blocks/term-description/block.json
+msgctxt "block title"
+msgid "Topic description"
+msgstr "Περιγραφή θέματος"
+
+#: blocks/term-description/block.json
+msgctxt "block description"
+msgid "The description of a tag or category you name, on any page."
+msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."
+
+#: blocks/back-to-top/render.php:13
+msgid "Back to top"
+msgstr "Επιστροφή στην κορυφή"
+
+#: blocks/term-head/render.php:32
+#: inc/calendar.php:118
+msgid "Archive calendar"
+msgstr "Ημερολογιακό αρχείο"
+
+#: blocks/selected-posts/block.json
+msgid "Selected posts"
+msgstr "Επιλεγμένα άρθρα"
+
+#: blocks/selected-posts/block.json
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr "Άρθρα που διαλέγετε εσείς, με τη δική σας σειρά, σε κάρτες. Τα καρφιτσωμένα άρθρα δεν προστίθενται σε αυτά."
+
+#: blocks/term-description/block.json
+msgid "Topic description"
+msgstr "Περιγραφή θέματος"
+
+#: blocks/term-description/block.json
+msgid "The description of a tag or category you name, on any page."
+msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."

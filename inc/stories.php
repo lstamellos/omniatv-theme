@@ -281,7 +281,9 @@ function otv_stories_render( array $a ): string {
 				$posts = otv_stories_posts( array(), $count, array( 'post__in' => $sticky ) );
 			}
 			// With no pinned post to show, the newest still lead: the top is never empty.
-			if ( count( $posts ) < $count && ( ! $posts || ! get_option( 'otv_lead_sticky_only' ) ) ) {
+			$only = (string) ( $a['stickyOnly'] ?? '' );
+			$only = '' === $only ? (bool) get_option( 'otv_lead_sticky_only' ) : 'yes' === $only;
+			if ( count( $posts ) < $count && ( ! $posts || ! $only ) ) {
 				$posts = array_merge( $posts, otv_stories_posts( $terms, $count - count( $posts ) ) );
 			}
 			if ( ! $posts ) {

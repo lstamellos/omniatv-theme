@@ -7,8 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$otv_product = (int) get_option( 'otv_support_product', 0 );
-$otv_url     = (string) get_option( 'otv_support_url', '' );
+$otv_product = absint( $attributes['product'] ?? 0 ) ?: (int) get_option( 'otv_support_product', 0 );
+$otv_url     = (string) ( $attributes['url'] ?? '' );
+// A product chosen on the block leads to its own page, not to the site's support page.
+if ( '' === $otv_url && empty( $attributes['product'] ) ) {
+	$otv_url = (string) get_option( 'otv_support_url', '' );
+}
 if ( '' === $otv_url && $otv_product > 0 ) {
 	$otv_url = (string) get_permalink( $otv_product );
 }

@@ -66,6 +66,7 @@ add_action(
 	static function () {
 		$registry = WP_Block_Type_Registry::get_instance();
 		$names    = array();
+		$labels   = require OTV_DIR . '/inc/block-labels.php';
 		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
 			$own  = (array) wp_json_file_decode( $file, array( 'associative' => true ) );
 			$type = $registry->get_registered( (string) ( $own['name'] ?? '' ) );
@@ -78,10 +79,20 @@ add_action(
 			 * then refuses them, and they are not settings of this block.
 			 */
 			$own                  = (array) ( $own['attributes'] ?? array() );
+			$attributes           = array_intersect_key( (array) $type->attributes, $own );
+			foreach ( $attributes as &$attribute ) {
+				if ( isset( $attribute['label'] ) ) {
+					$attribute['label'] = $labels[ $attribute['label'] ] ?? $attribute['label'];
+				}
+				foreach ( (array) ( $attribute['labels'] ?? array() ) as $value => $label ) {
+					$attribute['labels'][ $value ] = $labels[ $label ] ?? $label;
+				}
+			}
+			unset( $attribute );
 			$names[ $type->name ] = array(
 				'title'      => $type->title,
 				'icon'       => $type->icon ? $type->icon : 'layout',
-				'attributes' => array_intersect_key( (array) $type->attributes, $own ),
+				'attributes' => $attributes,
 				/* Sent to the preview: its own and those of the block supports. */
 				'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
 			);

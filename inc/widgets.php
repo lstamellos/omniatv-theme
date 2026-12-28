@@ -68,7 +68,15 @@ add_action(
 			'before_sidebar' => '',
 			'after_sidebar'  => '',
 		);
-		foreach ( otv_sidebars_builtin() + otv_sidebars_custom() + otv_sidebars_legacy() as $id => $item ) {
+		$builtin = otv_sidebars_builtin();
+		$used    = (array) get_option( 'sidebars_widgets', array() );
+		foreach ( array( 'otv-article-before', 'otv-article-after' ) as $id ) {
+			// The "Before/After article" template parts do the same job in the site editor.
+			if ( empty( $used[ $id ] ) ) {
+				unset( $builtin[ $id ] );
+			}
+		}
+		foreach ( $builtin + otv_sidebars_custom() + otv_sidebars_legacy() as $id => $item ) {
 			register_sidebar( array( 'id' => $id, 'name' => $item[0], 'description' => $item[1] ) + $args );
 		}
 	}
