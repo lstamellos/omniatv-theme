@@ -25,6 +25,7 @@ function otv_settings_table(): array {
 		'otv_topics_days'           => array( 'integer', 'absint', 90 ),
 		'otv_topics_min'            => array( 'integer', 'absint', 5 ),
 		'otv_topics_manual'         => $text,
+		'otv_lead_sticky_only'      => $flag,
 		'otv_hidden_topics'         => $text,
 		'otv_topics_page'           => $id,
 		'otv_logo_light'            => $url,

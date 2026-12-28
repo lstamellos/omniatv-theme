@@ -271,7 +271,8 @@ function otv_stories_render( array $a ): string {
 	switch ( $layout ) {
 		case 'lead':
 			// Pinned (sticky) posts come first, whatever the block's topics; the rest
-			// are the newest. The first is the big one, the others sit under it.
+			// are the newest, unless the theme is set to lead with pinned posts only.
+			// The first is the big one, the others sit under it.
 			$posts  = array();
 			$sticky = ! empty( $a['sticky'] ) || ! isset( $a['sticky'] )
 				? array_diff( array_map( 'intval', (array) get_option( 'sticky_posts', array() ) ), otv_unique_posts() )
@@ -279,7 +280,8 @@ function otv_stories_render( array $a ): string {
 			if ( $sticky ) {
 				$posts = otv_stories_posts( array(), $count, array( 'post__in' => $sticky ) );
 			}
-			if ( count( $posts ) < $count ) {
+			// With no pinned post to show, the newest still lead: the top is never empty.
+			if ( count( $posts ) < $count && ( ! $posts || ! get_option( 'otv_lead_sticky_only' ) ) ) {
 				$posts = array_merge( $posts, otv_stories_posts( $terms, $count - count( $posts ) ) );
 			}
 			if ( ! $posts ) {

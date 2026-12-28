@@ -351,6 +351,13 @@ function otv_design_rows(): void {
 		</td>
 	</tr>
 	<tr>
+		<th scope="row"><?php esc_html_e( 'Leading articles', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_lead_sticky_only" value="1" <?php checked( (bool) get_option( 'otv_lead_sticky_only' ) ); ?>> <?php esc_html_e( 'Only pinned (sticky) posts', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'The leading articles of the front page are the newest pinned posts, up to three, and are not filled up with other articles. The list of latest articles has all the others, by date. With no pinned post at all, the newest articles lead.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
 		<th scope="row"><label for="otv-topics-mode"><?php esc_html_e( 'Tags in the topic strip', 'omniatv-theme' ); ?></label></th>
 		<td>
 			<select id="otv-topics-mode" name="otv_topics_mode">

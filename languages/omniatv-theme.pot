@@ -366,6 +366,18 @@ msgstr ""
 msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
 msgstr ""
 
+#: inc/design.php
+msgid "Leading articles"
+msgstr ""
+
+#: inc/design.php
+msgid "Only pinned (sticky) posts"
+msgstr ""
+
+#: inc/design.php
+msgid "The leading articles of the front page are the newest pinned posts, up to three, and are not filled up with other articles. The list of latest articles has all the others, by date. With no pinned post at all, the newest articles lead."
+msgstr ""
+
 #: inc/design.php:336
 msgid "Tags in the topic strip"
 msgstr ""
