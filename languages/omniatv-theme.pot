@@ -434,6 +434,7 @@ msgstr ""
 msgid "This page starts with the topics that have the most articles, then all the others."
 msgstr ""
 
+#: assets/js/editor-logo.js
 #: inc/design.php:381
 msgid "Logo for light backgrounds"
 msgstr ""
@@ -2938,4 +2939,42 @@ msgstr ""
 #: blocks/term-head/block.json
 msgctxt "block setting"
 msgid "Show the RSS link"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Support address (empty = Theme settings)"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Crowdfunding product ID (0 = Theme settings)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip: tags chosen by hand (empty = Theme settings)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Lead: only pinned (sticky) posts"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Yes"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "No"
+msgstr ""
+
+#: assets/js/editor-logo.js
+msgid "Choose picture"
+msgstr ""
+
+#: assets/js/editor-logo.js
+msgid "Use the theme setting"
 msgstr ""

@@ -433,6 +433,7 @@ msgstr "— καμία —"
 msgid "This page starts with the topics that have the most articles, then all the others."
 msgstr "Αυτή η σελίδα ξεκινά με τα θέματα που έχουν τα περισσότερα άρθρα και συνεχίζει με όλα τα υπόλοιπα."
 
+#: assets/js/editor-logo.js
 #: inc/design.php:381
 msgid "Logo for light backgrounds"
 msgstr "Λογότυπο για ανοιχτό φόντο"
@@ -2939,3 +2940,41 @@ msgstr "Εμφάνιση του αριθμού άρθρων"
 msgctxt "block setting"
 msgid "Show the RSS link"
 msgstr "Εμφάνιση του συνδέσμου RSS"
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Support address (empty = Theme settings)"
+msgstr "Διεύθυνση στήριξης (κενό = ρυθμίσεις θέματος)"
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Crowdfunding product ID (0 = Theme settings)"
+msgstr "ID προϊόντος crowdfunding (0 = ρυθμίσεις θέματος)"
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip: tags chosen by hand (empty = Theme settings)"
+msgstr "Λωρίδα θεμάτων: ετικέτες με το χέρι (κενό = ρυθμίσεις θέματος)"
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Lead: only pinned (sticky) posts"
+msgstr "Κεντρικό: μόνο τα καρφιτσωμένα άρθρα"
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Yes"
+msgstr "Ναι"
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "No"
+msgstr "Όχι"
+
+#: assets/js/editor-logo.js
+msgid "Choose picture"
+msgstr "Επιλογή εικόνας"
+
+#: assets/js/editor-logo.js
+msgid "Use the theme setting"
+msgstr "Χρήση της ρύθμισης του θέματος"

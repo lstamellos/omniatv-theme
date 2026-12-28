@@ -16,6 +16,8 @@
 		"days": {"type": "integer", "default": 0, "label": "Topic strip: recently active means the last N days (0 = theme setting)", "hideIf": {"layout": ["selected"]}},
 		"min": {"type": "integer", "default": 0, "label": "Topic strip: minimum number of articles for the latest (0 = theme setting)", "hideIf": {"layout": ["selected"]}},
 		"hide": {"type": "string", "default": "", "label": "Topic strip: tags to leave out (names, slugs or IDs, comma separated)", "hideIf": {"layout": ["selected"]}},
+		"manual": {"type": "string", "default": "", "label": "Topic strip: tags chosen by hand (empty = Theme settings)", "hideIf": {"layout": ["selected"]}},
+		"stickyOnly": {"type": "string", "enum": ["", "yes", "no"], "default": "", "label": "Lead: only pinned (sticky) posts", "labels": {"": "As in the theme settings", "yes": "Yes", "no": "No"}, "hideIf": {"layout": ["selected"]}},
 		"sticky": {"type": "boolean", "default": true, "label": "Lead: pinned (sticky) posts first", "hideIf": {"layout": ["selected"]}},
 		"tone": {"type": "string", "enum": ["", "rose", "sky", "sand", "slate", "lilac", "mint"], "default": "", "label": "Colour of the topic box", "hideIf": {"layout": ["selected"]}},
 		"more": {"type": "string", "default": "", "label": "Link text to all (empty = default)", "hideIf": {"layout": ["selected"]}},

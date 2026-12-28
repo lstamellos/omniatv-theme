@@ -110,7 +110,7 @@ function otv_stories_topic_choice( array $a ): array {
 		'mode'   => in_array( $mode, array( 'total', 'recent', 'manual' ), true ) ? $mode : 'active',
 		'days'   => (int) ( $a['days'] ?? 0 ) ?: ( (int) get_option( 'otv_topics_days', 90 ) ?: 90 ),
 		'min'    => (int) ( $a['min'] ?? 0 ) ?: ( (int) get_option( 'otv_topics_min', 5 ) ?: 5 ),
-		'manual' => (string) get_option( 'otv_topics_manual', '' ),
+		'manual' => (string) ( $a['manual'] ?? '' ) ?: (string) get_option( 'otv_topics_manual', '' ),
 	);
 }
 
@@ -289,6 +289,12 @@ function otv_stories_preview_earlier(): void {
 	$walk( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) );
 }
 
+/** Whether the lead shows pinned posts only: the block's own choice, else the theme's. */
+function otv_stories_sticky_only( array $a ): bool {
+	$own = (string) ( $a['stickyOnly'] ?? '' );
+	return '' === $own ? (bool) get_option( 'otv_lead_sticky_only' ) : 'yes' === $own;
+}
+
 /** The editor is drawing a block of the static front page. */
 function otv_previewing_front_page(): bool {
 	$front = (int) get_option( 'page_on_front' );
@@ -327,7 +333,7 @@ function otv_stories_render( array $a ): string {
 				$posts = otv_stories_posts( array(), $count, array( 'post__in' => $sticky ) );
 			}
 			// With no pinned post to show, the newest still lead: the top is never empty.
-			if ( count( $posts ) < $count && ( ! $posts || ! get_option( 'otv_lead_sticky_only' ) ) ) {
+			if ( count( $posts ) < $count && ( ! $posts || ! otv_stories_sticky_only( $a ) ) ) {
 				$posts = array_merge( $posts, otv_stories_posts( $terms, $count - count( $posts ) ) );
 			}
 			if ( ! $posts ) {

@@ -14,8 +14,12 @@ if ( 'banner' === ( $attributes['variant'] ?? '' ) ) {
 	return;
 }
 
-$otv_product = (int) get_option( 'otv_support_product', 0 );
-$otv_url     = (string) get_option( 'otv_support_url', '' );
+// The block's own product and address, else the theme's.
+$otv_product = (int) ( $attributes['product'] ?? 0 ) ?: (int) get_option( 'otv_support_product', 0 );
+$otv_url     = (string) ( $attributes['url'] ?? '' );
+if ( '' === $otv_url && empty( $attributes['product'] ) ) {
+	$otv_url = (string) get_option( 'otv_support_url', '' );
+}
 if ( '' === $otv_url && $otv_product > 0 ) {
 	$otv_url = (string) get_permalink( $otv_product );
 }

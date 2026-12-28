@@ -32,7 +32,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"otv-article-foot","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-article-foot">
-<!-- wp:omniatv/sidebar {"sidebar":"otv-article-after","style":{"spacing":{"margin":{"top":"20px"}}}} /-->
 <!-- wp:group {"className":"otv-article__terms","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-article__terms">
 <!-- wp:post-terms {"term":"post_tag","prefix":"<?php echo esc_html__( 'Topics:', 'omniatv-theme' ); ?> ","className":"otv-single-tags"} /-->

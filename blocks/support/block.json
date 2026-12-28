@@ -8,6 +8,8 @@
 	"icon": "heart",
 	"description": "Support button, box, band or banner with a contribution form, with the funding progress of a crowdfunding product.",
 	"attributes": {
+		"url": {"type": "string", "default": "", "label": "Support address (empty = Theme settings)", "hideIf": {"variant": ["banner"]}},
+		"product": {"type": "integer", "default": 0, "label": "Crowdfunding product ID (0 = Theme settings)", "hideIf": {"variant": ["banner"]}},
 		"variant": {"type": "string", "enum": ["pill", "card", "band", "banner"], "default": "card", "label": "Shape", "labels": {"pill": "Button", "card": "Box", "band": "Band", "banner": "Banner with contribution form"}},
 		"title": {"type": "string", "default": "", "label": "Headline (empty = default; banner: the product name)"},
 		"text": {"type": "string", "default": "", "label": "Text under the headline (band)", "showIf": {"variant": ["band"]}},

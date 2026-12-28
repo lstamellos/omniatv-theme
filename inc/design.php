@@ -171,8 +171,8 @@ add_filter(
  */
 add_filter(
 	'render_block_core/site-logo',
-	static function ( $html ) {
-		$light = (string) get_option( 'otv_logo_light', '' );
+	static function ( $html, $block ) {
+		$light = (string) ( $block['attrs']['otvLightLogo'] ?? '' ) ?: (string) get_option( 'otv_logo_light', '' );
 		if ( '' === $light || '' === $html ) {
 			return $html;
 		}
@@ -187,7 +187,22 @@ add_filter(
 			$html,
 			1
 		);
-	}
+	},
+	10,
+	2
+);
+
+/* The site logo block's own picture for light backgrounds (assets/js/editor-logo.js). */
+add_filter(
+	'register_block_type_args',
+	static function ( $args, $name ) {
+		if ( 'core/site-logo' === $name ) {
+			$args['attributes']['otvLightLogo'] = array( 'type' => 'string' );
+		}
+		return $args;
+	},
+	10,
+	2
 );
 
 add_action(
