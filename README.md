@@ -156,6 +156,11 @@ define( 'OTV_GITHUB_TOKEN', 'github_pat_...' );
 
 - `tools/build_templates.py` generates templates, parts and loop patterns.
   Edit it, not the generated files, then run it.
+- `tools/visual-check/` builds a throwaway site and compares what the editors
+  show with what the site shows. It runs on every pull request; locally:
+  `tools/visual-check/setup.sh /tmp/otv/site`, serve it with
+  `php -S localhost:8089 -t /tmp/otv/site`, then
+  `node tools/visual-check/check.js /tmp/otv/site` (needs Playwright).
 - Requirements: WordPress 6.8+, PHP 8.1+.
 
 License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC). Default

@@ -82,6 +82,14 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 		$inner = (string) file_get_contents( OTV_DIR . '/assets/css/theme-inner.css' );
 		$css   = str_replace( '.otv-content-box', '.is-root-container', $inner . $css );
 	}
+	if ( '' !== $text ) {
+		// On the site the text's links, buttons too, take the accent's ink.
+		$css .= '.editor-styles-wrapper .is-root-container .wp-block-button .wp-block-button__link { color: var(--ot-accent-ink); }';
+	}
+	if ( 'page' === $text ) {
+		// The site's side gutters around a page's text box.
+		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container { box-sizing: border-box; width: calc(100% - 48px); margin-inline: auto !important; }';
+	}
 	if ( 'post' === $text ) {
 		// The article's column is 920px wide on the site (tiles-inner.css).
 		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: 920px; margin-inline: auto !important; }'
