@@ -288,7 +288,7 @@ add_action(
 					__( 'The Views column cannot read Matomo (database “%1$s”, table prefix “%2$s”). Check the %3$s.', 'omniatv-theme' ),
 					esc_html( $db ),
 					esc_html( $prefix ),
-					'<a href="' . esc_url( admin_url( 'themes.php?page=otv-settings' ) ) . '">' . esc_html__( 'theme settings', 'omniatv-theme' ) . '</a>'
+					'<a href="' . esc_url( admin_url( 'themes.php?page=otv-settings&tab=statistics' ) ) . '">' . esc_html__( 'theme settings', 'omniatv-theme' ) . '</a>'
 				),
 				array( 'a' => array( 'href' => array() ) )
 			)

@@ -71,7 +71,9 @@ works on any WordPress site.
   matching articles from the third character on (keyboard and screen reader
   friendly, loaded only when used; uses ElasticPress when active). Turn it off
   with the `otv_live_search` filter.
-- Small site switches under Appearance > Theme settings, all off until set:
+- The settings are under Appearance > Theme settings, grouped in tabs (look and
+  front page, articles, video and embeds, share buttons, forum, WooCommerce,
+  phones, statistics). Small site switches, all off until set:
   a posts page listed by date only (no sticky posts on top), liveblog
   auto-archive days, WebP for generated image sizes, a campaign
   product category, the Matomo tracking code, Yoast's Greek word count, and a
