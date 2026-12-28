@@ -1,7 +1,7 @@
 <?php
 /**
  * Share buttons. Plain links, no third-party scripts. The buttons, labels and
- * positions come from Appearance → Share buttons unless this block sets its own.
+ * positions come from Appearance → Theme settings unless this block sets its own.
  *
  * @package omniatv-theme
  */

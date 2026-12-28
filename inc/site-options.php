@@ -163,8 +163,8 @@ add_action(
 	PHP_INT_MAX
 );
 
-/** Table rows of the settings screen. */
-function otv_site_options_rows(): void {
+/** “Posts page”, on the front page tab of the settings screen. */
+function otv_posts_page_rows(): void {
 	?>
 	<tr>
 		<th scope="row"><?php esc_html_e( 'Posts page', 'omniatv-theme' ); ?></th>
@@ -173,6 +173,12 @@ function otv_site_options_rows(): void {
 			<p class="description"><?php esc_html_e( 'For the separate page that lists the latest posts. Sticky posts stay sticky everywhere else.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
+	<?php
+}
+
+/** Rows of the articles tab. */
+function otv_article_rows(): void {
+	?>
 	<tr>
 		<th scope="row"><label for="otv-lb-days"><?php esc_html_e( 'Liveblogs: archive after (days)', 'omniatv-theme' ); ?></label></th>
 		<td>
@@ -188,29 +194,27 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
-		<th scope="row"><label for="otv-campaign-cat"><?php esc_html_e( 'Campaign product category', 'omniatv-theme' ); ?></label></th>
-		<td>
-			<input id="otv-campaign-cat" type="text" name="otv_campaign_category" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_campaign_category', '' ) ); ?>">
-			<p class="description"><?php esc_html_e( 'Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them.', 'omniatv-theme' ); ?></p>
-		</td>
-	</tr>
-	<tr>
-		<th scope="row"><?php esc_html_e( 'Matomo tracking code', 'omniatv-theme' ); ?></th>
-		<td>
-			<label><input type="checkbox" name="otv_matomo_tracking" value="1" <?php checked( (bool) get_option( 'otv_matomo_tracking' ) ); ?>> <?php esc_html_e( 'Print the Matomo tracking code', 'omniatv-theme' ); ?></label>
-			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it.', 'omniatv-theme' ); ?></p>
-			<p>
-				<label for="otv-matomo-url"><?php esc_html_e( 'Matomo address', 'omniatv-theme' ); ?></label>
-				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" <?php wp_readonly( ! current_user_can( 'unfiltered_html' ) ); ?> value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
-			</p>
-			<p class="description"><?php esc_html_e( 'Empty: /analytics/ on this website’s own domain.', 'omniatv-theme' ); ?></p>
-		</td>
-	</tr>
-	<tr>
 		<th scope="row"><?php esc_html_e( 'Yoast SEO', 'omniatv-theme' ); ?></th>
 		<td>
 			<label><input type="checkbox" name="otv_yoast_no_wordcount" value="1" <?php checked( (bool) get_option( 'otv_yoast_no_wordcount' ) ); ?>> <?php esc_html_e( 'Leave wordCount out of the Article data', 'omniatv-theme' ); ?></label>
 			<p class="description"><?php esc_html_e( 'Yoast counts words with a function that cannot count Greek and would publish a wrong number.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<?php
+}
+
+/** Rows of the WooCommerce tab. */
+function otv_woocommerce_rows(): void {
+	?>
+	<tr>
+		<th scope="row"><label for="otv-support-product"><?php esc_html_e( 'WooCommerce: support product', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<input id="otv-support-product" type="number" min="0" name="otv_support_product" value="<?php echo (int) get_option( 'otv_support_product', 0 ); ?>">
+			<p class="description"><?php esc_html_e( 'ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it.', 'omniatv-theme' ); ?></p>
+			<p><label for="otv-switch-plans"><?php esc_html_e( 'Plans offered a change to monthly', 'omniatv-theme' ); ?></label><br>
+			<textarea id="otv-switch-plans" name="otv_switch_plans" rows="4" class="regular-text code"><?php echo esc_textarea( (string) get_option( 'otv_switch_plans', '' ) ); ?></textarea></p>
+			<p class="description"><?php esc_html_e( 'One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'The change is offered only for subscriptions paid with Stripe.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>
@@ -221,14 +225,17 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
-		<th scope="row"><label for="otv-support-product"><?php esc_html_e( 'WooCommerce: support product', 'omniatv-theme' ); ?></label></th>
+		<th scope="row"><label for="otv-campaign-cat"><?php esc_html_e( 'Campaign product category', 'omniatv-theme' ); ?></label></th>
 		<td>
-			<input id="otv-support-product" type="number" min="0" name="otv_support_product" value="<?php echo (int) get_option( 'otv_support_product', 0 ); ?>">
-			<p class="description"><?php esc_html_e( 'ID of an open price subscription product that readers pay every month or once. Adds the choice to it, the [otv_support_form] shortcode, and a form in the cart and checkout to change it.', 'omniatv-theme' ); ?></p>
-			<p><label for="otv-switch-plans"><?php esc_html_e( 'Plans offered a change to monthly', 'omniatv-theme' ); ?></label><br>
-			<textarea id="otv-switch-plans" name="otv_switch_plans" rows="4" class="regular-text code"><?php echo esc_textarea( (string) get_option( 'otv_switch_plans', '' ) ); ?></textarea></p>
-			<p class="description"><?php esc_html_e( 'One per line: product ID, number, interval (day, week, month, year), amount per period, new monthly amount. For example: 123 3 month 12 4', 'omniatv-theme' ); ?></p>
-			<p class="description"><?php esc_html_e( 'The change is offered only for subscriptions paid with Stripe.', 'omniatv-theme' ); ?></p>
+			<input id="otv-campaign-cat" type="text" name="otv_campaign_category" class="regular-text" value="<?php echo esc_attr( (string) get_option( 'otv_campaign_category', '' ) ); ?>">
+			<p class="description"><?php esc_html_e( 'Slug of a product category. Its products get the campaign layout even when crowdfunding is switched off for them.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'WooCommerce: end of subscriptions', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_sub_expire_first" value="1" <?php checked( (bool) get_option( 'otv_sub_expire_first' ) ); ?>> <?php esc_html_e( 'Close ended subscriptions before charging renewals', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'For Subscriptions For WooCommerce: without it a subscription with a duration can be charged once more after its end.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>
@@ -246,13 +253,6 @@ function otv_site_options_rows(): void {
 		</td>
 	</tr>
 	<tr>
-		<th scope="row"><?php esc_html_e( 'WooCommerce: end of subscriptions', 'omniatv-theme' ); ?></th>
-		<td>
-			<label><input type="checkbox" name="otv_sub_expire_first" value="1" <?php checked( (bool) get_option( 'otv_sub_expire_first' ) ); ?>> <?php esc_html_e( 'Close ended subscriptions before charging renewals', 'omniatv-theme' ); ?></label>
-			<p class="description"><?php esc_html_e( 'For Subscriptions For WooCommerce: without it a subscription with a duration can be charged once more after its end.', 'omniatv-theme' ); ?></p>
-		</td>
-	</tr>
-	<tr>
 		<th scope="row"><?php esc_html_e( 'WooCommerce: My Account', 'omniatv-theme' ); ?></th>
 		<td>
 			<p><label><input type="checkbox" name="otv_account_cart" value="1" <?php checked( (bool) get_option( 'otv_account_cart' ) ); ?>> <?php esc_html_e( 'Add “My cart” to the account menu, with the number of items in it', 'omniatv-theme' ); ?></label></p>
@@ -263,6 +263,24 @@ function otv_site_options_rows(): void {
 				<input id="otv-signin-text" type="text" name="otv_signin_text" class="large-text" value="<?php echo esc_attr( (string) get_option( 'otv_signin_text', '' ) ); ?>">
 			</p>
 			<p><label><input type="checkbox" name="otv_hide_memberships" value="1" <?php checked( (bool) get_option( 'otv_hide_memberships' ) ); ?>> <?php esc_html_e( 'Hide the empty “Memberships” tab of Subscriptions For WooCommerce', 'omniatv-theme' ); ?></label></p>
+		</td>
+	</tr>
+	<?php
+}
+
+/** The tracking code, on the statistics tab. */
+function otv_matomo_tracking_rows(): void {
+	?>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Matomo tracking code', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_matomo_tracking" value="1" <?php checked( (bool) get_option( 'otv_matomo_tracking' ) ); ?>> <?php esc_html_e( 'Print the Matomo tracking code', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it.', 'omniatv-theme' ); ?></p>
+			<p>
+				<label for="otv-matomo-url"><?php esc_html_e( 'Matomo address', 'omniatv-theme' ); ?></label>
+				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" <?php wp_readonly( ! current_user_can( 'unfiltered_html' ) ); ?> value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
+			</p>
+			<p class="description"><?php esc_html_e( 'Empty: /analytics/ on this website’s own domain.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<?php

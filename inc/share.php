@@ -1,6 +1,6 @@
 <?php
 /**
- * Share buttons: the site-wide settings (Appearance → Share buttons)
+ * Share buttons: the site-wide settings (Appearance → Theme settings)
  * and the list of supported services.
  *
  * The omniatv/share block uses these settings unless a block instance
@@ -120,17 +120,11 @@ add_action(
 /* The screen is for whoever may edit the theme options; saving it too (options.php asks for manage_options otherwise). */
 add_filter( 'option_page_capability_otv_share', static fn() => 'edit_theme_options' );
 
-add_action(
-	'admin_menu',
-	static function () {
-		add_theme_page( __( 'Share buttons', 'omniatv-theme' ), __( 'Share buttons', 'omniatv-theme' ), 'edit_theme_options', 'otv-share', 'otv_share_page' );
-	}
-);
-
 /**
- * The settings screen: every service in the saved order, enabled ones first.
+ * The share buttons tab of the settings screen: every service in the saved
+ * order, enabled ones first.
  */
-function otv_share_page(): void {
+function otv_share_form(): void {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
@@ -138,10 +132,7 @@ function otv_share_page(): void {
 	$services = otv_share_services();
 	$order    = array_merge( $s['networks'], array_diff( array_keys( $services ), $s['networks'] ) );
 	?>
-	<div class="wrap">
-		<h1><?php esc_html_e( 'Share buttons', 'omniatv-theme' ); ?></h1>
 		<p><?php esc_html_e( 'The buttons shown on articles. Tick the ones to show and use the arrows to set their order.', 'omniatv-theme' ); ?></p>
-		<?php settings_errors( 'otv_share' ); ?>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'otv_share' ); ?>
 			<table class="form-table" role="presentation">
@@ -195,7 +186,6 @@ function otv_share_page(): void {
 			</table>
 			<?php submit_button(); ?>
 		</form>
-	</div>
 	<script>
 	document.getElementById( 'otv-share-order' ).addEventListener( 'click', function ( e ) {
 		var b = e.target.closest( '[data-move]' ), li, to;
