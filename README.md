@@ -78,6 +78,9 @@ works on any WordPress site.
   auto-archive days, WebP for generated image sizes, a campaign
   product category, the Matomo tracking code, Yoast's Greek word count, and a
   single sign-in button on the signed-out My Account page.
+- Maintenance mode (off until set): visitors get one page with status 503,
+  whoever may write posts keeps working. The page is the "Maintenance"
+  template in the site editor. Empty any page cache or CDN after switching.
 - Classic menu locations, so existing menus keep working.
 - **Support product** (Subscriptions For WooCommerce with Product Open
   Pricing, off until set in Theme settings): paid every month or once, with a

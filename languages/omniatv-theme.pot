@@ -2242,3 +2242,39 @@ msgstr ""
 #: blocks/term-description/block.json
 msgid "The description of a tag or category you name, on any page."
 msgstr ""
+
+#: inc/maintenance.php
+msgid "Maintenance"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "What visitors see while maintenance mode is on."
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Maintenance mode is on"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Maintenance mode"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Take the site offline for visitors"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Visitors and subscribers see the maintenance page; whoever may write posts keeps working on the site. Signing in, the dashboard and payment notifications keep working. If a cache or CDN keeps copies of pages, empty it after switching."
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Edit the maintenance page"
+msgstr ""
+
+#: patterns/maintenance.php
+msgid "We will be back soon"
+msgstr ""
+
+#: patterns/maintenance.php
+msgid "The site is being maintained. Please try again in a little while."
+msgstr ""

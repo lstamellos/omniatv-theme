@@ -2242,3 +2242,39 @@ msgstr "Περιγραφή θέματος"
 #: blocks/term-description/block.json
 msgid "The description of a tag or category you name, on any page."
 msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."
+
+#: inc/maintenance.php
+msgid "Maintenance"
+msgstr "Συντήρηση"
+
+#: inc/maintenance.php
+msgid "What visitors see while maintenance mode is on."
+msgstr "Αυτό που βλέπουν οι επισκέπτες όσο είναι ενεργή η λειτουργία συντήρησης."
+
+#: inc/maintenance.php
+msgid "Maintenance mode is on"
+msgstr "Λειτουργία συντήρησης ενεργή"
+
+#: inc/maintenance.php
+msgid "Maintenance mode"
+msgstr "Λειτουργία συντήρησης"
+
+#: inc/maintenance.php
+msgid "Take the site offline for visitors"
+msgstr "Ο ιστότοπος να βγει εκτός λειτουργίας για τους επισκέπτες"
+
+#: inc/maintenance.php
+msgid "Visitors and subscribers see the maintenance page; whoever may write posts keeps working on the site. Signing in, the dashboard and payment notifications keep working. If a cache or CDN keeps copies of pages, empty it after switching."
+msgstr "Επισκέπτες και συνδρομητές βλέπουν τη σελίδα συντήρησης, ενώ όσοι μπορούν να γράφουν άρθρα συνεχίζουν να δουλεύουν στον ιστότοπο. Η σύνδεση, ο πίνακας ελέγχου και οι ειδοποιήσεις πληρωμών λειτουργούν κανονικά. Αν μια cache ή CDN κρατά αντίγραφα των σελίδων, αδειάστε την μετά την αλλαγή."
+
+#: inc/maintenance.php
+msgid "Edit the maintenance page"
+msgstr "Επεξεργασία της σελίδας συντήρησης"
+
+#: patterns/maintenance.php
+msgid "We will be back soon"
+msgstr "Επιστρέφουμε σύντομα"
+
+#: patterns/maintenance.php
+msgid "The site is being maintained. Please try again in a little while."
+msgstr "Γίνονται εργασίες συντήρησης. Δοκιμάστε ξανά σε λίγο."

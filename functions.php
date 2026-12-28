@@ -59,4 +59,5 @@ require_once OTV_DIR . '/inc/subscription-expiry.php';
 require_once OTV_DIR . '/inc/inapp-browser.php';
 require_once OTV_DIR . '/inc/mobile-bar.php';
 require_once OTV_DIR . '/inc/author-names.php';
+require_once OTV_DIR . '/inc/maintenance.php';
 require_once OTV_DIR . '/inc/updater.php';
