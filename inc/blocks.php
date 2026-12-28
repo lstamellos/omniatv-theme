@@ -102,6 +102,10 @@ add_filter(
 		if ( '' !== trim( (string) $html ) || ! str_starts_with( $name, 'omniatv/' ) || otv_previewed_block() !== $name ) {
 			return $html;
 		}
+		// The small pieces inside a list's rows are often empty: a message in every row would hide the list.
+		if ( 'omniatv/list-part' === $name ) {
+			return '<span></span>';
+		}
 		$type = WP_Block_Type_Registry::get_instance()->get_registered( $name );
 		return sprintf(
 			'<p style="margin:0;padding:10px 14px;border:1px dashed currentColor;border-radius:12px;opacity:.6;font-size:13px;line-height:1.5">%s</p>',

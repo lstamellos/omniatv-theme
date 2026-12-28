@@ -486,3 +486,49 @@ function otv_stories_feed( string $feed_url, int $count, string $title, string $
 	}
 	return $items ? '<section class="otv-st-feed">' . otv_stories_head( $title, $url, $more ) . '<ul class="otv-st-grid">' . $items . '</ul></section>' : '';
 }
+
+/**
+ * The editor draws each block with a request of its own, so a section would not
+ * know what the sections above it show. Before previewing one, draw (and throw
+ * away) the sections above it in the saved page, as the site does.
+ *
+ * @param array $attributes Attributes of the section about to be previewed.
+ */
+function otv_stories_replay( array $attributes ): void {
+	static $done = false;
+	$post_id = absint( $_GET['post_id'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
+	$type    = WP_Block_Type_Registry::get_instance()->get_registered( 'omniatv/stories' );
+	if ( $done || ! $type || ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+	$done = true;
+	// Only what decides the section's content, so that classes and spacing do not matter.
+	$own    = array_diff_key( (array) $type->get_attributes(), array_flip( array( 'className', 'style', 'lock', 'metadata', 'align', 'anchor' ) ) );
+	$key    = static function ( array $a ) use ( $type, $own ): array {
+		$a = array_intersect_key( $type->prepare_attributes_for_render( $a ), $own );
+		ksort( $a );
+		return $a;
+	};
+	$target = $key( $attributes );
+	$above  = array();
+	$walk   = static function ( array $blocks ) use ( &$walk, &$above, $key, $target ): bool {
+		foreach ( $blocks as $block ) {
+			if ( 'omniatv/stories' === $block['blockName'] ) {
+				if ( $key( $block['attrs'] ) === $target ) {
+					return true;
+				}
+				$above[] = $block['attrs'];
+			}
+			if ( $walk( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+		return false;
+	};
+	// A section not found in the saved page (just added or changed) is drawn on its own.
+	if ( $walk( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) ) ) {
+		foreach ( $above as $attrs ) {
+			otv_stories_render( $type->prepare_attributes_for_render( $attrs ) );
+		}
+	}
+}

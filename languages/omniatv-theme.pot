@@ -2278,3 +2278,11 @@ msgstr ""
 #: patterns/maintenance.php
 msgid "The site is being maintained. Please try again in a little while."
 msgstr ""
+
+#: inc/design.php
+msgid "Preview dark colours"
+msgstr ""
+
+#: inc/design.php
+msgid "Preview light colours"
+msgstr ""

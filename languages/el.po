@@ -2278,3 +2278,11 @@ msgstr "Επιστρέφουμε σύντομα"
 #: patterns/maintenance.php
 msgid "The site is being maintained. Please try again in a little while."
 msgstr "Γίνονται εργασίες συντήρησης. Δοκιμάστε ξανά σε λίγο."
+
+#: inc/design.php
+msgid "Preview dark colours"
+msgstr "Προεπισκόπηση σκοτεινών χρωμάτων"
+
+#: inc/design.php
+msgid "Preview light colours"
+msgstr "Προεπισκόπηση ανοιχτών χρωμάτων"

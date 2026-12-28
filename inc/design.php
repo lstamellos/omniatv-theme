@@ -42,6 +42,22 @@ add_filter(
 	2
 );
 
+/* A switch to preview the dark colours in the editors. */
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		wp_enqueue_script( 'omniatv-editor-scheme', OTV_URI . '/assets/js/editor-scheme.js', array( 'wp-plugins', 'wp-editor', 'wp-element' ), otv_asset_version( 'assets/js/editor-scheme.js' ), true );
+		wp_localize_script(
+			'omniatv-editor-scheme',
+			'otvEditorScheme',
+			array(
+				'dark'  => __( 'Preview dark colours', 'omniatv-theme' ),
+				'light' => __( 'Preview light colours', 'omniatv-theme' ),
+			)
+		);
+	}
+);
+
 /**
  * @param bool   $front Editing the static front page.
  * @param string $text  "post" or "page" when its text is edited without the
@@ -53,9 +69,10 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	$css   = (string) file_get_contents( OTV_DIR . '/assets/css/tiles.css' )
 		. (string) file_get_contents( OTV_DIR . '/assets/css/tiles-inner.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$fonts = otv_has_own_fonts() ? array( '.otv-site-fonts', ':not(.otv-site-fonts)' ) : array( ':not(.otv-site-fonts)', '.otv-site-fonts' );
-	$css   = str_replace( 'body.otv-tiles' . $fonts[0], 'body', $css );
+	// A class for each one dropped, so that the rules keep winning over what they beat on the site.
+	$css   = str_replace( 'body.otv-tiles' . $fonts[0], 'body.editor-styles-wrapper.editor-styles-wrapper', $css );
 	$css   = str_replace( 'body.otv-tiles' . $fonts[1], 'body.otv-never', $css );
-	$css   = str_replace( 'body.otv-tiles', 'body', $css );
+	$css   = str_replace( 'body.otv-tiles', 'body.editor-styles-wrapper', $css );
 	if ( $front ) {
 		$css = str_replace( '.otv-front-content .wp-block-post-content', '.is-root-container', $css );
 		$css = (string) preg_replace( '/(\.otv-main)?\.otv-front(-content)?(?![\w-])/', '.is-root-container', $css );
@@ -67,10 +84,14 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	}
 	if ( 'post' === $text ) {
 		// The article's column is 920px wide on the site (tiles-inner.css).
-		$css .= '.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: 920px; margin-inline: auto !important; }'
+		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: 920px; margin-inline: auto !important; }'
 			. 'body .editor-visual-editor__post-title-wrapper .editor-post-title { font-size: clamp(30px, 5.2vw, 52px); line-height: 1.08; letter-spacing: -.035em; }';
 	}
 	// A server-rendered block sits inside one more box in the editor, which has to fill the column.
+	// The site shows no title above the front page: small and pale here, still editable.
+	if ( $front ) {
+		$css .= 'body .editor-visual-editor__post-title-wrapper .editor-post-title { font-size: 15px; opacity: .45; }';
+	}
 	// The header's "set this up" messages are editor only: kept small, so they do not push the menus aside.
 	$css .= '.otv-header--tiles [data-type="omniatv/support"] > *, .otv-header--tiles [data-type="omniatv/sidebar"] { max-width: 220px; font-size: 11px; line-height: 1.3; }'
 		. '.otv-header--tiles .otv-sidebar--placeholder p { margin: 0; font-size: inherit; }';
