@@ -365,6 +365,18 @@ msgstr "Νέα (πλακίδια)"
 msgid "The new design has its own header, footer and front page. To see it before switching, only for your account:"
 msgstr "Η νέα εμφάνιση έχει δική της κεφαλίδα, υποσέλιδο και αρχική σελίδα. Για να τη δείτε πριν την αλλαγή, μόνο στον λογαριασμό σας:"
 
+#: inc/design.php
+msgid "Leading articles"
+msgstr "Κύρια άρθρα"
+
+#: inc/design.php
+msgid "Only pinned (sticky) posts"
+msgstr "Μόνο τα καρφιτσωμένα (sticky) άρθρα"
+
+#: inc/design.php
+msgid "The leading articles of the front page are the newest pinned posts, up to three, and are not filled up with other articles. The list of latest articles has all the others, by date. With no pinned post at all, the newest articles lead."
+msgstr "Τα κύρια άρθρα της αρχικής είναι τα νεότερα καρφιτσωμένα, έως τρία, χωρίς να συμπληρώνονται με άλλα. Η λίστα των τελευταίων έχει όλα τα υπόλοιπα, χρονολογικά. Αν δεν υπάρχει κανένα καρφιτσωμένο, μπαίνουν τα νεότερα."
+
 #: inc/design.php:336
 msgid "Tags in the topic strip"
 msgstr "Ετικέτες στη λωρίδα θεμάτων"
