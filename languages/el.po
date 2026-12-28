@@ -2847,3 +2847,7 @@ msgstr "Κεφαλή κατηγορίας ή θέματος"
 msgctxt "Pattern description"
 msgid "The heading of a list of articles with its sub-categories."
 msgstr "Ο τίτλος μιας λίστας άρθρων με τις υποκατηγορίες της."
+
+#: assets/js/editor-video.js
+msgid "Video"
+msgstr "Βίντεο"

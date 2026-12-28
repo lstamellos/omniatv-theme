@@ -2847,3 +2847,7 @@ msgstr ""
 msgctxt "Pattern description"
 msgid "The heading of a list of articles with its sub-categories."
 msgstr ""
+
+#: assets/js/editor-video.js
+msgid "Video"
+msgstr ""
