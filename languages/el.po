@@ -2978,3 +2978,63 @@ msgstr "Επιλογή εικόνας"
 #: assets/js/editor-logo.js
 msgid "Use the theme setting"
 msgstr "Χρήση της ρύθμισης του θέματος"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface: page"
+msgstr "Φόντο: σελίδα"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface: box"
+msgstr "Φόντο: κουτί"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text: strong"
+msgstr "Κείμενο: έντονο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text: soft"
+msgstr "Κείμενο: απαλό"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lines"
+msgstr "Γραμμές"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark panel"
+msgstr "Σκούρο πλαίσιο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: rose"
+msgstr "Απόχρωση: ροζ"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: sky"
+msgstr "Απόχρωση: γαλάζια"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: sand"
+msgstr "Απόχρωση: άμμου"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: slate"
+msgstr "Απόχρωση: γκρι-μπλε"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: lilac"
+msgstr "Απόχρωση: λιλά"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: mint"
+msgstr "Απόχρωση: μέντας"

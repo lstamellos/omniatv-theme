@@ -2978,3 +2978,63 @@ msgstr ""
 #: assets/js/editor-logo.js
 msgid "Use the theme setting"
 msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface: page"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface: box"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text: strong"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text: soft"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lines"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark panel"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: rose"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: sky"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: sand"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: slate"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: lilac"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tint: mint"
+msgstr ""

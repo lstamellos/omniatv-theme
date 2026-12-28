@@ -157,3 +157,10 @@ define( 'OTV_GITHUB_TOKEN', 'github_pat_...' );
 
 License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC). Default
 fonts: Inter and Manrope (SIL Open Font License, `assets/fonts/`).
+
+## Checks before a release
+
+`tools/visual-check.mjs` (Node 22 and Chrome, no packages) photographs the
+site pages (`shots`), compares two such sets (`diff`) and compares what the post
+and front page editors show with the site (`editor`). See the file's header.
+Phone dark pictures can differ by about a hundred pixels between identical runs.
