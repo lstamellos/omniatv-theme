@@ -3,15 +3,15 @@
 	"apiVersion": 3,
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/byline",
-	"title": "Byline with avatar",
-	"category": "theme",
+	"title": "Byline with avatar (old)",
+	"category": "omniatv",
 	"icon": "admin-users",
-	"description": "Author avatar(s) and linked name(s) for the article page.",
+	"description": "Replaced by \"Author and date\" with the picture on. Kept for pages that use it.",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"avatarSize": { "type": "integer", "default": 36, "label": "Avatar size (px)" }
 	},
-	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
+	"supports": { "inserter": false, "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true }, "spacing": { "margin": true, "padding": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

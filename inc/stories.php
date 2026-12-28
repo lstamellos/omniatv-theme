@@ -268,13 +268,24 @@ function otv_stories_render( array $a ): string {
 		$title = '' !== $title ? $title : ( 'box' === $layout ? $terms[0]->name : '' );
 	}
 
+	// Articles chosen by hand, in the chosen order, instead of the automatic ones.
+	$ids  = 'manual' === ( $a['source'] ?? '' ) && ! in_array( $layout, array( 'topics', 'index', 'feed' ), true )
+		? array_values( array_unique( array_filter( array_map( 'absint', (array) ( $a['ids'] ?? array() ) ) ) ) )
+		: array();
+	if ( 'manual' === ( $a['source'] ?? '' ) && ! $ids && ! in_array( $layout, array( 'topics', 'index', 'feed' ), true ) ) {
+		return ''; // Nothing chosen yet: not the newest in their place.
+	}
+	$pick = static fn( array $from, int $many, array $extra = array() ): array => $ids
+		? otv_stories_posts( array(), count( $ids ), array( 'post__in' => $ids, 'orderby' => 'post__in' ) )
+		: otv_stories_posts( $from, $many, $extra );
+
 	switch ( $layout ) {
 		case 'lead':
 			// Pinned (sticky) posts come first, whatever the block's topics; the rest
 			// are the newest, unless the theme is set to lead with pinned posts only.
 			// The first is the big one, the others sit under it.
 			$posts  = array();
-			$sticky = ! empty( $a['sticky'] ) || ! isset( $a['sticky'] )
+			$sticky = ! $ids && ( ! empty( $a['sticky'] ) || ! isset( $a['sticky'] ) )
 				? array_diff( array_map( 'intval', (array) get_option( 'sticky_posts', array() ) ), otv_unique_posts() )
 				: array();
 			if ( $sticky ) {
@@ -283,7 +294,9 @@ function otv_stories_render( array $a ): string {
 			// With no pinned post to show, the newest still lead: the top is never empty.
 			$only = (string) ( $a['stickyOnly'] ?? '' );
 			$only = '' === $only ? (bool) get_option( 'otv_lead_sticky_only' ) : 'yes' === $only;
-			if ( count( $posts ) < $count && ( ! $posts || ! $only ) ) {
+			if ( $ids ) {
+				$posts = $pick( $terms, $count );
+			} elseif ( count( $posts ) < $count && ( ! $posts || ! $only ) ) {
 				$posts = array_merge( $posts, otv_stories_posts( $terms, $count - count( $posts ) ) );
 			}
 			if ( ! $posts ) {
@@ -313,7 +326,7 @@ function otv_stories_render( array $a ): string {
 			return '' === $rest ? $big : '<div class="otv-st-leadset">' . $big . '<div class="otv-st-leadset__more">' . $rest . '</div></div>';
 
 		case 'list':
-			$posts = otv_stories_posts( $terms, $count );
+			$posts = $pick( $terms, $count );
 			if ( ! $posts ) {
 				return '';
 			}
@@ -327,7 +340,7 @@ function otv_stories_render( array $a ): string {
 			return '<div class="otv-tile otv-st-list">' . otv_stories_head( '' !== $title ? $title : __( 'Latest', 'omniatv-theme' ), $url, $more ) . '<ul>' . $items . '</ul></div>';
 
 		case 'box':
-			if ( ! $terms ) {
+			if ( ! $terms && ! $ids ) {
 				$topic = otv_stories_next_topic();
 				if ( ! $topic ) {
 					return '';
@@ -337,7 +350,7 @@ function otv_stories_render( array $a ): string {
 				$url   = is_wp_error( $link ) ? '' : $link;
 				$title = '' !== $title ? $title : $topic->name;
 			}
-			$posts = otv_stories_posts( $terms, $count );
+			$posts = $pick( $terms, $count );
 			if ( ! $posts ) {
 				return '';
 			}
@@ -347,7 +360,7 @@ function otv_stories_render( array $a ): string {
 		case 'video':
 		case 'text':
 			$extra = 'video' === $layout && ! $terms ? array( 'meta_query' => array( array( 'key' => otv_video_meta_key(), 'compare' => 'EXISTS' ) ) ) : array(); // phpcs:ignore WordPress.DB.SlowDBQuery
-			$posts = otv_stories_posts( $terms, $count, $extra );
+			$posts = $pick( $terms, $count, $extra );
 			if ( ! $posts ) {
 				return '';
 			}

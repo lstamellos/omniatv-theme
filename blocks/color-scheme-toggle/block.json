@@ -4,7 +4,7 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/color-scheme-toggle",
 	"title": "Light/dark toggle",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "lightbulb",
 	"description": "Lets visitors choose automatic, light or dark colors. The choice is stored in the browser only.",
 	"attributes": {

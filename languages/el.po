@@ -2743,3 +2743,107 @@ msgstr "Περιγραφή θέματος"
 #: blocks/term-description/block.json
 msgid "The description of a tag or category you name, on any page."
 msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."
+
+#: blocks/selected-posts/block.json
+msgctxt "block title"
+msgid "Selected posts (old)"
+msgstr "Επιλεγμένα άρθρα (παλιό)"
+
+#: blocks/selected-posts/block.json
+msgctxt "block description"
+msgid "Replaced by \"Stories (tiles)\" with posts you choose. Kept for pages that use it."
+msgstr "Το αντικατέστησε το «Άρθρα (πλακίδια)» με άρθρα της επιλογής σας. Μένει για τις σελίδες που το έχουν."
+
+#: blocks/contribution-banner/block.json
+msgctxt "block title"
+msgid "Contribution banner (old)"
+msgstr "Πανό συνεισφοράς (παλιό)"
+
+#: blocks/contribution-banner/block.json
+msgctxt "block description"
+msgid "Replaced by \"Support call\", banner shape. Kept for pages that use it."
+msgstr "Το αντικατέστησε το «Κάλεσμα υποστήριξης» με σχήμα πανό. Μένει για τις σελίδες που το έχουν."
+
+#: blocks/byline/block.json
+msgctxt "block title"
+msgid "Byline with avatar (old)"
+msgstr "Υπογραφή με φωτογραφία (παλιό)"
+
+#: blocks/byline/block.json
+msgctxt "block description"
+msgid "Replaced by \"Author and date\" with the picture on. Kept for pages that use it."
+msgstr "Το αντικατέστησε το «Συντάκτης και ημερομηνία» με τη φωτογραφία ανοιχτή. Μένει για τις σελίδες που το έχουν."
+
+#: blocks/post-meta/block.json
+msgctxt "block description"
+msgid "Author name(s), their picture and the publish date, each on or off."
+msgstr "Όνομα συντακτών, φωτογραφία και ημερομηνία δημοσίευσης, το καθένα με διακόπτη."
+
+#: blocks/term-head/block.json
+msgctxt "block title"
+msgid "List header: title"
+msgstr "Κεφαλή λίστας: τίτλος"
+
+#: blocks/term-children/block.json
+msgctxt "block title"
+msgid "List header: sub-categories"
+msgstr "Κεφαλή λίστας: υποκατηγορίες"
+
+#: blocks/author-profile/block.json
+msgctxt "block title"
+msgid "List header: author"
+msgstr "Κεφαλή λίστας: συντάκτης"
+
+#: inc/blocks.php
+msgid "Which articles"
+msgstr "Ποια άρθρα"
+
+#: inc/blocks.php
+msgid "Automatically"
+msgstr "Αυτόματα"
+
+#: inc/blocks.php
+msgid "The ones I choose"
+msgstr "Όσα διαλέξω"
+
+#: inc/blocks.php
+msgid "Banner with picture"
+msgstr "Πανό με εικόνα"
+
+#: inc/blocks.php
+msgid "Show author picture"
+msgstr "Φωτογραφία συντάκτη"
+
+#: inc/blocks.php
+msgid "List row: date and time"
+msgstr "Γραμμή λίστας: ημερομηνία και ώρα"
+
+#: inc/blocks.php
+msgid "List row: tags"
+msgstr "Γραμμή λίστας: ετικέτες"
+
+#: inc/blocks.php
+msgid "List row: excerpt"
+msgstr "Γραμμή λίστας: απόσπασμα"
+
+#: inc/blocks.php
+msgid "List row: reading time"
+msgstr "Γραμμή λίστας: χρόνος ανάγνωσης"
+
+#: inc/blocks.php
+msgid "List filters"
+msgstr "Φίλτρα λίστας"
+
+#: inc/blocks.php
+msgid "List side boxes"
+msgstr "Πλαϊνά κουτιά λίστας"
+
+#: patterns/list-header.php
+msgctxt "Pattern title"
+msgid "Category or tag header"
+msgstr "Κεφαλή κατηγορίας ή θέματος"
+
+#: patterns/list-header.php
+msgctxt "Pattern description"
+msgid "The heading of a list of articles with its sub-categories."
+msgstr "Ο τίτλος μιας λίστας άρθρων με τις υποκατηγορίες της."

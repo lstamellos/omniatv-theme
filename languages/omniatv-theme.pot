@@ -2743,3 +2743,107 @@ msgstr ""
 #: blocks/term-description/block.json
 msgid "The description of a tag or category you name, on any page."
 msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block title"
+msgid "Selected posts (old)"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block description"
+msgid "Replaced by \"Stories (tiles)\" with posts you choose. Kept for pages that use it."
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block title"
+msgid "Contribution banner (old)"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block description"
+msgid "Replaced by \"Support call\", banner shape. Kept for pages that use it."
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block title"
+msgid "Byline with avatar (old)"
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block description"
+msgid "Replaced by \"Author and date\" with the picture on. Kept for pages that use it."
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block description"
+msgid "Author name(s), their picture and the publish date, each on or off."
+msgstr ""
+
+#: blocks/term-head/block.json
+msgctxt "block title"
+msgid "List header: title"
+msgstr ""
+
+#: blocks/term-children/block.json
+msgctxt "block title"
+msgid "List header: sub-categories"
+msgstr ""
+
+#: blocks/author-profile/block.json
+msgctxt "block title"
+msgid "List header: author"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Which articles"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Automatically"
+msgstr ""
+
+#: inc/blocks.php
+msgid "The ones I choose"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Banner with picture"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Show author picture"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: date and time"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: tags"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: excerpt"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: reading time"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List filters"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List side boxes"
+msgstr ""
+
+#: patterns/list-header.php
+msgctxt "Pattern title"
+msgid "Category or tag header"
+msgstr ""
+
+#: patterns/list-header.php
+msgctxt "Pattern description"
+msgid "The heading of a list of articles with its sub-categories."
+msgstr ""

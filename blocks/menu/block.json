@@ -4,7 +4,7 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/menu",
 	"title": "Menu (by location)",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "menu",
 	"description": "Renders the menu assigned to a location under Appearance > Menus.",
 	"attributes": {

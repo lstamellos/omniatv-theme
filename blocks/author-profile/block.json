@@ -3,8 +3,8 @@
 	"apiVersion": 3,
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/author-profile",
-	"title": "Author profile",
-	"category": "theme",
+	"title": "List header: author",
+	"category": "omniatv",
 	"icon": "admin-users",
 	"description": "On an author archive: the author's picture, name and biography. Aware of Molongui guest authors.",
 	"attributes": {

@@ -4,7 +4,7 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/stream-card",
 	"title": "Live programme card",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "format-video",
 	"description": "Card, the size of an article card, that plays a muted preview of a PeerTube programme (Linear TV plugin status URL, or a fixed video or live) and links to the platform. The picture is shown until the preview is visible and ready, and when the visitor asks to save data.",
 	"attributes": {

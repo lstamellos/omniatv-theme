@@ -3,10 +3,10 @@
 	"apiVersion": 3,
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/contribution-banner",
-	"title": "Contribution banner",
-	"category": "theme",
+	"title": "Contribution banner (old)",
+	"category": "omniatv",
 	"icon": "heart",
-	"description": "Banner with an amount field and button that adds a WooCommerce contribution product (open pricing / crowdfunding) to the cart, with an optional progress bar.",
+	"description": "Replaced by \"Support call\", banner shape. Kept for pages that use it.",
 	"attributes": {
 		"productId": { "type": "integer", "default": 0, "label": "WooCommerce product ID" },
 		"label": { "type": "string", "default": "", "label": "Label above the banner" },
@@ -19,7 +19,7 @@
 		"aspectRatio": { "type": "string", "enum": [ "2 / 1", "3 / 1", "4 / 1", "5 / 1" ], "default": "5 / 1", "label": "Aspect ratio" },
 		"overlayOpacity": { "type": "integer", "default": 45, "label": "Overlay opacity (0-100)" }
 	},
-	"supports": { "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"supports": { "inserter": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"style": "file:./style.css",
 	"render": "file:./render.php"

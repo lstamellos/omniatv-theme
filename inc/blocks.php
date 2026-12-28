@@ -48,6 +48,12 @@ add_action(
 	}
 );
 
+/* The theme's blocks have a section of their own in the inserter. */
+add_filter(
+	'block_categories_all',
+	static fn( array $categories ): array => array_merge( array( array( 'slug' => 'omniatv', 'title' => 'OmniaTV' ) ), $categories )
+);
+
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
@@ -96,6 +102,20 @@ add_action(
 				/* Sent to the preview: its own and those of the block supports. */
 				'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
 			);
+		}
+		// Each piece of the article lists under its own name and icon.
+		if ( isset( $names['omniatv/list-part'] ) ) {
+			foreach ( array(
+				'stamp'   => array( __( 'List row: date and time', 'omniatv-theme' ), 'calendar-alt' ),
+				'tags'    => array( __( 'List row: tags', 'omniatv-theme' ), 'tag' ),
+				'excerpt' => array( __( 'List row: excerpt', 'omniatv-theme' ), 'text' ),
+				'reading' => array( __( 'List row: reading time', 'omniatv-theme' ), 'clock' ),
+				'filters' => array( __( 'List filters', 'omniatv-theme' ), 'filter' ),
+				'aside'   => array( __( 'List side boxes', 'omniatv-theme' ), 'align-pull-right' ),
+				'topics'  => array( __( 'Topics page', 'omniatv-theme' ), 'index-card' ),
+			) as $part => $variation ) {
+				$names['omniatv/list-part']['variations'][] = array( 'name' => $part, 'title' => $variation[0], 'icon' => $variation[1] );
+			}
 		}
 		wp_localize_script( 'omniatv-editor-blocks', 'otvBlocks', apply_filters( 'otv_block_editor_defs', $names ) );
 	},

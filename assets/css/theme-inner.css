@@ -38,6 +38,8 @@
 .otv-single-meta > * { margin: 0 !important; }
 .otv-single-date { font-size: 16px; color: var(--otv-ink); }
 .otv-byline { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+/* The picture and name inside the author and date line take the line's size. */
+.otv-meta .otv-byline { display: inline-flex; font-size: inherit; }
 .otv-byline__avatar, .otv-byline img { border-radius: 50%; object-fit: cover; }
 .otv-byline__author { display: inline-flex; align-items: center; gap: 10px; margin-block: 2px; vertical-align: middle; }
 .otv-byline__author img { flex: none; }

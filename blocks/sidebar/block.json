@@ -4,7 +4,7 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/sidebar",
 	"title": "Sidebar",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "welcome-widgets-menus",
 	"description": "Shows the widgets of a sidebar. Make sidebars under Appearance → Sidebars and fill them under Appearance → Widgets.",
 	"attributes": {

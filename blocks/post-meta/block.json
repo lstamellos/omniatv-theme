@@ -4,17 +4,19 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/post-meta",
 	"title": "Author and date",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "admin-users",
-	"description": "Author name(s) and publish date, as on article cards.",
+	"description": "Author name(s), their picture and the publish date, each on or off.",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"showAuthor": { "type": "boolean", "default": true, "label": "Show author" },
 		"showDate": { "type": "boolean", "default": true, "label": "Show date" },
+		"showAvatar": { "type": "boolean", "default": false, "label": "Show author picture" },
+		"avatarSize": { "type": "integer", "default": 36, "label": "Avatar size (px)", "when": { "showAvatar": [ true ] } },
 		"dateFormat": { "type": "string", "default": "d/m/Y H:i", "label": "Date format (PHP)" },
 		"linkAuthor": { "type": "boolean", "default": true, "label": "Link author" }
 	},
-	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true, "textAlign": true }, "spacing": { "margin": true }, "color": { "text": true } },
+	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true, "textAlign": true }, "spacing": { "margin": true, "padding": true }, "color": { "text": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

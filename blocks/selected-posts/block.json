@@ -3,15 +3,15 @@
 	"apiVersion": 3,
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/selected-posts",
-	"title": "Selected posts",
-	"category": "theme",
+	"title": "Selected posts (old)",
+	"category": "omniatv",
 	"icon": "grid-view",
-	"description": "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them.",
+	"description": "Replaced by \"Stories (tiles)\" with posts you choose. Kept for pages that use it.",
 	"attributes": {
 		"ids": { "type": "array", "items": { "type": "integer" }, "default": [] },
 		"columns": { "type": "integer", "default": 4, "enum": [ 1, 2, 3, 4 ], "label": "Columns" }
 	},
-	"supports": { "interactivity": { "clientNavigation": true }, "spacing": { "margin": true } },
+	"supports": { "inserter": false, "interactivity": { "clientNavigation": true }, "spacing": { "margin": true } },
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }
