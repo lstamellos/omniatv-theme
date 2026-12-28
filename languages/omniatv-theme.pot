@@ -2226,3 +2226,19 @@ msgstr ""
 #, php-format
 msgid "%s: nothing to show here yet."
 msgstr ""
+
+#: blocks/selected-posts/block.json
+msgid "Selected posts"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr ""
+
+#: blocks/term-description/block.json
+msgid "Topic description"
+msgstr ""
+
+#: blocks/term-description/block.json
+msgid "The description of a tag or category you name, on any page."
+msgstr ""

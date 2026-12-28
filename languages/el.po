@@ -2226,3 +2226,19 @@ msgstr "Σελίδα θεμάτων"
 #, php-format
 msgid "%s: nothing to show here yet."
 msgstr "%s: δεν υπάρχει ακόμη κάτι να εμφανιστεί εδώ."
+
+#: blocks/selected-posts/block.json
+msgid "Selected posts"
+msgstr "Επιλεγμένα άρθρα"
+
+#: blocks/selected-posts/block.json
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr "Άρθρα που διαλέγετε εσείς, με τη δική σας σειρά, σε κάρτες. Τα καρφιτσωμένα άρθρα δεν προστίθενται σε αυτά."
+
+#: blocks/term-description/block.json
+msgid "Topic description"
+msgstr "Περιγραφή θέματος"
+
+#: blocks/term-description/block.json
+msgid "The description of a tag or category you name, on any page."
+msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."
