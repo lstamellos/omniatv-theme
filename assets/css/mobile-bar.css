@@ -106,6 +106,8 @@
 	}
 	body .otv-offcanvas__panel .otv-cookie-button { margin-top: 12px; color: #fff; }
 	.otv-cookie-footer { display: block; margin: 0; padding: 0 0 8px; text-align: center; }
+	/* No consent banner on this page (not set up for this site or page): nothing to reopen. */
+	body:not(:has(.cmplz-cookiebanner)) :is(.otv-offcanvas__panel .otv-cookie-button, .otv-cookie-footer) { display: none; }
 
 	/* The consent banner as a low card: no logo, accept and refuse side by side. */
 	body .cmplz-cookiebanner {
