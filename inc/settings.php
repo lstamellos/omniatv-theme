@@ -20,7 +20,6 @@ function otv_settings_table(): array {
 
 	return array(
 		/* New design. */
-		'otv_design'                => array( 'string', static fn( $v ) => 'tiles' === $v ? 'tiles' : '', '' ),
 		'otv_topics_mode'           => array( 'string', static fn( $v ) => in_array( $v, array( 'total', 'active', 'recent', 'manual' ), true ) ? $v : 'active', 'active' ),
 		'otv_topics_days'           => array( 'integer', 'absint', 90 ),
 		'otv_topics_min'            => array( 'integer', 'absint', 5 ),

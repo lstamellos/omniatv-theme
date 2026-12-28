@@ -334,20 +334,20 @@ msgid "Preview new design"
 msgstr "Προεπισκόπηση νέας εμφάνισης"
 
 #: inc/design.php:289
-msgid "Header: main menu (new design)"
-msgstr "Κεφαλίδα: κύριο μενού (νέα εμφάνιση)"
+msgid "Header: main menu"
+msgstr "Κεφαλίδα: κύριο μενού"
 
 #: inc/design.php:290
-msgid "Lists: category filters (new design)"
-msgstr "Λίστες: φίλτρα κατηγοριών (νέα εμφάνιση)"
+msgid "Lists: category filters"
+msgstr "Λίστες: φίλτρα κατηγοριών"
 
 #: inc/design.php:291
-msgid "Front page: topic chips (new design)"
-msgstr "Αρχική: γραμμή θεματικών (νέα εμφάνιση)"
+msgid "Front page: topic chips"
+msgstr "Αρχική: γραμμή θεματικών"
 
 #: inc/design.php:292
-msgid "Footer: legal pages (new design)"
-msgstr "Υποσέλιδο: νομικές σελίδες (νέα εμφάνιση)"
+msgid "Footer: legal pages"
+msgstr "Υποσέλιδο: νομικές σελίδες"
 
 #: inc/design.php:323
 msgid "Design"
@@ -430,24 +430,24 @@ msgid "— none —"
 msgstr "— καμία —"
 
 #: inc/design.php:377
-msgid "In the new design this page starts with the topics that have the most articles, then all the others."
-msgstr "Στη νέα εμφάνιση αυτή η σελίδα ξεκινά με τα θέματα που έχουν τα περισσότερα άρθρα και συνεχίζει με όλα τα υπόλοιπα."
+msgid "This page starts with the topics that have the most articles, then all the others."
+msgstr "Αυτή η σελίδα ξεκινά με τα θέματα που έχουν τα περισσότερα άρθρα και συνεχίζει με όλα τα υπόλοιπα."
 
 #: inc/design.php:381
 msgid "Logo for light backgrounds"
 msgstr "Λογότυπο για ανοιχτό φόντο"
 
 #: inc/design.php:384
-msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
-msgstr "Διεύθυνση εικόνας από τη βιβλιοθήκη πολυμέσων, για τη νέα εμφάνιση, όταν το λογότυπο του ιστότοπου προορίζεται για σκούρα κεφαλίδα. Κενό: το λογότυπο του ιστότοπου."
+msgid "Picture address from the Media library, when the site logo is made for a dark header. Empty: the site logo."
+msgstr "Διεύθυνση εικόνας από τη βιβλιοθήκη πολυμέσων, όταν το λογότυπο του ιστότοπου προορίζεται για σκούρα κεφαλίδα. Κενό: το λογότυπο του ιστότοπου."
 
 #: inc/design.php:388
 msgid "Support button"
 msgstr "Κουμπί υποστήριξης"
 
 #: inc/design.php:391
-msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
-msgstr "Για τα κουμπιά υποστήριξης της νέας εμφάνισης. Με προϊόν ενίσχυσης (δες «WooCommerce: προϊόν ενίσχυσης») δείχνουν και την πρόοδο. Και τα δύο κενά: δεν εμφανίζονται."
+msgid "Used by the support buttons. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
+msgstr "Για τα κουμπιά υποστήριξης. Με προϊόν ενίσχυσης (δες «WooCommerce: προϊόν ενίσχυσης») δείχνουν και την πρόοδο. Και τα δύο κενά: δεν εμφανίζονται."
 
 #. translators: %s: post title
 #: inc/featured-video.php:199
@@ -1243,8 +1243,8 @@ msgid "Social icons (header and footer)"
 msgstr "Εικονίδια κοινωνικών δικτύων (κεφαλίδα και υποσέλιδο)"
 
 #: inc/widgets.php:25
-msgid "Shown in the new design under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
-msgstr "Εμφανίζονται στη νέα εμφάνιση κάτω από το λογότυπο στο υποσέλιδο και, σε πλατύτερες οθόνες, δεξιά από το μενού θεμάτων. Προορίζεται για block «Εικονίδια κοινωνικών δικτύων»."
+msgid "Shown under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
+msgstr "Εμφανίζονται κάτω από το λογότυπο στο υποσέλιδο και, σε πλατύτερες οθόνες, δεξιά από το μενού θεμάτων. Προορίζεται για block «Εικονίδια κοινωνικών δικτύων»."
 
 #: inc/widgets.php:55
 msgid "Kept from the previous theme. Rename or remove it under Appearance → Sidebars."
@@ -1441,13 +1441,13 @@ msgstr "Υποσέλιδο (νέα εμφάνιση)"
 
 #: patterns/tiles-front-top.php:3
 msgctxt "Pattern title"
-msgid "Front page: opening of the new design"
-msgstr "Αρχική: εισαγωγή της νέας εμφάνισης"
+msgid "Front page: opening"
+msgstr "Αρχική: εισαγωγή"
 
 #: patterns/tiles-front-top.php:7
 msgctxt "Pattern description"
-msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
-msgstr "Θεματικές, κύρια άρθρα, νεότερα, ζωντανή τηλεόραση, πλαίσιο στήριξης και πλακίδια θεμάτων. Μπαίνει στην αρχή του περιεχομένου της αρχικής σελίδας· η κλασική εμφάνιση δεν το δείχνει."
+msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content."
+msgstr "Θεματικές, κύρια άρθρα, νεότερα, ζωντανή τηλεόραση, πλαίσιο στήριξης και πλακίδια θεμάτων. Μπαίνει στην αρχή του περιεχομένου της αρχικής σελίδας."
 
 #: patterns/tiles-front-top.php:17
 msgid "In focus"
@@ -1464,8 +1464,8 @@ msgstr "Κεφαλίδα (νέα εμφάνιση)"
 
 #: patterns/tiles-list.php:3
 msgctxt "Pattern title"
-msgid "Article list (new design)"
-msgstr "Λίστα άρθρων (νέα εμφάνιση)"
+msgid "Article list"
+msgstr "Λίστα άρθρων"
 
 #: patterns/tiles-single.php:3
 msgctxt "Pattern title"
@@ -1589,7 +1589,7 @@ msgstr "Μέρη λίστας"
 
 #: blocks/list-part/block.json
 msgctxt "block description"
-msgid "Pieces of the article lists of the new design: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
+msgid "Pieces of the article lists: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
 msgstr "Κομμάτια των λιστών άρθρων της νέας εμφάνισης: ημερομηνία και ώρα ή ετικέτες μιας γραμμής, φίλτρα, πλαϊνά κουτιά, η σελίδα θεμάτων, ο χρόνος ανάγνωσης και το απόσπασμα μιας γραμμής."
 
 #: blocks/liveblog/block.json
@@ -1679,7 +1679,7 @@ msgstr "Άρθρα (πλακίδια)"
 
 #: blocks/stories/block.json
 msgctxt "block description"
-msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
+msgid "A section of articles: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
 msgstr "Ενότητα άρθρων της νέας εμφάνισης: κεντρικό θέμα, πρόσφατα, κουτί θέματος, κάρτες, απόψεις, λωρίδα θεμάτων, ζώνη βίντεο, ροή RSS ή ευρετήριο θεμάτων."
 
 #: blocks/stream-card/block.json
@@ -2215,3 +2215,14 @@ msgstr "Στατιστικά"
 #: inc/settings.php
 msgid "Groups of settings"
 msgstr "Ομάδες ρυθμίσεων"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Topics page"
+msgstr "Σελίδα θεμάτων"
+
+#. translators: %s: block name
+#: inc/blocks.php
+#, php-format
+msgid "%s: nothing to show here yet."
+msgstr "%s: δεν υπάρχει ακόμη κάτι να εμφανιστεί εδώ."

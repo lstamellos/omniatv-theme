@@ -25,7 +25,6 @@ add_action(
 		 */
 		register_nav_menus(
 			array(
-				'top'     => __( 'Header top bar', 'omniatv-theme' ),
 				'primary' => __( 'Header main bar', 'omniatv-theme' ),
 				'mobile'  => __( 'Mobile menu (off-canvas)', 'omniatv-theme' ),
 				'footer'  => __( 'Footer: pages', 'omniatv-theme' ),
@@ -63,7 +62,7 @@ add_filter(
  * render the page before <head>, so by wp_enqueue_scripts the answer is known.
  */
 function otv_needs_inner_css(): bool {
-	$needed = ! ( otv_is_tiles() && is_front_page() && is_page() && ! is_paged() )
+	$needed = ! ( is_front_page() && is_page() && ! is_paged() )
 		|| otv_inner_blocks_used() || otv_layouts_used();
 	return (bool) apply_filters( 'otv_needs_inner_css', $needed );
 }

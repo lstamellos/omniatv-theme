@@ -1,6 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/share",
 	"title": "Share buttons",
 	"category": "theme",

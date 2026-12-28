@@ -92,6 +92,28 @@ add_action(
 );
 
 /**
+ * In an editor, a block of the theme with nothing to show here says which block
+ * it is, instead of the editor's "Block rendered as empty".
+ */
+add_filter(
+	'render_block',
+	static function ( $html, $block ) {
+		$name = (string) ( $block['blockName'] ?? '' );
+		if ( '' !== trim( (string) $html ) || ! str_starts_with( $name, 'omniatv/' ) || otv_previewed_block() !== $name ) {
+			return $html;
+		}
+		$type = WP_Block_Type_Registry::get_instance()->get_registered( $name );
+		return sprintf(
+			'<p style="margin:0;padding:10px 14px;border:1px dashed currentColor;border-radius:12px;opacity:.6;font-size:13px;line-height:1.5">%s</p>',
+			/* translators: %s: block name */
+			esc_html( sprintf( __( '%s: nothing to show here yet.', 'omniatv-theme' ), $type ? $type->title : $name ) )
+		);
+	},
+	20,
+	2
+);
+
+/**
  * Play icon on featured images of video posts (cards, query loops).
  */
 add_filter(
@@ -204,22 +226,6 @@ add_filter(
 	},
 	10,
 	2
-);
-
-/**
- * The front page has no title of its own: there the first tagline (in the
- * header) is the page's main heading, as on the previous theme.
- */
-add_filter(
-	'render_block_core/site-tagline',
-	static function ( $html ) {
-		static $done = false;
-		if ( $done || ! is_front_page() || otv_is_tiles() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
-			return $html;
-		}
-		$done = true;
-		return preg_replace( array( '~^(\s*)<p\b~', '~</p>(\s*)$~' ), array( '$1<h1', '</h1>$1' ), $html );
-	}
 );
 
 /**

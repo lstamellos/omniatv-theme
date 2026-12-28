@@ -335,19 +335,19 @@ msgid "Preview new design"
 msgstr ""
 
 #: inc/design.php:289
-msgid "Header: main menu (new design)"
+msgid "Header: main menu"
 msgstr ""
 
 #: inc/design.php:290
-msgid "Lists: category filters (new design)"
+msgid "Lists: category filters"
 msgstr ""
 
 #: inc/design.php:291
-msgid "Front page: topic chips (new design)"
+msgid "Front page: topic chips"
 msgstr ""
 
 #: inc/design.php:292
-msgid "Footer: legal pages (new design)"
+msgid "Footer: legal pages"
 msgstr ""
 
 #: inc/design.php:323
@@ -431,7 +431,7 @@ msgid "— none —"
 msgstr ""
 
 #: inc/design.php:377
-msgid "In the new design this page starts with the topics that have the most articles, then all the others."
+msgid "This page starts with the topics that have the most articles, then all the others."
 msgstr ""
 
 #: inc/design.php:381
@@ -439,7 +439,7 @@ msgid "Logo for light backgrounds"
 msgstr ""
 
 #: inc/design.php:384
-msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
+msgid "Picture address from the Media library, when the site logo is made for a dark header. Empty: the site logo."
 msgstr ""
 
 #: inc/design.php:388
@@ -447,7 +447,7 @@ msgid "Support button"
 msgstr ""
 
 #: inc/design.php:391
-msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
+msgid "Used by the support buttons. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
 #. translators: %s: post title
@@ -1244,7 +1244,7 @@ msgid "Social icons (header and footer)"
 msgstr ""
 
 #: inc/widgets.php:25
-msgid "Shown in the new design under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
+msgid "Shown under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
 msgstr ""
 
 #: inc/widgets.php:55
@@ -1442,12 +1442,12 @@ msgstr ""
 
 #: patterns/tiles-front-top.php:3
 msgctxt "Pattern title"
-msgid "Front page: opening of the new design"
+msgid "Front page: opening"
 msgstr ""
 
 #: patterns/tiles-front-top.php:7
 msgctxt "Pattern description"
-msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
+msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content."
 msgstr ""
 
 #: patterns/tiles-front-top.php:17
@@ -1465,7 +1465,7 @@ msgstr ""
 
 #: patterns/tiles-list.php:3
 msgctxt "Pattern title"
-msgid "Article list (new design)"
+msgid "Article list"
 msgstr ""
 
 #: patterns/tiles-single.php:3
@@ -1590,7 +1590,7 @@ msgstr ""
 
 #: blocks/list-part/block.json
 msgctxt "block description"
-msgid "Pieces of the article lists of the new design: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
+msgid "Pieces of the article lists: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
 msgstr ""
 
 #: blocks/liveblog/block.json
@@ -1680,7 +1680,7 @@ msgstr ""
 
 #: blocks/stories/block.json
 msgctxt "block description"
-msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
+msgid "A section of articles: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
 msgstr ""
 
 #: blocks/stream-card/block.json
@@ -2214,4 +2214,15 @@ msgstr ""
 
 #: inc/settings.php
 msgid "Groups of settings"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Topics page"
+msgstr ""
+
+#. translators: %s: block name
+#: inc/blocks.php
+#, php-format
+msgid "%s: nothing to show here yet."
 msgstr ""

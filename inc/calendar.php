@@ -152,14 +152,3 @@ add_action(
 		}
 	}
 );
-
-/* A day, month or year reads like the other lists of the new design. */
-add_filter(
-	'date_template_hierarchy',
-	static function ( $templates ) {
-		if ( otv_is_tiles() ) {
-			array_unshift( $templates, 'tiles-blog.php' );
-		}
-		return $templates;
-	}
-);
