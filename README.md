@@ -29,6 +29,10 @@ works on any WordPress site.
   Safari, Edge, read-later apps) get the whole article, with subtitle,
   picture, date, categories, source and tags. Printing gets a clean page:
   no menus, buttons, forms or related articles, light colours.
+- **Toolbar on phones** (off by default): one bottom bar with contents, back to
+  top and appearance, shown on the way up, in place of the floating buttons.
+  With Complianz, "Cookie settings" moves to the menu and footer and the banner
+  becomes a low card.
 - **In-app browser notice** (off by default): readers arriving from the built-in
   browser of Facebook, Instagram, TikTok, X and similar apps see a dismissible bar
   offering to open the page in the phone's browser (message, button, hint and icon

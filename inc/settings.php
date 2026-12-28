@@ -52,6 +52,7 @@ function otv_settings_table(): array {
 		'otv_hide_memberships'      => $flag,
 		'otv_posts_no_sticky'       => $flag,
 		'otv_shop_page_content'     => $flag,
+		'otv_mobile_bar'            => $flag,
 		/* Forum (WP Discourse). */
 		'otv_forum_full'            => array( 'string', static fn( $v ) => in_array( $v, array( 'chosen', 'all' ), true ) ? $v : '', '' ),
 		'otv_forum_full_posts'      => array( 'string', static fn( $list ) => implode( "\n", otv_forum_ids( (string) $list ) ), '' ),
@@ -183,6 +184,7 @@ function otv_settings_page(): void {
 				<?php otv_author_names_rows(); ?>
 				<?php otv_forum_rows(); ?>
 				<?php otv_inapp_rows(); ?>
+				<?php otv_mobile_bar_rows(); ?>
 			</table>
 			<?php submit_button(); ?>
 		</form>

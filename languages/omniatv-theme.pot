@@ -2143,3 +2143,35 @@ msgstr ""
 #: inc/forum-reply.php
 msgid "New topics start with the article’s featured image"
 msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Page tools"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Contents"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Top"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Appearance"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Cookie settings"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Toolbar on phones"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Replace the floating buttons with a toolbar at the bottom"
+msgstr ""
+
+#: inc/mobile-bar.php
+msgid "Contents, back to top and appearance. It appears when the reader scrolls up and hides while they scroll down. With Complianz, its floating tab is replaced on phones by “Cookie settings” in the menu and the footer, and the banner becomes lower. The floating tab of Easy Table of Contents is hidden on phones."
+msgstr ""
