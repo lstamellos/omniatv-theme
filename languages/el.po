@@ -2143,3 +2143,35 @@ msgstr "Προβεβλημένη εικόνα στα θέματα του forum"
 #: inc/forum-reply.php
 msgid "New topics start with the article’s featured image"
 msgstr "Τα νέα θέματα ξεκινούν με την προβεβλημένη εικόνα του άρθρου"
+
+#: inc/mobile-bar.php
+msgid "Page tools"
+msgstr "Εργαλεία σελίδας"
+
+#: inc/mobile-bar.php
+msgid "Contents"
+msgstr "Περιεχόμενα"
+
+#: inc/mobile-bar.php
+msgid "Top"
+msgstr "Πάνω"
+
+#: inc/mobile-bar.php
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#: inc/mobile-bar.php
+msgid "Cookie settings"
+msgstr "Ρυθμίσεις cookies"
+
+#: inc/mobile-bar.php
+msgid "Toolbar on phones"
+msgstr "Μπάρα εργαλείων στο κινητό"
+
+#: inc/mobile-bar.php
+msgid "Replace the floating buttons with a toolbar at the bottom"
+msgstr "Αντικατάσταση των αιωρούμενων κουμπιών με μπάρα στο κάτω μέρος"
+
+#: inc/mobile-bar.php
+msgid "Contents, back to top and appearance. It appears when the reader scrolls up and hides while they scroll down. With Complianz, its floating tab is replaced on phones by “Cookie settings” in the menu and the footer, and the banner becomes lower. The floating tab of Easy Table of Contents is hidden on phones."
+msgstr "Περιεχόμενα, επιστροφή στην αρχή και εμφάνιση. Φαίνεται όταν ο αναγνώστης ανεβαίνει και κρύβεται όσο κατεβαίνει. Με το Complianz, η αιωρούμενη καρτέλα του αντικαθίσταται στο κινητό από το «Ρυθμίσεις cookies» στο μενού και στο υποσέλιδο, και το banner γίνεται πιο χαμηλό. Η αιωρούμενη καρτέλα του Easy Table of Contents κρύβεται στο κινητό."

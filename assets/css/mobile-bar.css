@@ -1,0 +1,135 @@
+/*
+ * Phones: the bottom toolbar (inc/mobile-bar.php). Loaded only when it is on.
+ */
+.otv-mbar, .otv-cookie-footer, .otv-offcanvas__panel .otv-cookie-button { display: none; }
+
+@media (max-width: 767px) {
+	/* The toolbar takes the place of the floating buttons and tabs. */
+	body .otv-totop, body .otv-scheme.is-floating, body .ez-toc-sticky, body #cmplz-manage-consent { display: none !important; }
+
+	/* Room for it: after the footer, and under a focused or linked element. */
+	body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+	html { scroll-padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+
+	.otv-mbar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 90;
+		display: flex;
+		padding-bottom: env(safe-area-inset-bottom);
+		background: var(--otv-surface);
+		color: var(--otv-ink);
+		border-top: 1px solid var(--otv-line);
+		box-shadow: 0 -2px 10px rgb(0 0 0 / .12);
+		transition: transform .2s;
+	}
+	/* Moved away, not removed: it stays in the keyboard's tab order and returns with the focus. */
+	.otv-mbar.is-away:not(:focus-within) { transform: translateY(105%); }
+	.otv-mbar__item { flex: 1 1 0; display: flex; }
+	.otv-mbar__item[hidden] { display: none; }
+	body .otv-mbar .otv-mbar__btn {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 3px;
+		width: auto;
+		height: 57px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+		box-shadow: none;
+		font: 600 12px/1.2 var(--otv-font-heading, inherit);
+		cursor: pointer;
+	}
+	.otv-mbar__btn svg { width: 22px; height: 22px; color: var(--wp--preset--color--accent); }
+	.otv-mbar__btn[aria-expanded="true"] { box-shadow: inset 0 3px 0 var(--wp--preset--color--accent) !important; }
+	body .otv-mbar .otv-mbar__sheet {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 100%;
+		display: flex;
+		flex-direction: column;
+		max-height: 60vh;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		margin: 0;
+		padding: 8px 16px;
+		background: var(--otv-surface);
+		border-radius: 16px 16px 0 0;
+		box-shadow: 0 -6px 20px rgb(0 0 0 / .22);
+	}
+	body .otv-mbar .otv-mbar__sheet[hidden] { display: none; }
+	.otv-mbar__sheet a, body .otv-mbar .otv-mbar__sheet button {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex: 0 0 auto;
+		min-height: 46px;
+		padding: 6px 4px;
+		border: 0;
+		border-bottom: 1px solid var(--otv-line);
+		border-radius: 0;
+		background: none;
+		color: var(--otv-ink);
+		font-size: 15px;
+		line-height: 1.35;
+		text-align: left;
+		text-decoration: none;
+	}
+	.otv-mbar__sheet > :last-child { border-bottom: 0 !important; }
+	.otv-mbar__sheet a.is-sub { padding-left: 22px; }
+	body .otv-mbar .otv-scheme__menu button[aria-pressed="true"] { color: var(--wp--preset--color--accent); font-weight: 700; background: none; }
+	.otv-mbar__sheet button svg { width: 20px; height: 20px; }
+
+	/* One thing at a time: no toolbar under a consent banner or a notice. */
+	body:has(.cmplz-cookiebanner.cmplz-show) .otv-mbar, body:has(#otv-inapp) .otv-mbar { display: none; }
+
+	.otv-offcanvas__panel .otv-cookie-button { display: block; }
+	body .otv-offcanvas__panel .otv-cookie-button, body .otv-cookie-footer .otv-cookie-button {
+		min-height: 44px;
+		padding: 10px 12px;
+		border: 0;
+		background: none;
+		color: inherit;
+		box-shadow: none;
+		font: inherit;
+		font-size: 15px;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	body .otv-offcanvas__panel .otv-cookie-button { margin-top: 12px; color: #fff; }
+	.otv-cookie-footer { display: block; margin: 0; padding: 0 0 8px; text-align: center; }
+
+	/* The consent banner as a low card: no logo, accept and refuse side by side. */
+	body .cmplz-cookiebanner {
+		position: fixed;
+		inset: auto 0 0 0;
+		margin: 0;
+		transform: none;
+		width: 100%;
+		max-width: 100%;
+		max-height: 60vh;
+		grid-gap: 8px;
+		gap: 8px;
+		padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+		border-radius: 16px 16px 0 0;
+	}
+	body .cmplz-cookiebanner .cmplz-logo, body .cmplz-cookiebanner .cmplz-divider { display: none; }
+	body .cmplz-cookiebanner .cmplz-header { position: absolute; top: 10px; right: 10px; display: flex; }
+	body .cmplz-cookiebanner .cmplz-title { display: none; }
+	body .cmplz-cookiebanner .cmplz-message { margin: 0; padding-right: 36px; font-size: 14px; line-height: 1.4; }
+	body .cmplz-cookiebanner .cmplz-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+	body .cmplz-cookiebanner .cmplz-buttons .cmplz-btn { width: auto; max-width: none; min-width: 0; margin: 0; }
+	body .cmplz-cookiebanner .cmplz-buttons :is(.cmplz-view-preferences, .cmplz-save-preferences, .cmplz-manage-options) { grid-column: 1 / -1; }
+	body .cmplz-cookiebanner .cmplz-buttons .cmplz-btn.cmplz-view-preferences { height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.otv-mbar { transition: none; }
+}

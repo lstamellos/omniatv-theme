@@ -79,6 +79,8 @@ add_action(
 			. '#otv-inapp a,#otv-inapp button{font:inherit;font-weight:600;border-radius:6px;padding:7px 14px;cursor:pointer;text-decoration:none;border:1px solid var(--wp--preset--color--accent,#00a1b9);background:transparent;color:inherit}'
 			. '#otv-inapp a.p{background:var(--wp--preset--color--accent,#00a1b9);color:#fff}'
 			. '#otv-inapp .x{flex:none;align-self:flex-start;border:0;padding:4px 8px;font-size:22px;line-height:1}';
+		/* The notice comes first: a consent banner waits until it is closed, so neither covers the other's buttons. */
+		$css .= 'body:has(#otv-inapp) .cmplz-cookiebanner,body:has(#otv-inapp) .ez-toc-sticky{display:none!important}';
 		?>
 <script id="otv-inapp-script">(function(c,css){
 var u=navigator.userAgent,i=/iPhone|iPad|iPod/.test(u),a=/Android/.test(u),m=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Barcelona/.test(u),
