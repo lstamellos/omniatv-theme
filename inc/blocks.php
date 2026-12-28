@@ -53,6 +53,10 @@ add_action(
 	static function () {
 		wp_enqueue_script( 'omniatv-editor-schedule', OTV_URI . '/assets/js/editor-schedule.js', array( 'wp-hooks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-compose', 'wp-i18n' ), otv_asset_version( 'assets/js/editor-schedule.js' ), false );
 		wp_set_script_translations( 'omniatv-editor-schedule', 'omniatv-theme', OTV_DIR . '/languages' );
+		if ( apply_filters( 'otv_color_scheme_enabled', true ) ) {
+			wp_enqueue_script( 'omniatv-editor-scheme', OTV_URI . '/assets/js/editor-scheme.js', array( 'wp-element', 'wp-editor', 'wp-plugins', 'wp-i18n' ), otv_asset_version( 'assets/js/editor-scheme.js' ), true );
+			wp_set_script_translations( 'omniatv-editor-scheme', 'omniatv-theme', OTV_DIR . '/languages' );
+		}
 	},
 	1
 );

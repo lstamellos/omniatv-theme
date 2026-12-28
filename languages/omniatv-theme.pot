@@ -2242,3 +2242,15 @@ msgstr ""
 #: blocks/term-description/block.json
 msgid "The description of a tag or category you name, on any page."
 msgstr ""
+
+#: assets/js/editor-scheme.js
+msgid "Dark appearance"
+msgstr ""
+
+#: assets/js/editor-scheme.js
+msgid "Light appearance"
+msgstr ""
+
+#: assets/js/editor-video.js
+msgid "Video"
+msgstr ""

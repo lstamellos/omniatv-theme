@@ -2242,3 +2242,15 @@ msgstr "Περιγραφή θέματος"
 #: blocks/term-description/block.json
 msgid "The description of a tag or category you name, on any page."
 msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας που ορίζετε, σε οποιαδήποτε σελίδα."
+
+#: assets/js/editor-scheme.js
+msgid "Dark appearance"
+msgstr "Σκοτεινή εμφάνιση"
+
+#: assets/js/editor-scheme.js
+msgid "Light appearance"
+msgstr "Φωτεινή εμφάνιση"
+
+#: assets/js/editor-video.js
+msgid "Video"
+msgstr "Βίντεο"
