@@ -106,6 +106,18 @@
 		);
 	}
 
+	/* Which of the page's blocks of this kind a block is, from 0, in reading order. */
+	function position( blocks, name, clientId, count ) {
+		for ( var i = 0; i < blocks.length; i++ ) {
+			if ( blocks[ i ].clientId === clientId ) { return { found: true, count: count }; }
+			if ( blocks[ i ].name === name ) { count++; }
+			var inner = position( blocks[ i ].innerBlocks, name, clientId, count );
+			if ( inner.found ) { return inner; }
+			count = inner.count;
+		}
+		return { found: false, count: count };
+	}
+
 	Object.keys( defs || {} ).forEach( function ( name ) {
 		var def = defs[ name ];
 		if ( wp.blocks.getBlockType( name ) ) {
@@ -129,6 +141,15 @@
 				Object.keys( props.attributes ).forEach( function ( k ) {
 					if ( ( def.preview || [] ).indexOf( k ) !== -1 ) { known[ k ] = props.attributes[ k ]; }
 				} );
+				// Article sections leave out what the sections above them show (inc/stories.php).
+				var nth = wp.data.useSelect( function ( select ) {
+					if ( name !== 'omniatv/stories' ) { return 0; }
+					var found = position( select( 'core/block-editor' ).getBlocks(), name, props.clientId, 0 );
+					return found.found ? found.count : 0;
+				}, [ props.clientId ] );
+				var query = {};
+				if ( props.context && props.context.postId ) { query.post_id = props.context.postId; }
+				if ( nth ) { query.otv_nth = nth; }
 				return el( 'div', BE.useBlockProps(),
 					controls.length ? el( BE.InspectorControls, {}, el( C.PanelBody, { title: def.title }, controls ) ) : null,
 					/*
@@ -139,7 +160,7 @@
 					name === 'omniatv/selected-posts' && ( props.isSelected || ! ( props.attributes.ids || [] ).length )
 						? el( PostPicker, { ids: props.attributes.ids || [], onChange: function ( v ) { props.setAttributes( { ids: v } ); } } )
 						: null,
-					el( C.Disabled, {}, el( SSR, { block: name, attributes: known, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } ) )
+					el( C.Disabled, {}, el( SSR, { block: name, attributes: known, urlQueryArgs: query } ) )
 				);
 			},
 			save: function () { return null; },

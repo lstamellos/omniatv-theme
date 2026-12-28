@@ -59,6 +59,13 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	if ( $front ) {
 		$css = str_replace( '.otv-front-content .wp-block-post-content', '.is-root-container', $css );
 		$css = (string) preg_replace( '/(\.otv-main)?\.otv-front(-content)?(?![\w-])/', '.is-root-container', $css );
+		// The site shows no title over the front page, and keeps its sections to the wide width.
+		$css .= '.editor-styles-wrapper .editor-visual-editor__post-title-wrapper { display: none; }'
+			. '.editor-styles-wrapper .is-root-container { box-sizing: border-box; width: 100%; max-width: calc(var(--wp--style--global--wide-size, 1392px) + 56px); margin-inline: auto !important; padding-inline: 28px !important; }'
+			// The two columns at the top are as tall as each other: the editor's boxes around a block pass the height on.
+			. '.otv-hero [data-type="omniatv/stories"], .otv-hero [data-type="omniatv/stories"] :has(.otv-stories) { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }'
+			. '.otv-hero__lead .otv-stories { flex: 1; display: flex; } .otv-hero__lead .otv-stories > * { flex: 1; min-width: 0; }'
+			. '.otv-hero__side .otv-stories--list { flex: 1 1 auto; display: flex; flex-direction: column; }';
 	}
 	if ( '' !== $text ) {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
@@ -68,6 +75,7 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	if ( 'post' === $text ) {
 		// The article's column is 920px wide on the site (tiles-inner.css).
 		$css .= '.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: 920px; margin-inline: auto !important; }'
+			. '.editor-styles-wrapper .editor-visual-editor__post-title-wrapper { padding-inline: 0; }'
 			. 'body .editor-visual-editor__post-title-wrapper .editor-post-title { font-size: clamp(30px, 5.2vw, 52px); line-height: 1.08; letter-spacing: -.035em; }';
 	}
 	// A server-rendered block sits inside one more box in the editor, which has to fill the column.

@@ -249,6 +249,49 @@ function otv_stories_head( string $title, string $url, string $more, string $tag
 /**
  * The block's HTML, empty when there is nothing to show.
  */
+/**
+ * A page editor asks for each block on its own, so the server does not know
+ * which articles the blocks above it have already shown. The editor script
+ * says which of the page's article sections this is (otv_nth, from 0): the
+ * earlier ones are drawn first, unseen, and their articles are left out as on
+ * the site.
+ */
+function otv_stories_preview_earlier(): void {
+	static $done = false;
+	if ( $done || 'omniatv/stories' !== otv_previewed_block() ) {
+		return;
+	}
+	$done = true;
+	// phpcs:disable WordPress.Security.NonceVerification -- reading what to preview; the REST request is authorised.
+	$post_id = absint( $_GET['post_id'] ?? 0 );
+	$left    = min( 40, absint( $_GET['otv_nth'] ?? 0 ) );
+	// phpcs:enable WordPress.Security.NonceVerification
+	if ( ! $left || ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+	$walk = static function ( array $blocks ) use ( &$walk, &$left ): void {
+		foreach ( $blocks as $block ) {
+			if ( $left <= 0 ) {
+				return;
+			}
+			if ( 'omniatv/stories' === $block['blockName'] ) {
+				--$left;
+				$type = WP_Block_Type_Registry::get_instance()->get_registered( 'omniatv/stories' );
+				otv_stories_render( $type->prepare_attributes_for_render( (array) $block['attrs'] ) );
+			} else {
+				$walk( $block['innerBlocks'] );
+			}
+		}
+	};
+	$walk( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) );
+}
+
+/** The editor is drawing a block of the static front page. */
+function otv_previewing_front_page(): bool {
+	$front = (int) get_option( 'page_on_front' );
+	return $front && '' !== otv_previewed_block() && absint( $_GET['post_id'] ?? 0 ) === $front; // phpcs:ignore WordPress.Security.NonceVerification
+}
+
 function otv_stories_render( array $a ): string {
 	$layout   = (string) ( $a['layout'] ?? 'cards' );
 	$defaults = array( 'lead' => 3, 'list' => 3, 'box' => 3, 'cards' => 4, 'text' => 4, 'topics' => 6, 'video' => 3, 'feed' => 4, 'index' => 60 );
@@ -300,7 +343,7 @@ function otv_stories_render( array $a ): string {
 				)
 			);
 			$big = '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
-				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
+				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() || otv_previewing_front_page() ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
 				. '<span class="otv-st__meta">' . esc_html( implode( ' · ', $meta ) ) . '</span></span></a>';
 			$rest = '';
 			foreach ( array_slice( $posts, 1 ) as $other ) {
