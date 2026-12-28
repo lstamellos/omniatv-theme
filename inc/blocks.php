@@ -61,6 +61,15 @@ add_action(
 	1
 );
 
+/* The theme's blocks in a group of their own in the inserter. */
+add_filter(
+	'block_categories_all',
+	static function ( $categories ) {
+		array_unshift( $categories, array( 'slug' => 'omniatv', 'title' => 'OmniaTV', 'icon' => null ) );
+		return $categories;
+	}
+);
+
 /**
  * The editor script's block definitions: titles, icons and sidebar controls.
  * Built only for the block editor, not on every page view.
@@ -82,10 +91,20 @@ add_action(
 			 * then refuses them, and they are not settings of this block.
 			 */
 			$own                  = (array) ( $own['attributes'] ?? array() );
+			$attributes = array_intersect_key( (array) $type->attributes, $own );
+			// WordPress translates a block's title and variations, not the names of its settings.
+			foreach ( $attributes as $key => $schema ) {
+				if ( isset( $schema['label'] ) ) {
+					$attributes[ $key ]['label'] = translate_with_gettext_context( $schema['label'], 'block setting', 'omniatv-theme' ); // phpcs:ignore WordPress.WP.I18n
+				}
+				foreach ( (array) ( $schema['labels'] ?? array() ) as $value => $label ) {
+					$attributes[ $key ]['labels'][ $value ] = translate_with_gettext_context( $label, 'block setting', 'omniatv-theme' ); // phpcs:ignore WordPress.WP.I18n
+				}
+			}
 			$names[ $type->name ] = array(
 				'title'      => $type->title,
 				'icon'       => $type->icon ? $type->icon : 'layout',
-				'attributes' => array_intersect_key( (array) $type->attributes, $own ),
+				'attributes' => $attributes,
 				/* Sent to the preview: its own and those of the block supports. */
 				'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
 			);

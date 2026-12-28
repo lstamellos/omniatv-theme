@@ -276,8 +276,11 @@ function otv_stories_preview_earlier(): void {
 			}
 			if ( 'omniatv/stories' === $block['blockName'] ) {
 				--$left;
-				$type = WP_Block_Type_Registry::get_instance()->get_registered( 'omniatv/stories' );
-				otv_stories_render( $type->prepare_attributes_for_render( (array) $block['attrs'] ) );
+				$type  = WP_Block_Type_Registry::get_instance()->get_registered( 'omniatv/stories' );
+				$attrs = $type->prepare_attributes_for_render( (array) $block['attrs'] );
+				if ( 'selected' !== $attrs['layout'] ) {
+					otv_stories_render( $attrs );
+				}
 			} else {
 				$walk( $block['innerBlocks'] );
 			}

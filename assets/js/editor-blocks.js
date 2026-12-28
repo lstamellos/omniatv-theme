@@ -6,6 +6,14 @@
 	var BE = wp.blockEditor;
 	var SSR = wp.serverSideRender;
 
+	/* A control shows only where it does something: block.json "showIf" and "hideIf". */
+	function applies( schema, values ) {
+		function match( rule ) {
+			return Object.keys( rule ).every( function ( k ) { return rule[ k ].indexOf( values[ k ] ) !== -1; } );
+		}
+		return ( ! schema.showIf || match( schema.showIf ) ) && ( ! schema.hideIf || ! match( schema.hideIf ) );
+	}
+
 	function control( name, schema, value, set ) {
 		var label = schema.label || name;
 		if ( schema.type === 'boolean' ) {
@@ -127,7 +135,7 @@
 			edit: function ( props ) {
 				var attrs = def.attributes || {};
 				var controls = Object.keys( attrs ).filter( function ( k ) {
-					return [ 'className', 'lock', 'metadata', 'style', 'anchor' ].indexOf( k ) === -1 && attrs[ k ].type && attrs[ k ].type !== 'array';
+					return [ 'className', 'lock', 'metadata', 'style', 'anchor' ].indexOf( k ) === -1 && attrs[ k ].type && attrs[ k ].type !== 'array' && applies( attrs[ k ], props.attributes );
 				} ).map( function ( k ) {
 					return control( k, attrs[ k ], props.attributes[ k ], function ( v ) {
 						var p = {}; p[ k ] = v; props.setAttributes( p );
@@ -157,7 +165,7 @@
 					 * programme card is one big link) loads another site into the
 					 * editor's canvas and the editor crashes.
 					 */
-					name === 'omniatv/selected-posts' && ( props.isSelected || ! ( props.attributes.ids || [] ).length )
+					( name === 'omniatv/selected-posts' || ( name === 'omniatv/stories' && props.attributes.layout === 'selected' ) ) && ( props.isSelected || ! ( props.attributes.ids || [] ).length )
 						? el( PostPicker, { ids: props.attributes.ids || [], onChange: function ( v ) { props.setAttributes( { ids: v } ); } } )
 						: null,
 					el( C.Disabled, {}, el( SSR, { block: name, attributes: known, urlQueryArgs: query } ) )

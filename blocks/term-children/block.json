@@ -4,7 +4,7 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/term-children",
 	"title": "Sub-categories",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "category",
 	"description": "On a category archive: its sub-categories, or its sibling categories when it has none, as badges.",
 	"attributes": {

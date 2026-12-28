@@ -4,14 +4,23 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/list-part",
 	"title": "List parts",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "list-view",
 	"description": "Pieces of the article lists: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row.",
 	"attributes": {
-		"part": { "type": "string", "enum": [ "stamp", "filters", "aside", "topics", "reading", "excerpt", "tags" ], "default": "aside", "label": "Part" },
-		"words": { "type": "integer", "default": 50, "label": "Excerpt of a row: words (0 = none)" }
+		"part": {"type": "string", "enum": ["stamp", "filters", "aside", "topics", "reading", "excerpt", "tags"], "default": "aside", "label": "Part", "labels": {"aside": "Side boxes of a list", "filters": "List filters", "topics": "Topics page lists", "stamp": "Date and time of a row", "tags": "Tags of a row", "excerpt": "Excerpt of a row", "reading": "Reading time"}},
+		"words": {"type": "integer", "default": 50, "label": "Excerpt of a row: words (0 = none)", "showIf": {"part": ["excerpt"]}}
 	},
-	"usesContext": [ "postId" ],
+	"usesContext": ["postId"],
 	"editorScript": "omniatv-editor-blocks",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"variations": [
+		{"name": "aside", "title": "Side boxes of a list", "icon": "align-pull-right", "attributes": {"part": "aside"}, "isActive": ["part"], "scope": ["inserter", "transform"], "isDefault": true},
+		{"name": "filters", "title": "List filters", "icon": "filter", "attributes": {"part": "filters"}, "isActive": ["part"], "scope": ["inserter", "transform"]},
+		{"name": "topics", "title": "Topics page lists", "icon": "tag", "attributes": {"part": "topics"}, "isActive": ["part"], "scope": ["inserter", "transform"]},
+		{"name": "stamp", "title": "Date and time of a row", "icon": "clock", "attributes": {"part": "stamp"}, "isActive": ["part"], "scope": ["inserter", "transform"]},
+		{"name": "tags", "title": "Tags of a row", "icon": "tag", "attributes": {"part": "tags"}, "isActive": ["part"], "scope": ["inserter", "transform"]},
+		{"name": "excerpt", "title": "Excerpt of a row", "icon": "text", "attributes": {"part": "excerpt"}, "isActive": ["part"], "scope": ["inserter", "transform"]},
+		{"name": "reading", "title": "Reading time", "icon": "hourglass", "attributes": {"part": "reading"}, "isActive": ["part"], "scope": ["inserter", "transform"]}
+	]
 }

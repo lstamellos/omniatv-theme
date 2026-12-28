@@ -7,6 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// The banner with its own product and contribution form: the former "Contribution banner" block.
+if ( 'banner' === ( $attributes['variant'] ?? '' ) ) {
+	wp_enqueue_style( generate_block_asset_handle( 'omniatv/contribution-banner', 'style' ) );
+	require OTV_DIR . '/blocks/contribution-banner/render.php';
+	return;
+}
+
 $otv_product = (int) get_option( 'otv_support_product', 0 );
 $otv_url     = (string) get_option( 'otv_support_url', '' );
 if ( '' === $otv_url && $otv_product > 0 ) {

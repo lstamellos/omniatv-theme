@@ -4,17 +4,23 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/post-meta",
 	"title": "Author and date",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "admin-users",
-	"description": "Author name(s) and publish date, as on article cards.",
-	"usesContext": [ "postId", "postType" ],
+	"description": "Author name(s), picture and publish date of an article.",
+	"usesContext": ["postId", "postType"],
 	"attributes": {
-		"showAuthor": { "type": "boolean", "default": true, "label": "Show author" },
-		"showDate": { "type": "boolean", "default": true, "label": "Show date" },
-		"dateFormat": { "type": "string", "default": "d/m/Y H:i", "label": "Date format (PHP)" },
-		"linkAuthor": { "type": "boolean", "default": true, "label": "Link author" }
+		"showAuthor": {"type": "boolean", "default": true, "label": "Show author", "hideIf": {"showAvatar": [true]}},
+		"showDate": {"type": "boolean", "default": true, "label": "Show date"},
+		"dateFormat": {"type": "string", "default": "d/m/Y H:i", "label": "Date format (PHP)", "showIf": {"showDate": [true]}},
+		"linkAuthor": {"type": "boolean", "default": true, "label": "Link author", "hideIf": {"showAvatar": [true]}},
+		"showAvatar": {"type": "boolean", "default": false, "label": "Show the author's picture"},
+		"avatarSize": {"type": "integer", "default": 36, "label": "Avatar size (px)", "showIf": {"showAvatar": [true]}}
 	},
-	"supports": { "interactivity": { "clientNavigation": true }, "typography": { "fontSize": true, "textAlign": true }, "spacing": { "margin": true }, "color": { "text": true } },
+	"supports": {"interactivity": {"clientNavigation": true}, "typography": {"fontSize": true, "textAlign": true}, "spacing": {"margin": true}, "color": {"text": true}},
 	"editorScript": "omniatv-editor-blocks",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"variations": [
+		{"name": "meta", "title": "Author and date", "icon": "admin-users", "attributes": {"showAvatar": false}, "isActive": ["showAvatar"], "scope": ["inserter", "transform"], "isDefault": true},
+		{"name": "byline", "title": "Byline with avatar", "icon": "admin-users", "attributes": {"showAvatar": true, "showDate": false}, "isActive": ["showAvatar"], "scope": ["inserter", "transform"]}
+	]
 }

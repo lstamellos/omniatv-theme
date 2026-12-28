@@ -4,7 +4,7 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/subtitle",
 	"title": "Subtitle",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "editor-textcolor",
 	"description": "The article subtitle (Subtitle & source panel in the editor). Hidden when empty.",
 	"usesContext": [ "postId", "postType" ],

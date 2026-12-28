@@ -7,6 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Posts picked by hand: the same cards as the former "Selected posts" block.
+if ( 'selected' === $attributes['layout'] ) {
+	require OTV_DIR . '/blocks/selected-posts/render.php';
+	return;
+}
+
 otv_stories_preview_earlier();
 $otv_html = otv_stories_render( $attributes );
 if ( '' !== $otv_html ) {

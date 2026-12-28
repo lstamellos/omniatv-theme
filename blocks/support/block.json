@@ -4,17 +4,32 @@
 	"textdomain": "omniatv-theme",
 	"name": "omniatv/support",
 	"title": "Support call",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "heart",
-	"description": "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from Theme settings.",
+	"description": "Support button, box, band or banner with a contribution form, with the funding progress of a crowdfunding product.",
 	"attributes": {
-		"variant": { "type": "string", "enum": [ "pill", "card", "band" ], "default": "card", "label": "Shape" },
-		"title": { "type": "string", "default": "", "label": "Headline (empty = default)" },
-		"text": { "type": "string", "default": "", "label": "Text under the headline (band)" },
-		"button": { "type": "string", "default": "", "label": "Button text (empty = default)" }
+		"variant": {"type": "string", "enum": ["pill", "card", "band", "banner"], "default": "card", "label": "Shape", "labels": {"pill": "Button", "card": "Box", "band": "Band", "banner": "Banner with contribution form"}},
+		"title": {"type": "string", "default": "", "label": "Headline (empty = default; banner: the product name)"},
+		"text": {"type": "string", "default": "", "label": "Text under the headline (band)", "showIf": {"variant": ["band"]}},
+		"button": {"type": "string", "default": "", "label": "Button text (empty = default)", "hideIf": {"variant": ["banner"]}},
+		"productId": {"type": "integer", "default": 0, "label": "WooCommerce product ID", "showIf": {"variant": ["banner"]}},
+		"label": {"type": "string", "default": "", "label": "Label above the banner", "showIf": {"variant": ["banner"]}},
+		"buttonText": {"type": "string", "default": "", "label": "Button text", "showIf": {"variant": ["banner"]}},
+		"moreText": {"type": "string", "default": "", "label": "Secondary link text", "showIf": {"variant": ["banner"]}},
+		"moreUrl": {"type": "string", "default": "", "label": "Secondary link URL (empty = product page)", "showIf": {"variant": ["banner"]}},
+		"showProgress": {"type": "boolean", "default": true, "label": "Show funding progress (Crowdfunding for WooCommerce)", "showIf": {"variant": ["banner"]}},
+		"imageUrl": {"type": "string", "default": "", "label": "Background image URL (empty = product image)", "showIf": {"variant": ["banner"]}},
+		"aspectRatio": {"type": "string", "enum": ["2 / 1", "3 / 1", "4 / 1", "5 / 1"], "default": "5 / 1", "label": "Aspect ratio", "showIf": {"variant": ["banner"]}},
+		"overlayOpacity": {"type": "integer", "default": 45, "label": "Overlay opacity (0-100)", "showIf": {"variant": ["banner"]}}
 	},
-	"supports": { "spacing": { "margin": true } },
+	"supports": {"spacing": {"margin": true}, "align": ["wide", "full"]},
 	"style": "omniatv-tiles",
 	"editorScript": "omniatv-editor-blocks",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"variations": [
+		{"name": "card", "title": "Support box", "icon": "heart", "attributes": {"variant": "card"}, "isActive": ["variant"], "scope": ["inserter", "transform"], "isDefault": true},
+		{"name": "pill", "title": "Support button", "icon": "heart", "attributes": {"variant": "pill"}, "isActive": ["variant"], "scope": ["inserter", "transform"]},
+		{"name": "band", "title": "Support band", "icon": "megaphone", "attributes": {"variant": "band"}, "isActive": ["variant"], "scope": ["inserter", "transform"]},
+		{"name": "banner", "title": "Contribution banner", "icon": "money-alt", "attributes": {"variant": "banner"}, "isActive": ["variant"], "scope": ["inserter", "transform"]}
+	]
 }

@@ -2254,3 +2254,688 @@ msgstr ""
 #: assets/js/editor-video.js
 msgid "Video"
 msgstr ""
+
+#: blocks/account/block.json
+msgctxt "block setting"
+msgid "Button text (empty = default)"
+msgstr ""
+
+#: blocks/author-profile/block.json
+msgctxt "block setting"
+msgid "Show picture"
+msgstr ""
+
+#: blocks/author-profile/block.json
+msgctxt "block setting"
+msgid "Picture size (px)"
+msgstr ""
+
+#: blocks/author-profile/block.json
+msgctxt "block setting"
+msgid "Show biography"
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block setting"
+msgid "Avatar size (px)"
+msgstr ""
+
+#: blocks/color-scheme-toggle/block.json
+msgctxt "block setting"
+msgid "Floating button at the left edge"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "WooCommerce product ID"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Label above the banner"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Title (empty = product name)"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Button text"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Secondary link text"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Secondary link URL (empty = product page)"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Show funding progress (Crowdfunding for WooCommerce)"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Background image URL (empty = product image)"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Aspect ratio"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block setting"
+msgid "Overlay opacity (0-100)"
+msgstr ""
+
+#: blocks/featured-media/block.json
+msgctxt "block setting"
+msgid "Show image caption"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "Side boxes of a list"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "List filters"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "Topics page lists"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "Date and time of a row"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "Tags of a row"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "Excerpt of a row"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block variation title"
+msgid "Reading time"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Part"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Side boxes of a list"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "List filters"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Topics page lists"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Date and time of a row"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Tags of a row"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Excerpt of a row"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Reading time"
+msgstr ""
+
+#: blocks/list-part/block.json
+msgctxt "block setting"
+msgid "Excerpt of a row: words (0 = none)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Title (empty = \"Live updates\"; a single space hides it)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Entries per page (1-100)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Notice when the coverage has ended (empty = default text)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Key points summary"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Key points title (empty = \"Key points\")"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Highlight key entries"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Label on key entries (empty = \"Key point\"; a single space hides it)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Author name"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Author picture"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Time"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Time shown as"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Time and author: on one line or stacked"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Time and author: above or below the text"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Order"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Alignment"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Separator between time and author (one line only)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Symbol before the time"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Symbol before the author"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Timeline line"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Title colour (palette name, e.g. red, or a CSS colour)"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Entries and timeline colour"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Key entry and notice colour"
+msgstr ""
+
+#: blocks/liveblog/block.json
+msgctxt "block setting"
+msgid "Corner radius (px)"
+msgstr ""
+
+#: blocks/menu/block.json
+msgctxt "block setting"
+msgid "Menu location"
+msgstr ""
+
+#: blocks/menu/block.json
+msgctxt "block setting"
+msgid "Display"
+msgstr ""
+
+#: blocks/menu/block.json
+msgctxt "block setting"
+msgid "Depth (0 = all levels)"
+msgstr ""
+
+#: blocks/post-category/block.json
+msgctxt "block setting"
+msgid "Show all categories"
+msgstr ""
+
+#: blocks/post-category/block.json
+msgctxt "block setting"
+msgid "Also show the first topic"
+msgstr ""
+
+#: blocks/post-category/block.json
+msgctxt "block setting"
+msgid "Overlay at the bottom of the image above"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block description"
+msgid "Author name(s), picture and publish date of an article."
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block variation title"
+msgid "Author and date"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block variation title"
+msgid "Byline with avatar"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block setting"
+msgid "Show author"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block setting"
+msgid "Show date"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block setting"
+msgid "Date format (PHP)"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block setting"
+msgid "Link author"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block setting"
+msgid "Show the author's picture"
+msgstr ""
+
+#: blocks/post-source/block.json
+msgctxt "block setting"
+msgid "Label (empty = “Source:”)"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block title"
+msgid "Selected posts"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block description"
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block setting"
+msgid "Columns"
+msgstr ""
+
+#: blocks/series-links/block.json
+msgctxt "block setting"
+msgid "Label (empty = “Follow the series:”)"
+msgstr ""
+
+#: blocks/share/block.json
+msgctxt "block setting"
+msgid "Position (top and bottom follow the site settings)"
+msgstr ""
+
+#: blocks/share/block.json
+msgctxt "block setting"
+msgid "Own buttons (comma separated; empty uses the site settings): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, qr, native"
+msgstr ""
+
+#: blocks/sidebar/block.json
+msgctxt "block setting"
+msgid "Sidebar"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block title"
+msgid "Articles"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block description"
+msgid "A section of articles: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed, an index of all topics, or posts you pick yourself."
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block variation title"
+msgid "Articles (automatic)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block variation title"
+msgid "Selected posts"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Layout"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Lead story"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Latest list"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic box"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Cards"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Opinion cards"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Video band"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "RSS feed"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Index of all topics"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Posts picked by hand"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Heading (empty = the topic name)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topics or categories: names, slugs or IDs, comma separated (empty = all; topic box: the recently active topics; strip: the topics with the most articles)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "How many (0 = the layout's own number)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip: which tags"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "As in the theme settings"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Most articles overall"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Most articles, among the recently active"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Latest articles, with a minimum number"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "The tags chosen in the theme settings"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip: recently active means the last N days (0 = theme setting)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip: minimum number of articles for the latest (0 = theme setting)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Topic strip: tags to leave out (names, slugs or IDs, comma separated)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Lead: pinned (sticky) posts first"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Colour of the topic box"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Link text to all (empty = default)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "Link to all (empty = the topic's page)"
+msgstr ""
+
+#: blocks/stories/block.json
+msgctxt "block setting"
+msgid "RSS feed address (feed layout)"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "Programme status URL (Linear TV plugin; empty = Theme settings)"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "Or a fixed video / live ID (used when there is no status URL)"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "PeerTube address (empty = from the status URL or the video platform setting)"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "Link (empty = the PeerTube address)"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "Title"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "Text under the title"
+msgstr ""
+
+#: blocks/stream-card/block.json
+msgctxt "block setting"
+msgid "Picture (shown first and as fallback)"
+msgstr ""
+
+#: blocks/subtitle/block.json
+msgctxt "block setting"
+msgid "HTML tag"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block description"
+msgid "Support button, box, band or banner with a contribution form, with the funding progress of a crowdfunding product."
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block variation title"
+msgid "Support box"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block variation title"
+msgid "Support button"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block variation title"
+msgid "Support band"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block variation title"
+msgid "Contribution banner"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Shape"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Button"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Box"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Band"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Banner with contribution form"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Headline (empty = default; banner: the product name)"
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block setting"
+msgid "Text under the headline (band)"
+msgstr ""
+
+#: blocks/term-children/block.json
+msgctxt "block setting"
+msgid "Show siblings when there are no sub-categories"
+msgstr ""
+
+#: blocks/term-description/block.json
+msgctxt "block title"
+msgid "Topic description"
+msgstr ""
+
+#: blocks/term-description/block.json
+msgctxt "block description"
+msgid "The description of a tag or category you name, on any page."
+msgstr ""
+
+#: blocks/term-description/block.json
+msgctxt "block setting"
+msgid "Tag or category: name, slug or ID"
+msgstr ""
+
+#: blocks/term-description/block.json
+msgctxt "block setting"
+msgid "Paragraphs to show (0 = all)"
+msgstr ""
+
+#: blocks/term-head/block.json
+msgctxt "block setting"
+msgid "Show the number of articles"
+msgstr ""
+
+#: blocks/term-head/block.json
+msgctxt "block setting"
+msgid "Show the RSS link"
+msgstr ""
