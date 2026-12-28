@@ -2286,3 +2286,28 @@ msgstr ""
 #: inc/design.php
 msgid "Preview light colours"
 msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Site background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tile background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lines"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""

@@ -19,6 +19,31 @@
 					"color": "#00a1b9"
 				},
 				{
+					"slug": "site-background",
+					"name": "Site background",
+					"color": "#f1f4f5"
+				},
+				{
+					"slug": "tile",
+					"name": "Tile background",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "tile-text",
+					"name": "Text",
+					"color": "#0e1116"
+				},
+				{
+					"slug": "tile-muted",
+					"name": "Secondary text",
+					"color": "#4f5663"
+				},
+				{
+					"slug": "tile-line",
+					"name": "Lines",
+					"color": "#e0e5e8"
+				},
+				{
 					"slug": "accent-dark",
 					"name": "Accent dark",
 					"color": "#007f92"

@@ -2286,3 +2286,28 @@ msgstr "Προεπισκόπηση σκοτεινών χρωμάτων"
 #: inc/design.php
 msgid "Preview light colours"
 msgstr "Προεπισκόπηση ανοιχτών χρωμάτων"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Site background"
+msgstr "Φόντο ιστότοπου"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tile background"
+msgstr "Φόντο πλακιδίων"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary text"
+msgstr "Δευτερεύον κείμενο"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lines"
+msgstr "Γραμμές"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr "Κείμενο"
