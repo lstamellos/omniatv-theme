@@ -1,0 +1,104 @@
+/* Popups (inc/popups.php). */
+.otv-popup {
+	position: fixed;
+	box-sizing: border-box;
+	width: min(36rem, calc(100vw - 24px));
+	max-height: min(80vh, 40rem);
+	max-height: min(80dvh, 40rem);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 0;
+	border: 0;
+	border-top: 3px solid var(--wp--preset--color--accent, #00a1b9);
+	border-radius: 8px;
+	background: var(--otv-surface, #fff);
+	color: var(--otv-text, #222);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+	z-index: 9990;
+}
+
+.otv-popup--bottom,
+.otv-popup--top {
+	left: 0;
+	right: 0;
+	margin: 0 auto;
+}
+
+.otv-popup--bottom {
+	top: auto;
+	bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.otv-popup--top {
+	top: 12px;
+	bottom: auto;
+}
+
+.admin-bar .otv-popup--top {
+	top: 44px;
+}
+
+.otv-popup--center {
+	inset: 0;
+	margin: auto;
+}
+
+.otv-popup::backdrop {
+	background: rgba(0, 0, 0, .65);
+}
+
+.otv-popup[open] {
+	animation: otv-popup-in .3s ease-out;
+}
+
+@keyframes otv-popup-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.otv-popup[open] {
+		animation: none;
+	}
+}
+
+.otv-popup__close {
+	position: sticky;
+	top: 0;
+	float: right;
+	z-index: 1;
+	min-width: 44px;
+	min-height: 44px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: 26px/1 system-ui, sans-serif;
+	cursor: pointer;
+}
+
+.otv-popup__body {
+	padding: 20px;
+}
+
+.otv-popup__body > :first-child {
+	margin-top: 0;
+}
+
+.otv-popup__body > :last-child {
+	margin-bottom: 0;
+}
+
+.otv-popup__title {
+	margin: 0 0 .6em;
+	padding-inline: 28px;
+	text-align: center;
+	font-size: 1.35rem;
+}
+
+@media print {
+	.otv-popup {
+		display: none;
+	}
+}

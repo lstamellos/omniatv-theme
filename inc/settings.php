@@ -56,6 +56,13 @@ function otv_settings_table(): array {
 		'otv_shop_page_content'     => $flag,
 		'otv_mobile_bar'            => $flag,
 		'otv_maintenance'           => $flag,
+		'otv_mail_off'              => $flag,
+		/* Popups and the sign-in page. */
+		'otv_popups'                => $flag,
+		'otv_login_style'           => $flag,
+		'otv_login_logo'            => $url,
+		'otv_login_link'            => $url,
+		'otv_login_remember'        => $flag,
 		/* Forum (WP Discourse). */
 		'otv_forum_full'            => array( 'string', static fn( $v ) => in_array( $v, array( 'chosen', 'all' ), true ) ? $v : '', '' ),
 		'otv_forum_full_posts'      => array( 'string', static fn( $list ) => implode( "\n", otv_forum_ids( (string) $list ) ), '' ),
@@ -128,9 +135,10 @@ function otv_settings_tabs(): array {
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
 		'forum'       => array( __( 'Forum', 'omniatv-theme' ), array( 'otv_forum_rows' ) ),
 		'woocommerce' => array( 'WooCommerce', array( 'otv_woocommerce_rows' ) ),
+		'extras'      => array( __( 'Popups and sign-in', 'omniatv-theme' ), array( 'otv_popup_rows', 'otv_login_rows' ) ),
 		'phones'      => array( __( 'Phones', 'omniatv-theme' ), array( 'otv_mobile_bar_rows', 'otv_inapp_rows' ) ),
 		'statistics'  => array( __( 'Statistics', 'omniatv-theme' ), array( 'otv_matomo_views_rows', 'otv_matomo_tracking_rows' ) ),
-		'maintenance' => array( __( 'Maintenance', 'omniatv-theme' ), array( 'otv_maintenance_rows' ) ),
+		'maintenance' => array( __( 'Maintenance', 'omniatv-theme' ), array( 'otv_maintenance_rows', 'otv_mail_off_rows' ) ),
 	);
 }
 

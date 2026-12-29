@@ -2891,3 +2891,96 @@ msgstr "Πλήρη άρθρα στην προβολή ανάγνωσης"
 #: inc/settings.php
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. Printing needs no setting: a printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr "Η προβολή ανάγνωσης του browser παίρνει και τον υπότιτλο, την εικόνα, την ημερομηνία, τις κατηγορίες, την πηγή και τις ετικέτες. Η εκτύπωση δεν χρειάζεται ρύθμιση: η τυπωμένη σελίδα αφήνει έξω μενού, κουμπιά, φόρμες και σχετικά άρθρα και χρησιμοποιεί τα φωτεινά χρώματα."
+
+msgid "Sign-in page"
+msgstr "Σελίδα σύνδεσης"
+
+msgid "Use the site’s logo and accent colour on the WordPress sign-in page"
+msgstr "Λογότυπο και χρώμα έμφασης του ιστότοπου στη σελίδα σύνδεσης του WordPress"
+
+msgid "Logo address"
+msgstr "Διεύθυνση λογοτύπου"
+
+msgid "Where the logo leads"
+msgstr "Πού οδηγεί το λογότυπο"
+
+msgid "Tick “Remember me” in advance"
+msgstr "Προεπιλεγμένο το «Να με θυμάσαι»"
+
+msgid "An empty logo address uses the header logo. With single sign-in, readers see the provider’s page instead of this one."
+msgstr "Με κενή διεύθυνση χρησιμοποιείται το λογότυπο της κεφαλίδας. Με ενιαία σύνδεση, οι αναγνώστες βλέπουν τη σελίδα του παρόχου και όχι αυτήν."
+
+msgid "No delivery: all email is stopped in the theme settings"
+msgstr "Καμία αποστολή: όλα τα email έχουν διακοπεί από τις ρυθμίσεις του θέματος"
+
+msgid "All outgoing email is stopped, newsletters included."
+msgstr "Όλα τα εξερχόμενα email έχουν διακοπεί, μαζί και τα newsletter."
+
+msgid "Email is stopped"
+msgstr "Τα email έχουν διακοπεί"
+
+msgid "Stop all outgoing email, newsletters included"
+msgstr "Διακοπή όλων των εξερχόμενων email, μαζί και των newsletter"
+
+msgid "For test copies of the site and for emergencies. Messages from WordPress and plugins (password resets, orders, subscription confirmations) are discarded and are not sent later. Newsletters waiting in the Newsletter plugin stay queued and continue when this is turned off."
+msgstr "Για δοκιμαστικά αντίγραφα του ιστότοπου και για έκτακτες περιστάσεις. Τα μηνύματα του WordPress και των προσθέτων (επαναφορά κωδικού, παραγγελίες, επιβεβαιώσεις εγγραφής) απορρίπτονται και δεν στέλνονται αργότερα. Τα newsletter που περιμένουν στο πρόσθετο Newsletter μένουν στην ουρά και συνεχίζουν όταν η διακοπή απενεργοποιηθεί."
+
+msgid "Popups"
+msgstr "Αναδυόμενα"
+
+msgid "Popup"
+msgstr "Αναδυόμενο"
+
+msgid "Add popup"
+msgstr "Νέο αναδυόμενο"
+
+msgid "Edit popup"
+msgstr "Επεξεργασία αναδυόμενου"
+
+msgid "Where and when"
+msgstr "Πού και πότε"
+
+msgid "Front page"
+msgstr "Αρχική σελίδα"
+
+msgid "Every page"
+msgstr "Όλες οι σελίδες"
+
+msgid "Also these pages (ids or slugs, with commas)"
+msgstr "Και σε αυτές τις σελίδες (id ή slug, με κόμματα)"
+
+msgid "Bottom of the window"
+msgstr "Κάτω μέρος του παραθύρου"
+
+msgid "Top of the window"
+msgstr "Πάνω μέρος του παραθύρου"
+
+msgid "Middle, over a dimmed page"
+msgstr "Στη μέση, με σκίαση της σελίδας"
+
+msgid "Seconds before it shows"
+msgstr "Δευτερόλεπτα πριν εμφανιστεί"
+
+msgid "Days until it returns after being closed (0: on every page)"
+msgstr "Ημέρες ως την επανεμφάνιση αφού κλείσει (0: σε κάθε σελίδα)"
+
+msgid "Last day (empty: no end)"
+msgstr "Τελευταία ημέρα (κενό: χωρίς λήξη)"
+
+msgid "Show the title"
+msgstr "Εμφάνιση του τίτλου"
+
+msgid "Preview on the front page (save first)"
+msgstr "Προεπισκόπηση στην αρχική (πρώτα αποθήκευση)"
+
+msgid "Show popups"
+msgstr "Εμφάνιση αναδυόμενων"
+
+msgid "Adds “Popups” to the menu of the dashboard. Each is written in the block editor and says where, when and how often it shows. A reader sees at most one per page, never on the cart, checkout or account pages. If a cache or CDN keeps copies of pages, empty it after publishing."
+msgstr "Προσθέτει τα «Αναδυόμενα» στο μενού του πίνακα ελέγχου. Καθένα γράφεται στον block editor και ορίζει πού, πότε και πόσο συχνά εμφανίζεται. Ο αναγνώστης βλέπει το πολύ ένα ανά σελίδα, ποτέ στο καλάθι, στην ολοκλήρωση αγοράς ή στον λογαριασμό. Αν κάποια cache ή CDN κρατά αντίγραφα σελίδων, αδειάστε την μετά τη δημοσίευση."
+
+msgid "Edit the popups"
+msgstr "Επεξεργασία των αναδυόμενων"
+
+msgid "Popups and sign-in"
+msgstr "Αναδυόμενα και σύνδεση"

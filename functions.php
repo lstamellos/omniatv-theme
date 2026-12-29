@@ -62,4 +62,7 @@ require_once OTV_DIR . '/inc/inapp-browser.php';
 require_once OTV_DIR . '/inc/mobile-bar.php';
 require_once OTV_DIR . '/inc/author-names.php';
 require_once OTV_DIR . '/inc/maintenance.php';
+require_once OTV_DIR . '/inc/mail-off.php';
+require_once OTV_DIR . '/inc/popups.php';
+require_once OTV_DIR . '/inc/login-page.php';
 require_once OTV_DIR . '/inc/updater.php';

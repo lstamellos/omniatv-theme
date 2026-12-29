@@ -78,6 +78,14 @@ works on any WordPress site.
   auto-archive days, WebP for generated image sizes, a campaign
   product category, the Matomo tracking code, Yoast's Greek word count, and a
   single sign-in button on the signed-out My Account page.
+- Popups (off until set): written in the block editor, on the front page,
+  articles, chosen pages or everywhere, at the bottom, top or middle of the
+  window, with a delay, a return interval and a last day. One per page, never
+  on cart, checkout or account pages; no script or style on other pages.
+- Stop all outgoing email (off until set), newsletters included: the
+  Newsletter plugin’s queue is paused and resumes when switched back.
+- Sign-in page (off until set): the site’s logo and accent colour on
+  `wp-login.php`, the logo’s link and “Remember me” ticked in advance.
 - Maintenance mode (off until set): visitors get one page with status 503,
   whoever may write posts keeps working. The page is the "Maintenance"
   template in the site editor. Empty any page cache or CDN after switching.
