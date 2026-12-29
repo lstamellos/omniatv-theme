@@ -16,6 +16,7 @@ function otv_settings_table(): array {
 	$id    = array( 'integer', 'absint', 0 );
 	$url   = array( 'string', 'esc_url_raw', '' );
 	$text  = array( 'string', 'sanitize_text_field', '' );
+	$color = array( 'string', static fn( $value ) => (string) sanitize_hex_color( trim( (string) $value ) ), '' );
 	$table = array( 'string', static fn( $name ) => preg_replace( '/[^A-Za-z0-9_$]/', '', (string) $name ), '' );
 
 	return array(
@@ -56,6 +57,18 @@ function otv_settings_table(): array {
 		'otv_shop_page_content'     => $flag,
 		'otv_mobile_bar'            => $flag,
 		'otv_maintenance'           => $flag,
+		'otv_emails_off'            => $flag,
+		'otv_popups'                => $flag,
+		/* Sign-in page. */
+		'otv_login_style'           => $flag,
+		'otv_login_logo'            => $url,
+		'otv_login_link'            => $url,
+		'otv_login_remember'        => $flag,
+		'otv_login_bg_image'        => $url,
+		'otv_login_bg'              => $color,
+		'otv_login_text'            => $color,
+		'otv_login_accent'          => $color,
+		'otv_login_css'             => array( 'string', static fn( $css ) => trim( wp_strip_all_tags( (string) $css ) ), '' ),
 		/* Forum (WP Discourse). */
 		'otv_forum_full'            => array( 'string', static fn( $v ) => in_array( $v, array( 'chosen', 'all' ), true ) ? $v : '', '' ),
 		'otv_forum_full_posts'      => array( 'string', static fn( $list ) => implode( "\n", otv_forum_ids( (string) $list ) ), '' ),
@@ -122,15 +135,16 @@ add_action(
  */
 function otv_settings_tabs(): array {
 	return array(
-		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows' ) ),
+		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows', 'otv_popup_rows' ) ),
 		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_article_rows', 'otv_edit_button_rows' ) ),
 		'video'       => array( __( 'Video and embeds', 'omniatv-theme' ), array( 'otv_video_rows' ) ),
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
 		'forum'       => array( __( 'Forum', 'omniatv-theme' ), array( 'otv_forum_rows' ) ),
 		'woocommerce' => array( 'WooCommerce', array( 'otv_woocommerce_rows' ) ),
 		'phones'      => array( __( 'Phones', 'omniatv-theme' ), array( 'otv_mobile_bar_rows', 'otv_inapp_rows' ) ),
+		'signin'      => array( __( 'Sign-in page', 'omniatv-theme' ), array( 'otv_login_rows' ) ),
 		'statistics'  => array( __( 'Statistics', 'omniatv-theme' ), array( 'otv_matomo_views_rows', 'otv_matomo_tracking_rows' ) ),
-		'maintenance' => array( __( 'Maintenance', 'omniatv-theme' ), array( 'otv_maintenance_rows' ) ),
+		'maintenance' => array( __( 'Maintenance', 'omniatv-theme' ), array( 'otv_maintenance_rows', 'otv_email_rows' ) ),
 	);
 }
 

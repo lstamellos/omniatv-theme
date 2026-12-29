@@ -71,6 +71,14 @@ works on any WordPress site.
   matching articles from the third character on (keyboard and screen reader
   friendly, loaded only when used; uses ElasticPress when active). Turn it off
   with the `otv_live_search` filter.
+- **Popups** (off by default): written in the block editor, each with its own
+  pages, opening time (seconds, scroll or a `#popup-ID` link), days away after
+  closing and end date. A native dialog and about 2 KB of script, only on pages
+  that have one.
+- **Sign-in page look** (off by default): logo, background, colours and extra
+  CSS for `wp-login.php`.
+- **Send no email** (off by default): stops all mail of the site, the
+  Newsletter plugin's included (queued newsletters wait).
 - The settings are under Appearance > Theme settings, grouped in tabs (look and
   front page, articles, video and embeds, share buttons, forum, WooCommerce,
   phones, statistics). Small site switches, all off until set:
