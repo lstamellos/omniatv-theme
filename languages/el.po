@@ -3017,3 +3017,6 @@ msgstr "Να με θυμάσαι"
 
 msgid "Tick “Remember me” in advance"
 msgstr "Προεπιλεγμένο το «Να με θυμάσαι»"
+
+msgid "Email is off (Theme settings): no test was sent and nothing on this page was saved."
+msgstr "Το email είναι κλειστό (Ρυθμίσεις θέματος): δεν στάλθηκε δοκιμή και δεν αποθηκεύτηκε τίποτα σε αυτή τη σελίδα."

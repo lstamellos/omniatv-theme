@@ -3017,3 +3017,6 @@ msgstr ""
 
 msgid "Tick “Remember me” in advance"
 msgstr ""
+
+msgid "Email is off (Theme settings): no test was sent and nothing on this page was saved."
+msgstr ""

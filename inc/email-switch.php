@@ -32,6 +32,44 @@ add_action(
 	0
 );
 
+/*
+ * "Send now" and "Run manually" call the delivery engine directly, and it counts
+ * a subscriber as sent before sending. An empty sending window makes it skip
+ * every newsletter instead, so the queue stays as it is. In memory only.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( otv_emails_off() && class_exists( 'NewsletterEngine' ) ) {
+			NewsletterEngine::instance()->options['schedule']       = 1;
+			NewsletterEngine::instance()->options['schedule_hours'] = array();
+		}
+	},
+	PHP_INT_MAX
+);
+
+/* A delivery add-on's test button calls its own mailer: its page does not get the action. */
+add_action(
+	'admin_init',
+	static function () {
+		// phpcs:disable WordPress.Security.NonceVerification -- only takes an action away.
+		$page   = sanitize_key( (string) ( $_GET['page'] ?? '' ) );
+		$action = sanitize_key( (string) ( $_REQUEST['act'] ?? '' ) );
+		// phpcs:enable
+		if ( ! otv_emails_off() || ! preg_match( '/^newsletter_[a-z0-9-]+_index$/', $page ) || false === strpos( $action, 'test' ) ) {
+			return;
+		}
+		$_REQUEST['act'] = '';
+		$_POST['act']    = '';
+		add_action(
+			'admin_notices',
+			static function () {
+				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Email is off (Theme settings): no test was sent and nothing on this page was saved.', 'omniatv-theme' ) . '</p></div>';
+			}
+		);
+	}
+);
+
 /* Newsletter: whatever else it sends goes to a mailer that sends nothing. Registered last, so it wins over add-ons. */
 add_action(
 	'newsletter_register_mailer',
