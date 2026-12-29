@@ -176,6 +176,23 @@ function otv_posts_page_rows(): void {
 	<?php
 }
 
+/** Row of the front page tab: where the lists' page numbers go. */
+function otv_pagination_rows(): void {
+	$at = (string) get_option( 'otv_pagination_position', '' );
+	?>
+	<tr>
+		<th scope="row"><label for="otv-pagination-at"><?php esc_html_e( 'Page numbers of article lists', 'omniatv-theme' ); ?></label></th>
+		<td>
+			<select id="otv-pagination-at" name="otv_pagination_position">
+				<option value="" <?php selected( $at, '' ); ?>><?php esc_html_e( 'Below the list', 'omniatv-theme' ); ?></option>
+				<option value="top" <?php selected( $at, 'top' ); ?>><?php esc_html_e( 'Above the list', 'omniatv-theme' ); ?></option>
+				<option value="both" <?php selected( $at, 'both' ); ?>><?php esc_html_e( 'Above and below', 'omniatv-theme' ); ?></option>
+			</select>
+		</td>
+	</tr>
+	<?php
+}
+
 /** Rows of the articles tab. */
 function otv_article_rows(): void {
 	?>

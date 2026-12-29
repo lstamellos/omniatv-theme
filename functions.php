@@ -19,6 +19,7 @@ require_once OTV_DIR . '/inc/newspaper-compat.php';
 require_once OTV_DIR . '/inc/layouts.php';
 require_once OTV_DIR . '/inc/shop-page.php';
 require_once OTV_DIR . '/inc/upgrade.php';
+require_once OTV_DIR . '/inc/edit-button.php';
 require_once OTV_DIR . '/inc/blocks.php';
 require_once OTV_DIR . '/inc/stream-card.php';
 require_once OTV_DIR . '/inc/series-links.php';

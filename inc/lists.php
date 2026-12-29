@@ -360,3 +360,22 @@ add_filter(
 		return is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ? otv_list_topic_boxes( $html ) : $html;
 	}
 );
+
+/*
+ * The page numbers of a list of articles: below it, above it or both (setting
+ * "otv_pagination_position"). The theme's lists mark theirs "otv-pagination".
+ */
+add_filter(
+	'render_block_core/query',
+	static function ( $html ) {
+		$at = (string) get_option( 'otv_pagination_position', '' );
+		if ( '' === $at || ! preg_match( '~<nav\b[^>]*\botv-pagination\b[^>]*>.*?</nav>~s', $html, $nav ) ) {
+			return $html;
+		}
+		if ( 'top' === $at ) {
+			$html = str_replace( $nav[0], '', $html );
+		}
+		$copy = str_replace( 'otv-pagination', 'otv-pagination otv-pagination--top', $nav[0] );
+		return (string) preg_replace_callback( '~^\s*<div\b[^>]*>~', static fn( $open ) => $open[0] . $copy, $html, 1 );
+	}
+);

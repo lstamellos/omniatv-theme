@@ -425,3 +425,6 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 @media (min-width: 768px) and (max-width: 1018px) {
 	.otv-header-stuck .otv-header__top > .otv-menu--top { flex: 1 1 auto; text-align: center; }
 }
+
+/* Page numbers above a list (Theme settings). */
+.otv-pagination.otv-pagination--top { margin-block: 0 12px; }

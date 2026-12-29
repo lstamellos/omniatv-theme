@@ -1,57 +1,89 @@
 /*
- * Printing (media="print"), when "Reader view and printing" is on: the article
- * on white paper, without what is only of use on a screen.
+ * Printing (media="print"): the article or page on white paper, without what is
+ * only of use on a screen.
  */
 
 @page { margin: 14mm 12mm; }
 
-html, body { background: #fff !important; color: #000 !important; }
+html, body,
+html body .otv-main.otv-main,
+html body .wp-site-blocks { background: #fff !important; color: #000 !important; }
+html { margin-top: 0 !important; scroll-padding: 0 !important; }
+body { padding: 0 !important; }
 
-/* Site chrome, controls, forms and lists of other articles. */
+/* Site chrome, floating buttons, controls, forms and lists of other articles. */
 #wpadminbar,
 header.wp-block-template-part,
 footer.wp-block-template-part,
 .otv-header,
 .otv-footer,
+.otv-tfooter,
+.wp-block-navigation,
+.otv-mbar,
 .otv-scheme,
 .otv-totop,
 .otv-share,
 .otv-series-links,
 .otv-sidebar,
+.otv-aside,
+.otv-filters,
+.otv-chips,
+.otv-pagination,
+.otv-term-children,
+.otv-support,
+.otv-support-pill,
+.otv-cfb,
 .otv-article__support,
 .otv-comments,
 .otv-related,
 .otv-postnav,
 .otv-lb__manage,
+.otv-lightbox,
 .otv-play-ico,
+.otv-st__play,
+.otv-edit,
 .skip-link,
+.screen-reader-text,
 #otv-inapp,
 #cmplz-cookiebanner-container,
 .cmplz-manage-consent,
+.cmplz-cookiebanner,
 dialog { display: none !important; }
 
-/* One column over the whole sheet. */
+/* Nothing floats over the text or repeats on every sheet. */
 .otv-main,
-.otv-main .wp-block-columns,
-.otv-main .wp-block-column,
-.otv-single-cols,
-.otv-article,
-.otv-article-foot { display: block !important; width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
+.otv-main * { position: static !important; }
+/* What is laid over its own picture stays with it. */
+.otv-main figure,
+.otv-main .otv-thumb,
+.otv-main .otv-thumb *,
+.otv-main .otv-card__media,
+.otv-main .otv-card__media * { position: relative !important; }
+.otv-main .otv-thumb__bg,
+.otv-main .otv-card__media .otv-badge { display: none !important; }
 
-.otv-main *,
-.otv-main {
-	background-color: transparent !important;
-	box-shadow: none !important;
-	text-shadow: none !important;
-}
+/* One column over the whole sheet. */
+html body .otv-main,
+html body .otv-main .wp-block-columns,
+html body .otv-main .wp-block-column,
+html body .otv-main .otv-columns,
+html body .otv-main .otv-columns__main,
+html body .otv-main .otv-single-cols,
+html body .otv-main .otv-article,
+html body .otv-main .otv-article-foot,
+html body .otv-main .wp-block-post-content,
+html body .otv-main .otv-content-box { display: block !important; width: auto !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
 
-.otv-content-box { border: 0 !important; margin: 6mm 0 0 !important; padding: 0 !important; font-size: 11.5pt; line-height: 1.55; }
-.otv-content-box > * { max-width: none !important; margin-inline: 0 !important; }
+html body .otv-main * { box-shadow: none !important; text-shadow: none !important; }
+html body .otv-main *:not(.otv-badge):not(.wp-element-button) { background-color: transparent !important; }
+
+html body .otv-main .otv-content-box { border: 0 !important; margin-top: 6mm !important; padding-block: 0 !important; font-size: 11.5pt; line-height: 1.55; }
+html body .otv-main .otv-content-box > * { max-width: none !important; margin-inline: 0 !important; }
 
 /* Pictures fit the sheet; nothing is cut across two pages where it can be helped. */
 img, video { max-width: 100% !important; }
 .otv-featured-media img { max-height: 110mm; }
-figure, img, blockquote, pre, table tr, .otv-video { break-inside: avoid; }
+figure, img, blockquote, pre, table tr, .otv-video, .otv-card, .otv-tile, .otv-st-lead { break-inside: avoid; }
 h1, h2, h3, h4, h5, h6, .otv-subtitle { break-after: avoid; }
 p, li { orphans: 3; widows: 3; }
 a { color: inherit !important; }

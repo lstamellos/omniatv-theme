@@ -51,6 +51,8 @@ function otv_settings_table(): array {
 		'otv_signin_text'           => $text,
 		'otv_hide_memberships'      => $flag,
 		'otv_posts_no_sticky'       => $flag,
+		'otv_edit_button'           => $flag,
+		'otv_pagination_position'   => array( 'string', static fn( $v ) => in_array( $v, array( 'top', 'both' ), true ) ? $v : '', '' ),
 		'otv_shop_page_content'     => $flag,
 		'otv_mobile_bar'            => $flag,
 		'otv_maintenance'           => $flag,
@@ -120,8 +122,8 @@ add_action(
  */
 function otv_settings_tabs(): array {
 	return array(
-		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows' ) ),
-		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_article_rows' ) ),
+		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows' ) ),
+		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_article_rows', 'otv_edit_button_rows' ) ),
 		'video'       => array( __( 'Video and embeds', 'omniatv-theme' ), array( 'otv_video_rows' ) ),
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
 		'forum'       => array( __( 'Forum', 'omniatv-theme' ), array( 'otv_forum_rows' ) ),
@@ -281,8 +283,8 @@ function otv_feed_reading_rows(): void {
 	<tr>
 		<th scope="row"><?php esc_html_e( 'Reader view and printing', 'omniatv-theme' ); ?></th>
 		<td>
-			<label><input type="checkbox" name="otv_reading" value="1" <?php checked( (bool) get_option( 'otv_reading' ) ); ?>> <?php esc_html_e( 'Complete articles in reader views, and clean printing', 'omniatv-theme' ); ?></label>
-			<p class="description"><?php esc_html_e( 'The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. A printed page leaves out menus, buttons, forms and related articles, and uses the light colours.', 'omniatv-theme' ); ?></p>
+			<label><input type="checkbox" name="otv_reading" value="1" <?php checked( (bool) get_option( 'otv_reading' ) ); ?>> <?php esc_html_e( 'Complete articles in reader views', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. Printing needs no setting: a printed page leaves out menus, buttons, forms and related articles, and uses the light colours.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>
