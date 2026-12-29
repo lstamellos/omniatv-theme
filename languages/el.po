@@ -15,9 +15,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #. Author of the theme
-#: style.css:2
-#: style.css:5
-#: inc/setup.php:63
+#: style.css:2 style.css:5 inc/setup.php:63
 msgid "OmniaTV"
 msgstr ""
 
@@ -36,8 +34,7 @@ msgstr "Ελαφρύ block theme ειδήσεων και βίντεο για τ�
 msgid "https://github.com/lstamellos"
 msgstr ""
 
-#: blocks/account/render.php:20
-#: inc/site-options.php:147
+#: blocks/account/render.php:20 inc/site-options.php:147
 msgid "Sign in / Register"
 msgstr "Σύνδεση / Εγγραφή"
 
@@ -141,8 +138,7 @@ msgstr "Πηγή:"
 msgid "Follow the series:"
 msgstr "Παρακολούθησε τη σειρά:"
 
-#: blocks/share/render.php:46
-#: blocks/share/render.php:81
+#: blocks/share/render.php:46 blocks/share/render.php:81
 msgid "Share"
 msgstr "Κοινοποίηση"
 
@@ -158,8 +154,7 @@ msgstr "Σαρώστε για να ανοίξει το άρθρο"
 msgid "Download"
 msgstr "Λήψη"
 
-#: blocks/share/render.php:67
-#: inc/lightbox.php:27
+#: blocks/share/render.php:67 inc/lightbox.php:27
 msgid "Close"
 msgstr "Κλείσιμο"
 
@@ -234,8 +229,7 @@ msgstr "Θέμα"
 msgid "Category"
 msgstr "Κατηγορία"
 
-#: blocks/term-head/render.php:26
-#: inc/stories.php:323
+#: blocks/term-head/render.php:26 inc/stories.php:323
 #: patterns/section-grid.php:12
 msgid "Latest"
 msgstr "Τα νεότερα"
@@ -300,8 +294,7 @@ msgstr "Επόμενος μήνας"
 msgid "All articles of the month"
 msgstr "Όλα τα άρθρα του μήνα"
 
-#: inc/cart-link.php:26
-#: inc/cart-link.php:70
+#: inc/cart-link.php:26 inc/cart-link.php:70
 msgid "item in the cart"
 msgid_plural "items in the cart"
 msgstr[0] "προϊόν στο καλάθι"
@@ -319,8 +312,7 @@ msgstr "είδη στο καλάθι"
 msgid "End new design preview"
 msgstr "Τέλος προεπισκόπησης"
 
-#: inc/design.php:70
-#: inc/design.php:331
+#: inc/design.php:70 inc/design.php:331
 msgid "Preview new design"
 msgstr "Προεπισκόπηση νέας εμφάνισης"
 
@@ -466,8 +458,7 @@ msgid_plural "%s articles"
 msgstr[0] "%s άρθρο"
 msgstr[1] "%s άρθρα"
 
-#: inc/helpers.php:89
-#: inc/helpers.php:91
+#: inc/helpers.php:89 inc/helpers.php:91
 msgid "and"
 msgstr "και"
 
@@ -487,18 +478,15 @@ msgstr "Παράθυρο browser"
 msgid "Compass"
 msgstr "Πυξίδα"
 
-#: inc/inapp-browser.php:67
-#: inc/inapp-browser.php:126
+#: inc/inapp-browser.php:67 inc/inapp-browser.php:126
 msgid "Open this page in your browser for safer browsing and sign-in."
 msgstr "Άνοιξε τη σελίδα στον browser σου για πιο ασφαλή περιήγηση και σύνδεση."
 
-#: inc/inapp-browser.php:68
-#: inc/inapp-browser.php:130
+#: inc/inapp-browser.php:68 inc/inapp-browser.php:130
 msgid "Open in browser"
 msgstr "Άνοιγμα στον browser"
 
-#: inc/inapp-browser.php:69
-#: inc/inapp-browser.php:134
+#: inc/inapp-browser.php:69 inc/inapp-browser.php:134
 msgid "Tap the ⋯ or share button, then “Open in browser”."
 msgstr "Πάτησε το ⋯ ή το κουμπί κοινοποίησης και μετά «Άνοιγμα στον browser»."
 
@@ -586,8 +574,7 @@ msgstr "Επόμενη εικόνα"
 msgid "Related topics"
 msgstr "Σχετικά θέματα"
 
-#: inc/lists.php:78
-#: inc/lists.php:92
+#: inc/lists.php:78 inc/lists.php:92
 msgid "Our series"
 msgstr "Σειρές"
 
@@ -595,9 +582,7 @@ msgstr "Σειρές"
 msgid "Topics of the series"
 msgstr "Θέματα της σειράς"
 
-#: inc/lists.php:80
-#: inc/lists.php:92
-#: inc/lists.php:200
+#: inc/lists.php:80 inc/lists.php:92 inc/lists.php:200
 msgid "Topics"
 msgstr "Θέματα"
 
@@ -605,8 +590,7 @@ msgstr "Θέματα"
 msgid "Latest in the series"
 msgstr "Τα τελευταία της σειράς"
 
-#: inc/lists.php:130
-#: inc/stories.php:244
+#: inc/lists.php:130 inc/stories.php:244
 msgid "All"
 msgstr "Όλα"
 
@@ -618,10 +602,9 @@ msgstr "Φίλτρα"
 msgid "All topics"
 msgstr "Όλα τα θέματα"
 
-#. translators: short date of article lists (day/month), see https://www.php.net/date
-#: inc/lists.php:230
-#: inc/stories.php:216
-#: inc/stories.php:399
+#. translators: short date of article lists (day/month), see
+#. https://www.php.net/date
+#: inc/lists.php:230 inc/stories.php:216 inc/stories.php:399
 #: inc/stories.php:482
 msgctxt "short date"
 msgid "d/m"
@@ -699,8 +682,7 @@ msgstr "Λινκ του καναλιού ή της playlist. Για κανάλι
 msgid "Optional. Full link of a podcast feed; overrides the automatic one."
 msgstr "Προαιρετικό. Πλήρες λινκ feed podcast· υπερισχύει του αυτόματου."
 
-#: inc/settings.php:100
-#: inc/settings.php:110
+#: inc/settings.php:100 inc/settings.php:110
 msgid "Theme settings"
 msgstr "Ρυθμίσεις θέματος"
 
@@ -840,8 +822,7 @@ msgstr "Περισσότερα"
 msgid "The account to mention must look like @name@instance.social."
 msgstr "Ο λογαριασμός προς αναφορά πρέπει να έχει τη μορφή @όνομα@instance.social."
 
-#: inc/share.php:126
-#: inc/share.php:142
+#: inc/share.php:126 inc/share.php:142
 msgid "Share buttons"
 msgstr "Κουμπιά κοινοποίησης"
 
@@ -1088,31 +1069,25 @@ msgstr "Ζωντανά"
 msgid "Watch the programme"
 msgstr "Δείτε το πρόγραμμα"
 
-#: inc/subscription-cart.php:53
-#: inc/subscription-frequency.php:233
+#: inc/subscription-cart.php:53 inc/subscription-frequency.php:233
 msgid "Amount"
 msgstr "Ποσό"
 
-#: inc/subscription-cart.php:55
-#: inc/subscription-cart.php:99
-#: inc/subscription-frequency.php:116
-#: inc/subscription-frequency.php:129
+#: inc/subscription-cart.php:55 inc/subscription-cart.php:99
+#: inc/subscription-frequency.php:116 inc/subscription-frequency.php:129
 #: inc/subscription-frequency.php:235
 msgid "Frequency"
 msgstr "Συχνότητα"
 
-#: inc/subscription-cart.php:59
-#: inc/subscription-frequency.php:223
+#: inc/subscription-cart.php:59 inc/subscription-frequency.php:223
 msgid "Duration"
 msgstr "Διάρκεια"
 
-#: inc/subscription-cart.php:60
-#: inc/subscription-frequency.php:224
+#: inc/subscription-cart.php:60 inc/subscription-frequency.php:224
 msgid "no end"
 msgstr "χωρίς λήξη"
 
-#: inc/subscription-cart.php:61
-#: inc/subscription-frequency.php:225
+#: inc/subscription-cart.php:61 inc/subscription-frequency.php:225
 msgid "months"
 msgstr "μήνες"
 
@@ -1132,8 +1107,7 @@ msgstr "Η συνδρομή δεν ενημερώθηκε. Δοκιμάστε ξ
 msgid "The subscription was updated."
 msgstr "Η συνδρομή ενημερώθηκε."
 
-#: inc/subscription-form.php:32
-#: inc/subscription-frequency.php:222
+#: inc/subscription-form.php:32 inc/subscription-frequency.php:222
 msgid "Set a duration"
 msgstr "Ορισμός διάρκειας"
 
@@ -1141,14 +1115,12 @@ msgstr "Ορισμός διάρκειας"
 msgid "Without a duration, the subscription continues until you stop it."
 msgstr "Χωρίς διάρκεια, η συνδρομή συνεχίζεται μέχρι να τη σταματήσετε."
 
-#: inc/subscription-frequency.php:54
-#: inc/subscription-frequency.php:171
+#: inc/subscription-frequency.php:54 inc/subscription-frequency.php:171
 #: inc/subscription-frequency.php:237
 msgid "Every month"
 msgstr "Κάθε μήνα"
 
-#: inc/subscription-frequency.php:55
-#: inc/subscription-frequency.php:171
+#: inc/subscription-frequency.php:55 inc/subscription-frequency.php:171
 #: inc/subscription-frequency.php:236
 msgid "Once"
 msgstr "Μια φορά"
@@ -1245,8 +1217,7 @@ msgstr "Από το προηγούμενο θέμα. Μετονομάζεται 
 msgid "— Choose —"
 msgstr "— Επιλέξτε —"
 
-#: inc/widgets.php:101
-#: inc/widgets.php:164
+#: inc/widgets.php:101 inc/widgets.php:164
 msgid "Sidebars"
 msgstr "Sidebars"
 
@@ -1319,11 +1290,8 @@ msgctxt "Pattern title"
 msgid "Footer"
 msgstr "Υποσέλιδο"
 
-#: patterns/footer.php:38
-#: patterns/header.php:23
-#: patterns/not-found.php:28
-#: patterns/search-header.php:12
-#: patterns/tiles-header.php:23
+#: patterns/footer.php:38 patterns/header.php:23 patterns/not-found.php:28
+#: patterns/search-header.php:12 patterns/tiles-header.php:23
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -1380,8 +1348,7 @@ msgctxt "Pattern title"
 msgid "Section: framed, 1 large + 2 rows"
 msgstr "Ενότητα: πλαίσιο, 1 μεγάλο + 2 γραμμές"
 
-#: patterns/section-featured.php:12
-#: patterns/section-list.php:12
+#: patterns/section-featured.php:12 patterns/section-list.php:12
 msgid "Section"
 msgstr "Ενότητα"
 
@@ -1400,23 +1367,19 @@ msgctxt "Pattern title"
 msgid "Article"
 msgstr "Άρθρο"
 
-#: patterns/single.php:20
-#: patterns/tiles-single.php:32
+#: patterns/single.php:20 patterns/tiles-single.php:32
 msgid "Topics:"
 msgstr "Θέματα:"
 
-#: patterns/single.php:34
-#: patterns/tiles-single.php:43
+#: patterns/single.php:34 patterns/tiles-single.php:43
 msgid "Related"
 msgstr "Σχετικά"
 
-#: patterns/single.php:70
-#: patterns/tiles-single.php:79
+#: patterns/single.php:70 patterns/tiles-single.php:79
 msgid "Previous article"
 msgstr "Προηγούμενο άρθρο"
 
-#: patterns/single.php:71
-#: patterns/tiles-single.php:80
+#: patterns/single.php:71 patterns/tiles-single.php:80
 msgid "Next article"
 msgstr "Επόμενο άρθρο"
 
@@ -1479,8 +1442,7 @@ msgstr "YouTube, Vimeo, Dailymotion, PeerTube ή αρχείο βίντεο. Εμ
 msgid "Subtitle & source"
 msgstr "Υπότιτλος & πηγή"
 
-#: assets/js/editor-video.js:59
-#: assets/js/editor-video.js:98
+#: assets/js/editor-video.js:59 assets/js/editor-video.js:98
 #: assets/js/editor-video.js:99
 msgid "Subtitle"
 msgstr "Υπότιτλος"
@@ -2723,8 +2685,7 @@ msgstr "Η περιγραφή μιας ετικέτας ή κατηγορίας 
 msgid "Back to top"
 msgstr "Επιστροφή στην κορυφή"
 
-#: blocks/term-head/render.php:32
-#: inc/calendar.php:118
+#: blocks/term-head/render.php:32 inc/calendar.php:118
 msgid "Archive calendar"
 msgstr "Ημερολογιακό αρχείο"
 
@@ -2891,3 +2852,47 @@ msgstr "Πλήρη άρθρα στην προβολή ανάγνωσης"
 #: inc/settings.php
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. Printing needs no setting: a printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr "Η προβολή ανάγνωσης του browser παίρνει και τον υπότιτλο, την εικόνα, την ημερομηνία, τις κατηγορίες, την πηγή και τις ετικέτες. Η εκτύπωση δεν χρειάζεται ρύθμιση: η τυπωμένη σελίδα αφήνει έξω μενού, κουμπιά, φόρμες και σχετικά άρθρα και χρησιμοποιεί τα φωτεινά χρώματα."
+
+#: inc/contributors.php
+msgid "Contributors"
+msgstr "Συντελεστές"
+
+#: inc/contributors.php
+msgid "Role"
+msgstr "Ρόλος"
+
+#: inc/contributors.php
+msgid "Add contributor"
+msgstr "Προσθήκη συντελεστή"
+
+#: inc/contributors.php
+msgid "Shown in a box at the end of the article. Pick a user from the list to show their picture and link, or type any name."
+msgstr "Εμφανίζονται σε πλαίσιο στο τέλος του άρθρου. Διάλεξε χρήστη από τη λίστα για να φαίνονται η φωτογραφία και ο σύνδεσμός του, ή γράψε οποιοδήποτε όνομα."
+
+#: inc/contributors.php
+msgid "Editing"
+msgstr "Επιμέλεια"
+
+#: inc/contributors.php
+msgid "Photos"
+msgstr "Φωτογραφίες"
+
+#: inc/contributors.php
+msgid "Translation"
+msgstr "Μετάφραση"
+
+#: inc/contributors.php
+msgid "Research"
+msgstr "Έρευνα"
+
+#: inc/contributors.php
+msgid "Illustration"
+msgstr "Εικονογράφηση"
+
+#: inc/contributors.php
+msgid "Contributors of an article"
+msgstr "Συντελεστές άρθρου"
+
+#: inc/contributors.php
+msgid "Name them in the editor and list them at the end of the article"
+msgstr "Δήλωση στον editor και εμφάνιση στο τέλος του άρθρου"

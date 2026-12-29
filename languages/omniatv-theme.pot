@@ -2891,3 +2891,47 @@ msgstr ""
 #: inc/settings.php
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. Printing needs no setting: a printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr ""
+
+#: inc/contributors.php
+msgid "Contributors"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Role"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Add contributor"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Shown in a box at the end of the article. Pick a user from the list to show their picture and link, or type any name."
+msgstr ""
+
+#: inc/contributors.php
+msgid "Editing"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Photos"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Translation"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Research"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Illustration"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Contributors of an article"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Name them in the editor and list them at the end of the article"
+msgstr ""
