@@ -61,11 +61,18 @@ add_action(
 		}
 		$_REQUEST['act'] = '';
 		$_POST['act']    = '';
+		/* Newsletter clears all notices on its pages (at in_admin_header), so this one is added after that. */
 		add_action(
-			'admin_notices',
+			'in_admin_header',
 			static function () {
-				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Email is off (Theme settings): no test was sent and nothing on this page was saved.', 'omniatv-theme' ) . '</p></div>';
-			}
+				add_action(
+					'admin_notices',
+					static function () {
+						echo '<div class="notice notice-warning"><p>' . esc_html__( 'Email is off (Theme settings): no test was sent and nothing on this page was saved.', 'omniatv-theme' ) . '</p></div>';
+					}
+				);
+			},
+			PHP_INT_MAX
 		);
 	}
 );
