@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-26T11:13:54+00:00\n"
-"Project-Id-Version: OmniaTV 1.0.0\n"
+"Project-Id-Version: OmniaTV 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -2890,6 +2890,135 @@ msgstr ""
 
 #: inc/settings.php
 msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. Printing needs no setting: a printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
+msgstr ""
+
+msgid "Email is off"
+msgstr ""
+
+msgid "Send no email from this site"
+msgstr ""
+
+msgid "Stops all email, including password resets, order and subscription messages, and the newsletters of the Newsletter plugin. Queued newsletters wait and go out when this is switched off again. Single messages sent meanwhile are lost. Plugins that send through their own service, without WordPress, are not affected."
+msgstr ""
+
+msgid "Sign-in page"
+msgstr ""
+
+msgid "Use the look set below"
+msgstr ""
+
+msgid "Empty fields keep the WordPress look; an empty logo uses the site logo."
+msgstr ""
+
+msgid "Logo address"
+msgstr ""
+
+msgid "Background image address"
+msgstr ""
+
+msgid "Background colour"
+msgstr ""
+
+msgid "Colour of the links below the form"
+msgstr ""
+
+msgid "Button colour"
+msgstr ""
+
+msgid "Extra CSS"
+msgstr ""
+
+msgid "Popups"
+msgstr ""
+
+msgid "Popup"
+msgstr ""
+
+msgid "Add popup"
+msgstr ""
+
+msgid "Edit popup"
+msgstr ""
+
+msgid "When and where"
+msgstr ""
+
+msgid "Show on"
+msgstr ""
+
+msgid "All pages"
+msgstr ""
+
+msgid "Front page"
+msgstr ""
+
+msgid "Chosen pages or articles"
+msgstr ""
+
+msgid "Their ids, separated by commas"
+msgstr ""
+
+msgid "Opens"
+msgstr ""
+
+msgid "After some seconds"
+msgstr ""
+
+msgid "After scrolling down"
+msgstr ""
+
+msgid "Only from a link"
+msgstr ""
+
+msgid "Seconds"
+msgstr ""
+
+msgid "Scrolled, % of the page"
+msgstr ""
+
+msgid "Days it stays away after closing (0: until the next visit)"
+msgstr ""
+
+msgid "Show until (included)"
+msgstr ""
+
+msgid "Width in pixels"
+msgstr ""
+
+msgid "Only to visitors who are not signed in"
+msgstr ""
+
+msgid "A link to %s opens it on any page where it shows."
+msgstr ""
+
+msgid "Popups written in the editor"
+msgstr ""
+
+msgid "Adds “Popups” to the dashboard. Each popup has its own pages, timing and end date."
+msgstr ""
+
+msgid "Front page, articles and chosen pages"
+msgstr ""
+
+msgid "Middle of the screen"
+msgstr ""
+
+msgid "Bar at the top"
+msgstr ""
+
+msgid "Bar at the bottom"
+msgstr ""
+
+msgid "Where the logo leads"
+msgstr ""
+
+msgid "Remember me"
+msgstr ""
+
+msgid "Tick “Remember me” in advance"
+msgstr ""
+
+msgid "Email is off (Theme settings): no test was sent and nothing on this page was saved."
 msgstr ""
 
 #: inc/contributors.php
