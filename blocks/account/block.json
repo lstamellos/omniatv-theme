@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/account",
 	"title": "Account (login / user menu)",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "admin-users",
 	"description": "Sign-in button for visitors, account dropdown for signed-in users (links from the Account menu location).",
 	"attributes": {

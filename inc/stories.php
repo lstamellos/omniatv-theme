@@ -268,20 +268,35 @@ function otv_stories_render( array $a ): string {
 		$title = '' !== $title ? $title : ( 'box' === $layout ? $terms[0]->name : '' );
 	}
 
+	// Articles chosen by hand, in the chosen order, instead of the automatic ones.
+	$ids  = 'manual' === ( $a['source'] ?? '' ) && ! in_array( $layout, array( 'topics', 'index', 'feed' ), true )
+		? array_values( array_unique( array_filter( array_map( 'absint', (array) ( $a['ids'] ?? array() ) ) ) ) )
+		: array();
+	if ( 'manual' === ( $a['source'] ?? '' ) && ! $ids && ! in_array( $layout, array( 'topics', 'index', 'feed' ), true ) ) {
+		return ''; // Nothing chosen yet: not the newest in their place.
+	}
+	$pick = static fn( array $from, int $many, array $extra = array() ): array => $ids
+		? otv_stories_posts( array(), count( $ids ), array( 'post__in' => $ids, 'orderby' => 'post__in' ) )
+		: otv_stories_posts( $from, $many, $extra );
+
 	switch ( $layout ) {
 		case 'lead':
 			// Pinned (sticky) posts come first, whatever the block's topics; the rest
 			// are the newest, unless the theme is set to lead with pinned posts only.
 			// The first is the big one, the others sit under it.
 			$posts  = array();
-			$sticky = ! empty( $a['sticky'] ) || ! isset( $a['sticky'] )
+			$sticky = ! $ids && ( ! empty( $a['sticky'] ) || ! isset( $a['sticky'] ) )
 				? array_diff( array_map( 'intval', (array) get_option( 'sticky_posts', array() ) ), otv_unique_posts() )
 				: array();
 			if ( $sticky ) {
 				$posts = otv_stories_posts( array(), $count, array( 'post__in' => $sticky ) );
 			}
 			// With no pinned post to show, the newest still lead: the top is never empty.
-			if ( count( $posts ) < $count && ( ! $posts || ! get_option( 'otv_lead_sticky_only' ) ) ) {
+			$only = (string) ( $a['stickyOnly'] ?? '' );
+			$only = '' === $only ? (bool) get_option( 'otv_lead_sticky_only' ) : 'yes' === $only;
+			if ( $ids ) {
+				$posts = $pick( $terms, $count );
+			} elseif ( count( $posts ) < $count && ( ! $posts || ! $only ) ) {
 				$posts = array_merge( $posts, otv_stories_posts( $terms, $count - count( $posts ) ) );
 			}
 			if ( ! $posts ) {
@@ -311,7 +326,7 @@ function otv_stories_render( array $a ): string {
 			return '' === $rest ? $big : '<div class="otv-st-leadset">' . $big . '<div class="otv-st-leadset__more">' . $rest . '</div></div>';
 
 		case 'list':
-			$posts = otv_stories_posts( $terms, $count );
+			$posts = $pick( $terms, $count );
 			if ( ! $posts ) {
 				return '';
 			}
@@ -325,7 +340,7 @@ function otv_stories_render( array $a ): string {
 			return '<div class="otv-tile otv-st-list">' . otv_stories_head( '' !== $title ? $title : __( 'Latest', 'omniatv-theme' ), $url, $more ) . '<ul>' . $items . '</ul></div>';
 
 		case 'box':
-			if ( ! $terms ) {
+			if ( ! $terms && ! $ids ) {
 				$topic = otv_stories_next_topic();
 				if ( ! $topic ) {
 					return '';
@@ -335,7 +350,7 @@ function otv_stories_render( array $a ): string {
 				$url   = is_wp_error( $link ) ? '' : $link;
 				$title = '' !== $title ? $title : $topic->name;
 			}
-			$posts = otv_stories_posts( $terms, $count );
+			$posts = $pick( $terms, $count );
 			if ( ! $posts ) {
 				return '';
 			}
@@ -345,7 +360,7 @@ function otv_stories_render( array $a ): string {
 		case 'video':
 		case 'text':
 			$extra = 'video' === $layout && ! $terms ? array( 'meta_query' => array( array( 'key' => otv_video_meta_key(), 'compare' => 'EXISTS' ) ) ) : array(); // phpcs:ignore WordPress.DB.SlowDBQuery
-			$posts = otv_stories_posts( $terms, $count, $extra );
+			$posts = $pick( $terms, $count, $extra );
 			if ( ! $posts ) {
 				return '';
 			}
@@ -485,4 +500,50 @@ function otv_stories_feed( string $feed_url, int $count, string $title, string $
 			. '</a></li>';
 	}
 	return $items ? '<section class="otv-st-feed">' . otv_stories_head( $title, $url, $more ) . '<ul class="otv-st-grid">' . $items . '</ul></section>' : '';
+}
+
+/**
+ * The editor draws each block with a request of its own, so a section would not
+ * know what the sections above it show. Before previewing one, draw (and throw
+ * away) the sections above it in the saved page, as the site does.
+ *
+ * @param array $attributes Attributes of the section about to be previewed.
+ */
+function otv_stories_replay( array $attributes ): void {
+	static $done = false;
+	$post_id = absint( $_GET['post_id'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification
+	$type    = WP_Block_Type_Registry::get_instance()->get_registered( 'omniatv/stories' );
+	if ( $done || ! $type || ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+	$done = true;
+	// Only what decides the section's content, so that classes and spacing do not matter.
+	$own    = array_diff_key( (array) $type->get_attributes(), array_flip( array( 'className', 'style', 'lock', 'metadata', 'align', 'anchor' ) ) );
+	$key    = static function ( array $a ) use ( $type, $own ): array {
+		$a = array_intersect_key( $type->prepare_attributes_for_render( $a ), $own );
+		ksort( $a );
+		return $a;
+	};
+	$target = $key( $attributes );
+	$above  = array();
+	$walk   = static function ( array $blocks ) use ( &$walk, &$above, $key, $target ): bool {
+		foreach ( $blocks as $block ) {
+			if ( 'omniatv/stories' === $block['blockName'] ) {
+				if ( $key( $block['attrs'] ) === $target ) {
+					return true;
+				}
+				$above[] = $block['attrs'];
+			}
+			if ( $walk( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+		return false;
+	};
+	// A section not found in the saved page (just added or changed) is drawn on its own.
+	if ( $walk( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) ) ) {
+		foreach ( $above as $attrs ) {
+			otv_stories_render( $type->prepare_attributes_for_render( $attrs ) );
+		}
+	}
 }

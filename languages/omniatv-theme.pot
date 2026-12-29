@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-26T11:13:54+00:00\n"
-"Project-Id-Version: OmniaTV 0.9.7\n"
+"Project-Id-Version: OmniaTV 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -52,10 +52,6 @@ msgstr ""
 
 #: blocks/account/render.php:89
 msgid "Account"
-msgstr ""
-
-#: blocks/back-to-top/render.php:13
-msgid "Back to top"
 msgstr ""
 
 #: blocks/color-scheme-toggle/render.php:17
@@ -245,11 +241,6 @@ msgstr ""
 msgid "Latest"
 msgstr ""
 
-#: blocks/term-head/render.php:32
-#: inc/calendar.php:118
-msgid "Archive calendar"
-msgstr ""
-
 #: blocks/term-head/render.php:36
 msgctxt "day of the archive"
 msgid "j F Y"
@@ -335,19 +326,19 @@ msgid "Preview new design"
 msgstr ""
 
 #: inc/design.php:289
-msgid "Header: main menu (new design)"
+msgid "Header: main menu"
 msgstr ""
 
 #: inc/design.php:290
-msgid "Lists: category filters (new design)"
+msgid "Lists: category filters"
 msgstr ""
 
 #: inc/design.php:291
-msgid "Front page: topic chips (new design)"
+msgid "Front page: topic chips"
 msgstr ""
 
 #: inc/design.php:292
-msgid "Footer: legal pages (new design)"
+msgid "Footer: legal pages"
 msgstr ""
 
 #: inc/design.php:323
@@ -431,7 +422,7 @@ msgid "— none —"
 msgstr ""
 
 #: inc/design.php:377
-msgid "In the new design this page starts with the topics that have the most articles, then all the others."
+msgid "This page starts with the topics that have the most articles, then all the others."
 msgstr ""
 
 #: inc/design.php:381
@@ -439,7 +430,7 @@ msgid "Logo for light backgrounds"
 msgstr ""
 
 #: inc/design.php:384
-msgid "Picture address from the Media library, for the new design, when the site logo is made for a dark header. Empty: the site logo."
+msgid "Picture address from the Media library, when the site logo is made for a dark header. Empty: the site logo."
 msgstr ""
 
 #: inc/design.php:388
@@ -447,7 +438,7 @@ msgid "Support button"
 msgstr ""
 
 #: inc/design.php:391
-msgid "Used by the support buttons of the new design. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
+msgid "Used by the support buttons. With a support product (see “WooCommerce: support product”) they also show the funding progress. Both empty: no support buttons."
 msgstr ""
 
 #. translators: %s: post title
@@ -1244,7 +1235,7 @@ msgid "Social icons (header and footer)"
 msgstr ""
 
 #: inc/widgets.php:25
-msgid "Shown in the new design under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
+msgid "Shown under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block."
 msgstr ""
 
 #: inc/widgets.php:55
@@ -1442,12 +1433,12 @@ msgstr ""
 
 #: patterns/tiles-front-top.php:3
 msgctxt "Pattern title"
-msgid "Front page: opening of the new design"
+msgid "Front page: opening"
 msgstr ""
 
 #: patterns/tiles-front-top.php:7
 msgctxt "Pattern description"
-msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it."
+msgid "Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content."
 msgstr ""
 
 #: patterns/tiles-front-top.php:17
@@ -1465,7 +1456,7 @@ msgstr ""
 
 #: patterns/tiles-list.php:3
 msgctxt "Pattern title"
-msgid "Article list (new design)"
+msgid "Article list"
 msgstr ""
 
 #: patterns/tiles-single.php:3
@@ -1590,7 +1581,7 @@ msgstr ""
 
 #: blocks/list-part/block.json
 msgctxt "block description"
-msgid "Pieces of the article lists of the new design: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
+msgid "Pieces of the article lists: date and time or tags of a row, filters, side boxes, the topics page, the reading time and the excerpt of a row."
 msgstr ""
 
 #: blocks/liveblog/block.json
@@ -1680,7 +1671,7 @@ msgstr ""
 
 #: blocks/stories/block.json
 msgctxt "block description"
-msgid "A section of articles for the new design: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
+msgid "A section of articles: lead story, recent list, topic box, cards, opinion cards, topic strip, video band, an RSS feed or an index of all topics."
 msgstr ""
 
 #: blocks/stream-card/block.json
@@ -1706,11 +1697,6 @@ msgstr ""
 #: blocks/support/block.json
 msgctxt "block title"
 msgid "Support call"
-msgstr ""
-
-#: blocks/support/block.json
-msgctxt "block description"
-msgid "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from Theme settings."
 msgstr ""
 
 #: blocks/term-children/block.json
@@ -2214,4 +2200,694 @@ msgstr ""
 
 #: inc/settings.php
 msgid "Groups of settings"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Topics page"
+msgstr ""
+
+#. translators: %s: block name
+#: inc/blocks.php
+#, php-format
+msgid "%s: nothing to show here yet."
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Maintenance"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "What visitors see while maintenance mode is on."
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Maintenance mode is on"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Maintenance mode"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Take the site offline for visitors"
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Visitors and subscribers see the maintenance page; whoever may write posts keeps working on the site. Signing in, the dashboard and payment notifications keep working. If a cache or CDN keeps copies of pages, empty it after switching."
+msgstr ""
+
+#: inc/maintenance.php
+msgid "Edit the maintenance page"
+msgstr ""
+
+#: patterns/maintenance.php
+msgid "We will be back soon"
+msgstr ""
+
+#: patterns/maintenance.php
+msgid "The site is being maintained. Please try again in a little while."
+msgstr ""
+
+#: inc/design.php
+msgid "Preview dark colours"
+msgstr ""
+
+#: inc/design.php
+msgid "Preview light colours"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Site background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tile background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Lines"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Button text (empty = default)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show picture"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Picture size (px)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show biography"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Avatar size (px)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Floating button at the left edge"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "WooCommerce product ID"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Label above the banner"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Title (empty = product name)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Secondary link text"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Secondary link URL (empty = product page)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show funding progress (Crowdfunding for WooCommerce)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Background image URL (empty = product image)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Aspect ratio"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Overlay opacity (0-100)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show image caption"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Part"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Excerpt of a row: words (0 = none)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Title (empty = \"Live updates\"; a single space hides it)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Entries per page (1-100)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Notice when the coverage has ended (empty = default text)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Key points summary"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Key points title (empty = \"Key points\")"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Highlight key entries"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Label on key entries (empty = \"Key point\"; a single space hides it)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Author name"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Author picture"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Time"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Time shown as"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Time and author: on one line or stacked"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Time and author: above or below the text"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Order"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Alignment"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Separator between time and author (one line only)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Symbol before the time"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Symbol before the author"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Timeline line"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Title colour (palette name, e.g. red, or a CSS colour)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Entries and timeline colour"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Key entry and notice colour"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Corner radius (px)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Menu location"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Display"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Depth (0 = all levels)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show all categories"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Also show the first topic"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Overlay at the bottom of the image above"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show author"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show date"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Date format (PHP)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Link author"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Label (empty = “Source:”)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Columns"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Label (empty = “Follow the series:”)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Position (top and bottom follow the site settings)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Own buttons (comma separated; empty uses the site settings): copy, email, fediverse, bluesky, facebook, x, threads, linkedin, telegram, reddit, viber, whatsapp, qr, native"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Layout"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Lead articles"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Recent list"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topic box"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Opinion cards"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topic strip"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Video band"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "RSS feed"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Index of all topics"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Heading (empty = the topic name)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topics or categories: names, slugs or IDs, comma separated (empty = all; topic box: the recently active topics; strip: the topics with the most articles)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "How many (0 = the layout's own number)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topic strip: which tags"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "As in the theme settings"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "The tags chosen in the theme settings"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topic strip: recently active means the last N days (0 = theme setting)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topic strip: minimum number of articles for the latest (0 = theme setting)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Topic strip: tags to leave out (names, slugs or IDs, comma separated)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Lead: pinned (sticky) posts first"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Lead: only pinned (sticky) posts"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Yes"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "No"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Colour of the topic box"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Link text to all (empty = default)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Link to all (empty = the topic's page)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "RSS feed address (feed layout)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Programme status URL (Linear TV plugin; empty = Theme settings)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Or a fixed video / live ID (used when there is no status URL)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "PeerTube address (empty = from the status URL or the video platform setting)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Link (empty = the PeerTube address)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Title"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Text under the title"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Picture (shown first and as fallback)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "HTML tag"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Shape"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Button"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Box"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Band"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Headline (empty = default)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Text under the headline (band)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Support page address (empty = theme setting)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "WooCommerce product ID (0 = theme setting)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show siblings when there are no sub-categories"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Tag or category: name, slug or ID"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Paragraphs to show (0 = all)"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show the number of articles"
+msgstr ""
+
+#: inc/block-labels.php
+msgid "Show the RSS link"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block title"
+msgid "Selected posts"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block description"
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr ""
+
+#: blocks/support/block.json
+msgctxt "block description"
+msgid "Support button, box or band, with the funding progress of a crowdfunding product. Address and product come from the block, else from Theme settings."
+msgstr ""
+
+#: blocks/term-description/block.json
+msgctxt "block title"
+msgid "Topic description"
+msgstr ""
+
+#: blocks/term-description/block.json
+msgctxt "block description"
+msgid "The description of a tag or category you name, on any page."
+msgstr ""
+
+#: blocks/back-to-top/render.php:13
+msgid "Back to top"
+msgstr ""
+
+#: blocks/term-head/render.php:32
+#: inc/calendar.php:118
+msgid "Archive calendar"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgid "Selected posts"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgid "Posts you pick yourself, in your order, shown as cards. Pinned (sticky) posts are not added to them."
+msgstr ""
+
+#: blocks/term-description/block.json
+msgid "Topic description"
+msgstr ""
+
+#: blocks/term-description/block.json
+msgid "The description of a tag or category you name, on any page."
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block title"
+msgid "Selected posts (old)"
+msgstr ""
+
+#: blocks/selected-posts/block.json
+msgctxt "block description"
+msgid "Replaced by \"Stories (tiles)\" with posts you choose. Kept for pages that use it."
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block title"
+msgid "Contribution banner (old)"
+msgstr ""
+
+#: blocks/contribution-banner/block.json
+msgctxt "block description"
+msgid "Replaced by \"Support call\", banner shape. Kept for pages that use it."
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block title"
+msgid "Byline with avatar (old)"
+msgstr ""
+
+#: blocks/byline/block.json
+msgctxt "block description"
+msgid "Replaced by \"Author and date\" with the picture on. Kept for pages that use it."
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgctxt "block description"
+msgid "Author name(s), their picture and the publish date, each on or off."
+msgstr ""
+
+#: blocks/term-head/block.json
+msgctxt "block title"
+msgid "List header: title"
+msgstr ""
+
+#: blocks/term-children/block.json
+msgctxt "block title"
+msgid "List header: sub-categories"
+msgstr ""
+
+#: blocks/author-profile/block.json
+msgctxt "block title"
+msgid "List header: author"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Which articles"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Automatically"
+msgstr ""
+
+#: inc/blocks.php
+msgid "The ones I choose"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Banner with picture"
+msgstr ""
+
+#: inc/blocks.php
+msgid "Show author picture"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: date and time"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: tags"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: excerpt"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List row: reading time"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List filters"
+msgstr ""
+
+#: inc/blocks.php
+msgid "List side boxes"
+msgstr ""
+
+#: patterns/list-header.php
+msgctxt "Pattern title"
+msgid "Category or tag header"
+msgstr ""
+
+#: patterns/list-header.php
+msgctxt "Pattern description"
+msgid "The heading of a list of articles with its sub-categories."
+msgstr ""
+
+#: assets/js/editor-video.js
+msgid "Video"
+msgstr ""
+
+#: inc/settings.php
+msgid "Page numbers of article lists"
+msgstr ""
+
+#: inc/settings.php
+msgid "Below the list"
+msgstr ""
+
+#: inc/settings.php
+msgid "Above the list"
+msgstr ""
+
+#: inc/settings.php
+msgid "Above and below"
+msgstr ""
+
+#: inc/settings.php
+msgid "Edit article"
+msgstr ""
+
+#: inc/settings.php
+msgid "Edit button on articles"
+msgstr ""
+
+#: inc/settings.php
+msgid "Show it on the article cards"
+msgstr ""
+
+#: inc/settings.php
+msgid "Appears when the pointer is over a card, only for signed-in people and only on the articles they may edit. Touch screens have no pointer, so it does not show there."
+msgstr ""
+
+#: inc/settings.php
+msgid "Complete articles in reader views"
+msgstr ""
+
+#: inc/settings.php
+msgid "The browser’s reader view also gets the subtitle, the picture, the date, the categories, the source and the tags. Printing needs no setting: a printed page leaves out menus, buttons, forms and related articles, and uses the light colours."
 msgstr ""

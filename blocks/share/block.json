@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/share",
 	"title": "Share buttons",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "share",
 	"description": "Share the current post: copy link, email, the Fediverse and social networks. Set up under Appearance → Share buttons.",
 	"usesContext": [ "postId", "postType" ],

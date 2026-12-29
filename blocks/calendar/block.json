@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/calendar",
 	"title": "Archive calendar",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "calendar-alt",
 	"description": "A calendar of the articles: choose month and year, then a day to read its articles.",
 	"supports": { "interactivity": { "clientNavigation": true }, "spacing": { "margin": true } },

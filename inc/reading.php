@@ -108,10 +108,11 @@ add_filter(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
+		// Always: a correct printed page is not an extra to switch on.
+		wp_enqueue_style( 'omniatv-print', OTV_URI . '/assets/css/print.css', array(), otv_asset_version( 'assets/css/print.css' ), 'print' );
 		if ( ! get_option( 'otv_reading' ) ) {
 			return;
 		}
-		wp_enqueue_style( 'omniatv-print', OTV_URI . '/assets/css/print.css', array(), otv_asset_version( 'assets/css/print.css' ), 'print' );
 		/* The copy takes no room: the first and last lines of the text keep their margins. */
 		wp_add_inline_style( 'omniatv-theme', '.otv-reader-only{display:none!important}.otv-reader-only+:not(.otv-reader-only){margin-block-start:0}' );
 	},
@@ -125,9 +126,6 @@ add_action(
 add_action(
 	'wp_footer',
 	static function () {
-		if ( ! get_option( 'otv_reading' ) ) {
-			return;
-		}
 		echo '<script id="otv-print">(function(){var d=document.documentElement,was=null;addEventListener("beforeprint",function(){was=d.getAttribute("data-otv-resolved");if(was)d.setAttribute("data-otv-resolved","light");document.querySelectorAll(\'img[loading="lazy"]:not(.otv-reader-only img)\').forEach(function(i){i.loading="eager"})});addEventListener("afterprint",function(){if(was)d.setAttribute("data-otv-resolved",was)})})();</script>' . "\n";
 	},
 	50

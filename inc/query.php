@@ -360,7 +360,7 @@ add_filter(
 			return $content;
 		}
 		// The front page of the new design shows "All →" beside its section titles, as its own blocks do.
-		$more = is_front_page() && otv_is_tiles();
+		$more = is_front_page();
 		return serialize_blocks( otv_link_block_titles( parse_blocks( $content ), $more ) );
 	},
 	8

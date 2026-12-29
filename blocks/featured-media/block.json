@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/featured-media",
 	"title": "Featured video or image",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "format-video",
 	"description": "The post's featured video player, or its featured image when it has no video.",
 	"usesContext": [ "postId", "postType" ],

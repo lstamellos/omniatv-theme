@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/term-head",
-	"title": "List header",
-	"category": "theme",
+	"title": "List header: title",
+	"category": "omniatv",
 	"icon": "heading",
 	"description": "Heading of a category, series, topic or the posts page: kind, name, description, number of articles, RSS and series links.",
 	"attributes": {

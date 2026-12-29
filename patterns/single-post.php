@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Article (new design)
- * Slug: omniatv/tiles-single
+ * Title: Article
+ * Slug: omniatv/single-post
  * Categories: omniatv
  * Inserter: false
  */

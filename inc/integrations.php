@@ -130,6 +130,40 @@ add_filter(
 	}
 );
 
+/*
+ * The filter above reaches the site only: the editors know the block's services
+ * as variations registered in JavaScript. Without one, PeerTube shows there as
+ * an unnamed link icon and cannot be picked when adding an icon.
+ */
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		wp_register_script( 'omniatv-editor-social', false, array( 'wp-blocks', 'wp-element', 'wp-dom-ready' ), OTV_VERSION, true );
+		wp_enqueue_script( 'omniatv-editor-social' );
+		wp_add_inline_script(
+			'omniatv-editor-social',
+			sprintf(
+				'( function ( svg ) {
+	wp.domReady( function () {
+		var source = new window.DOMParser().parseFromString( svg, "image/svg+xml" ).documentElement;
+		var draw = function ( node, key ) {
+			var props = { key: key };
+			Array.prototype.forEach.call( node.attributes, function ( a ) {
+				if ( "xmlns" !== a.name ) {
+					props[ a.name ] = a.value;
+				}
+			} );
+			return wp.element.createElement( node.nodeName, props, Array.prototype.map.call( node.children, draw ) );
+		};
+		wp.blocks.registerBlockVariation( "core/social-link", { name: "peertube", title: "PeerTube", icon: draw( source, 0 ), attributes: { service: "peertube" }, isActive: [ "service" ] } );
+	} );
+} )( %s );',
+				wp_json_encode( otv_icon( 'peertube' ) )
+			)
+		);
+	}
+);
+
 /**
  * Discourse topic lists (<d-topics-list discourse-url="…">) placed in content:
  * load the forum's embed script, only on pages that have one.

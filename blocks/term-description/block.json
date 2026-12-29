@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/term-description",
 	"title": "Topic description",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "editor-alignleft",
 	"description": "The description of a tag or category you name, on any page.",
 	"attributes": {

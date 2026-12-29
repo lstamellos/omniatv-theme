@@ -108,7 +108,7 @@ foreach ( array( 'the_content', 'woocommerce_short_description' ) as $otv_hook )
 	add_filter(
 		$otv_hook,
 		static function ( $html ) {
-			return otv_is_tiles() && ! is_admin() ? otv_mark_colors( (string) $html ) : $html;
+			return ! is_admin() ? otv_mark_colors( (string) $html ) : $html;
 		},
 		99
 	);

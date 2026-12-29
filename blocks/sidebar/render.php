@@ -10,6 +10,12 @@ defined( 'ABSPATH' ) || exit;
 $otv_id      = (string) ( $attributes['sidebar'] ?? '' );
 $otv_preview = defined( 'REST_REQUEST' ) && REST_REQUEST;
 
+// An article area the site does not use: nothing, not even in the editor.
+if ( str_starts_with( $otv_id, 'otv-article-' ) && ! is_registered_sidebar( $otv_id ) ) {
+	echo $otv_preview ? '<span></span>' : '';
+	return;
+}
+
 if ( '' === $otv_id || ! is_registered_sidebar( $otv_id ) || ! is_active_sidebar( $otv_id ) ) {
 	if ( $otv_preview ) {
 		$otv_name = $GLOBALS['wp_registered_sidebars'][ $otv_id ]['name'] ?? '';

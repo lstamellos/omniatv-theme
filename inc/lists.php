@@ -148,7 +148,7 @@ function otv_list_kind(): int {
 add_action(
 	'pre_get_posts',
 	static function ( $query ) {
-		if ( ! is_admin() && $query->is_main_query() && $query->is_tag() && otv_list_kind() && otv_is_tiles() ) {
+		if ( ! is_admin() && $query->is_main_query() && $query->is_tag() && otv_list_kind() ) {
 			$query->set( 'cat', otv_list_kind() );
 		}
 	}
@@ -234,12 +234,12 @@ function otv_list_part( string $part, int $post_id, int $words = 50 ): string {
 	return '';
 }
 
-/* A topics page of its own (theme setting): templates/tiles-topics.html. */
+/* A topics page of its own (theme setting): templates/topics.html. */
 add_filter(
 	'page_template_hierarchy',
 	static function ( $templates ) {
-		if ( otv_is_tiles() && is_page() && (int) get_option( 'otv_topics_page', 0 ) === get_queried_object_id() ) {
-			array_unshift( $templates, 'tiles-topics.php' );
+		if ( is_page() && (int) get_option( 'otv_topics_page', 0 ) === get_queried_object_id() ) {
+			array_unshift( $templates, 'topics.php' );
 		}
 		return $templates;
 	}
@@ -248,7 +248,7 @@ add_filter(
 add_filter(
 	'render_block_core/tag-cloud',
 	static function ( $html, $block ) {
-		if ( ! otv_is_tiles() || ! is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ) {
+		if ( ! is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ) {
 			return $html;
 		}
 		// An empty mark stays in a layout row, so that the row and its title are hidden with it.
@@ -262,7 +262,7 @@ add_filter(
 add_filter(
 	'render_block_core/post-terms',
 	static function ( $html, $block ) {
-		if ( ! otv_is_tiles() || 'post_tag' !== ( $block['attrs']['term'] ?? '' ) || false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'otv-single-tags' ) ) {
+		if ( 'post_tag' !== ( $block['attrs']['term'] ?? '' ) || false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'otv-single-tags' ) ) {
 			return $html;
 		}
 		foreach ( (array) ( get_the_tags() ?: array() ) as $tag ) {
@@ -357,6 +357,26 @@ function otv_list_topic_boxes( string $html ): string {
 add_filter(
 	'render_block_core/post-content',
 	static function ( $html ) {
-		return otv_is_tiles() && is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ? otv_list_topic_boxes( $html ) : $html;
+		return is_page( (int) get_option( 'otv_topics_page', 0 ) ?: -1 ) ? otv_list_topic_boxes( $html ) : $html;
+	}
+);
+
+/*
+ * The page numbers of a list of articles: below it, above it or both (setting
+ * "otv_pagination_position"). The theme's lists mark theirs "otv-pagination".
+ */
+add_filter(
+	'render_block_core/query',
+	static function ( $html ) {
+		$at = (string) get_option( 'otv_pagination_position', '' );
+		if ( '' === $at || ! preg_match( '~<nav\b[^>]*\botv-pagination\b[^>]*>.*?</nav>~s', $html, $nav ) ) {
+			return $html;
+		}
+		if ( 'top' === $at ) {
+			$html = str_replace( $nav[0], '', $html );
+		}
+		$copy = str_replace( 'otv-pagination', 'otv-pagination otv-pagination--top', $nav[0] );
+		// The list's own wrapper: a div, or the element chosen for it in the editor.
+		return (string) preg_replace_callback( '~^\s*<[a-z][a-z0-9-]*\b[^>]*>~', static fn( $open ) => $open[0] . $copy, $html, 1 );
 	}
 );

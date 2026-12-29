@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/post-category",
 	"title": "Category badge",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "category",
 	"description": "The post's primary category (or all categories) as dark badges.",
 	"usesContext": [ "postId", "postType" ],

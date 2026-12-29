@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/liveblog",
 	"title": "Liveblog",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "rss",
 	"description": "Shows the live coverage of the Liveblog plugin (Automattic) with the theme's look: key points, timeline, entries per page, a notice when the coverage has ended and Archive / Reopen buttons for editors. Shows nothing on posts without a liveblog.",
 	"usesContext": [ "postId", "postType" ],

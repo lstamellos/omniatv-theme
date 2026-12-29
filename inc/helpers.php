@@ -75,7 +75,21 @@ function otv_context_post_id( $block = null ): int {
 			return $post_id; // Editor preview (ServerSideRender).
 		}
 	}
-	return (int) get_the_ID();
+	$post_id = (int) get_the_ID();
+	// A template in the site editor has no article: preview its blocks with the latest one.
+	if ( ! $post_id && otv_previewed_block() ) {
+		$latest  = get_posts( array( 'numberposts' => 1, 'fields' => 'ids' ) );
+		$post_id = (int) ( $latest[0] ?? 0 );
+	}
+	return $post_id;
+}
+
+/**
+ * The block an editor is asking the server to draw (its preview), or ''.
+ */
+function otv_previewed_block(): string {
+	$route = (string) ( $GLOBALS['wp']->query_vars['rest_route'] ?? '' );
+	return preg_match( '~^/wp/v2/block-renderer/(.+?)/?$~', $route, $found ) && current_user_can( 'edit_posts' ) ? $found[1] : '';
 }
 
 /**

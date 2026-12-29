@@ -48,6 +48,12 @@ add_action(
 	}
 );
 
+/* The theme's blocks have a section of their own in the inserter. */
+add_filter(
+	'block_categories_all',
+	static fn( array $categories ): array => array_merge( array( array( 'slug' => 'omniatv', 'title' => 'OmniaTV' ) ), $categories )
+);
+
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
@@ -66,6 +72,7 @@ add_action(
 	static function () {
 		$registry = WP_Block_Type_Registry::get_instance();
 		$names    = array();
+		$labels   = require OTV_DIR . '/inc/block-labels.php';
 		foreach ( glob( OTV_DIR . '/blocks/*/block.json' ) as $file ) {
 			$own  = (array) wp_json_file_decode( $file, array( 'associative' => true ) );
 			$type = $registry->get_registered( (string) ( $own['name'] ?? '' ) );
@@ -78,17 +85,67 @@ add_action(
 			 * then refuses them, and they are not settings of this block.
 			 */
 			$own                  = (array) ( $own['attributes'] ?? array() );
+			$attributes           = array_intersect_key( (array) $type->attributes, $own );
+			foreach ( $attributes as &$attribute ) {
+				if ( isset( $attribute['label'] ) ) {
+					$attribute['label'] = $labels[ $attribute['label'] ] ?? $attribute['label'];
+				}
+				foreach ( (array) ( $attribute['labels'] ?? array() ) as $value => $label ) {
+					$attribute['labels'][ $value ] = $labels[ $label ] ?? $label;
+				}
+			}
+			unset( $attribute );
 			$names[ $type->name ] = array(
 				'title'      => $type->title,
 				'icon'       => $type->icon ? $type->icon : 'layout',
-				'attributes' => array_intersect_key( (array) $type->attributes, $own ),
+				'attributes' => $attributes,
 				/* Sent to the preview: its own and those of the block supports. */
 				'preview'    => array_merge( array_keys( $own ), array( 'className', 'style', 'textColor', 'backgroundColor', 'borderColor', 'gradient', 'fontSize', 'fontFamily', 'align', 'anchor' ) ),
 			);
 		}
+		// Each piece of the article lists under its own name and icon.
+		if ( isset( $names['omniatv/list-part'] ) ) {
+			foreach ( array(
+				'stamp'   => array( __( 'List row: date and time', 'omniatv-theme' ), 'calendar-alt' ),
+				'tags'    => array( __( 'List row: tags', 'omniatv-theme' ), 'tag' ),
+				'excerpt' => array( __( 'List row: excerpt', 'omniatv-theme' ), 'text' ),
+				'reading' => array( __( 'List row: reading time', 'omniatv-theme' ), 'clock' ),
+				'filters' => array( __( 'List filters', 'omniatv-theme' ), 'filter' ),
+				'aside'   => array( __( 'List side boxes', 'omniatv-theme' ), 'align-pull-right' ),
+				'topics'  => array( __( 'Topics page', 'omniatv-theme' ), 'index-card' ),
+			) as $part => $variation ) {
+				$names['omniatv/list-part']['variations'][] = array( 'name' => $part, 'title' => $variation[0], 'icon' => $variation[1] );
+			}
+		}
 		wp_localize_script( 'omniatv-editor-blocks', 'otvBlocks', apply_filters( 'otv_block_editor_defs', $names ) );
 	},
 	1
+);
+
+/**
+ * In an editor, a block of the theme with nothing to show here says which block
+ * it is, instead of the editor's "Block rendered as empty".
+ */
+add_filter(
+	'render_block',
+	static function ( $html, $block ) {
+		$name = (string) ( $block['blockName'] ?? '' );
+		if ( '' !== trim( (string) $html ) || ! str_starts_with( $name, 'omniatv/' ) || otv_previewed_block() !== $name ) {
+			return $html;
+		}
+		// The small pieces inside a list's rows are often empty: a message in every row would hide the list.
+		if ( 'omniatv/list-part' === $name ) {
+			return '<span></span>';
+		}
+		$type = WP_Block_Type_Registry::get_instance()->get_registered( $name );
+		return sprintf(
+			'<p style="margin:0;padding:10px 14px;border:1px dashed currentColor;border-radius:12px;opacity:.6;font-size:13px;line-height:1.5">%s</p>',
+			/* translators: %s: block name */
+			esc_html( sprintf( __( '%s: nothing to show here yet.', 'omniatv-theme' ), $type ? $type->title : $name ) )
+		);
+	},
+	20,
+	2
 );
 
 /**
@@ -204,22 +261,6 @@ add_filter(
 	},
 	10,
 	2
-);
-
-/**
- * The front page has no title of its own: there the first tagline (in the
- * header) is the page's main heading, as on the previous theme.
- */
-add_filter(
-	'render_block_core/site-tagline',
-	static function ( $html ) {
-		static $done = false;
-		if ( $done || ! is_front_page() || otv_is_tiles() || ! is_string( $html ) || ! str_starts_with( ltrim( $html ), '<p' ) ) {
-			return $html;
-		}
-		$done = true;
-		return preg_replace( array( '~^(\s*)<p\b~', '~</p>(\s*)$~' ), array( '$1<h1', '</h1>$1' ), $html );
-	}
 );
 
 /**

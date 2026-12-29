@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/term-children",
-	"title": "Sub-categories",
-	"category": "theme",
+	"title": "List header: sub-categories",
+	"category": "omniatv",
 	"icon": "category",
 	"description": "On a category archive: its sub-categories, or its sibling categories when it has none, as badges.",
 	"attributes": {

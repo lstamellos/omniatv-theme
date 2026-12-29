@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Generate the theme's block templates, parts and loop patterns.
 
+The site's header, footer, article, lists and front page are written by hand
+(templates/, patterns/header.php, footer.php, single-post.php, list.php).
+This script makes the rest: the pages of other post types and taxonomies.
+
 Cards and loops repeat across many templates; keeping them in one place
 avoids drift. Run from the repository root:  python3 tools/build_templates.py
 Generated files are committed; edit this script, not the outputs.
@@ -174,21 +178,8 @@ def build():
 
     # ---- index / archive / search
     write('templates/index.html', template(archive_loop, 'otv-main--archive', 'archive'))
-    # The posts page: a plain 3-column list, as in classic news themes.
-    write('templates/home.html', template(
-        query(2, card_stacked(category=False, ratio='2'), per_page=20, cols=3, inherit=True, pagination=True,
-              no_results=pattern('omniatv/no-results'), cls='otv-blog', tpl_cls='otv-posts--plain'),
-        'otv-main--blog'))
     write('templates/archive.html', template(
         pattern('omniatv/archive-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
-    # Plugins may register their own `author` template (ActivityPub does);
-    # a theme file of the same slug wins over it, so author pages stay archives.
-    write('templates/author.html', template(
-        block('omniatv/author-profile') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
-    write('templates/tag.html', template(
-        pattern('omniatv/tag-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
-    write('templates/search.html', template(
-        pattern('omniatv/search-header') + '\n' + archive_loop, 'otv-main--archive', 'archive'))
     write('templates/404.html', template(pattern('omniatv/not-found'), 'otv-main--404'))
 
     # ---- pages
@@ -256,11 +247,6 @@ def build():
         block('omniatv/term-children', {}),
     ]), inserter='false'))
 
-    write('patterns/tag-header.php', php_pattern('omniatv/tag-header', 'Topic header', '\n'.join([
-        block('query-title', {'type': 'archive', 'showPrefix': False, 'className': 'otv-topic-title'}),
-        block('term-description', {'textAlign': 'center', 'className': 'otv-archive-description'}),
-    ]), inserter='false'))
-
     wide_search = block('search', {'label': t('Search'), 'showLabel': False, 'buttonText': t('Search'), 'className': 'otv-search-wide'})
 
     write('patterns/search-header.php', php_pattern('omniatv/search-header', 'Search header', '\n'.join([
@@ -284,52 +270,6 @@ def build():
     write('parts/post-before.html', '')
     write('parts/post-after.html', '')
     write('parts/not-found-aside.html', '')
-    write('parts/header.html', pattern('omniatv/header') + '\n')
-    write('parts/footer.html', pattern('omniatv/footer') + '\n')
-
-    social = block('social-links', {'className': 'otv-social', 'layout': {'type': 'flex', 'flexWrap': 'nowrap'}},
-                   '\n' + block('social-link', {'url': '/feed/', 'service': 'feed'}) + '\n',
-                   ('<ul class="wp-block-social-links otv-social">', '</ul>'))
-
-    write('patterns/header.php', php_pattern('omniatv/header', 'Header', group('\n'.join([
-        group('\n'.join([
-            block('omniatv/menu', {'location': 'mobile', 'variant': 'offcanvas', 'className': 'otv-only-mobile'}),
-            group(block('site-logo', {'width': 150, 'shouldSyncIcon': False, 'className': 'otv-logo'}) + '\n'
-                  + block('site-tagline', {'className': 'otv-tagline'}),
-                  'otv-brand', extra={'layout': {'type': 'flex', 'flexWrap': 'nowrap'}}),
-            block('omniatv/menu', {'location': 'top', 'className': 'otv-only-desktop'}),
-            block('search', {'label': t('Search'), 'showLabel': False, 'buttonText': t('Search'), 'buttonPosition': 'button-only',
-                             'buttonUseIcon': True, 'isSearchFieldHidden': True, 'className': 'otv-header-search'}),
-        ]), 'otv-header__top', extra={'backgroundColor': 'header', 'layout': {'type': 'flex', 'flexWrap': 'nowrap', 'justifyContent': 'space-between'}}),
-        group('\n'.join([
-            block('omniatv/account', {'className': 'otv-only-desktop'}),
-            block('omniatv/menu', {'location': 'primary', 'className': 'otv-menu-main'}),
-            social.replace('otv-social"', 'otv-social otv-only-desktop"').replace('"className":"otv-social"', '"className":"otv-social otv-only-desktop"'),
-        ]), 'otv-header__main', extra={'backgroundColor': 'accent', 'layout': {'type': 'flex', 'flexWrap': 'nowrap', 'justifyContent': 'space-between'}}),
-        block('omniatv/account', {'className': 'otv-only-mobile otv-account--mobile'}),
-    ]), 'otv-header', tag='div'), inserter='false', categories='header'))
-
-    write('patterns/footer.php', php_pattern('omniatv/footer', 'Footer', group('\n'.join([
-        group('\n'.join([
-            group('\n'.join([
-                group(block('site-logo', {'width': 260, 'shouldSyncIcon': False, 'className': 'otv-logo'}) + '\n'
-                      + block('site-tagline', {'className': 'otv-tagline'}),
-                      'otv-brand', extra={'layout': {'type': 'flex', 'flexWrap': 'nowrap'}}),
-                block('omniatv/menu', {'location': 'footer', 'variant': 'vertical', 'depth': 1}),
-            ]), 'otv-footer__col'),
-            group(block('omniatv/menu', {'location': 'footer-sections', 'variant': 'vertical'}), 'otv-footer__col'),
-            group('\n'.join([
-                social,
-                block('search', {'label': t('Search'), 'showLabel': False, 'placeholder': t('search'), 'buttonText': t('Search'),
-                                 'buttonUseIcon': True, 'className': 'otv-footer-search'}),
-            ]), 'otv-footer__col'),
-        ]), 'otv-footer__cols', extra={'layout': {'type': 'grid', 'columnCount': 3}}),
-        group(paragraph('© <?php echo esc_html( wp_date( \'Y\' ) ); ?> <?php echo esc_html( get_bloginfo( \'name\' ) ); ?>', 'otv-footer__copy'),
-              'otv-footer__bottom'),
-        block('omniatv/color-scheme-toggle', {'floating': True}),
-        block('omniatv/back-to-top'),
-    ]), 'otv-footer', tag='footer', extra={'backgroundColor': 'footer'}), inserter='false', categories='footer'))
-
     # ---- inserter patterns for editors
     write('patterns/section-grid.php', php_pattern('omniatv/section-grid', 'Section: title + 4 cards', '\n'.join([
         badge_title(t('Latest'), 2, 'accent'),

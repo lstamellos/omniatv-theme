@@ -38,6 +38,8 @@
 .otv-single-meta > * { margin: 0 !important; }
 .otv-single-date { font-size: 16px; color: var(--otv-ink); }
 .otv-byline { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+/* The picture and name inside the author and date line take the line's size. */
+.otv-meta .otv-byline { display: inline-flex; font-size: inherit; }
 .otv-byline__avatar, .otv-byline img { border-radius: 50%; object-fit: cover; }
 .otv-byline__author { display: inline-flex; align-items: center; gap: 10px; margin-block: 2px; vertical-align: middle; }
 .otv-byline__author img { flex: none; }
@@ -423,3 +425,6 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 @media (min-width: 768px) and (max-width: 1018px) {
 	.otv-header-stuck .otv-header__top > .otv-menu--top { flex: 1 1 auto; text-align: center; }
 }
+
+/* Page numbers above a list (Theme settings). */
+.otv-pagination.otv-pagination--top { margin-block: 0 12px; }

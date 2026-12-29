@@ -141,10 +141,93 @@
 			}
 		} );
 	}
-	if ( wp.domReady ) {
-		wp.domReady( subtitleField );
-	} else {
+	/*
+	 * The featured picture or video under the title and subtitle, as the article
+	 * shows it. For looking only: both are chosen in the sidebar. Plain DOM, in
+	 * the site's own classes, like the subtitle field.
+	 */
+	function mediaPreview() {
+		var store = wp.data.select( 'core/editor' );
+		var box = null;
+		var drawn = '';
+
+		function update() {
+			if ( store.getCurrentPostType() !== 'post' ) {
+				return;
+			}
+			var frame = document.querySelector( 'iframe[name="editor-canvas"]' );
+			var doc = frame ? frame.contentDocument : document;
+			var after = doc && doc.querySelector( '.editor-visual-editor__post-title-wrapper .otv-subtitle-field' );
+			if ( ! after ) {
+				return;
+			}
+			var id = store.getEditedPostAttribute( 'featured_media' ) || 0;
+			var media = id ? wp.data.select( 'core' ).getEntityRecord( 'postType', 'attachment', id ) : null;
+			var meta = ( store.getEditedPostAttribute( 'meta' ) || {} )[ key ];
+			var video = ( meta && meta.td_video ) || '';
+			var now = [ id, media ? media.source_url : '', video ].join( '|' );
+			if ( box && box.isConnected && box.ownerDocument === doc && now === drawn ) {
+				return;
+			}
+			if ( box ) {
+				box.remove();
+			}
+			drawn = now;
+			box = doc.createElement( 'div' );
+			box.className = 'otv-featured-media';
+			box.setAttribute( 'contenteditable', 'false' );
+			after.insertAdjacentElement( 'afterend', box );
+			if ( ! media && ! video ) {
+				return;
+			}
+			var figure = box.appendChild( doc.createElement( 'figure' ) );
+			figure.className = 'otv-featured-image';
+			figure.style.marginBottom = '15px';
+			var picture = figure.appendChild( doc.createElement( 'span' ) );
+			picture.className = 'otv-featured-image__box otv-thumb';
+			picture.style.cssText = 'position:relative;overflow:hidden;border-radius:26px;cursor:default;background:#000';
+			if ( media ) {
+				var img = picture.appendChild( doc.createElement( 'img' ) );
+				img.src = media.source_url;
+				img.alt = '';
+				var size = media.media_details || {};
+				if ( size.width && size.height && Math.abs( size.width / size.height / ( 16 / 9 ) - 1 ) > 0.01 ) {
+					img.className = 'otv-thumb__img';
+					var blur = img.cloneNode();
+					blur.className = 'otv-thumb__bg';
+					picture.appendChild( blur );
+				}
+			}
+			var note = video ? __( 'Video', 'omniatv-theme' ) + ' ▶ ' + video : '';
+			if ( note ) {
+				var badge = picture.appendChild( doc.createElement( 'span' ) );
+				badge.textContent = note;
+				badge.style.cssText = 'position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:2;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.75);color:#fff;font-size:13px';
+			}
+			var caption = media && ! video && media.caption && ( media.caption.raw || media.caption.rendered );
+			if ( caption ) {
+				figure.appendChild( doc.createElement( 'figcaption' ) ).textContent = new window.DOMParser().parseFromString( caption, 'text/html' ).body.textContent.trim();
+			}
+		}
+		var queued = false;
+		wp.data.subscribe( function () {
+			if ( ! queued ) {
+				queued = true;
+				window.requestAnimationFrame( function () {
+					queued = false;
+					update();
+				} );
+			}
+		} );
+	}
+	function inCanvas() {
 		subtitleField();
+		mediaPreview();
+	}
+	if ( wp.domReady ) {
+		wp.domReady( inCanvas );
+	} else {
+		inCanvas();
 	}
 
 	wp.plugins.registerPlugin( 'otv-featured-video', { render: FeaturedVideoPanel } );

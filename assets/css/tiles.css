@@ -12,12 +12,13 @@
 @font-face { font-family: "OTV Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(../fonts/manrope-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "OTV Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(../fonts/manrope-greek-wght-normal.woff2) format("woff2"); unicode-range: U+0374-0376,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
 
+/* The light colours come from the palette (theme.json), so Styles changes them. */
 :root {
-	--ot-bg: #f1f4f5;
-	--ot-tile: #fff;
-	--ot-ink: #0e1116;
-	--ot-muted: #4f5663;
-	--ot-line: #e0e5e8;
+	--ot-bg: var(--wp--preset--color--site-background, #f1f4f5);
+	--ot-tile: var(--wp--preset--color--tile, #fff);
+	--ot-ink: var(--wp--preset--color--tile-text, #0e1116);
+	--ot-muted: var(--wp--preset--color--tile-muted, #4f5663);
+	--ot-line: var(--wp--preset--color--tile-line, #e0e5e8);
 	--ot-accent: var(--wp--preset--color--accent, #00a1b9);
 	--ot-accent-ink: color-mix(in srgb, var(--ot-accent) 52%, #000);
 	--ot-chip: color-mix(in srgb, var(--ot-accent) 15%, #fff);
@@ -716,7 +717,7 @@ html[data-otv-resolved="dark"] body.otv-tiles .wc-block-components-notice-banner
 @media (max-width: 700px) { body.otv-tiles .cookies-per-purpose { grid-template-columns: minmax(0, 1fr) !important; } body.otv-tiles .cookies-per-purpose * { min-width: 0; overflow-wrap: anywhere; } }
 
 /*
- * The front page's own content (templates/tiles-front-page.html): the sections
+ * The front page's own content (templates/front-page.html): the sections
  * a site already has, drawn like the design's blocks.
  */
 .otv-front-content .wp-block-post-content, .otv-front-content .otv-new-only { display: flex; flex-direction: column; gap: 40px; }

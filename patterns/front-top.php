@@ -1,16 +1,16 @@
 <?php
 /**
- * Title: Front page: opening of the new design
- * Slug: omniatv/tiles-front-top
+ * Title: Front page: opening
+ * Slug: omniatv/front-top
  * Categories: omniatv
  * Inserter: true
- * Description: Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content; the classic design does not show it.
+ * Description: Topic chips, leading articles, latest, live TV, support box and topic tiles. Put it at the top of the front page's content.
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"className":"otv-new-only","layout":{"type":"default"}} -->
-<div class="wp-block-group otv-new-only">
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
 <!-- wp:group {"className":"otv-chips","layout":{"type":"default"}} -->
 <div class="wp-block-group otv-chips">
 <!-- wp:paragraph {"className":"otv-chips__label"} -->

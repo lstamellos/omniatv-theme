@@ -78,6 +78,9 @@ works on any WordPress site.
   auto-archive days, WebP for generated image sizes, a campaign
   product category, the Matomo tracking code, Yoast's Greek word count, and a
   single sign-in button on the signed-out My Account page.
+- Maintenance mode (off until set): visitors get one page with status 503,
+  whoever may write posts keeps working. The page is the "Maintenance"
+  template in the site editor. Empty any page cache or CDN after switching.
 - Classic menu locations, so existing menus keep working.
 - **Support product** (Subscriptions For WooCommerce with Product Open
   Pricing, off until set in Theme settings): paid every month or once, with a
@@ -89,19 +92,11 @@ Site-specific content (logo, menus, social links, footer text, fonts, home
 page sections) is set in the site editor and stored in the database, never in
 the theme.
 
-## New design ("tiles")
+## Design
 
-A second look, off until chosen: its own header, footer and front page, and
-its own layout of articles, category, series, topic, author and search pages,
-built from the same blocks. Light, dark and automatic colours all work.
+One design, in light, dark and automatic colours, built from the theme's
+blocks.
 
-- Appearance > Theme settings > Design: Classic (default) or New (tiles).
-- Preview before switching: add `?otv_design=tiles` to any address while
-  signed in as someone who may edit the theme (or use the admin bar). Only
-  that account sees it; `?otv_design=classic` ends it.
-- Templates `tiles-single`, `tiles-archive`, `tiles-blog`, `tiles-author` and
-  `tiles-search` are used instead of the classic ones. A custom template chosen
-  for one article stays.
 - "List header" shows the name, description, article count, RSS and series
   links of a list. A topics page is any page with a "Stories (tiles)" block in
   the "index" layout.
@@ -110,11 +105,11 @@ built from the same blocks. Light, dark and automatic colours all work.
 - Menus: "Header main bar", "Mobile menu", "Front page: topic chips" and the
   three footer locations.
 - The front page: a static front page shows its own content, edited in the
-  page editor. Insert the pattern "Front page: opening of the new design" at
+  page editor. Insert the pattern "Front page: opening" at
   the top of it (topic chips, leading articles, latest, live TV, support box,
-  topic tiles; the classic design leaves it out). A topic box or the topic
+  topic tiles). A topic box or the topic
   strip with no topics set picks the recently active ones. A front page that
-  lists posts is the design's posts list.
+  lists posts is the theme's posts list.
   A heading of style "Badge title" right above a Query Loop links to that
   list's page and, on this front page, gets an "All →" link at its side. When
   the lists under it lead to different pages, link the heading by hand. Above
@@ -122,15 +117,15 @@ built from the same blocks. Light, dark and automatic colours all work.
   address set in WP Discourse, in place of the block's own link under the list.
 - Support button address, crowdfunding product and a logo for light
   backgrounds are theme settings.
-- Checkout and plain pages keep their content, inside the new header and footer.
+- Checkout and plain pages keep their content, inside the header and footer.
 - Day, month and year archives use the list layout, with an archive calendar
   ("Archive calendar" block) beside the posts page.
 
 ## Fonts
 
-The classic design uses the system font stack. Install your own fonts in
-Appearance > Editor > Styles > Typography (Font Library), then point the
-theme's font roles to them in your global styles:
+To use your own fonts, install them in Appearance > Editor > Styles >
+Typography (Font Library), then point the theme's font roles to them in your
+global styles:
 
 ```json
 "settings": { "custom": { "font": {
@@ -161,7 +156,12 @@ define( 'OTV_GITHUB_TOKEN', 'github_pat_...' );
 
 - `tools/build_templates.py` generates templates, parts and loop patterns.
   Edit it, not the generated files, then run it.
+- `tools/visual-check/` builds a throwaway site and compares what the editors
+  show with what the site shows. It runs on every pull request; locally:
+  `tools/visual-check/setup.sh /tmp/otv/site`, serve it with
+  `php -S localhost:8089 -t /tmp/otv/site`, then
+  `node tools/visual-check/check.js /tmp/otv/site` (needs Playwright).
 - Requirements: WordPress 6.8+, PHP 8.1+.
 
-License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC). Fonts of the
-new design: Inter and Manrope (SIL Open Font License, `assets/fonts/`).
+License: GPL-2.0-or-later. Icons: Simple Icons (CC0), Lucide (ISC). Default
+fonts: Inter and Manrope (SIL Open Font License, `assets/fonts/`).

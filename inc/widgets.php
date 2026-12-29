@@ -22,7 +22,7 @@ function otv_sidebars_builtin(): array {
 	return array(
 		'otv-article-before' => array( __( 'Before the article text', 'omniatv-theme' ), __( 'Shown on articles, between the share buttons and the text.', 'omniatv-theme' ) ),
 		'otv-article-after'  => array( __( 'After the article text', 'omniatv-theme' ), __( 'Shown on articles, after the text and before the share buttons.', 'omniatv-theme' ) ),
-		'otv-social'         => array( __( 'Social icons (header and footer)', 'omniatv-theme' ), __( 'Shown in the new design under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block.', 'omniatv-theme' ) ),
+		'otv-social'         => array( __( 'Social icons (header and footer)', 'omniatv-theme' ), __( 'Shown under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block.', 'omniatv-theme' ) ),
 	);
 }
 
@@ -68,7 +68,15 @@ add_action(
 			'before_sidebar' => '',
 			'after_sidebar'  => '',
 		);
-		foreach ( otv_sidebars_builtin() + otv_sidebars_custom() + otv_sidebars_legacy() as $id => $item ) {
+		$builtin = otv_sidebars_builtin();
+		$used    = (array) get_option( 'sidebars_widgets', array() );
+		foreach ( array( 'otv-article-before', 'otv-article-after' ) as $id ) {
+			// The "Before/After article" template parts do the same job in the site editor.
+			if ( empty( $used[ $id ] ) ) {
+				unset( $builtin[ $id ] );
+			}
+		}
+		foreach ( $builtin + otv_sidebars_custom() + otv_sidebars_legacy() as $id => $item ) {
 			register_sidebar( array( 'id' => $id, 'name' => $item[0], 'description' => $item[1] ) + $args );
 		}
 	}

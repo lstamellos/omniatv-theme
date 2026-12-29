@@ -106,16 +106,38 @@
 		);
 	}
 
+	/* The old blocks can be changed into the ones that replaced them. */
+	function from( old, to, attributes ) {
+		return { type: 'block', blocks: [ old ], transform: function ( a ) { return wp.blocks.createBlock( to, attributes( a ) ); } };
+	}
+	var transforms = {
+		'omniatv/stories': from( 'omniatv/selected-posts', 'omniatv/stories', function ( a ) {
+			return { layout: 'cards', source: 'manual', ids: a.ids };
+		} ),
+		'omniatv/support': from( 'omniatv/contribution-banner', 'omniatv/support', function ( a ) {
+			return Object.assign( {}, a, { variant: 'banner', product: a.productId, button: a.buttonText, productId: undefined, buttonText: undefined } );
+		} ),
+		'omniatv/post-meta': from( 'omniatv/byline', 'omniatv/post-meta', function ( a ) {
+			return Object.assign( {}, a, { showAvatar: true, showDate: false } );
+		} ),
+	};
+
 	Object.keys( defs || {} ).forEach( function ( name ) {
 		var def = defs[ name ];
 		if ( wp.blocks.getBlockType( name ) ) {
 			return;
 		}
 		wp.blocks.registerBlockType( name, {
+			transforms: transforms[ name ] ? { from: [ transforms[ name ] ] } : undefined,
+			variations: def.variations ? def.variations.map( function ( v ) {
+				return { name: v.name, title: v.title, icon: v.icon, attributes: { part: v.name }, isActive: [ 'part' ], scope: [ 'inserter', 'transform' ] };
+			} ) : undefined,
 			edit: function ( props ) {
 				var attrs = def.attributes || {};
 				var controls = Object.keys( attrs ).filter( function ( k ) {
-					return [ 'className', 'lock', 'metadata', 'style', 'anchor' ].indexOf( k ) === -1 && attrs[ k ].type && attrs[ k ].type !== 'array';
+					var when = attrs[ k ].when || {};
+					// A setting of one shape or layout is offered only there.
+					return [ 'className', 'lock', 'metadata', 'style', 'anchor' ].indexOf( k ) === -1 && attrs[ k ].type && attrs[ k ].type !== 'array' && Object.keys( when ).every( function ( on ) { return when[ on ].indexOf( props.attributes[ on ] ) !== -1; } );
 				} ).map( function ( k ) {
 					return control( k, attrs[ k ], props.attributes[ k ], function ( v ) {
 						var p = {}; p[ k ] = v; props.setAttributes( p );
@@ -136,7 +158,7 @@
 					 * programme card is one big link) loads another site into the
 					 * editor's canvas and the editor crashes.
 					 */
-					name === 'omniatv/selected-posts' && ( props.isSelected || ! ( props.attributes.ids || [] ).length )
+					( name === 'omniatv/selected-posts' || ( name === 'omniatv/stories' && props.attributes.source === 'manual' ) ) && ( props.isSelected || ! ( props.attributes.ids || [] ).length )
 						? el( PostPicker, { ids: props.attributes.ids || [], onChange: function ( v ) { props.setAttributes( { ids: v } ); } } )
 						: null,
 					el( C.Disabled, {}, el( SSR, { block: name, attributes: known, urlQueryArgs: props.context && props.context.postId ? { post_id: props.context.postId } : {} } ) )

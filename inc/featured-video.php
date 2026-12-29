@@ -51,11 +51,14 @@ function otv_is_video_post( int $post_id = 0 ): bool {
  */
 function otv_parse_video_url( string $url ): ?array {
 	$url = trim( $url );
-	if ( '' === $url || ! wp_http_validate_url( $url ) ) {
+	// Checked by form only: wp_http_validate_url() looks the host up in DNS on
+	// every page view. What the server itself fetches goes through
+	// wp_safe_remote_*(), which does that check.
+	$parts = wp_parse_url( $url );
+	if ( ! $parts || ! in_array( strtolower( (string) ( $parts['scheme'] ?? '' ) ), array( 'http', 'https' ), true )
+		|| ! preg_match( '~^[^\s.]+(\.[^\s.]+)+$~u', (string) ( $parts['host'] ?? '' ) ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || preg_match( '~[\s<>"]~', $url ) ) {
 		return null;
 	}
-
-	$parts = wp_parse_url( $url );
 	$host  = strtolower( preg_replace( '/^www\./', '', (string) ( $parts['host'] ?? '' ) ) );
 	$path  = (string) ( $parts['path'] ?? '' );
 	parse_str( (string) ( $parts['query'] ?? '' ), $query );

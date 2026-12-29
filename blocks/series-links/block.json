@@ -1,9 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
 	"name": "omniatv/series-links",
 	"title": "Series links",
-	"category": "theme",
+	"category": "omniatv",
 	"icon": "rss",
 	"description": "Buttons to follow a series: Spotify, YouTube, PeerTube and podcast RSS, from the fields of its category. Renders nothing when the category is not a series or has no links.",
 	"usesContext": [ "postId", "postType" ],
