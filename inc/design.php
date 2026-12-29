@@ -99,6 +99,8 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	// The site shows no title above the front page: small and pale here, still editable.
 	if ( $front ) {
 		$css .= 'body .editor-visual-editor__post-title-wrapper .editor-post-title { font-size: 15px; opacity: .45; }';
+		// The template that holds the content to the wide width is not there, so the root does it.
+		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container:not(:has(.otv-front-content)), .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: calc(var(--wp--style--global--wide-size, 1392px) + 56px) !important; margin-inline: auto !important; padding-inline: 28px !important; }';
 	}
 	// The header's "set this up" messages are editor only: kept small, so they do not push the menus aside.
 	$css .= '.otv-header--tiles [data-type="omniatv/support"] > *, .otv-header--tiles [data-type="omniatv/sidebar"] { max-width: 220px; font-size: 11px; line-height: 1.3; }'
