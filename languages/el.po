@@ -2996,3 +2996,24 @@ msgstr "Popups γραμμένα στον επεξεργαστή"
 
 msgid "Adds “Popups” to the dashboard. Each popup has its own pages, timing and end date."
 msgstr "Προσθέτει τα «Popups» στον πίνακα ελέγχου. Κάθε popup έχει δικές του σελίδες, χρονισμό και ημερομηνία λήξης."
+
+msgid "Front page, articles and chosen pages"
+msgstr "Αρχική, άρθρα και επιλεγμένες σελίδες"
+
+msgid "Middle of the screen"
+msgstr "Κέντρο της οθόνης"
+
+msgid "Bar at the top"
+msgstr "Λωρίδα επάνω"
+
+msgid "Bar at the bottom"
+msgstr "Λωρίδα κάτω"
+
+msgid "Where the logo leads"
+msgstr "Πού οδηγεί το λογότυπο"
+
+msgid "Remember me"
+msgstr "Να με θυμάσαι"
+
+msgid "Tick “Remember me” in advance"
+msgstr "Προεπιλεγμένο το «Να με θυμάσαι»"

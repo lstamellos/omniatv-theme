@@ -57,7 +57,24 @@ add_action(
 );
 
 /* The logo leads to the site, not to wordpress.org. */
-add_filter( 'login_headerurl', static fn( $url ) => otv_login_on() ? home_url( '/' ) : $url );
+add_filter(
+	'login_headerurl',
+	static function ( $url ) {
+		if ( ! otv_login_on() ) {
+			return $url;
+		}
+		$own = (string) get_option( 'otv_login_link', '' );
+		return '' !== $own ? $own : home_url( '/' );
+	}
+);
+add_action(
+	'login_footer',
+	static function () {
+		if ( otv_login_on() && get_option( 'otv_login_remember' ) ) {
+			wp_print_inline_script_tag( 'var r=document.getElementById("rememberme");if(r)r.checked=true;' );
+		}
+	}
+);
 add_filter( 'login_headertext', static fn( $name ) => otv_login_on() ? get_bloginfo( 'name' ) : $name );
 
 function otv_login_rows(): void {
@@ -81,11 +98,16 @@ function otv_login_rows(): void {
 	</tr>
 	<?php
 	$field( 'otv_login_logo', __( 'Logo address', 'omniatv-theme' ), 'url', 'https://' );
+	$field( 'otv_login_link', __( 'Where the logo leads', 'omniatv-theme' ), 'url', home_url( '/' ) );
 	$field( 'otv_login_bg_image', __( 'Background image address', 'omniatv-theme' ), 'url', 'https://' );
 	$field( 'otv_login_bg', __( 'Background colour', 'omniatv-theme' ), 'text', '#f0f0f1' );
 	$field( 'otv_login_text', __( 'Colour of the links below the form', 'omniatv-theme' ), 'text', '#50575e' );
 	$field( 'otv_login_accent', __( 'Button colour', 'omniatv-theme' ), 'text', '#2271b1' );
 	?>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Remember me', 'omniatv-theme' ); ?></th>
+		<td><label><input type="checkbox" name="otv_login_remember" value="1" <?php checked( (bool) get_option( 'otv_login_remember' ) ); ?>> <?php esc_html_e( 'Tick “Remember me” in advance', 'omniatv-theme' ); ?></label></td>
+	</tr>
 	<tr>
 		<th scope="row"><label for="otv-login-css"><?php esc_html_e( 'Extra CSS', 'omniatv-theme' ); ?></label></th>
 		<td><textarea id="otv-login-css" name="otv_login_css" rows="6" class="large-text code"><?php echo esc_textarea( (string) get_option( 'otv_login_css', '' ) ); ?></textarea></td>

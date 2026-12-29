@@ -62,6 +62,8 @@ function otv_settings_table(): array {
 		/* Sign-in page. */
 		'otv_login_style'           => $flag,
 		'otv_login_logo'            => $url,
+		'otv_login_link'            => $url,
+		'otv_login_remember'        => $flag,
 		'otv_login_bg_image'        => $url,
 		'otv_login_bg'              => $color,
 		'otv_login_text'            => $color,

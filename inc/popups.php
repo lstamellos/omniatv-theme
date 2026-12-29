@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
 function otv_popup_fields(): array {
 	return array(
 		'_otv_popup_where'    => 'all',
+		'_otv_popup_position' => 'center',
 		'_otv_popup_pages'    => '',
 		'_otv_popup_trigger'  => 'time',
 		'_otv_popup_delay'    => '5',
@@ -39,7 +40,9 @@ function otv_popup_get( int $id, string $key ): string {
 function otv_popup_clean( string $key, string $value ): string {
 	switch ( $key ) {
 		case '_otv_popup_where':
-			return in_array( $value, array( 'all', 'home', 'posts', 'chosen' ), true ) ? $value : 'all';
+			return in_array( $value, array( 'all', 'home', 'posts', 'chosen', 'mixed' ), true ) ? $value : 'all';
+		case '_otv_popup_position':
+			return in_array( $value, array( 'center', 'top', 'bottom' ), true ) ? $value : 'center';
 		case '_otv_popup_trigger':
 			return in_array( $value, array( 'time', 'scroll', 'link' ), true ) ? $value : 'time';
 		case '_otv_popup_pages':
@@ -113,9 +116,19 @@ function otv_popup_box( WP_Post $post ): void {
 			'home'   => __( 'Front page', 'omniatv-theme' ),
 			'posts'  => __( 'Articles', 'omniatv-theme' ),
 			'chosen' => __( 'Chosen pages or articles', 'omniatv-theme' ),
+			'mixed'  => __( 'Front page, articles and chosen pages', 'omniatv-theme' ),
 		)
 	);
 	$input( '_otv_popup_pages', __( 'Their ids, separated by commas', 'omniatv-theme' ), 'text' );
+	$select(
+		'_otv_popup_position',
+		__( 'Position', 'omniatv-theme' ),
+		array(
+			'center' => __( 'Middle of the screen', 'omniatv-theme' ),
+			'top'    => __( 'Bar at the top', 'omniatv-theme' ),
+			'bottom' => __( 'Bar at the bottom', 'omniatv-theme' ),
+		)
+	);
 	$select(
 		'_otv_popup_trigger',
 		__( 'Opens', 'omniatv-theme' ),
@@ -153,6 +166,10 @@ function otv_popups_here(): array {
 	if ( ! get_option( 'otv_popups' ) || is_feed() || is_embed() || is_customize_preview() || ( function_exists( 'otv_maintenance_active' ) && otv_maintenance_active() ) ) {
 		return array();
 	}
+	/* Never over a payment or an account. */
+	if ( function_exists( 'is_woocommerce' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
+		return array();
+	}
 	$popups = get_posts(
 		array(
 			'post_type'   => 'otv_popup',
@@ -167,14 +184,19 @@ function otv_popups_here(): array {
 			if ( ( '' !== $until && wp_date( 'Y-m-d' ) > $until ) || ( otv_popup_get( $popup->ID, '_otv_popup_guests' ) && is_user_logged_in() ) ) {
 				return false;
 			}
+			$chosen = static function () use ( $popup ) {
+				$ids = array_map( 'absint', explode( ',', otv_popup_get( $popup->ID, '_otv_popup_pages' ) ) );
+				return is_singular() && in_array( get_queried_object_id(), $ids, true );
+			};
 			switch ( otv_popup_get( $popup->ID, '_otv_popup_where' ) ) {
 				case 'home':
 					return is_front_page();
 				case 'posts':
 					return is_singular( 'post' );
 				case 'chosen':
-					$ids = array_map( 'absint', explode( ',', otv_popup_get( $popup->ID, '_otv_popup_pages' ) ) );
-					return is_singular() && in_array( get_queried_object_id(), $ids, true );
+					return $chosen();
+				case 'mixed':
+					return is_front_page() || is_singular( 'post' ) || $chosen();
 				default:
 					return true;
 			}
@@ -191,7 +213,7 @@ add_action(
 		}
 		foreach ( $popups as $popup ) {
 			printf(
-				'<dialog class="otv-popup" id="popup-%1$d" aria-label="%2$s" data-trigger="%3$s" data-delay="%4$d" data-scroll="%5$d" data-days="%6$d" style="--otv-popup-width:%7$dpx"><form method="dialog"><button class="otv-popup-close" aria-label="%8$s">&#215;</button></form><div class="otv-popup-content">%9$s</div></dialog>',
+				'<dialog class="otv-popup otv-popup-%10$s" id="popup-%1$d" aria-label="%2$s" data-trigger="%3$s" data-delay="%4$d" data-scroll="%5$d" data-days="%6$d" style="--otv-popup-width:%7$dpx"><form method="dialog"><button class="otv-popup-close" aria-label="%8$s">&#215;</button></form><div class="otv-popup-content">%9$s</div></dialog>',
 				(int) $popup->ID,
 				esc_attr( get_the_title( $popup ) ),
 				esc_attr( otv_popup_get( $popup->ID, '_otv_popup_trigger' ) ),
@@ -200,22 +222,23 @@ add_action(
 				(int) otv_popup_get( $popup->ID, '_otv_popup_days' ),
 				(int) otv_popup_get( $popup->ID, '_otv_popup_width' ),
 				esc_attr__( 'Close', 'omniatv-theme' ),
-				do_shortcode( do_blocks( $GLOBALS['wp_embed']->autoembed( $popup->post_content ) ) ) // phpcs:ignore WordPress.Security.EscapeOutput -- content by users who may publish pages.
+				do_shortcode( do_blocks( $GLOBALS['wp_embed']->autoembed( $popup->post_content ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput -- content by users who may publish pages.
+				esc_attr( otv_popup_get( $popup->ID, '_otv_popup_position' ) )
 			);
 		}
 		?>
-<style id="otv-popup-css">.otv-popup{box-sizing:border-box;width:min(var(--otv-popup-width,560px),calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:10px;padding:44px 24px 24px;background:var(--otv-surface,#fff);color:var(--otv-text,#222);box-shadow:0 10px 40px rgba(0,0,0,.35);overscroll-behavior:contain}.otv-popup::backdrop{background:rgba(0,0,0,.6)}.otv-popup form{position:absolute;top:6px;right:8px;margin:0}.otv-popup-close{border:0;background:none;color:inherit;font:28px/1 system-ui,sans-serif;padding:4px 8px;cursor:pointer}.otv-popup-content>:first-child{margin-top:0}.otv-popup-content>:last-child{margin-bottom:0}.otv-popup-content img{max-width:100%;height:auto}</style>
+<style id="otv-popup-css">.otv-popup{box-sizing:border-box;width:min(var(--otv-popup-width,560px),calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:10px;padding:44px 24px 24px;background:var(--otv-surface,#fff);color:var(--otv-text,#222);box-shadow:0 10px 40px rgba(0,0,0,.35);overscroll-behavior:contain}.otv-popup::backdrop{background:rgba(0,0,0,.6)}.otv-popup form{position:absolute;top:6px;right:8px;margin:0}.otv-popup-close{border:0;background:none;color:inherit;font:28px/1 system-ui,sans-serif;padding:4px 8px;cursor:pointer}.otv-popup-content>:first-child{margin-top:0}.otv-popup-content>:last-child{margin-bottom:0}.otv-popup-content img{max-width:100%;height:auto}.otv-popup-top,.otv-popup-bottom{position:fixed;z-index:99990;width:100%;max-width:100%;max-height:45dvh;margin:0;left:0;border-radius:0}.otv-popup-top{top:0;bottom:auto}.otv-popup-bottom{top:auto;bottom:0}</style>
 <script id="otv-popup-js">(function(){
 var all=[].slice.call(document.querySelectorAll("dialog.otv-popup")),done=false;
 function store(d){return +d.dataset.days?localStorage:sessionStorage}
 function seen(d){try{var t=+store(d).getItem("otv-"+d.id);return t&&(!+d.dataset.days||Date.now()-t<d.dataset.days*864e5)}catch(e){return false}}
-function open(d){if(!d.open&&d.showModal&&!document.querySelector("dialog.otv-popup[open]"))d.showModal()}
+function open(d){if(!d.open&&d.showModal&&!document.querySelector("dialog.otv-popup[open]"))d[d.classList.contains("otv-popup-center")?"showModal":"show"]()}
 function busy(){var b=document.querySelector(".cmplz-cookiebanner");return !!(document.getElementById("otv-inapp")||document.querySelector("dialog[open]")||(b&&b.offsetParent!==null&&getComputedStyle(b).visibility!=="hidden"&&!b.classList.contains("cmplz-dismissed")))}
 /* One automatic popup per page view, once nothing else asks for attention. */
 function auto(d){if(done)return;if(busy()){setTimeout(function(){auto(d)},1000);return}done=true;open(d)}
 all.forEach(function(d){
 d.addEventListener("close",function(){try{store(d).setItem("otv-"+d.id,Date.now())}catch(e){}});
-d.addEventListener("click",function(e){if(e.target===d)d.close()});
+d.addEventListener("click",function(e){if(e.target===d&&d.classList.contains("otv-popup-center"))d.close()});
 if(seen(d))return;
 if(d.dataset.trigger==="time")setTimeout(function(){auto(d)},d.dataset.delay*1000);
 if(d.dataset.trigger==="scroll"){var on=function(){var h=document.documentElement,m=h.scrollHeight-innerHeight;if(m<=0||scrollY/m*100>=d.dataset.scroll){removeEventListener("scroll",on);auto(d)}};addEventListener("scroll",on,{passive:true})}

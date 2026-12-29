@@ -2996,3 +2996,24 @@ msgstr ""
 
 msgid "Adds “Popups” to the dashboard. Each popup has its own pages, timing and end date."
 msgstr ""
+
+msgid "Front page, articles and chosen pages"
+msgstr ""
+
+msgid "Middle of the screen"
+msgstr ""
+
+msgid "Bar at the top"
+msgstr ""
+
+msgid "Bar at the bottom"
+msgstr ""
+
+msgid "Where the logo leads"
+msgstr ""
+
+msgid "Remember me"
+msgstr ""
+
+msgid "Tick “Remember me” in advance"
+msgstr ""
