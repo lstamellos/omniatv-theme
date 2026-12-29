@@ -46,6 +46,11 @@ add_filter(
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
+		// Not in the widgets editors: "wp-editor" must not load there.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && in_array( $screen->base, array( 'widgets', 'customize' ), true ) ) {
+			return;
+		}
 		wp_enqueue_script( 'omniatv-editor-scheme', OTV_URI . '/assets/js/editor-scheme.js', array( 'wp-plugins', 'wp-editor', 'wp-element' ), otv_asset_version( 'assets/js/editor-scheme.js' ), true );
 		wp_localize_script(
 			'omniatv-editor-scheme',

@@ -717,7 +717,7 @@ html[data-otv-resolved="dark"] body.otv-tiles .wc-block-components-notice-banner
 @media (max-width: 700px) { body.otv-tiles .cookies-per-purpose { grid-template-columns: minmax(0, 1fr) !important; } body.otv-tiles .cookies-per-purpose * { min-width: 0; overflow-wrap: anywhere; } }
 
 /*
- * The front page's own content (templates/tiles-front-page.html): the sections
+ * The front page's own content (templates/front-page.html): the sections
  * a site already has, drawn like the design's blocks.
  */
 .otv-front-content .wp-block-post-content, .otv-front-content .otv-new-only { display: flex; flex-direction: column; gap: 40px; }

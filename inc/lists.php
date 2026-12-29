@@ -376,6 +376,7 @@ add_filter(
 			$html = str_replace( $nav[0], '', $html );
 		}
 		$copy = str_replace( 'otv-pagination', 'otv-pagination otv-pagination--top', $nav[0] );
-		return (string) preg_replace_callback( '~^\s*<div\b[^>]*>~', static fn( $open ) => $open[0] . $copy, $html, 1 );
+		// The list's own wrapper: a div, or the element chosen for it in the editor.
+		return (string) preg_replace_callback( '~^\s*<[a-z][a-z0-9-]*\b[^>]*>~', static fn( $open ) => $open[0] . $copy, $html, 1 );
 	}
 );
