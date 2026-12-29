@@ -1,7 +1,7 @@
 <?php
 /**
  * The theme's design: rounded tiles, the colours and fonts that go with them
- * (assets/css/tiles.css), the omniatv/stories and omniatv/support blocks, and
+ * (assets/css/theme.css), the omniatv/stories and omniatv/support blocks, and
  * the few template choices WordPress cannot make by the file name alone.
  *
  * @package omniatv-theme
@@ -9,15 +9,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/* The stylesheet: also asked for by the blocks of the design (block.json "style"). */
-add_action(
-	'init',
-	static function () {
-		wp_register_style( 'omniatv-tiles', OTV_URI . '/assets/css/tiles.css', array(), otv_asset_version( 'assets/css/tiles.css' ) );
-		wp_register_style( 'omniatv-tiles-inner', OTV_URI . '/assets/css/tiles-inner.css', array(), otv_asset_version( 'assets/css/tiles-inner.css' ) );
-	},
-	5
-);
 /*
  * The editor's canvas has none of the body classes the design's rules start with,
  * so it gets a copy of the stylesheet without them. The front page is edited
@@ -33,7 +24,7 @@ add_filter(
 		if ( '' !== $css ) {
 			$settings['styles'][] = array(
 				'css'     => $css,
-				'baseURL' => OTV_URI . '/assets/css/tiles.css',
+				'baseURL' => OTV_URI . '/assets/css/theme.css',
 			);
 		}
 		return $settings;
@@ -71,8 +62,8 @@ add_action(
  */
 function otv_design_editor_css( bool $front, string $text = '' ): string {
 	// phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
-	$css   = (string) file_get_contents( OTV_DIR . '/assets/css/tiles.css' )
-		. (string) file_get_contents( OTV_DIR . '/assets/css/tiles-inner.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$css   = (string) file_get_contents( OTV_DIR . '/assets/css/theme.css' )
+		. (string) file_get_contents( OTV_DIR . '/assets/css/theme-inner.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$fonts = otv_has_own_fonts() ? array( '.otv-site-fonts', ':not(.otv-site-fonts)' ) : array( ':not(.otv-site-fonts)', '.otv-site-fonts' );
 	// A class for each one dropped, so that the rules keep winning over what they beat on the site.
 	$css   = str_replace( 'body.otv-tiles' . $fonts[0], 'body.editor-styles-wrapper.editor-styles-wrapper', $css );
@@ -83,9 +74,7 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 		$css = (string) preg_replace( '/(\.otv-main)?\.otv-front(-content)?(?![\w-])/', '.is-root-container', $css );
 	}
 	if ( '' !== $text ) {
-		// phpcs:ignore WordPress.WP.AlternativeFunctions -- a file of the theme.
-		$inner = (string) file_get_contents( OTV_DIR . '/assets/css/theme-inner.css' );
-		$css   = str_replace( '.otv-content-box', '.is-root-container', $inner . $css );
+		$css = str_replace( '.otv-content-box', '.is-root-container', $css );
 	}
 	if ( '' !== $text ) {
 		// On the site the text's links, buttons too, take the accent's ink.
@@ -98,7 +87,7 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: var(--wp--style--global--wide-size, 1392px); margin-inline: auto !important; }';
 	}
 	if ( 'post' === $text ) {
-		// The article's column is 920px wide on the site (tiles-inner.css).
+		// The article's column is 920px wide on the site (theme-inner.css).
 		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: 920px; margin-inline: auto !important; }'
 			. 'body .editor-visual-editor__post-title-wrapper .editor-post-title { font-size: clamp(30px, 5.2vw, 52px); line-height: 1.08; letter-spacing: -.035em; }';
 	}
@@ -115,29 +104,6 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 		. '.otv-header--tiles .otv-sidebar--placeholder p { margin: 0; font-size: inherit; }';
 	return $css . '.otv-hero__lead > * { flex: 1; min-width: 0; }';
 }
-add_action(
-	'wp_enqueue_scripts',
-	static function () {
-		wp_enqueue_style( 'omniatv-tiles' );
-	},
-	20
-);
-/*
- * The inner pages' part of the design goes right after tiles.css, wherever that
- * is in the queue: the design's blocks ask for it while the page renders, which
- * puts it ahead of the theme's own stylesheet, and the two halves keep together.
- */
-add_action(
-	'wp_enqueue_scripts',
-	static function () {
-		$styles = wp_styles();
-		$at     = array_search( 'omniatv-tiles', $styles->queue, true );
-		if ( false !== $at && otv_needs_inner_css() && ! in_array( 'omniatv-tiles-inner', $styles->queue, true ) ) {
-			array_splice( $styles->queue, $at + 1, 0, 'omniatv-tiles-inner' );
-		}
-	},
-	21
-);
 add_filter(
 	'body_class',
 	static function ( $classes ) {

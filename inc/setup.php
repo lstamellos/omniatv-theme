@@ -57,7 +57,7 @@ add_filter(
 
 /**
  * The rules for articles, lists, pages and sharing are in *-inner.css. A static
- * front page of the tiles design shows none of them, so it does not wait for
+ * front page shows none of them, so it does not wait for
  * them, unless one of the blocks or page layouts on it does. Block themes
  * render the page before <head>, so by wp_enqueue_scripts the answer is known.
  */

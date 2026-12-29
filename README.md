@@ -25,6 +25,9 @@ works on any WordPress site.
 - **Forum reply form** (off by default, with WP Discourse): signed-in readers
   reply to the article's topic from the page, with a quote of the comment they
   answer. Optional featured image on new topics.
+- **Contributors** (off by default): a box in the post editor to name who
+  else worked on an article and as what; they are listed at its end, users with
+  their picture and author page.
 - **Reader view and printing** (off by default): reader views (Firefox,
   Safari, Edge, read-later apps) get the whole article, with subtitle,
   picture, date, categories, source and tags. Printing gets a clean page:

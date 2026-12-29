@@ -53,6 +53,7 @@ function otv_settings_table(): array {
 		'otv_hide_memberships'      => $flag,
 		'otv_posts_no_sticky'       => $flag,
 		'otv_edit_button'           => $flag,
+		'otv_contributors'          => $flag,
 		'otv_pagination_position'   => array( 'string', static fn( $v ) => in_array( $v, array( 'top', 'both' ), true ) ? $v : '', '' ),
 		'otv_shop_page_content'     => $flag,
 		'otv_mobile_bar'            => $flag,
@@ -136,7 +137,7 @@ add_action(
 function otv_settings_tabs(): array {
 	return array(
 		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows', 'otv_popup_rows' ) ),
-		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_article_rows', 'otv_edit_button_rows' ) ),
+		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_article_rows', 'otv_contributors_rows', 'otv_edit_button_rows' ) ),
 		'video'       => array( __( 'Video and embeds', 'omniatv-theme' ), array( 'otv_video_rows' ) ),
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
 		'forum'       => array( __( 'Forum', 'omniatv-theme' ), array( 'otv_forum_rows' ) ),

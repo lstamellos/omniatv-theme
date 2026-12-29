@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-26T11:13:54+00:00\n"
-"Project-Id-Version: OmniaTV 1.0.0\n"
+"Project-Id-Version: OmniaTV 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/omniatv-theme\n"
 "X-Domain: omniatv-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -3019,4 +3019,48 @@ msgid "Tick “Remember me” in advance"
 msgstr ""
 
 msgid "Email is off (Theme settings): no test was sent and nothing on this page was saved."
+msgstr ""
+
+#: inc/contributors.php
+msgid "Contributors"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Role"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Add contributor"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Shown in a box at the end of the article. Pick a user from the list to show their picture and link, or type any name."
+msgstr ""
+
+#: inc/contributors.php
+msgid "Editing"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Photos"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Translation"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Research"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Illustration"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Contributors of an article"
+msgstr ""
+
+#: inc/contributors.php
+msgid "Name them in the editor and list them at the end of the article"
 msgstr ""
