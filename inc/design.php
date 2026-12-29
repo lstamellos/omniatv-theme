@@ -89,6 +89,8 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	if ( 'page' === $text ) {
 		// The site's side gutters around a page's text box.
 		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container { box-sizing: border-box; width: calc(100% - 48px); margin-inline: auto !important; }';
+		// And, on a wide screen, its greatest width (the title's too).
+		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; max-width: var(--wp--style--global--wide-size, 1392px); margin-inline: auto !important; }';
 	}
 	if ( 'post' === $text ) {
 		// The article's column is 920px wide on the site (tiles-inner.css).
@@ -98,6 +100,9 @@ function otv_design_editor_css( bool $front, string $text = '' ): string {
 	// A server-rendered block sits inside one more box in the editor, which has to fill the column.
 	// The site shows no title above the front page: small and pale here, still editable.
 	if ( $front ) {
+		// The site's front page stops at the wide width (plus the side gutters here).
+		$css .= '.editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { box-sizing: border-box; width: 100%; max-width: calc(var(--wp--style--global--wide-size, 1392px) + 56px); margin-inline: auto !important; padding-inline: 28px !important; }';
+		$css .= '@media (max-width: 700px) { .editor-styles-wrapper.editor-styles-wrapper .is-root-container, .editor-styles-wrapper .editor-visual-editor__post-title-wrapper { padding-inline: 18px !important; } }';
 		$css .= 'body .editor-visual-editor__post-title-wrapper .editor-post-title { font-size: 15px; opacity: .45; }';
 	}
 	// The header's "set this up" messages are editor only: kept small, so they do not push the menus aside.
