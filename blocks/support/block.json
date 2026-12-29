@@ -23,7 +23,6 @@
 		"overlayOpacity": { "type": "integer", "default": 45, "label": "Overlay opacity (0-100)", "when": { "variant": [ "banner" ] } }
 	},
 	"supports": { "align": [ "wide", "full" ], "spacing": { "margin": true } },
-	"style": "omniatv-tiles",
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }

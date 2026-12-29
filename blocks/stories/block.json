@@ -26,7 +26,6 @@
 		"feedUrl": { "type": "string", "default": "", "label": "RSS feed address (feed layout)", "when": { "layout": [ "feed" ] } }
 	},
 	"supports": { "spacing": { "margin": true } },
-	"style": "omniatv-tiles",
 	"editorScript": "omniatv-editor-blocks",
 	"render": "file:./render.php"
 }
