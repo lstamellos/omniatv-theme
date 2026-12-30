@@ -3025,3 +3025,249 @@ msgstr "Συντελεστές άρθρου"
 #: inc/contributors.php
 msgid "Name them in the editor and list them at the end of the article"
 msgstr "Δήλωση στον editor και εμφάνιση στο τέλος του άρθρου"
+
+msgid "Until the browser is closed"
+msgstr "Ως το κλείσιμο του browser"
+
+msgid "Remember your cookie choice."
+msgstr "Θυμάται την επιλογή σας για τα cookies."
+
+msgid "Keep you signed in."
+msgstr "Σας κρατά συνδεδεμένους."
+
+msgid "2 days, or 14 days with “Remember me”"
+msgstr "2 ημέρες, ή 14 ημέρες με το «Να με θυμάσαι»"
+
+msgid "Keep your cart and order."
+msgstr "Κρατά το καλάθι και την παραγγελία σας."
+
+msgid "2 days"
+msgstr "2 ημέρες"
+
+msgid "Record where a shop order came from."
+msgstr "Καταγράφει από πού προήλθε μια παραγγελία του καταστήματος."
+
+msgid "Secure card payments and fraud prevention."
+msgstr "Ασφαλείς πληρωμές με κάρτα και αποτροπή απάτης."
+
+msgid "Up to 1 year"
+msgstr "Έως 1 έτος"
+
+msgid "Tell visits of the same browser apart (Matomo)."
+msgstr "Ξεχωρίζει τις επισκέψεις του ίδιου browser (Matomo)."
+
+msgid "13 months"
+msgstr "13 μήνες"
+
+msgid "Follow one visit (Matomo)."
+msgstr "Παρακολουθεί μία επίσκεψη (Matomo)."
+
+msgid "30 minutes to 6 months"
+msgstr "30 λεπτά έως 6 μήνες"
+
+msgid "Embedded content"
+msgstr "Ενσωματωμένο περιεχόμενο"
+
+msgid "Loaded only after you ask for it. The other company may set its own cookies."
+msgstr "Φορτώνει μόνο αφού το ζητήσετε. Η άλλη εταιρεία μπορεί να γράψει δικά της cookies."
+
+msgid "Set by the other company"
+msgstr "Την ορίζει η άλλη εταιρεία"
+
+msgid "This page lists the cookies and similar technologies this website uses, and lets you choose which of them you allow. A cookie is a small file your browser keeps. Necessary ones cannot be switched off; the others are used only if you allow them, and you can change your mind here at any time."
+msgstr "Σε αυτή τη σελίδα θα βρείτε τα cookies και τις παρόμοιες τεχνολογίες που χρησιμοποιεί ο ιστότοπος και μπορείτε να διαλέξετε ποια επιτρέπετε. Cookie είναι ένα μικρό αρχείο που κρατά ο browser σας. Τα απαραίτητα δεν απενεργοποιούνται. Τα υπόλοιπα χρησιμοποιούνται μόνο αν τα επιτρέψετε, και μπορείτε να αλλάξετε γνώμη εδώ όποτε θέλετε."
+
+msgid "Always on"
+msgstr "Πάντα ενεργά"
+
+msgid "Allow: %s"
+msgstr "Να επιτρέπονται: %s"
+
+msgid "Provider"
+msgstr "Πάροχος"
+
+msgid "Purpose"
+msgstr "Σκοπός"
+
+msgid "Save preferences"
+msgstr "Αποθήκευση προτιμήσεων"
+
+msgid "Accept all"
+msgstr "Αποδοχή όλων"
+
+msgid "Reject all"
+msgstr "Απόρριψη όλων"
+
+msgid "Your choice is saved."
+msgstr "Η επιλογή σας αποθηκεύτηκε."
+
+msgid "Allow content from other websites"
+msgstr "Να επιτρέπεται περιεχόμενο άλλων ιστότοπων"
+
+msgid "Allow cookies to see this content"
+msgstr "Αποδεχτείτε τα cookies για να δείτε το περιεχόμενο"
+
+msgid "This content comes from %s, which may set cookies and see that you read this page."
+msgstr "Το περιεχόμενο προέρχεται από %s, που μπορεί να γράψει cookies και να δει ότι διαβάζετε αυτή τη σελίδα."
+
+msgid "Load content"
+msgstr "Φόρτωση περιεχομένου"
+
+msgid "Open on %s"
+msgstr "Άνοιγμα στο %s"
+
+msgid "Settings of this site"
+msgstr "Ρυθμίσεις αυτού του site"
+
+msgid "As on the main site"
+msgstr "Όπως στο κεντρικό site"
+
+msgid "Its own (the fields below)"
+msgstr "Δικές του (τα πεδία παρακάτω)"
+
+msgid "Complianz is active: the theme’s consent stays off. These settings take effect once Complianz is deactivated."
+msgstr "Το Complianz είναι ενεργό: η συγκατάθεση του θέματος μένει ανενεργή. Οι ρυθμίσεις θα ισχύσουν όταν απενεργοποιηθεί το Complianz."
+
+msgid "Cookie consent"
+msgstr "Συγκατάθεση για cookies"
+
+msgid "Ask visitors before cookies that are not necessary"
+msgstr "Ερώτηση στους επισκέπτες πριν από τα μη απαραίτητα cookies"
+
+msgid "Load videos, posts and maps of other websites only on click"
+msgstr "Βίντεο, αναρτήσεις και χάρτες άλλων ιστότοπων φορτώνουν μόνο με κλικ"
+
+msgid "Ask also browsers that send “Global Privacy Control” or “Do Not Track” (by default they count as a rejection)"
+msgstr "Ερώτηση και σε browsers που στέλνουν «Global Privacy Control» ή «Do Not Track» (κανονικά μετράνε ως απόρριψη)"
+
+msgid "Banner text"
+msgstr "Κείμενο του μπάνερ"
+
+msgid "Empty: the theme’s text, in the language of the site."
+msgstr "Κενό: το κείμενο του θέματος, στη γλώσσα του site."
+
+msgid "Banner and choice"
+msgstr "Μπάνερ και επιλογή"
+
+msgid "Place"
+msgstr "Θέση"
+
+msgid "Card in the corner"
+msgstr "Κάρτα στη γωνία"
+
+msgid "Days a choice is remembered"
+msgstr "Ημέρες που θυμόμαστε την επιλογή"
+
+msgid "Policy version"
+msgstr "Έκδοση πολιτικής"
+
+msgid "Raise the version after the cookies change: everyone is asked again. At version 1, choices made with Complianz are kept."
+msgstr "Αυξήστε την έκδοση όταν αλλάζουν τα cookies: όλοι ξαναρωτιούνται. Στην έκδοση 1 διατηρούνται οι επιλογές που έγιναν με το Complianz."
+
+msgid "Websites that load without asking"
+msgstr "Ιστότοποι που φορτώνουν χωρίς ερώτηση"
+
+msgid "One per line: your own video platform and the like. This website always does."
+msgstr "Ένας ανά γραμμή: η δική σας πλατφόρμα βίντεο και τα παρόμοια. Ο ίδιος ο ιστότοπος φορτώνει πάντα."
+
+msgid "Scripts that wait for consent"
+msgstr "Scripts που περιμένουν συγκατάθεση"
+
+msgid "One per line: a category (preferences, statistics, marketing), then part of the script’s address or handle:name."
+msgstr "Ένα ανά γραμμή: κατηγορία (preferences, statistics, marketing) και μετά μέρος της διεύθυνσης του script ή handle:όνομα."
+
+msgid "Pages"
+msgstr "Σελίδες"
+
+msgid "Cookie page"
+msgstr "Σελίδα cookies"
+
+msgid "— None —"
+msgstr "— Καμία —"
+
+msgid "A page with the “Cookie document” block. The banner links to it and to the privacy policy page of WordPress."
+msgstr "Σελίδα με το block «Έγγραφο cookies». Το μπάνερ συνδέεται σε αυτήν και στη σελίδα πολιτικής απορρήτου του WordPress."
+
+msgid "No banner and nothing held back on addresses containing"
+msgstr "Χωρίς μπάνερ και χωρίς μπλοκάρισμα στις διευθύνσεις που περιέχουν"
+
+msgid "These two are always of this site."
+msgstr "Αυτά τα δύο ορίζονται πάντα ανά site."
+
+msgid "Cookie document: introduction"
+msgstr "Έγγραφο cookies: εισαγωγή"
+
+msgid "Empty: the theme’s text. Basic HTML is allowed (links, bold)."
+msgstr "Κενό: το κείμενο του θέματος. Επιτρέπεται απλή HTML (σύνδεσμοι, έντονα)."
+
+msgid "Cookie list"
+msgstr "Λίστα cookies"
+
+msgid "One cookie per line: category (functional, preferences, statistics, marketing) | name | provider | purpose | duration. Empty: the theme’s list of what WordPress, the shop and Matomo write."
+msgstr "Ένα cookie ανά γραμμή: κατηγορία (functional, preferences, statistics, marketing) | όνομα | πάροχος | σκοπός | διάρκεια. Κενό: η λίστα του θέματος με όσα γράφουν το WordPress, το κατάστημα και το Matomo."
+
+msgid "Necessary"
+msgstr "Απαραίτητα"
+
+msgid "Needed for the website to work: signing in, the cart, payments, security and remembering your choice here."
+msgstr "Χρειάζονται για να λειτουργεί ο ιστότοπος: σύνδεση, καλάθι, πληρωμές, ασφάλεια και αποθήκευση της επιλογής σας."
+
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+msgid "Remember choices that change how the website looks or behaves."
+msgstr "Θυμούνται επιλογές που αλλάζουν την εμφάνιση ή τη συμπεριφορά του ιστότοπου."
+
+msgid "Count visits and show which pages are read."
+msgstr "Μετράνε τις επισκέψεις και δείχνουν ποιες σελίδες διαβάζονται."
+
+msgid "Content from other websites and marketing"
+msgstr "Περιεχόμενο άλλων ιστότοπων και προώθηση"
+
+msgid "Videos, posts and maps from other companies, which may follow you across websites, and the record of where a shop order came from."
+msgstr "Βίντεο, αναρτήσεις και χάρτες άλλων εταιρειών, που μπορεί να σας παρακολουθούν σε πολλούς ιστότοπους, και η καταγραφή της προέλευσης μιας παραγγελίας."
+
+msgid "Cookie policy"
+msgstr "Πολιτική cookies"
+
+msgid "Privacy policy"
+msgstr "Πολιτική απορρήτου"
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "We use the cookies the website needs to work. With your permission we also use cookies for statistics and load content from other websites. You can change your choice at any time."
+msgstr "Χρησιμοποιούμε τα cookies που χρειάζεται ο ιστότοπος για να λειτουργεί. Με την άδειά σας χρησιμοποιούμε και cookies για στατιστικά και φορτώνουμε περιεχόμενο από άλλους ιστότοπους. Μπορείτε να αλλάξετε την επιλογή σας όποτε θέλετε."
+
+msgid "Always load content from %s"
+msgstr "Να φορτώνει πάντα περιεχόμενο από %s"
+
+msgid "Uses the Matomo site id set above. Leave it off while Complianz prints it."
+msgstr "Χρησιμοποιεί το Matomo site id που ορίστηκε παραπάνω. Αφήστε το κλειστό όσο τον τυπώνει το Complianz."
+
+msgid "With the theme’s cookie consent"
+msgstr "Με τη συγκατάθεση του θέματος"
+
+msgid "Without cookies until “Statistics” is accepted"
+msgstr "Χωρίς cookies ως την αποδοχή των «Στατιστικών»"
+
+msgid "Nothing loads until “Statistics” is accepted"
+msgstr "Δεν φορτώνει τίποτα ως την αποδοχή των «Στατιστικών»"
+
+msgid "Always without cookies"
+msgstr "Πάντα χωρίς cookies"
+
+#: blocks/cookie-document/block.json
+msgctxt "block title"
+msgid "Cookie document"
+msgstr "Έγγραφο cookies"
+
+#: blocks/cookie-document/block.json
+msgctxt "block description"
+msgid "The cookies of the website by category, with the visitor's consent switches. Text and list come from Theme settings → Cookies."
+msgstr "Τα cookies του ιστότοπου ανά κατηγορία, με τους διακόπτες συγκατάθεσης του επισκέπτη. Το κείμενο και η λίστα ορίζονται στις Ρυθμίσεις θέματος → Cookies."
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d ημέρα"
+msgstr[1] "%d ημέρες"

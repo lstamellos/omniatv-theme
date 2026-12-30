@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
+	"name": "omniatv/cookie-document",
+	"title": "Cookie document",
+	"category": "omniatv",
+	"icon": "privacy",
+	"description": "The cookies of the website by category, with the visitor's consent switches. Text and list come from Theme settings → Cookies.",
+	"attributes": {},
+	"supports": { "align": [ "wide" ], "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"render": "file:./render.php"
+}

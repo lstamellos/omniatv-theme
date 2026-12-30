@@ -89,7 +89,7 @@
 	.otv-mbar__sheet button svg { width: 20px; height: 20px; }
 
 	/* One thing at a time: no toolbar under a consent banner or a notice. */
-	body:has(.cmplz-cookiebanner.cmplz-show) .otv-mbar, body:has(#otv-inapp) .otv-mbar { display: none; }
+	body:has(.cmplz-cookiebanner.cmplz-show) .otv-mbar, body:has(.otv-consent:not([hidden])) .otv-mbar, body:has(#otv-inapp) .otv-mbar { display: none; }
 
 	.otv-offcanvas__panel .otv-cookie-button { display: block; }
 	body .otv-offcanvas__panel .otv-cookie-button, body .otv-cookie-footer .otv-cookie-button {
@@ -107,7 +107,7 @@
 	body .otv-offcanvas__panel .otv-cookie-button { margin-top: 12px; color: #fff; }
 	.otv-cookie-footer { display: block; margin: 0; padding: 0 0 8px; text-align: center; }
 	/* No consent banner on this page (not set up for this site or page): nothing to reopen. */
-	body:not(:has(.cmplz-cookiebanner)) :is(.otv-offcanvas__panel .otv-cookie-button, .otv-cookie-footer) { display: none; }
+	body:not(:has(.cmplz-cookiebanner, .otv-consent)) :is(.otv-offcanvas__panel .otv-cookie-button, .otv-cookie-footer) { display: none; }
 
 	/* The consent banner as a low card: no logo, accept and refuse side by side. */
 	body .cmplz-cookiebanner {

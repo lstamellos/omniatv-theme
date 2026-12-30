@@ -47,6 +47,8 @@ footer.wp-block-template-part,
 #otv-inapp,
 #cmplz-cookiebanner-container,
 .cmplz-manage-consent,
+.otv-consent,
+.otv-gate__actions,
 .cmplz-cookiebanner,
 dialog { display: none !important; }
 

@@ -3064,3 +3064,249 @@ msgstr ""
 #: inc/contributors.php
 msgid "Name them in the editor and list them at the end of the article"
 msgstr ""
+
+msgid "Until the browser is closed"
+msgstr ""
+
+msgid "Remember your cookie choice."
+msgstr ""
+
+msgid "Keep you signed in."
+msgstr ""
+
+msgid "2 days, or 14 days with “Remember me”"
+msgstr ""
+
+msgid "Keep your cart and order."
+msgstr ""
+
+msgid "2 days"
+msgstr ""
+
+msgid "Record where a shop order came from."
+msgstr ""
+
+msgid "Secure card payments and fraud prevention."
+msgstr ""
+
+msgid "Up to 1 year"
+msgstr ""
+
+msgid "Tell visits of the same browser apart (Matomo)."
+msgstr ""
+
+msgid "13 months"
+msgstr ""
+
+msgid "Follow one visit (Matomo)."
+msgstr ""
+
+msgid "30 minutes to 6 months"
+msgstr ""
+
+msgid "Embedded content"
+msgstr ""
+
+msgid "Loaded only after you ask for it. The other company may set its own cookies."
+msgstr ""
+
+msgid "Set by the other company"
+msgstr ""
+
+msgid "This page lists the cookies and similar technologies this website uses, and lets you choose which of them you allow. A cookie is a small file your browser keeps. Necessary ones cannot be switched off; the others are used only if you allow them, and you can change your mind here at any time."
+msgstr ""
+
+msgid "Always on"
+msgstr ""
+
+msgid "Allow: %s"
+msgstr ""
+
+msgid "Provider"
+msgstr ""
+
+msgid "Purpose"
+msgstr ""
+
+msgid "Save preferences"
+msgstr ""
+
+msgid "Accept all"
+msgstr ""
+
+msgid "Reject all"
+msgstr ""
+
+msgid "Your choice is saved."
+msgstr ""
+
+msgid "Allow content from other websites"
+msgstr ""
+
+msgid "Allow cookies to see this content"
+msgstr ""
+
+msgid "This content comes from %s, which may set cookies and see that you read this page."
+msgstr ""
+
+msgid "Load content"
+msgstr ""
+
+msgid "Open on %s"
+msgstr ""
+
+msgid "Settings of this site"
+msgstr ""
+
+msgid "As on the main site"
+msgstr ""
+
+msgid "Its own (the fields below)"
+msgstr ""
+
+msgid "Complianz is active: the theme’s consent stays off. These settings take effect once Complianz is deactivated."
+msgstr ""
+
+msgid "Cookie consent"
+msgstr ""
+
+msgid "Ask visitors before cookies that are not necessary"
+msgstr ""
+
+msgid "Load videos, posts and maps of other websites only on click"
+msgstr ""
+
+msgid "Ask also browsers that send “Global Privacy Control” or “Do Not Track” (by default they count as a rejection)"
+msgstr ""
+
+msgid "Banner text"
+msgstr ""
+
+msgid "Empty: the theme’s text, in the language of the site."
+msgstr ""
+
+msgid "Banner and choice"
+msgstr ""
+
+msgid "Place"
+msgstr ""
+
+msgid "Card in the corner"
+msgstr ""
+
+msgid "Days a choice is remembered"
+msgstr ""
+
+msgid "Policy version"
+msgstr ""
+
+msgid "Raise the version after the cookies change: everyone is asked again. At version 1, choices made with Complianz are kept."
+msgstr ""
+
+msgid "Websites that load without asking"
+msgstr ""
+
+msgid "One per line: your own video platform and the like. This website always does."
+msgstr ""
+
+msgid "Scripts that wait for consent"
+msgstr ""
+
+msgid "One per line: a category (preferences, statistics, marketing), then part of the script’s address or handle:name."
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Cookie page"
+msgstr ""
+
+msgid "— None —"
+msgstr ""
+
+msgid "A page with the “Cookie document” block. The banner links to it and to the privacy policy page of WordPress."
+msgstr ""
+
+msgid "No banner and nothing held back on addresses containing"
+msgstr ""
+
+msgid "These two are always of this site."
+msgstr ""
+
+msgid "Cookie document: introduction"
+msgstr ""
+
+msgid "Empty: the theme’s text. Basic HTML is allowed (links, bold)."
+msgstr ""
+
+msgid "Cookie list"
+msgstr ""
+
+msgid "One cookie per line: category (functional, preferences, statistics, marketing) | name | provider | purpose | duration. Empty: the theme’s list of what WordPress, the shop and Matomo write."
+msgstr ""
+
+msgid "Necessary"
+msgstr ""
+
+msgid "Needed for the website to work: signing in, the cart, payments, security and remembering your choice here."
+msgstr ""
+
+msgid "Preferences"
+msgstr ""
+
+msgid "Remember choices that change how the website looks or behaves."
+msgstr ""
+
+msgid "Count visits and show which pages are read."
+msgstr ""
+
+msgid "Content from other websites and marketing"
+msgstr ""
+
+msgid "Videos, posts and maps from other companies, which may follow you across websites, and the record of where a shop order came from."
+msgstr ""
+
+msgid "Cookie policy"
+msgstr ""
+
+msgid "Privacy policy"
+msgstr ""
+
+msgid "Cookies"
+msgstr ""
+
+msgid "We use the cookies the website needs to work. With your permission we also use cookies for statistics and load content from other websites. You can change your choice at any time."
+msgstr ""
+
+msgid "Always load content from %s"
+msgstr ""
+
+msgid "Uses the Matomo site id set above. Leave it off while Complianz prints it."
+msgstr ""
+
+msgid "With the theme’s cookie consent"
+msgstr ""
+
+msgid "Without cookies until “Statistics” is accepted"
+msgstr ""
+
+msgid "Nothing loads until “Statistics” is accepted"
+msgstr ""
+
+msgid "Always without cookies"
+msgstr ""
+
+#: blocks/cookie-document/block.json
+msgctxt "block title"
+msgid "Cookie document"
+msgstr ""
+
+#: blocks/cookie-document/block.json
+msgctxt "block description"
+msgid "The cookies of the website by category, with the visitor's consent switches. Text and list come from Theme settings → Cookies."
+msgstr ""
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""

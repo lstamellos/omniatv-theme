@@ -66,4 +66,8 @@ require_once OTV_DIR . '/inc/maintenance.php';
 require_once OTV_DIR . '/inc/email-switch.php';
 require_once OTV_DIR . '/inc/login-page.php';
 require_once OTV_DIR . '/inc/popups.php';
+require_once OTV_DIR . '/inc/consent.php';
+require_once OTV_DIR . '/inc/consent-embeds.php';
+require_once OTV_DIR . '/inc/consent-document.php';
+require_once OTV_DIR . '/inc/consent-settings.php';
 require_once OTV_DIR . '/inc/updater.php';
