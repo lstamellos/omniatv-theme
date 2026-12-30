@@ -38,6 +38,8 @@ works on any WordPress site.
   WooCommerce order attribution wait for consent. Stays off while Complianz is
   active; afterwards keeps its shortcodes, blocks, buttons and the choices
   visitors made. Passes the choice to the WP Consent API plugin when installed.
+  While it is on, avatars are never fetched from Gravatar: people without a
+  local picture get the generic one.
   On a network, the main site's settings apply unless a site sets its own.
 - **Toolbar on phones** (off by default): one bottom bar with contents, back to
   top and appearance, shown on the way up, in place of the floating buttons.

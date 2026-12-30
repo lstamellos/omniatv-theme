@@ -13,6 +13,10 @@
  *   never ask Gravatar and show the generic picture instead.
  * Local pictures (uploaded by a plugin) are left as they are.
  *
+ * With the theme's cookie consent on, Gravatar is never asked: the request
+ * would hand the reader's address to another company before any choice. A
+ * person without a local picture then gets the generic one.
+ *
  * @package omniatv-theme
  */
 
@@ -51,6 +55,12 @@ add_filter(
 		$url = (string) ( $args['url'] ?? '' );
 		// No URL: a plugin found no picture (Molongui, for a guest author).
 		if ( '' !== $url && ! preg_match( '~^https?://([a-z0-9-]+\.)*gravatar\.com/avatar/([0-9a-f]*)~i', $url, $match ) ) {
+			return $args;
+		}
+		// wp-admin screens keep WordPress's own previews; AJAX is a reader's request.
+		if ( otv_consent_on() && ( ! is_admin() || wp_doing_ajax() ) ) {
+			$args['url']          = OTV_URI . '/assets/images/avatar.svg';
+			$args['found_avatar'] = false;
 			return $args;
 		}
 		if ( ! otv_avatar_is_generic( $args['default'] ?? get_option( 'avatar_default', 'mystery' ) ) ) {
