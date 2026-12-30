@@ -1,0 +1,6 @@
+.otv-data-request fieldset { border: 0; padding: 0; margin: 0 0 1em; }
+.otv-data-request legend { font-weight: 700; margin-bottom: .5em; }
+.otv-data-request fieldset label { display: block; margin-bottom: .35em; }
+.otv-data-request input[type="email"] { display: block; box-sizing: border-box; width: 100%; max-width: 24rem; margin-top: .35em; padding: .55em .7em; font: inherit; }
+.otv-data-request__answer { border-left: 3px solid currentColor; padding: .5em 1em; }
+.otv-data-request__extra { position: absolute; left: -9999px; }

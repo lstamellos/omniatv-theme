@@ -3271,3 +3271,46 @@ msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d ημέρα"
 msgstr[1] "%d ημέρες"
+msgid "Check your email: we sent a link to confirm the request. If a request of yours is already being handled, no new email is sent."
+msgstr "Δείτε το email σας: στείλαμε σύνδεσμο για να επιβεβαιώσετε το αίτημα. Αν κάποιο αίτημά σας εξετάζεται ήδη, δεν στέλνεται νέο email."
+
+msgid "Enter a valid email address and choose what you ask for."
+msgstr "Γράψτε έγκυρη διεύθυνση email και διαλέξτε τι ζητάτε."
+
+msgid "Too many requests just now. Try again in a while."
+msgstr "Πάρα πολλά αιτήματα αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο."
+
+msgid "The request could not be sent. Contact us instead."
+msgstr "Το αίτημα δεν στάλθηκε. Επικοινωνήστε μαζί μας."
+
+msgid "A copy of the data you hold about me"
+msgstr "Αντίγραφο των δεδομένων που τηρείτε για μένα"
+
+msgid "Deletion of my data"
+msgstr "Διαγραφή των δεδομένων μου"
+
+msgid "What do you ask for?"
+msgstr "Τι ζητάτε;"
+
+msgid "Your email address"
+msgstr "Η διεύθυνση email σας"
+
+msgid "Send request"
+msgstr "Αποστολή αιτήματος"
+
+msgid "Personal data requests"
+msgstr "Αιτήματα προσωπικών δεδομένων"
+
+msgid "Accept requests from a form on the site"
+msgstr "Δεκτά αιτήματα από φόρμα στον ιστότοπο"
+
+msgid "Put the “Data request” block on a page. Visitors confirm by email; confirmed requests are under Tools → Export Personal Data and Erase Personal Data."
+msgstr "Βάλτε το μπλοκ «Αίτημα δεδομένων» σε μια σελίδα. Οι επισκέπτες επιβεβαιώνουν με email. Τα επιβεβαιωμένα αιτήματα βρίσκονται στα Εργαλεία → Εξαγωγή και Διαγραφή προσωπικών δεδομένων."
+
+msgctxt "block title"
+msgid "Data request"
+msgstr "Αίτημα δεδομένων"
+
+msgctxt "block description"
+msgid "A form for visitors to ask for a copy or the deletion of their personal data. Turn it on in Theme settings → Cookies."
+msgstr "Φόρμα με την οποία οι επισκέπτες ζητούν αντίγραφο ή διαγραφή των προσωπικών τους δεδομένων. Ενεργοποιείται στις Ρυθμίσεις θέματος → Cookies."

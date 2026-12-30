@@ -3310,3 +3310,47 @@ msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Check your email: we sent a link to confirm the request. If a request of yours is already being handled, no new email is sent."
+msgstr ""
+
+msgid "Enter a valid email address and choose what you ask for."
+msgstr ""
+
+msgid "Too many requests just now. Try again in a while."
+msgstr ""
+
+msgid "The request could not be sent. Contact us instead."
+msgstr ""
+
+msgid "A copy of the data you hold about me"
+msgstr ""
+
+msgid "Deletion of my data"
+msgstr ""
+
+msgid "What do you ask for?"
+msgstr ""
+
+msgid "Your email address"
+msgstr ""
+
+msgid "Send request"
+msgstr ""
+
+msgid "Personal data requests"
+msgstr ""
+
+msgid "Accept requests from a form on the site"
+msgstr ""
+
+msgid "Put the “Data request” block on a page. Visitors confirm by email; confirmed requests are under Tools → Export Personal Data and Erase Personal Data."
+msgstr ""
+
+msgctxt "block title"
+msgid "Data request"
+msgstr ""
+
+msgctxt "block description"
+msgid "A form for visitors to ask for a copy or the deletion of their personal data. Turn it on in Theme settings → Cookies."
+msgstr ""

@@ -41,6 +41,9 @@ works on any WordPress site.
   While it is on, or with the "Generic (theme)" default avatar (Settings →
   Discussion), avatars are never fetched from Gravatar.
   On a network, the main site's settings apply unless a site sets its own.
+- **Personal data requests** (off by default): a "Data request" block where
+  visitors ask for a copy or the deletion of their data. It uses WordPress's
+  own requests: confirmation by email, then Tools → Export / Erase Personal Data.
 - **Toolbar on phones** (off by default): one bottom bar with contents, back to
   top and appearance, shown on the way up, in place of the floating buttons.
   With Complianz, "Cookie settings" moves to the menu and footer and the banner
