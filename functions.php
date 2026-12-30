@@ -70,4 +70,5 @@ require_once OTV_DIR . '/inc/consent.php';
 require_once OTV_DIR . '/inc/consent-embeds.php';
 require_once OTV_DIR . '/inc/consent-document.php';
 require_once OTV_DIR . '/inc/consent-settings.php';
+require_once OTV_DIR . '/inc/data-request.php';
 require_once OTV_DIR . '/inc/updater.php';

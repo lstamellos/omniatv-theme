@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"textdomain": "omniatv-theme",
+	"name": "omniatv/data-request",
+	"title": "Data request",
+	"category": "omniatv",
+	"icon": "id",
+	"description": "A form for visitors to ask for a copy or the deletion of their personal data. Turn it on in Theme settings → Cookies.",
+	"attributes": {},
+	"supports": { "spacing": { "margin": true } },
+	"editorScript": "omniatv-editor-blocks",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
