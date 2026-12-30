@@ -3,14 +3,11 @@
  * Generic avatar: the theme's own picture for people who have none.
  *
  * Settings → Discussion → Default Avatar gets a "Generic (theme)" choice. With
- * it, and when the saved default is not one WordPress knows (a value left by
- * an uninstalled avatar plugin makes Gravatar answer with a broken image):
- * - nobody to ask Gravatar about (a guest author without email, ID 0), or a
- *   person a plugin found no picture for, shows assets/images/avatar.svg,
- *   without any outside request;
- * - a person with an email keeps their Gravatar, and Gravatar falls back to
- *   assets/images/avatar.png. Filter `otv_avatar_use_gravatar` to false to
- *   never ask Gravatar and show the generic picture instead.
+ * it, when the saved default is not one WordPress knows (a value left by an
+ * uninstalled avatar plugin makes Gravatar answer with a broken image), or
+ * with the theme's cookie consent on, Gravatar is never asked: a person
+ * without a local picture gets assets/images/avatar.svg, without any outside
+ * request. Core is left alone; only the address of the picture changes.
  * Local pictures (uploaded by a plugin) are left as they are.
  *
  * @package omniatv-theme
@@ -47,24 +44,25 @@ function otv_avatar_is_generic( $value ): bool {
 
 add_filter(
 	'get_avatar_data',
-	static function ( $args, $id_or_email ) {
+	static function ( $args ) {
 		$url = (string) ( $args['url'] ?? '' );
 		// No URL: a plugin found no picture (Molongui, for a guest author).
-		if ( '' !== $url && ! preg_match( '~^https?://([a-z0-9-]+\.)*gravatar\.com/avatar/([0-9a-f]*)~i', $url, $match ) ) {
+		if ( '' !== $url && ! preg_match( '~^https?://([a-z0-9-]+\.)*gravatar\.com/avatar/~i', $url ) ) {
 			return $args;
 		}
-		if ( ! otv_avatar_is_generic( $args['default'] ?? get_option( 'avatar_default', 'mystery' ) ) ) {
+		// Settings → Discussion previews each choice with force_default: leave those.
+		if ( is_admin() && ! wp_doing_ajax() && ! empty( $args['force_default'] )
+			&& ! otv_avatar_is_generic( $args['default'] ?? '' ) ) {
 			return $args;
 		}
-		$known_person = '' !== $url && '' !== $match[2] && empty( $args['force_default'] );
-		if ( $known_person && apply_filters( 'otv_avatar_use_gravatar', true, $id_or_email ) ) {
-			$args['url'] = add_query_arg( 'd', rawurlencode( OTV_URI . '/assets/images/avatar.png' ), $url );
+		if ( ! otv_consent_on()
+			&& ! otv_avatar_is_generic( get_option( 'avatar_default', 'mystery' ) )
+			&& ! otv_avatar_is_generic( $args['default'] ?? '' ) ) {
 			return $args;
 		}
 		$args['url']          = OTV_URI . '/assets/images/avatar.svg';
 		$args['found_avatar'] = false;
 		return $args;
 	},
-	PHP_INT_MAX - 1,
-	2
+	PHP_INT_MAX - 1
 );

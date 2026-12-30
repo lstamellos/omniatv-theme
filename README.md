@@ -32,6 +32,15 @@ works on any WordPress site.
   Safari, Edge, read-later apps) get the whole article, with subtitle,
   picture, date, categories, source and tags. Printing gets a clean page:
   no menus, buttons, forms or related articles, light colours.
+- **Cookie consent** (off by default): a banner with equal "Accept" and
+  "Reject", per-category choices and a "Cookie document" block with the list and
+  the switches. Third-party embeds load on click, listed scripts, Matomo and
+  WooCommerce order attribution wait for consent. Stays off while Complianz is
+  active; afterwards keeps its shortcodes, blocks, buttons and the choices
+  visitors made. Passes the choice to the WP Consent API plugin when installed.
+  While it is on, or with the "Generic (theme)" default avatar (Settings →
+  Discussion), avatars are never fetched from Gravatar.
+  On a network, the main site's settings apply unless a site sets its own.
 - **Toolbar on phones** (off by default): one bottom bar with contents, back to
   top and appearance, shown on the way up, in place of the floating buttons.
   With Complianz, "Cookie settings" moves to the menu and footer and the banner

@@ -222,7 +222,7 @@ add_action(
 				(int) otv_popup_get( $popup->ID, '_otv_popup_days' ),
 				(int) otv_popup_get( $popup->ID, '_otv_popup_width' ),
 				esc_attr__( 'Close', 'omniatv-theme' ),
-				do_shortcode( do_blocks( $GLOBALS['wp_embed']->autoembed( $popup->post_content ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput -- content by users who may publish pages.
+				otv_consent_gate_content( do_shortcode( do_blocks( $GLOBALS['wp_embed']->autoembed( $popup->post_content ) ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput -- content by users who may publish pages.
 				esc_attr( otv_popup_get( $popup->ID, '_otv_popup_position' ) )
 			);
 		}
@@ -233,7 +233,7 @@ var all=[].slice.call(document.querySelectorAll("dialog.otv-popup")),done=false;
 function store(d){return +d.dataset.days?localStorage:sessionStorage}
 function seen(d){try{var t=+store(d).getItem("otv-"+d.id);return t&&(!+d.dataset.days||Date.now()-t<d.dataset.days*864e5)}catch(e){return false}}
 function open(d){if(!d.open&&d.showModal&&!document.querySelector("dialog.otv-popup[open]"))d[d.classList.contains("otv-popup-center")?"showModal":"show"]()}
-function busy(){var b=document.querySelector(".cmplz-cookiebanner");return !!(document.getElementById("otv-inapp")||document.querySelector("dialog[open]")||(b&&b.offsetParent!==null&&getComputedStyle(b).visibility!=="hidden"&&!b.classList.contains("cmplz-dismissed")))}
+function busy(){if(document.querySelector(".otv-consent:not([hidden])"))return true;var b=document.querySelector(".cmplz-cookiebanner");return !!(document.getElementById("otv-inapp")||document.querySelector("dialog[open]")||(b&&b.offsetParent!==null&&getComputedStyle(b).visibility!=="hidden"&&!b.classList.contains("cmplz-dismissed")))}
 /* One automatic popup per page view, once nothing else asks for attention. */
 function auto(d){if(done)return;if(busy()){setTimeout(function(){auto(d)},1000);return}done=true;open(d)}
 all.forEach(function(d){

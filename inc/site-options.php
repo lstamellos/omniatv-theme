@@ -69,25 +69,49 @@ add_filter( 'wp_client_side_media_processing_enabled', static fn( $on ) => get_o
 /**
  * The Matomo tracking code, for sites whose cookie plugin does not print it.
  * Uses the site id of the "views" setting; the tracker is the site's own
- * /analytics/ unless an address is set.
+ * /analytics/ unless an address is set. With the theme's cookie consent on, it
+ * follows the visitor's choice (assets/js/consent.js) in one of three ways.
  */
 add_action(
 	'wp_head',
 	static function () {
 		$site = absint( get_option( 'otv_matomo_site_id', 0 ) );
-		if ( ! $site || ! get_option( 'otv_matomo_tracking' ) ) {
+		if ( ! $site || ! otv_consent_option( 'otv_matomo_tracking' ) ) {
 			return;
 		}
-		$cmplz = (array) get_option( 'cmplz_options', array() );
-		if ( 'matomo' === ( $cmplz['compile_statistics'] ?? '' ) ) {
-			return; /* Complianz prints it. */
+		if ( defined( 'CMPLZ_VERSION' ) ) {
+			$cmplz = (array) get_option( 'cmplz_options', array() );
+			if ( 'matomo' === ( $cmplz['compile_statistics'] ?? '' ) ) {
+				return; /* Complianz prints it. */
+			}
 		}
-		$url = (string) get_option( 'otv_matomo_url', '' );
+		$url = (string) otv_consent_option( 'otv_matomo_url' );
 		if ( '' === $url ) {
 			$url = otv_url_origin( home_url( '/' ) ) . '/analytics/';
 		}
+		$first = '';
+		$type  = '';
+		if ( otv_consent_on() ) {
+			$mode = otv_consent_matomo_mode();
+			if ( 'cookieless' === $mode ) {
+				$first = "_paq.push(['disableCookies']);";
+			} else {
+				/* The consent script reads the choice and tells the tracker. */
+				$first = "_paq.push(['requireCookieConsent']);";
+			}
+			if ( ! otv_consent_option( 'otv_consent_ignore_gpc' ) ) {
+				$first .= "_paq.push(['setDoNotTrack',true]);";
+			}
+			if ( 'only' === $mode && ! otv_consent_skipped() ) {
+				$type = ' type="text/plain" data-otv-category="statistics"';
+			} elseif ( 'only' === $mode ) {
+				return; /* A page without the banner: nothing to give consent with. */
+			}
+		}
 		printf(
-			"<script>var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u=%s;_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','%d']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s)})();</script>\n",
+			"<script%s>var _paq=window._paq=window._paq||[];%s_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u=%s;_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','%d']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s)})();</script>\n",
+			$type, // phpcs:ignore WordPress.Security.EscapeOutput -- fixed text.
+			$first, // phpcs:ignore WordPress.Security.EscapeOutput -- fixed text.
 			wp_json_encode( trailingslashit( $url ), JSON_UNESCAPED_SLASHES ),
 			$site
 		);
@@ -287,17 +311,27 @@ function otv_woocommerce_rows(): void {
 
 /** The tracking code, on the statistics tab. */
 function otv_matomo_tracking_rows(): void {
+	otv_consent_own_row( 'otv_matomo_own' );
 	?>
 	<tr>
 		<th scope="row"><?php esc_html_e( 'Matomo tracking code', 'omniatv-theme' ); ?></th>
 		<td>
 			<label><input type="checkbox" name="otv_matomo_tracking" value="1" <?php checked( (bool) get_option( 'otv_matomo_tracking' ) ); ?>> <?php esc_html_e( 'Print the Matomo tracking code', 'omniatv-theme' ); ?></label>
-			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off where a cookie plugin (Complianz) already prints it.', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Uses the Matomo site id set above. Leave it off while Complianz prints it.', 'omniatv-theme' ); ?></p>
 			<p>
 				<label for="otv-matomo-url"><?php esc_html_e( 'Matomo address', 'omniatv-theme' ); ?></label>
 				<input id="otv-matomo-url" type="url" name="otv_matomo_url" class="regular-text" placeholder="https://example.com/analytics/" <?php wp_readonly( ! current_user_can( 'unfiltered_html' ) ); ?> value="<?php echo esc_attr( (string) get_option( 'otv_matomo_url', '' ) ); ?>">
 			</p>
 			<p class="description"><?php esc_html_e( 'Empty: /analytics/ on this website’s own domain.', 'omniatv-theme' ); ?></p>
+			<?php $mode = (string) get_option( 'otv_matomo_consent', '' ); ?>
+			<p>
+				<label for="otv-matomo-consent"><?php esc_html_e( 'With the theme’s cookie consent', 'omniatv-theme' ); ?></label>
+				<select id="otv-matomo-consent" name="otv_matomo_consent">
+					<option value="" <?php selected( $mode, '' ); ?>><?php esc_html_e( 'Without cookies until “Statistics” is accepted', 'omniatv-theme' ); ?></option>
+					<option value="only" <?php selected( $mode, 'only' ); ?>><?php esc_html_e( 'Nothing loads until “Statistics” is accepted', 'omniatv-theme' ); ?></option>
+					<option value="cookieless" <?php selected( $mode, 'cookieless' ); ?>><?php esc_html_e( 'Always without cookies', 'omniatv-theme' ); ?></option>
+				</select>
+			</p>
 		</td>
 	</tr>
 	<?php

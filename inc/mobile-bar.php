@@ -82,6 +82,9 @@ add_action(
 
 /* A button Complianz listens to: it reopens the consent banner. */
 function otv_cookie_button(): string {
+	if ( otv_consent_front() ) {
+		return otv_consent_button( '', 'otv-cookie-button' );
+	}
 	if ( ! defined( 'CMPLZ_VERSION' ) ) {
 		return '';
 	}
@@ -104,7 +107,7 @@ add_filter(
 	'render_block_core/template-part',
 	static function ( $html, $block ) {
 		$end = strrpos( $html, '</footer>' );
-		if ( false === $end || ! otv_mobile_bar_on() || '' === otv_cookie_button() || 0 !== strpos( (string) ( $block['attrs']['slug'] ?? '' ), 'footer' ) ) {
+		if ( false === $end || otv_consent_on() || ! otv_mobile_bar_on() || '' === otv_cookie_button() || 0 !== strpos( (string) ( $block['attrs']['slug'] ?? '' ), 'footer' ) ) {
 			return $html;
 		}
 		return substr_replace( $html, '<p class="otv-cookie-footer">' . otv_cookie_button() . '</p>', $end, 0 );
