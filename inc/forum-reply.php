@@ -3,7 +3,8 @@
  * Reply form in the forum replies WP Discourse shows under an article, off by
  * default. A reply goes to the article's topic as the signed-in reader's own
  * forum account. Needs WP Discourse with comments shown ("display-comments"),
- * WordPress as the DiscourseConnect provider and an API key for all users.
+ * WordPress as the DiscourseConnect provider (this site, or the main site of
+ * its network for the same forum) and an API key for all users.
  * "Reply" under a comment puts a short quote of it in the box.
  *
  * The browser sends the text to a REST route (cookie and nonce, signed-in
@@ -39,6 +40,21 @@ final class OTV_Forum_Reply {
 		return get_option( 'otv_forum_reply' ) && ! class_exists( 'OTV_Discourse_Reply', false );
 	}
 
+	/** The site that signs readers into the forum: this one, the network's main one, or 0. */
+	private static function sso_site( array $options ): int {
+		if ( ! empty( $options['enable-sso'] ) ) {
+			return get_current_blog_id();
+		}
+		if ( ! is_multisite() || is_main_site() || empty( $options['url'] ) ) {
+			return 0;
+		}
+		$main     = get_main_site_id();
+		$provider = (array) get_blog_option( $main, 'discourse_sso_provider', array() );
+		$connect  = (array) get_blog_option( $main, 'discourse_connect', array() );
+		$same     = untrailingslashit( (string) ( $connect['url'] ?? '' ) ) === untrailingslashit( (string) $options['url'] );
+		return $same && ! empty( $provider['enable-sso'] ) ? $main : 0;
+	}
+
 	private static function utils() {
 		return class_exists( '\WPDiscourse\Utilities\Utilities' ) ? '\WPDiscourse\Utilities\Utilities' : null;
 	}
@@ -54,7 +70,7 @@ final class OTV_Forum_Reply {
 			return 0;
 		}
 		$o = $utils::get_options();
-		if ( empty( $o['enable-discourse-comments'] ) || empty( $o['enable-sso'] ) || ( $o['comment-type'] ?? '' ) !== 'display-comments' ) {
+		if ( empty( $o['enable-discourse-comments'] ) || ! self::sso_site( $o ) || ( $o['comment-type'] ?? '' ) !== 'display-comments' ) {
 			return 0;
 		}
 		return (int) get_post_meta( $post_id, 'discourse_topic_id', true );
@@ -152,7 +168,22 @@ final class OTV_Forum_Reply {
 		$utils = self::utils();
 		$found = $utils::get_discourse_user( $user->ID );
 		if ( is_wp_error( $found ) || empty( $found->username ) ) {
-			$synced = $utils::sync_sso_record( $utils::get_sso_params( $user ) );
+			// The account is created by the site that signs readers into the forum.
+			$site = self::sso_site( (array) $utils::get_options() );
+			if ( ! $site ) {
+				return '';
+			}
+			$switch = get_current_blog_id() !== $site;
+			if ( $switch ) {
+				switch_to_blog( $site );
+			}
+			try {
+				$synced = $utils::sync_sso_record( $utils::get_sso_params( $user ) );
+			} finally {
+				if ( $switch ) {
+					restore_current_blog();
+				}
+			}
 			if ( is_wp_error( $synced ) ) {
 				return '';
 			}
@@ -237,7 +268,7 @@ final class OTV_Forum_Reply {
 		return rest_ensure_response(
 			array(
 				'status' => 'posted',
-				'url'    => esc_url_raw( $url ),
+				'url'    => esc_url_raw( otv_forum_link_lang() ? add_query_arg( 'tl', otv_forum_link_lang(), $url ) : $url ),
 				'html'   => wp_kses_post( $html ),
 			)
 		);
