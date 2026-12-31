@@ -65,6 +65,11 @@ works on any WordPress site.
   different author name on each site, e.g. per language; the account, addresses
   and posts do not change. User pictures chosen on another site of the network
   are shown too (Molongui).
+- **Main author credit** (off by default, needs Molongui Authorship): when the
+  main author of an article is not the account that uploaded it (a guest
+  author), Yoast SEO's author tags and schema name the main author, and new
+  WP Discourse topics open with that plugin's publishing username instead of
+  the uploader's forum account.
 - **Shop page content** (off by default): the WooCommerce shop page shows what
   is written on it instead of the product list.
 - Cards, row lists, framed sections and badge titles as block styles and

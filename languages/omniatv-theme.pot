@@ -3354,3 +3354,15 @@ msgstr ""
 msgctxt "block description"
 msgid "A form for visitors to ask for a copy or the deletion of their personal data. Turn it on in Theme settings → Cookies."
 msgstr ""
+
+#: inc/author-credit.php
+msgid "Main author"
+msgstr ""
+
+#: inc/author-credit.php
+msgid "Credit the article’s main author, not the account that uploaded it"
+msgstr ""
+
+#: inc/author-credit.php
+msgid "For guest authors (Molongui Authorship): search engines and link previews (Yoast SEO) name the main author, and new forum topics (WP Discourse) are opened with the publishing username of that plugin, or the forum account of the main author if that is a user."
+msgstr ""
