@@ -104,6 +104,7 @@ function otv_settings_table(): array {
 		'otv_sub_expire_first'      => $flag,
 		'otv_switch_plans'          => array( 'string', static fn( $lines ) => implode( "\n", array_map( static fn( $p, $product ) => $product . ' ' . implode( ' ', $p ), otv_switch_parse( (string) $lines ), array_keys( otv_switch_parse( (string) $lines ) ) ) ), '' ),
 		'otv_site_author_names'     => $flag,
+		'otv_credit_main_author'    => $flag,
 		/* In-app browser notice. */
 		'otv_inapp_banner'          => $flag,
 		'otv_inapp_account'         => $flag,
@@ -157,7 +158,7 @@ add_action(
 function otv_settings_tabs(): array {
 	return array(
 		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows', 'otv_popup_rows' ) ),
-		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_article_rows', 'otv_contributors_rows', 'otv_edit_button_rows' ) ),
+		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_author_credit_rows', 'otv_article_rows', 'otv_contributors_rows', 'otv_edit_button_rows' ) ),
 		'video'       => array( __( 'Video and embeds', 'omniatv-theme' ), array( 'otv_video_rows' ) ),
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
 		'forum'       => array( __( 'Forum', 'omniatv-theme' ), array( 'otv_forum_rows' ) ),
