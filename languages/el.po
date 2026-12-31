@@ -3326,3 +3326,15 @@ msgstr "Να εμφανίζεται ο κύριος συντάκτης του ά
 #: inc/author-credit.php
 msgid "For guest authors (Molongui Authorship): search engines and link previews (Yoast SEO) name the main author, and new forum topics (WP Discourse) are opened with the publishing username of that plugin, or the forum account of the main author if that is a user."
 msgstr "Για guest authors (Molongui Authorship): οι μηχανές αναζήτησης και οι προεπισκοπήσεις συνδέσμων (Yoast SEO) γράφουν τον κύριο συντάκτη, και τα νέα θέματα στο forum (WP Discourse) ανοίγουν με τον «publishing username» εκείνου του plugin, ή με τον λογαριασμό forum του κύριου συντάκτη αν είναι χρήστης."
+
+#: inc/settings.php
+msgid "Live programme subtitles"
+msgstr "Υπότιτλοι ζωντανού προγράμματος"
+
+#: inc/settings.php
+msgid "No subtitles on the video preview"
+msgstr "Χωρίς υπότιτλους στην προεπισκόπηση του βίντεο"
+
+#: inc/settings.php
+msgid "The preview is muted, so it shows the video’s subtitles when it has any, in the page’s language if possible."
+msgstr "Η προεπισκόπηση παίζει χωρίς ήχο, οπότε δείχνει τους υπότιτλους του βίντεο όταν υπάρχουν, κατά προτίμηση στη γλώσσα της σελίδας."

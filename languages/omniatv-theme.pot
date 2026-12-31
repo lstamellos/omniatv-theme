@@ -3366,3 +3366,15 @@ msgstr ""
 #: inc/author-credit.php
 msgid "For guest authors (Molongui Authorship): search engines and link previews (Yoast SEO) name the main author, and new forum topics (WP Discourse) are opened with the publishing username of that plugin, or the forum account of the main author if that is a user."
 msgstr ""
+
+#: inc/settings.php
+msgid "Live programme subtitles"
+msgstr ""
+
+#: inc/settings.php
+msgid "No subtitles on the video preview"
+msgstr ""
+
+#: inc/settings.php
+msgid "The preview is muted, so it shows the video’s subtitles when it has any, in the page’s language if possible."
+msgstr ""

@@ -37,6 +37,7 @@ function otv_settings_table(): array {
 		'otv_peertube_url'          => $url,
 		'otv_stream_status_url'     => $url,
 		'otv_stream_page_url'       => $url,
+		'otv_stream_no_subtitles'   => $flag,
 		'otv_feed_media'            => $flag,
 		/* Statistics and site behaviour. */
 		'otv_matomo_site_id'        => $id,
@@ -302,6 +303,13 @@ function otv_video_rows(): void {
 		<td>
 			<input id="otv-stream-status" type="url" name="otv_stream_status_url" class="regular-text" placeholder="https://peertube.example/plugins/linear-tv/router/status" value="<?php echo esc_attr( (string) get_option( 'otv_stream_status_url', '' ) ); ?>">
 			<p class="description"><?php esc_html_e( 'Public status address of the PeerTube Linear TV plugin. A card that links to the video platform (see “Video platform address”) then plays a muted preview of the programme, and so does the “Live programme card” block.', 'omniatv-theme' ); ?></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><?php esc_html_e( 'Live programme subtitles', 'omniatv-theme' ); ?></th>
+		<td>
+			<label><input type="checkbox" name="otv_stream_no_subtitles" value="1" <?php checked( (bool) get_option( 'otv_stream_no_subtitles' ) ); ?>> <?php esc_html_e( 'No subtitles on the video preview', 'omniatv-theme' ); ?></label>
+			<p class="description"><?php esc_html_e( 'The preview is muted, so it shows the video’s subtitles when it has any, in the page’s language if possible.', 'omniatv-theme' ); ?></p>
 		</td>
 	</tr>
 	<tr>

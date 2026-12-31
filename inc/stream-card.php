@@ -8,8 +8,8 @@
  * fixed video / live. Nothing is loaded until the card is visible; the picture
  * stays when the preview fails or the visitor asks to save data.
  *
- * Site settings (Appearance → Theme settings): options otv_stream_status_url
- * and otv_stream_page_url.
+ * Site settings (Appearance → Theme settings): options otv_stream_status_url,
+ * otv_stream_page_url and otv_stream_no_subtitles.
  * Filter otv_stream_card_atts changes the settings of a card before it is printed.
  *
  * @package omniatv-theme
@@ -82,10 +82,11 @@ function otv_stream_card_html( array $atts, string $fallback = '', string $body_
 	$data = '';
 	if ( $can_play ) {
 		$data = sprintf(
-			' data-instance="%s" data-status="%s" data-video="%s"',
+			' data-instance="%s" data-status="%s" data-video="%s" data-subtitles="%s"',
 			esc_attr( $instance ),
 			esc_attr( $status ),
-			esc_attr( $video )
+			esc_attr( $video ),
+			get_option( 'otv_stream_no_subtitles' ) ? '' : '1'
 		);
 	}
 
