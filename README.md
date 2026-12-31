@@ -11,6 +11,9 @@ works on any WordPress site.
   load on click (lightweight facade). Video posts get a play icon on cards.
   When a post has a video and no featured image, the video thumbnail is
   downloaded and used.
+- **Live programme card** (off until a status address is set, with the
+  PeerTube Linear TV plugin): a muted preview of what is on, the size of an
+  article card, with the video's subtitles when it has any.
 - **Embeds**: links to the Fediverse instances you allow (PeerTube, Mastodon and
   others) become players and post cards, and YouTube embeds use the
   privacy-enhanced address. Optional featured image and subtitle in feeds.
