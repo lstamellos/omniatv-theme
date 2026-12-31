@@ -53,6 +53,7 @@ require_once OTV_DIR . '/inc/site-options.php';
 require_once OTV_DIR . '/inc/forum-topic.php';
 require_once OTV_DIR . '/inc/forum-comments.php';
 require_once OTV_DIR . '/inc/forum-reply.php';
+require_once OTV_DIR . '/inc/forum-language.php';
 require_once OTV_DIR . '/inc/subscription-form.php';
 require_once OTV_DIR . '/inc/subscription-frequency.php';
 require_once OTV_DIR . '/inc/subscription-cart.php';
