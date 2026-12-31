@@ -270,7 +270,8 @@ function otv_account_service_links(): array {
 	if ( '' !== $discourse ) {
 		$links[] = array(
 			'label'    => __( 'Community forum', 'omniatv-theme' ),
-			'url'      => $discourse,
+			// In the site's language, where the network has sites in several.
+			'url'      => otv_forum_link_lang() ? add_query_arg( 'tl', otv_forum_link_lang(), trailingslashit( $discourse ) ) : $discourse,
 			'fallback' => 'forum',
 		);
 	}
