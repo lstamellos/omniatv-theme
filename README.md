@@ -28,6 +28,11 @@ works on any WordPress site.
 - **Forum reply form** (off by default, with WP Discourse): signed-in readers
   reply to the article's topic from the page, with a quote of the comment they
   answer. Optional featured image on new topics.
+- **Checks before publishing** (off by default): title length, featured image
+  (also its width and caption), minimum categories and tags, categories not
+  allowed. Each one off, a warning or required, listed to the writer in the
+  block editor; while something required is missing the article cannot be
+  published or updated. Drafts can always be saved.
 - **Contributors** (off by default): a box in the post editor to name who
   else worked on an article and as what; they are listed at its end, users with
   their picture and author page.
