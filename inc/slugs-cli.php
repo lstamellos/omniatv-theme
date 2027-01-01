@@ -124,7 +124,13 @@ function otv_slug_author_path( string $nicename ): string {
 
 /** A 301 in Redirection; 0 when the address already has one. */
 function otv_slug_add_redirect( string $from, string $to, int $group ): int {
-	if ( strlen( $from ) < 2 || $from === $to || Red_Item::get_for_matched_url( $from ) ) {
+	global $wpdb;
+	if ( strlen( $from ) < 2 || $from === $to ) {
+		return 0;
+	}
+	// Not Red_Item::get_for_matched_url(): it also returns every regex rule.
+	$match = new Red_Url_Match( $from );
+	if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}redirection_items WHERE match_url = %s LIMIT 1", $match->get_url() ) ) ) { // phpcs:ignore WordPress.DB
 		return 0;
 	}
 	$item = Red_Item::create(
