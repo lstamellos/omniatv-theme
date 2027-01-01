@@ -556,6 +556,13 @@ body :is(.otv-header__aside, .otv-tfooter__social) .wp-block-social-links .wp-so
 	.otv-tfooter__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Information at the bottom of the footer (a widget area): ownership, licence. */
+.otv-tfooter .otv-tfooter__info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px 32px; align-items: start; max-width: var(--wp--style--global--wide-size, 1392px); margin: 28px auto 0; padding-top: 24px; border-top: 1px solid var(--ot-line); color: var(--ot-muted); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+body .otv-tfooter__info .otv-widget { min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.otv-tfooter__info .otv-widget > * { margin-block: 0 10px; }
+.otv-tfooter__info img { display: inline-block; max-width: 100%; height: auto; vertical-align: middle; }
+.otv-tfooter .otv-tfooter__info a { display: inline; padding: 0; text-decoration: underline; }
+
 /* Header, front page and footer share the theme's wide width, so their edges line up. */
 .otv-header--tiles .otv-header__inner,
 .otv-header--tiles .otv-header__topics,

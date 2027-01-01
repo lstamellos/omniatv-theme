@@ -1201,6 +1201,14 @@ msgstr "Μετά το κείμενο του άρθρου"
 msgid "Shown on articles, after the text and before the share buttons."
 msgstr "Εμφανίζεται στα άρθρα, μετά το κείμενο και πριν από τα κουμπιά κοινοποίησης."
 
+#: inc/widgets.php:26
+msgid "Footer information"
+msgstr "Πληροφορίες υποσέλιδου"
+
+#: inc/widgets.php:26
+msgid "Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content."
+msgstr "Εμφανίζεται στο κάτω μέρος του υποσέλιδου, κάθε μπλοκ σε δική του στήλη. Προορίζεται για την ιδιοκτησία, τους αριθμούς μητρώου και την άδεια χρήσης του περιεχομένου."
+
 #: inc/widgets.php:25
 msgid "Social icons (header and footer)"
 msgstr "Εικονίδια κοινωνικών δικτύων (κεφαλίδα και υποσέλιδο)"

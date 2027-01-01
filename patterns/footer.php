@@ -24,6 +24,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:omniatv/menu {"location":"footer-legal","variant":"vertical","depth":1} /-->
 </div>
 <!-- /wp:group -->
+<!-- wp:omniatv/sidebar {"sidebar":"otv-footer-info","className":"otv-tfooter__info"} /-->
 <!-- wp:omniatv/color-scheme-toggle {"floating":true} /-->
 <!-- wp:omniatv/back-to-top /-->
 </footer>
