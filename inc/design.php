@@ -163,25 +163,42 @@ add_filter(
 );
 
 /**
- * Width and height of the light logo, when it is in the media library. Finding
- * it by its address costs a query, so the answer is kept until the address changes.
+ * Width and height of the light logo. An SVG is read from its file (WordPress
+ * keeps no size for it, and on a network the file may be the main site's),
+ * other pictures from the media library. Kept until the address changes.
  *
  * @return float[] Empty when unknown.
  */
 function otv_logo_light_size( string $url ): array {
-	$kept = get_option( 'otv_logo_light_shape' );
+	$kept = get_option( 'otv_logo_light_dims' );
 	if ( is_array( $kept ) && ( $kept['url'] ?? '' ) === $url ) {
 		return $kept['size'];
 	}
-	$id   = attachment_url_to_postid( $url );
-	$meta = $id ? wp_get_attachment_metadata( $id ) : false;
-	$size = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? array( (float) $meta['width'], (float) $meta['height'] ) : array();
-	// WordPress keeps no size for an SVG file: its viewBox has the shape.
-	if ( ! $size && $id && 'image/svg+xml' === get_post_mime_type( $id ) ) {
-		$size = otv_svg_size( (string) get_attached_file( $id ) );
+	$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+	if ( str_ends_with( strtolower( $path ), '.svg' ) ) {
+		$size = otv_svg_size( otv_content_file( $path ) );
+	} else {
+		$id   = attachment_url_to_postid( $url );
+		$meta = $id ? wp_get_attachment_metadata( $id ) : false;
+		$size = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? array( (float) $meta['width'], (float) $meta['height'] ) : array();
 	}
-	update_option( 'otv_logo_light_shape', array( 'url' => $url, 'size' => $size ), true );
+	update_option( 'otv_logo_light_dims', array( 'url' => $url, 'size' => $size ), true );
 	return $size;
+}
+
+/** The file behind an address path inside wp-content, or an empty string. */
+function otv_content_file( string $path ): string {
+	$base = (string) wp_parse_url( content_url( '/' ), PHP_URL_PATH );
+	$at   = strpos( $path, '/' . basename( WP_CONTENT_DIR ) . '/' );
+	if ( 0 === strpos( $path, $base ) ) {
+		$rest = substr( $path, strlen( $base ) );
+	} elseif ( false !== $at ) { // A site under a folder of the network.
+		$rest = substr( $path, $at + strlen( basename( WP_CONTENT_DIR ) ) + 2 );
+	} else {
+		return '';
+	}
+	$file = realpath( WP_CONTENT_DIR . '/' . rawurldecode( $rest ) );
+	return $file && str_starts_with( wp_normalize_path( $file ), trailingslashit( wp_normalize_path( (string) realpath( WP_CONTENT_DIR ) ) ) ) ? $file : '';
 }
 
 /** @return float[] Width and height of an SVG file's viewBox, empty when it has none. */
