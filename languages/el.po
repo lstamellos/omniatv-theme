@@ -3427,3 +3427,15 @@ msgstr "Το ίδιο άρθρο σε άλλη γλώσσα"
 #: assets/js/editor-translation.js
 msgid "Its address. Leave empty if the article exists in one language only. The other article gets the link back when you save."
 msgstr "Η διεύθυνσή του. Αφήστε το κενό αν το άρθρο υπάρχει σε μία μόνο γλώσσα. Με την αποθήκευση, το άλλο άρθρο συνδέεται αυτόματα με αυτό."
+
+#: inc/seo.php
+msgid "Picture descriptions"
+msgstr "Περιγραφές εικόνων"
+
+#: inc/seo.php
+msgid "Describe pictures that have no alternative text"
+msgstr "Περιγραφή στις εικόνες χωρίς εναλλακτικό κείμενο"
+
+#: inc/seo.php
+msgid "In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library."
+msgstr "Σε ένα άρθρο, η εικόνα αυτή περιγράφεται με τη λεζάντα της, αλλιώς με τον τίτλο του άρθρου. Δεν αποθηκεύεται κάτι στη βιβλιοθήκη πολυμέσων."

@@ -3467,3 +3467,15 @@ msgstr ""
 #: assets/js/editor-translation.js
 msgid "Its address. Leave empty if the article exists in one language only. The other article gets the link back when you save."
 msgstr ""
+
+#: inc/seo.php
+msgid "Picture descriptions"
+msgstr ""
+
+#: inc/seo.php
+msgid "Describe pictures that have no alternative text"
+msgstr ""
+
+#: inc/seo.php
+msgid "In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library."
+msgstr ""

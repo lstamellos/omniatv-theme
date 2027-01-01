@@ -128,6 +128,7 @@ function otv_settings_table(): array {
 		'otv_hreflang'              => $flag,
 		'otv_home_h1'               => $flag,
 		'otv_category_addresses'    => $flag,
+		'otv_auto_alt'              => $flag,
 	);
 }
 
