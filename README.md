@@ -33,6 +33,8 @@ works on any WordPress site.
   allowed. Each one off, a warning or required, listed to the writer in the
   block editor; while something required is missing the article cannot be
   published or updated. Drafts can always be saved.
+- **Telegram, once** (off by default, with WP Telegram): saving a published
+  article again does not post it to the channels a second time.
 - **Contributors** (off by default): a box in the post editor to name who
   else worked on an article and as what; they are listed at its end, users with
   their picture and author page.

@@ -129,6 +129,8 @@ function otv_settings_table(): array {
 		'otv_home_h1'               => $flag,
 		'otv_category_addresses'    => $flag,
 		'otv_auto_alt'              => $flag,
+		/* WP Telegram (inc/telegram.php). */
+		'otv_telegram_once'         => $flag,
 		/* Checks before publishing (inc/checklist.php). */
 		'otv_checks'                => array( 'array', 'otv_checks_sanitize', array() ),
 	);
@@ -169,7 +171,7 @@ add_action(
 function otv_settings_tabs(): array {
 	return array(
 		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows', 'otv_popup_rows' ) ),
-		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_author_credit_rows', 'otv_article_rows', 'otv_checklist_rows', 'otv_contributors_rows', 'otv_edit_button_rows' ) ),
+		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_author_credit_rows', 'otv_article_rows', 'otv_checklist_rows', 'otv_telegram_rows', 'otv_contributors_rows', 'otv_edit_button_rows' ) ),
 		'seo'         => array( __( 'Search engines', 'omniatv-theme' ), array( 'otv_seo_rows' ) ),
 		'video'       => array( __( 'Video and embeds', 'omniatv-theme' ), array( 'otv_video_rows' ) ),
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
