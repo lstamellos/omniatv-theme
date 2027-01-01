@@ -315,7 +315,7 @@ function otv_stories_render( array $a ): string {
 				)
 			);
 			$big = '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
-				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
+				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() && ! get_option( 'otv_home_h1' ) ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
 				. '<span class="otv-st__meta">' . esc_html( implode( ' · ', $meta ) ) . '</span></span></a>';
 			$rest = '';
 			foreach ( array_slice( $posts, 1 ) as $other ) {

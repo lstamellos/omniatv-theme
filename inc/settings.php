@@ -121,6 +121,13 @@ function otv_settings_table(): array {
 			'external',
 		),
 		'otv_inapp_icon_id'         => $id,
+		/* Search engines. */
+		'otv_news_sitemap'          => $flag,
+		'otv_news_name'             => $text,
+		'otv_video_seo'             => $flag,
+		'otv_hreflang'              => $flag,
+		'otv_home_h1'               => $flag,
+		'otv_category_addresses'    => $flag,
 	);
 }
 
@@ -160,6 +167,7 @@ function otv_settings_tabs(): array {
 	return array(
 		'home'        => array( __( 'Look and front page', 'omniatv-theme' ), array( 'otv_design_rows', 'otv_posts_page_rows', 'otv_pagination_rows', 'otv_popup_rows' ) ),
 		'articles'    => array( __( 'Articles', 'omniatv-theme' ), array( 'otv_feed_reading_rows', 'otv_author_names_rows', 'otv_author_credit_rows', 'otv_article_rows', 'otv_contributors_rows', 'otv_edit_button_rows' ) ),
+		'seo'         => array( __( 'Search engines', 'omniatv-theme' ), array( 'otv_seo_rows' ) ),
 		'video'       => array( __( 'Video and embeds', 'omniatv-theme' ), array( 'otv_video_rows' ) ),
 		'share'       => array( __( 'Share buttons', 'omniatv-theme' ), array() ),
 		'forum'       => array( __( 'Forum', 'omniatv-theme' ), array( 'otv_forum_rows' ) ),
