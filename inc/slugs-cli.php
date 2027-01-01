@@ -91,6 +91,60 @@ function otv_slug_addresses( array $plan ): array {
 	return $urls;
 }
 
+/** Users of the network with Greek nicenames. */
+function otv_slug_users(): array {
+	global $wpdb;
+	return array_values( array_filter( $wpdb->get_results( "SELECT ID, user_nicename, display_name FROM $wpdb->users" ), static fn( $user ) => otv_has_greek( $user->user_nicename ) ) ); // phpcs:ignore WordPress.DB
+}
+
+/** A nicename no other user has. */
+function otv_slug_free_nicename( string $slug, int $user_id ): string {
+	$free = $slug;
+	for ( $i = 2; ( $other = get_user_by( 'slug', $free ) ) && $other->ID !== $user_id; $i++ ) { // phpcs:ignore WordPress.CodeAnalysis.AssignmentInCondition
+		$free = rtrim( substr( $slug, 0, 49 - strlen( (string) $i ) ), '-' ) . "-$i";
+	}
+	return $free;
+}
+
+function otv_slug_write_user( int $id, string $nicename ): void {
+	global $wpdb;
+	$user = get_userdata( $id );
+	$wpdb->update( $wpdb->users, array( 'user_nicename' => $nicename ), array( 'ID' => $id ) );
+	if ( $user ) {
+		clean_user_cache( $user );
+	}
+}
+
+/** The path of an author page of this site, built without other plugins' filters. */
+function otv_slug_author_path( string $nicename ): string {
+	global $wp_rewrite;
+	$struct = (string) $wp_rewrite->get_author_permastruct();
+	return '' === $struct ? '' : (string) wp_parse_url( home_url( user_trailingslashit( str_replace( '%author%', $nicename, $struct ) ) ), PHP_URL_PATH );
+}
+
+/** A 301 in Redirection; 0 when the address already has one. */
+function otv_slug_add_redirect( string $from, string $to, int $group ): int {
+	if ( strlen( $from ) < 2 || $from === $to || Red_Item::get_for_matched_url( $from ) ) {
+		return 0;
+	}
+	$item = Red_Item::create(
+		array(
+			'url'         => $from,
+			'action_data' => array( 'url' => $to ),
+			'action_type' => 'url',
+			'action_code' => 301,
+			'match_type'  => 'url',
+			'match_data'  => array( 'source' => array( 'flag_trailing' => true, 'flag_case' => true ) ),
+			'group_id'    => $group,
+		)
+	);
+	if ( is_wp_error( $item ) ) {
+		WP_CLI::warning( "No redirect for $from: " . $item->get_error_message() );
+		return 0;
+	}
+	return (int) $item->get_id();
+}
+
 function otv_slug_write_post( int $id, string $slug ): void {
 	global $wpdb;
 	$wpdb->update( $wpdb->posts, array( 'post_name' => $slug ), array( 'ID' => $id ) );
@@ -116,7 +170,11 @@ function otv_slug_redirect_group(): int {
 }
 
 /**
- * Converts the Greek slugs of posts and terms to Latin ones.
+ * Converts the Greek slugs of posts, terms and authors to Latin ones.
+ *
+ * Posts and terms are those of the site of --url. Authors are converted once
+ * for the network; run the command for every site, so each gets their
+ * redirects.
  *
  * Without --apply or --rollback nothing is changed: the changes are listed.
  *
@@ -154,7 +212,8 @@ function otv_slug_command( $args, $assoc_args ): void {
 	}
 
 	$plan = otv_slug_plan();
-	WP_CLI::log( sprintf( '%d posts and %d terms have Greek slugs.', count( $plan['posts'] ), count( $plan['terms'] ) ) );
+	$users = otv_slug_users();
+	WP_CLI::log( sprintf( '%d posts, %d terms and %d authors have Greek slugs.', count( $plan['posts'] ), count( $plan['terms'] ), count( $users ) ) );
 
 	if ( ! $apply ) {
 		$list = array();
@@ -164,13 +223,17 @@ function otv_slug_command( $args, $assoc_args ): void {
 		foreach ( $plan['terms'] as $id => $row ) {
 			$list[] = array( 'kind' => $row->taxonomy, 'id' => $id, 'old' => rawurldecode( $row->slug ), 'new' => otv_latin_slug( $row->slug, $row->name ) );
 		}
+		foreach ( $users as $user ) {
+			$list[] = array( 'kind' => 'author', 'id' => (int) $user->ID, 'old' => rawurldecode( $user->user_nicename ), 'new' => otv_latin_nicename( $user->user_nicename, $user->display_name ) );
+		}
 		if ( $list ) {
 			\WP_CLI\Utils\format_items( 'csv', $list, array( 'kind', 'id', 'old', 'new' ) );
 		}
 		WP_CLI::success( 'Nothing was changed. Add --apply to convert (a final "-2" may be added where a slug is taken).' );
 		return;
 	}
-	if ( ! $plan['posts'] && ! $plan['terms'] ) {
+	$converted = get_users( array( 'blog_id' => 0, 'meta_key' => OTV_OLD_SLUG_META, 'fields' => 'ID' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( ! $plan['posts'] && ! $plan['terms'] && ! $users && ! ( $converted && $redirects ) ) {
 		WP_CLI::success( 'Nothing to convert.' );
 		return;
 	}
@@ -215,34 +278,42 @@ function otv_slug_command( $args, $assoc_args ): void {
 		}
 	}
 
+	foreach ( $users as $user ) {
+		$id   = (int) $user->ID;
+		$slug = otv_slug_free_nicename( otv_latin_nicename( $user->user_nicename, $user->display_name ), $id );
+		if ( $slug === $user->user_nicename ) {
+			continue;
+		}
+		$write( array( 'user', $id, '', $user->user_nicename, $slug ) );
+		add_user_meta( $id, OTV_OLD_SLUG_META, $user->user_nicename );
+		otv_slug_write_user( $id, $slug );
+		$converted[] = $id;
+	}
+
 	$added = 0;
 	if ( $redirects ) {
 		$after = otv_slug_addresses( $plan );
 		$group = otv_slug_redirect_group();
+		$redirect = static function ( string $from, string $to ) use ( $group, $write, &$added ) {
+			$id = otv_slug_add_redirect( $from, $to, $group );
+			if ( $id ) {
+				$write( array( 'redirect', $id, '', $from, $to ) );
+				++$added;
+			}
+		};
 		foreach ( $before as $key => $old ) {
-			$new  = $after[ $key ] ?? '';
-			$path = (string) wp_parse_url( $old, PHP_URL_PATH );
+			$new = $after[ $key ] ?? '';
 			// An address with a query (?p=1) does not contain the slug.
-			if ( '' === $new || $new === $old || strlen( $path ) < 2 ) {
-				continue;
+			if ( '' !== $new && $new !== $old ) {
+				$redirect( (string) wp_parse_url( $old, PHP_URL_PATH ), (string) wp_parse_url( $new, PHP_URL_PATH ) );
 			}
-			$item = Red_Item::create(
-				array(
-					'url'         => $path,
-					'action_data' => array( 'url' => (string) wp_parse_url( $new, PHP_URL_PATH ) ),
-					'action_type' => 'url',
-					'action_code' => 301,
-					'match_type'  => 'url',
-					'match_data'  => array( 'source' => array( 'flag_trailing' => true, 'flag_case' => true ) ),
-					'group_id'    => $group,
-				)
-			);
-			if ( is_wp_error( $item ) ) {
-				WP_CLI::warning( "No redirect for $key: " . $item->get_error_message() );
-				continue;
+		}
+		// Also the authors converted by a run for another site.
+		foreach ( array_unique( array_map( 'intval', $converted ) ) as $id ) {
+			$user = get_userdata( $id );
+			foreach ( $user ? get_user_meta( $id, OTV_OLD_SLUG_META ) : array() as $old ) {
+				$redirect( otv_slug_author_path( (string) $old ), otv_slug_author_path( $user->user_nicename ) );
 			}
-			$write( array( 'redirect', $item->get_id(), '', $old, $new ) );
-			++$added;
 		}
 	}
 	fclose( $log ); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -272,6 +343,13 @@ function otv_slug_rollback( string $file ): void {
 			}
 			otv_slug_write_term( $id, $type, $old );
 			delete_term_meta( $id, OTV_OLD_SLUG_META, $old );
+		} elseif ( 'user' === $kind ) {
+			$user = get_userdata( $id );
+			if ( ! $user || $user->user_nicename !== $new ) {
+				continue;
+			}
+			otv_slug_write_user( $id, $old );
+			delete_user_meta( $id, OTV_OLD_SLUG_META, $old );
 		} elseif ( 'meta' === $kind ) {
 			$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $old ), array( 'meta_id' => $id ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		} elseif ( 'redirect' === $kind && class_exists( 'Red_Item' ) ) {

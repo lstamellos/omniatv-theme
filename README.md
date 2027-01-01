@@ -110,8 +110,8 @@ works on any WordPress site.
   CSS for `wp-login.php`.
 - **Send no email** (off by default): stops all mail of the site, the
   Newsletter plugin's included (queued newsletters wait).
-- **Latin addresses** (off until set): Greek slugs of posts, pages, media and
-  terms are saved in Latin characters. `wp otv latin-slugs` lists what would
+- **Latin addresses** (off until set): Greek slugs of posts, pages, media,
+  terms and authors are saved in Latin characters. `wp otv latin-slugs` lists what would
   change among the existing ones, and with `--apply` converts them, adds 301
   redirects to the Redirection plugin and writes a file that `--rollback` reads.
 - **Search engines** (each off until set): a news sitemap of the last two days

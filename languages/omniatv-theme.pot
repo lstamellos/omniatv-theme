@@ -3592,7 +3592,7 @@ msgid "Write Greek addresses in Latin characters"
 msgstr ""
 
 #: inc/slugs.php
-msgid "For posts and terms saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects."
+msgid "For posts, terms and authors saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects."
 msgstr ""
 
 #: inc/slugs.php

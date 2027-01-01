@@ -1,6 +1,6 @@
 <?php
 /**
- * Latin addresses: Greek slugs of posts and terms are written in Latin
+ * Latin addresses: Greek slugs of posts, terms and authors are written in Latin
  * characters when they are saved (setting, off by default), and the WP-CLI
  * command `wp otv latin-slugs` converts the ones already there.
  *
@@ -175,6 +175,61 @@ add_filter( 'wp_insert_term_data', static fn( $data, $taxonomy, $args ) => otv_l
 add_filter( 'wp_update_term_data', static fn( $data, $term_id, $taxonomy, $args ) => otv_latin_term_data( $data, $taxonomy, (int) $term_id, (array) $args ), 20, 4 );
 
 /*
+ * Authors. A user's address is the same on every site of a network.
+ */
+
+/** A nicename is 50 characters at most. */
+function otv_latin_nicename( string $nicename, string $display_name = '' ): string {
+	// A longer encoded name was cut to fit: take the whole name instead.
+	if ( strlen( $nicename ) >= 44 && str_contains( $nicename, '%' ) && '' !== $display_name ) {
+		$nicename = $display_name;
+	}
+	return rtrim( substr( otv_latin_slug( $nicename ), 0, 50 ), '-' );
+}
+
+add_filter(
+	'pre_user_nicename',
+	static fn( $nicename ) => get_option( 'otv_latin_slugs' ) && otv_has_greek( (string) $nicename ) ? otv_latin_nicename( (string) $nicename ) : $nicename,
+	20
+);
+
+/* A user saved again gets a new address: keep the old one. */
+add_action(
+	'profile_update',
+	static function ( $user_id, $old ) {
+		$now = get_userdata( $user_id );
+		if ( $now && $now->user_nicename !== $old->user_nicename && otv_has_greek( $old->user_nicename ) ) {
+			add_user_meta( $user_id, OTV_OLD_SLUG_META, $old->user_nicename );
+		}
+	},
+	10,
+	2
+);
+
+add_action(
+	'template_redirect',
+	static function () {
+		$name = is_404() || ( is_feed() && ! get_queried_object() ) ? (string) get_query_var( 'author_name' ) : '';
+		if ( '' === $name ) {
+			return;
+		}
+		$old = sanitize_title_with_dashes( rawurldecode( $name ), '', 'save' );
+		// blog_id 0: any user of the network, as the address was theirs everywhere.
+		$users = otv_has_greek( $old ) ? get_users( array( 'blog_id' => 0, 'number' => 1, 'meta_key' => OTV_OLD_SLUG_META, 'meta_value' => $old ) ) : array(); // phpcs:ignore WordPress.DB.SlowDBQuery
+		if ( ! $users ) {
+			return;
+		}
+		$link = get_query_var( 'feed' ) ? get_author_feed_link( $users[0]->ID ) : get_author_posts_url( $users[0]->ID, $users[0]->user_nicename );
+		if ( ! get_query_var( 'feed' ) && get_query_var( 'paged' ) > 1 ) {
+			$link = user_trailingslashit( trailingslashit( $link ) . $GLOBALS['wp_rewrite']->pagination_base . '/' . (int) get_query_var( 'paged' ), 'paged' );
+		}
+		wp_safe_redirect( $link, 301 );
+		exit;
+	},
+	1
+);
+
+/*
  * Old term addresses. Posts are covered by WordPress itself (_wp_old_slug and
  * the post id in the address); terms are not, and their pages and feeds are
  * more addresses than a list of redirects can name.
@@ -225,7 +280,7 @@ function otv_slug_rows(): void {
 		<th scope="row"><?php esc_html_e( 'Latin addresses', 'omniatv-theme' ); ?></th>
 		<td>
 			<label><input type="checkbox" name="otv_latin_slugs" value="1" <?php checked( (bool) get_option( 'otv_latin_slugs' ) ); ?>> <?php esc_html_e( 'Write Greek addresses in Latin characters', 'omniatv-theme' ); ?></label>
-			<p class="description"><?php esc_html_e( 'For posts and terms saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects.', 'omniatv-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'For posts, terms and authors saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects.', 'omniatv-theme' ); ?></p>
 			<label><input type="checkbox" name="otv_latin_diphthongs" value="1" <?php checked( (bool) get_option( 'otv_latin_diphthongs' ) ); ?>> <?php esc_html_e( 'Write diphthongs by their sound (ου as ou, μπ as b) instead of letter by letter', 'omniatv-theme' ); ?></label>
 		</td>
 	</tr>

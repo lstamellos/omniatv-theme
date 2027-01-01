@@ -3552,8 +3552,8 @@ msgid "Write Greek addresses in Latin characters"
 msgstr "Οι ελληνικές διευθύνσεις γράφονται με λατινικούς χαρακτήρες"
 
 #: inc/slugs.php
-msgid "For posts and terms saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects."
-msgstr "Για όσα άρθρα και όρους αποθηκεύονται από εδώ και πέρα. Όσα υπάρχουν ήδη μετατρέπονται με την εντολή «wp otv latin-slugs», που προσθέτει και ανακατευθύνσεις."
+msgid "For posts, terms and authors saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects."
+msgstr "Για όσα άρθρα, όρους και συγγραφείς αποθηκεύονται από εδώ και πέρα. Όσα υπάρχουν ήδη μετατρέπονται με την εντολή «wp otv latin-slugs», που προσθέτει και ανακατευθύνσεις."
 
 #: inc/slugs.php
 msgid "Write diphthongs by their sound (ου as ou, μπ as b) instead of letter by letter"
