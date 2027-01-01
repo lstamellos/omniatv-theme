@@ -162,6 +162,24 @@ add_filter(
 	20
 );
 
+/**
+ * Width and height of the light logo, when it is in the media library. Finding
+ * it by its address costs a query, so the answer is kept until the address changes.
+ *
+ * @return int[] Empty when unknown.
+ */
+function otv_logo_light_size( string $url ): array {
+	$kept = get_option( 'otv_logo_light_size' );
+	if ( is_array( $kept ) && ( $kept['url'] ?? '' ) === $url ) {
+		return $kept['size'];
+	}
+	$id   = attachment_url_to_postid( $url );
+	$meta = $id ? wp_get_attachment_metadata( $id ) : false;
+	$size = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? array( (int) $meta['width'], (int) $meta['height'] ) : array();
+	update_option( 'otv_logo_light_size', array( 'url' => $url, 'size' => $size ), true );
+	return $size;
+}
+
 /*
  * A logo made for a dark header may not show on the new light one: the setting
  * adds a second picture, used in the light color scheme.
@@ -179,6 +197,11 @@ add_filter(
 				$dark  = preg_replace( '/class="/', 'class="otv-logo-dark ', $m[0], 1 );
 				$image = preg_replace( '/\s(?:srcset|sizes|height)="[^"]*"/', '', $m[0] );
 				$image = preg_replace( '/\ssrc="[^"]*"/', ' src="' . esc_url( $light ) . '"', $image, 1 );
+				// The height that keeps this picture's shape, so that its room is there before it loads.
+				$size = otv_logo_light_size( $light );
+				if ( $size && preg_match( '/\swidth="(\d+)"/', $image, $w ) ) {
+					$image = preg_replace( '/<img\b/', '<img height="' . (int) round( $w[1] * $size[1] / $size[0] ) . '"', $image, 1 );
+				}
 				return preg_replace( '/class="/', 'class="otv-logo-light ', $image, 1 ) . $dark;
 			},
 			$html,
