@@ -215,7 +215,17 @@ add_action(
 		}
 		$old = sanitize_title_with_dashes( rawurldecode( $name ), '', 'save' );
 		// blog_id 0: any user of the network, as the address was theirs everywhere.
-		$users = otv_has_greek( $old ) ? get_users( array( 'blog_id' => 0, 'number' => 1, 'meta_key' => OTV_OLD_SLUG_META, 'meta_value' => $old ) ) : array(); // phpcs:ignore WordPress.DB.SlowDBQuery
+		// Old nicenames may be stored as typed (capitals, spaces): compare them
+		// in the form the request has.
+		$users = array();
+		foreach ( otv_has_greek( $old ) ? get_users( array( 'blog_id' => 0, 'meta_key' => OTV_OLD_SLUG_META ) ) : array() as $user ) { // phpcs:ignore WordPress.DB.SlowDBQuery
+			foreach ( get_user_meta( $user->ID, OTV_OLD_SLUG_META ) as $was ) {
+				if ( sanitize_title_with_dashes( (string) $was, '', 'save' ) === $old ) {
+					$users = array( $user );
+					break 2;
+				}
+			}
+		}
 		if ( ! $users ) {
 			return;
 		}
