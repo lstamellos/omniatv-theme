@@ -92,6 +92,15 @@ function otv_consent_gate_content( string $html ): string {
 		|| doing_filter( 'get_the_excerpt' ) || ! otv_consent_front() || otv_consent_skipped() || ! otv_consent_option( 'otv_consent_embeds' ) ) {
 		return $html;
 	}
+	/*
+	 * The gate fills the wrapper of a responsive embed, which has its size and
+	 * position from the embed block's style. Markup pasted without block
+	 * comments does not load that style, and the gate would cover the page.
+	 */
+	if ( false !== strpos( $html, 'wp-has-aspect-ratio' ) ) {
+		wp_enqueue_style( 'wp-block-embed' );
+	}
+
 	/* What is already inside a <template> stays as it is, so a second pass changes nothing. */
 	$parts = preg_split( '~(<template\b.*?</template>)~is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 	foreach ( $parts as $i => $part ) {
