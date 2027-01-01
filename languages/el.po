@@ -1920,6 +1920,7 @@ msgstr "Αρχική δημοσίευση:"
 msgid "Whole article in the forum topic"
 msgstr "Ολόκληρο το άρθρο στο θέμα του φόρουμ"
 
+#: inc/checklist.php:1
 #: inc/forum-topic.php
 msgid "Off"
 msgstr "Κλειστό"
@@ -3439,3 +3440,75 @@ msgstr "Περιγραφή στις εικόνες χωρίς εναλλακτι
 #: inc/seo.php
 msgid "In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library."
 msgstr "Σε ένα άρθρο, η εικόνα αυτή περιγράφεται με τη λεζάντα της, αλλιώς με τον τίτλο του άρθρου. Δεν αποθηκεύεται κάτι στη βιβλιοθήκη πολυμέσων."
+
+#: inc/checklist.php:1
+msgid "Title no longer than (characters)"
+msgstr "Τίτλος έως (χαρακτήρες)"
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Featured image"
+msgstr "Προβεβλημένη εικόνα"
+
+#: inc/checklist.php:1
+msgid "Featured image at least this wide (pixels)"
+msgstr "Προβεβλημένη εικόνα με πλάτος τουλάχιστον (pixel)"
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Caption on the featured image"
+msgstr "Λεζάντα στην προβεβλημένη εικόνα"
+
+#: inc/checklist.php:1
+msgid "Number of categories, at least"
+msgstr "Αριθμός κατηγοριών, τουλάχιστον"
+
+#: inc/checklist.php:1
+msgid "None of the categories ticked below"
+msgstr "Καμία από τις κατηγορίες που επιλέγονται παρακάτω"
+
+#: inc/checklist.php:1
+msgid "Number of tags, at least"
+msgstr "Αριθμός ετικετών, τουλάχιστον"
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Warning"
+msgstr "Προειδοποίηση"
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Required"
+msgstr "Υποχρεωτικό"
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Checks before publishing"
+msgstr "Έλεγχοι πριν τη δημοσίευση"
+
+#: inc/checklist.php:1
+msgid "Shown to the writer in the block editor. A warning only reminds; while something required is missing, the article cannot be published or updated. Drafts can always be saved."
+msgstr "Εμφανίζονται στον συντάκτη μέσα στον επεξεργαστή. Η προειδοποίηση απλώς υπενθυμίζει. Όσο λείπει κάτι υποχρεωτικό, το άρθρο δεν μπορεί να δημοσιευτεί ή να ενημερωθεί. Τα πρόχειρα αποθηκεύονται πάντα."
+
+#: assets/js/editor-checklist.js:1
+msgid "Title up to %1$d characters (now %2$d)"
+msgstr "Τίτλος έως %1$d χαρακτήρες (τώρα %2$d)"
+
+#: assets/js/editor-checklist.js:1
+msgid "Featured image at least %1$d pixels wide (now %2$d)"
+msgstr "Προβεβλημένη εικόνα με πλάτος τουλάχιστον %1$d pixel (τώρα %2$d)"
+
+#: assets/js/editor-checklist.js:1
+msgid "Categories: at least %d"
+msgstr "Κατηγορίες: τουλάχιστον %d"
+
+#: assets/js/editor-checklist.js:1
+msgid "Not in: %s"
+msgstr "Όχι στις κατηγορίες: %s"
+
+#: assets/js/editor-checklist.js:1
+msgid "Tags: at least %d"
+msgstr "Ετικέτες: τουλάχιστον %d"
+
+#: assets/js/editor-checklist.js:1
+msgid "Done"
+msgstr "Έγινε"
+
+#: assets/js/editor-checklist.js:1
+msgid "Not published. Still needed:"
+msgstr "Δεν δημοσιεύτηκε. Λείπουν ακόμη:"

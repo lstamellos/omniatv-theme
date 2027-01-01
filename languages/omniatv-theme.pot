@@ -1959,6 +1959,7 @@ msgstr ""
 msgid "Whole article in the forum topic"
 msgstr ""
 
+#: inc/checklist.php:1
 #: inc/forum-topic.php
 msgid "Off"
 msgstr ""
@@ -3478,4 +3479,76 @@ msgstr ""
 
 #: inc/seo.php
 msgid "In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library."
+msgstr ""
+
+#: inc/checklist.php:1
+msgid "Title no longer than (characters)"
+msgstr ""
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Featured image"
+msgstr ""
+
+#: inc/checklist.php:1
+msgid "Featured image at least this wide (pixels)"
+msgstr ""
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Caption on the featured image"
+msgstr ""
+
+#: inc/checklist.php:1
+msgid "Number of categories, at least"
+msgstr ""
+
+#: inc/checklist.php:1
+msgid "None of the categories ticked below"
+msgstr ""
+
+#: inc/checklist.php:1
+msgid "Number of tags, at least"
+msgstr ""
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Warning"
+msgstr ""
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Required"
+msgstr ""
+
+#: inc/checklist.php:1 assets/js/editor-checklist.js:1
+msgid "Checks before publishing"
+msgstr ""
+
+#: inc/checklist.php:1
+msgid "Shown to the writer in the block editor. A warning only reminds; while something required is missing, the article cannot be published or updated. Drafts can always be saved."
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Title up to %1$d characters (now %2$d)"
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Featured image at least %1$d pixels wide (now %2$d)"
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Categories: at least %d"
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Not in: %s"
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Tags: at least %d"
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Done"
+msgstr ""
+
+#: assets/js/editor-checklist.js:1
+msgid "Not published. Still needed:"
 msgstr ""
