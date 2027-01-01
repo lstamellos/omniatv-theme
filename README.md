@@ -102,6 +102,14 @@ works on any WordPress site.
   CSS for `wp-login.php`.
 - **Send no email** (off by default): stops all mail of the site, the
   Newsletter plugin's included (queued newsletters wait).
+- **Search engines** (each off until set): a news sitemap of the last two days
+  (`news-sitemap.xml`), video data and a video sitemap for featured videos,
+  `hreflang` links between an article and its translation on the same network
+  (only for articles linked in the editor), a front page heading for search
+  engines and screen readers, and old `/category/…` addresses sent to the
+  category instead of a guessed article, and pictures of an article that have
+  no alternative text described by their caption or the article title. With Yoast SEO the sitemaps join its
+  index.
 - The settings are under Appearance > Theme settings, grouped in tabs (look and
   front page, articles, video and embeds, share buttons, forum, WooCommerce,
   phones, statistics). Small site switches, all off until set:

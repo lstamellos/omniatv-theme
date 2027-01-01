@@ -3054,6 +3054,7 @@ msgid "Photos"
 msgstr ""
 
 #: inc/contributors.php
+#: assets/js/editor-translation.js
 msgid "Translation"
 msgstr ""
 
@@ -3385,4 +3386,96 @@ msgstr ""
 
 #: inc/settings.php
 msgid "The preview is muted, so it shows the video’s subtitles when it has any, in the page’s language if possible."
+msgstr ""
+
+#: inc/settings.php
+msgid "Search engines"
+msgstr ""
+
+#: inc/seo.php
+msgid "News sitemap"
+msgstr ""
+
+#: inc/seo.php
+msgid "Publish a news sitemap"
+msgstr ""
+
+#: inc/seo.php
+msgid "The articles of the last two days, at news-sitemap.xml, listed in the sitemap index."
+msgstr ""
+
+#: inc/seo.php
+msgid "Publication name"
+msgstr ""
+
+#: inc/seo.php
+msgid "As Google News shows it. Empty: the site title."
+msgstr ""
+
+#: inc/seo.php
+msgid "Videos"
+msgstr ""
+
+#: inc/seo.php
+msgid "Tell search engines about featured videos"
+msgstr ""
+
+#: inc/seo.php
+msgid "Adds video data to articles with a featured video and publishes video-sitemap.xml."
+msgstr ""
+
+#: inc/seo.php
+msgid "Translations"
+msgstr ""
+
+#: inc/seo.php
+msgid "Link an article with its translation"
+msgstr ""
+
+#: inc/seo.php
+msgid "Adds a field to the editor for the address of the same article in another language, on this site or another of the network. Only linked articles are marked as translations."
+msgstr ""
+
+#: inc/seo.php
+msgid "Front page heading"
+msgstr ""
+
+#: inc/seo.php
+msgid "Use the site title and tagline as the main heading"
+msgstr ""
+
+#: inc/seo.php
+msgid "Not visible on the page; read by search engines and screen readers."
+msgstr ""
+
+#: inc/seo.php
+msgid "Old category addresses"
+msgstr ""
+
+#: inc/seo.php
+msgid "Send them to the category"
+msgstr ""
+
+#: inc/seo.php
+msgid "An address under “category” that matches nothing goes to the category with that name, never to a guessed article."
+msgstr ""
+
+#: assets/js/editor-translation.js
+msgid "Same article in another language"
+msgstr ""
+
+#: assets/js/editor-translation.js
+msgid "Its address. Leave empty if the article exists in one language only. The other article gets the link back when you save."
+msgstr ""
+
+#: inc/seo.php
+msgid "Picture descriptions"
+msgstr ""
+
+#: inc/seo.php
+msgid "Describe pictures that have no alternative text"
+msgstr ""
+
+#: inc/seo.php
+msgid "In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library."
 msgstr ""

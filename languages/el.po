@@ -3015,6 +3015,7 @@ msgid "Photos"
 msgstr "Φωτογραφίες"
 
 #: inc/contributors.php
+#: assets/js/editor-translation.js
 msgid "Translation"
 msgstr "Μετάφραση"
 
@@ -3346,3 +3347,95 @@ msgstr "Χωρίς υπότιτλους στην προεπισκόπηση το
 #: inc/settings.php
 msgid "The preview is muted, so it shows the video’s subtitles when it has any, in the page’s language if possible."
 msgstr "Η προεπισκόπηση παίζει χωρίς ήχο, οπότε δείχνει τους υπότιτλους του βίντεο όταν υπάρχουν, κατά προτίμηση στη γλώσσα της σελίδας."
+
+#: inc/settings.php
+msgid "Search engines"
+msgstr "Μηχανές αναζήτησης"
+
+#: inc/seo.php
+msgid "News sitemap"
+msgstr "Χάρτης ειδήσεων (news sitemap)"
+
+#: inc/seo.php
+msgid "Publish a news sitemap"
+msgstr "Δημοσίευση news sitemap"
+
+#: inc/seo.php
+msgid "The articles of the last two days, at news-sitemap.xml, listed in the sitemap index."
+msgstr "Τα άρθρα των δύο τελευταίων ημερών, στο news-sitemap.xml, καταχωρισμένο στο ευρετήριο των sitemaps."
+
+#: inc/seo.php
+msgid "Publication name"
+msgstr "Όνομα έκδοσης"
+
+#: inc/seo.php
+msgid "As Google News shows it. Empty: the site title."
+msgstr "Όπως το εμφανίζει το Google News. Κενό: ο τίτλος του ιστότοπου."
+
+#: inc/seo.php
+msgid "Videos"
+msgstr "Βίντεο"
+
+#: inc/seo.php
+msgid "Tell search engines about featured videos"
+msgstr "Δήλωση των κεντρικών βίντεο στις μηχανές αναζήτησης"
+
+#: inc/seo.php
+msgid "Adds video data to articles with a featured video and publishes video-sitemap.xml."
+msgstr "Προσθέτει δεδομένα βίντεο στα άρθρα με κεντρικό βίντεο και δημοσιεύει το video-sitemap.xml."
+
+#: inc/seo.php
+msgid "Translations"
+msgstr "Μεταφράσεις"
+
+#: inc/seo.php
+msgid "Link an article with its translation"
+msgstr "Σύνδεση άρθρου με τη μετάφρασή του"
+
+#: inc/seo.php
+msgid "Adds a field to the editor for the address of the same article in another language, on this site or another of the network. Only linked articles are marked as translations."
+msgstr "Προσθέτει στον επεξεργαστή πεδίο για τη διεύθυνση του ίδιου άρθρου σε άλλη γλώσσα, σε αυτόν ή σε άλλον ιστότοπο του δικτύου. Μόνο τα συνδεδεμένα άρθρα δηλώνονται ως μεταφράσεις."
+
+#: inc/seo.php
+msgid "Front page heading"
+msgstr "Επικεφαλίδα αρχικής σελίδας"
+
+#: inc/seo.php
+msgid "Use the site title and tagline as the main heading"
+msgstr "Κύρια επικεφαλίδα ο τίτλος και η περιγραφή του ιστότοπου"
+
+#: inc/seo.php
+msgid "Not visible on the page; read by search engines and screen readers."
+msgstr "Δεν φαίνεται στη σελίδα· τη διαβάζουν οι μηχανές αναζήτησης και οι αναγνώστες οθόνης."
+
+#: inc/seo.php
+msgid "Old category addresses"
+msgstr "Παλιές διευθύνσεις κατηγοριών"
+
+#: inc/seo.php
+msgid "Send them to the category"
+msgstr "Ανακατεύθυνση στην κατηγορία"
+
+#: inc/seo.php
+msgid "An address under “category” that matches nothing goes to the category with that name, never to a guessed article."
+msgstr "Μια διεύθυνση κάτω από το «category» που δεν αντιστοιχεί πουθενά πηγαίνει στην κατηγορία με αυτό το όνομα, ποτέ σε άρθρο που μαντεύεται."
+
+#: assets/js/editor-translation.js
+msgid "Same article in another language"
+msgstr "Το ίδιο άρθρο σε άλλη γλώσσα"
+
+#: assets/js/editor-translation.js
+msgid "Its address. Leave empty if the article exists in one language only. The other article gets the link back when you save."
+msgstr "Η διεύθυνσή του. Αφήστε το κενό αν το άρθρο υπάρχει σε μία μόνο γλώσσα. Με την αποθήκευση, το άλλο άρθρο συνδέεται αυτόματα με αυτό."
+
+#: inc/seo.php
+msgid "Picture descriptions"
+msgstr "Περιγραφές εικόνων"
+
+#: inc/seo.php
+msgid "Describe pictures that have no alternative text"
+msgstr "Περιγραφή στις εικόνες χωρίς εναλλακτικό κείμενο"
+
+#: inc/seo.php
+msgid "In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library."
+msgstr "Σε ένα άρθρο, η εικόνα αυτή περιγράφεται με τη λεζάντα της, αλλιώς με τον τίτλο του άρθρου. Δεν αποθηκεύεται κάτι στη βιβλιοθήκη πολυμέσων."
