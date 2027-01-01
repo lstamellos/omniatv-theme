@@ -3542,3 +3542,19 @@ msgstr "Περιγραφή στις σελίδες κατηγορίας, θέμ�
 #: inc/seo.php
 msgid "Used with Yoast SEO when a page has no description set there: its own text, else one sentence with its name and the site title."
 msgstr "Με το Yoast SEO, όταν δεν έχει οριστεί εκεί περιγραφή: το κείμενο της ίδιας της σελίδας, αλλιώς μία πρόταση με το όνομά της και τον τίτλο του site."
+
+#: inc/slugs.php
+msgid "Latin addresses"
+msgstr "Λατινικές διευθύνσεις"
+
+#: inc/slugs.php
+msgid "Write Greek addresses in Latin characters"
+msgstr "Οι ελληνικές διευθύνσεις γράφονται με λατινικούς χαρακτήρες"
+
+#: inc/slugs.php
+msgid "For posts and terms saved from now on. The ones already there are converted with the command “wp otv latin-slugs”, which also adds redirects."
+msgstr "Για όσα άρθρα και όρους αποθηκεύονται από εδώ και πέρα. Όσα υπάρχουν ήδη μετατρέπονται με την εντολή «wp otv latin-slugs», που προσθέτει και ανακατευθύνσεις."
+
+#: inc/slugs.php
+msgid "Write diphthongs by their sound (ου as ou, μπ as b) instead of letter by letter"
+msgstr "Οι δίφθογγοι όπως ακούγονται (ου → ou, μπ → b) και όχι γράμμα προς γράμμα"
