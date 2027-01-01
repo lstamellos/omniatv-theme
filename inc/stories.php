@@ -194,8 +194,12 @@ function otv_stories_labels( WP_Post $post, int $topics = 1, string $part = '' )
  * The article's picture, whole, in a box of the given shape; the space left over
  * is filled with a blurred copy (as in the other lists). An empty box without one.
  */
-function otv_stories_image( WP_Post $post, string $class, string $size = 'medium_large', bool $first = false ): string {
+function otv_stories_image( WP_Post $post, string $class, string $size = 'medium_large', bool $first = false, string $sizes = '' ): string {
 	$attrs = array( 'alt' => '', 'class' => 'otv-st__img' );
+	// How wide the box is, so that the browser does not take a file for the whole screen.
+	if ( '' !== $sizes ) {
+		$attrs['sizes'] = $sizes;
+	}
 	if ( $first ) {
 		$attrs['loading']       = 'eager';
 		$attrs['fetchpriority'] = 'high';
@@ -314,12 +318,12 @@ function otv_stories_render( array $a ): string {
 					otv_minutes_label( $post ),
 				)
 			);
-			$big = '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true )
+			$big = '<a class="otv-st-lead" href="' . esc_url( get_permalink( $post ) ) . '">' . otv_stories_image( $post, 'otv-st-lead__media', 'large', true, '(max-width: 1000px) 100vw, 820px' )
 				. '<span class="otv-st-lead__card">' . otv_stories_labels( $post, 0, 'kind' ) . otv_stories_title( $post, is_front_page() && ! get_option( 'otv_home_h1' ) ? 'h1' : 'h2' ) . otv_stories_labels( $post, 3, 'topics' )
 				. '<span class="otv-st__meta">' . esc_html( implode( ' · ', $meta ) ) . '</span></span></a>';
 			$rest = '';
 			foreach ( array_slice( $posts, 1 ) as $other ) {
-				$rest .= '<a class="otv-tile otv-st-second" href="' . esc_url( get_permalink( $other ) ) . '">' . otv_stories_image( $other, 'otv-st-second__media' )
+				$rest .= '<a class="otv-tile otv-st-second" href="' . esc_url( get_permalink( $other ) ) . '">' . otv_stories_image( $other, 'otv-st-second__media', 'medium_large', false, '(max-width: 700px) 100vw, 400px' )
 					. '<span class="otv-st-second__body">' . otv_stories_labels( $other, 0, 'kind' ) . otv_stories_title( $other, 'h2' ) . otv_stories_labels( $other, 2, 'topics' )
 					. '<span class="otv-st__meta">' . otv_stories_date( $other ) . '</span></span></a>';
 			}
@@ -370,7 +374,13 @@ function otv_stories_render( array $a ): string {
 				if ( 'text' === $layout ) {
 					$items .= otv_stories_title( $post ) . otv_stories_byline( $post );
 				} else {
-					$items .= otv_stories_image( $post, 'otv-st-card__media' ) . '<span class="otv-st-card__body">'
+					$items .= otv_stories_image(
+						$post,
+						'otv-st-card__media',
+						'medium_large',
+						false,
+						'video' === $layout ? '(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px' : '(max-width: 600px) 112px, (max-width: 1000px) 50vw, 300px'
+					) . '<span class="otv-st-card__body">'
 						. ( 'video' === $layout ? otv_stories_labels( $post, 0 ) : '' ) . otv_stories_title( $post )
 						. ( 'video' === $layout ? '' : otv_stories_byline( $post ) ) . '</span>';
 				}
@@ -450,11 +460,11 @@ function otv_stories_box( array $posts, string $title, string $url, string $more
 	$rows  = '';
 	foreach ( $posts as $post ) {
 		$rows .= '<li><a href="' . esc_url( get_permalink( $post ) ) . '"><span class="otv-st-box__text">' . otv_stories_title( $post, 'h4' ) . otv_stories_byline( $post ) . '</span>'
-			. otv_stories_image( $post, 'otv-st-box__thumb', 'medium' ) . '</a></li>';
+			. otv_stories_image( $post, 'otv-st-box__thumb', 'medium', false, '84px' ) . '</a></li>';
 	}
 	$tone = sanitize_html_class( $tone );
 	return '<section class="otv-st-box' . ( $tone ? ' otv-tone-' . $tone : '' ) . '">' . otv_stories_head( $title, $url, '' !== $more ? $more : __( 'The whole topic', 'omniatv-theme' ) )
-		. '<a class="otv-st-box__first" href="' . esc_url( get_permalink( $first ) ) . '">' . otv_stories_image( $first, 'otv-st-box__media' )
+		. '<a class="otv-st-box__first" href="' . esc_url( get_permalink( $first ) ) . '">' . otv_stories_image( $first, 'otv-st-box__media', 'medium_large', false, '(max-width: 700px) 100vw, 400px' )
 		. '<span class="otv-st-box__body">' . otv_stories_title( $first ) . otv_stories_byline( $first ) . '</span></a>'
 		. ( $rows ? '<ul>' . $rows . '</ul>' : '' ) . '</section>';
 }
