@@ -3552,3 +3552,11 @@ msgstr ""
 #: assets/js/editor-checklist.js:1
 msgid "Not published. Still needed:"
 msgstr ""
+
+#: inc/telegram.php:1
+msgid "Send each article only once"
+msgstr ""
+
+#: inc/telegram.php:1
+msgid "Saving a published article again does not post it a second time, even with “Send to Telegram” still on in the editor. To send it again on purpose, use the send action of WP Telegram in the list of posts."
+msgstr ""
