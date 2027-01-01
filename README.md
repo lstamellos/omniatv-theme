@@ -120,7 +120,8 @@ works on any WordPress site.
 - Template part slots for site-specific content: `post-before`, `post-after`.
 - A **Footer information** widget area at the bottom of the footer, for
   ownership, registration numbers and the licence of the content (empty, and
-  not shown, until filled under Appearance → Widgets).
+  not shown, until filled under Appearance → Widgets). The shortcode
+  `[otv_year]` shows the current year, for a copyright line.
 
 Site-specific content (logo, menus, social links, footer text, fonts, home
 page sections) is set in the site editor and stored in the database, never in

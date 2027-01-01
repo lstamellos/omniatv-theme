@@ -24,9 +24,12 @@ function otv_sidebars_builtin(): array {
 		'otv-article-before' => array( __( 'Before the article text', 'omniatv-theme' ), __( 'Shown on articles, between the share buttons and the text.', 'omniatv-theme' ) ),
 		'otv-article-after'  => array( __( 'After the article text', 'omniatv-theme' ), __( 'Shown on articles, after the text and before the share buttons.', 'omniatv-theme' ) ),
 		'otv-social'         => array( __( 'Social icons (header and footer)', 'omniatv-theme' ), __( 'Shown under the logo in the footer and, on wider screens, to the right of the topic menu. Meant for a Social Icons block.', 'omniatv-theme' ) ),
-		'otv-footer-info'    => array( __( 'Footer information', 'omniatv-theme' ), __( 'Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content.', 'omniatv-theme' ) ),
+		'otv-footer-info'    => array( __( 'Footer information', 'omniatv-theme' ), __( 'Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content. Write [otv_year] for the current year.', 'omniatv-theme' ) ),
 	);
 }
+
+/* The current year, in the site's time zone: for a copyright line that stays up to date. */
+add_shortcode( 'otv_year', static fn() => esc_html( wp_date( 'Y' ) ) );
 
 /**
  * The areas made by the site: id => [ name, description ].
