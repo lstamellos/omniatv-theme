@@ -1235,7 +1235,7 @@ msgid "Footer information"
 msgstr ""
 
 #: inc/widgets.php:26
-msgid "Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content."
+msgid "Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content. Write [otv_year] for the current year."
 msgstr ""
 
 #: inc/widgets.php:25

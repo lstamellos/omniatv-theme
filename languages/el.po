@@ -1206,8 +1206,8 @@ msgid "Footer information"
 msgstr "Πληροφορίες υποσέλιδου"
 
 #: inc/widgets.php:26
-msgid "Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content."
-msgstr "Εμφανίζεται στο κάτω μέρος του υποσέλιδου, κάθε μπλοκ σε δική του στήλη. Προορίζεται για την ιδιοκτησία, τους αριθμούς μητρώου και την άδεια χρήσης του περιεχομένου."
+msgid "Shown at the bottom of the footer, each block in its own column. Meant for ownership, registration numbers and the licence of the content. Write [otv_year] for the current year."
+msgstr "Εμφανίζεται στο κάτω μέρος του υποσέλιδου, κάθε μπλοκ σε δική του στήλη. Προορίζεται για την ιδιοκτησία, τους αριθμούς μητρώου και την άδεια χρήσης του περιεχομένου. Γράψτε [otv_year] για το τρέχον έτος."
 
 #: inc/widgets.php:25
 msgid "Social icons (header and footer)"
