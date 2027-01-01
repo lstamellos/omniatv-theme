@@ -166,18 +166,32 @@ add_filter(
  * Width and height of the light logo, when it is in the media library. Finding
  * it by its address costs a query, so the answer is kept until the address changes.
  *
- * @return int[] Empty when unknown.
+ * @return float[] Empty when unknown.
  */
 function otv_logo_light_size( string $url ): array {
-	$kept = get_option( 'otv_logo_light_size' );
+	$kept = get_option( 'otv_logo_light_shape' );
 	if ( is_array( $kept ) && ( $kept['url'] ?? '' ) === $url ) {
 		return $kept['size'];
 	}
 	$id   = attachment_url_to_postid( $url );
 	$meta = $id ? wp_get_attachment_metadata( $id ) : false;
-	$size = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? array( (int) $meta['width'], (int) $meta['height'] ) : array();
-	update_option( 'otv_logo_light_size', array( 'url' => $url, 'size' => $size ), true );
+	$size = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? array( (float) $meta['width'], (float) $meta['height'] ) : array();
+	// WordPress keeps no size for an SVG file: its viewBox has the shape.
+	if ( ! $size && $id && 'image/svg+xml' === get_post_mime_type( $id ) ) {
+		$size = otv_svg_size( (string) get_attached_file( $id ) );
+	}
+	update_option( 'otv_logo_light_shape', array( 'url' => $url, 'size' => $size ), true );
 	return $size;
+}
+
+/** @return float[] Width and height of an SVG file's viewBox, empty when it has none. */
+function otv_svg_size( string $file ): array {
+	$head = is_readable( $file ) ? (string) file_get_contents( $file, false, null, 0, 4096 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$num  = '[\s,]+(-?[\d.]+)';
+	if ( preg_match( '/<svg\b[^>]*?\sviewBox\s*=\s*["\']\s*-?[\d.]+[\s,]+-?[\d.]+' . $num . $num . '/i', $head, $m ) && $m[1] > 0 && $m[2] > 0 ) {
+		return array( (float) $m[1], (float) $m[2] );
+	}
+	return array();
 }
 
 /*
