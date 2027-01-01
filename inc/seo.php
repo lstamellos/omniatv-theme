@@ -496,6 +496,34 @@ add_filter(
 	static fn( $guess ) => get_option( 'otv_category_addresses' ) && otv_is_category_address() ? false : $guess
 );
 
+/*
+ * Archives of a category, topic or writer often have no description of their
+ * own, and then none is sent at all.
+ */
+function otv_archive_description(): string {
+	$site = get_bloginfo( 'name' );
+	if ( is_category() || is_tag() || is_tax() ) {
+		$text = wp_strip_all_tags( term_description() );
+		/* translators: 1: category or topic name, 2: site title. */
+		$else = sprintf( __( 'Articles and videos on %1$s from %2$s.', 'omniatv-theme' ), single_term_title( '', false ), $site );
+	} elseif ( is_author() ) {
+		$author = get_queried_object();
+		$text   = wp_strip_all_tags( (string) ( $author->description ?? '' ) );
+		/* translators: 1: author name, 2: site title. */
+		$else = sprintf( __( 'Articles and videos by %1$s on %2$s.', 'omniatv-theme' ), $author->display_name ?? '', $site );
+	} else {
+		return '';
+	}
+	$text = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+	return '' === $text ? $else : wp_html_excerpt( $text, 155, '…' );
+}
+add_filter(
+	'wpseo_metadesc',
+	static function ( $description ) {
+		return '' === (string) $description && get_option( 'otv_archive_descriptions' ) ? otv_archive_description() : $description;
+	}
+);
+
 /** Rows of the settings screen. */
 function otv_seo_rows(): void {
 	$check = static function ( string $name, string $title, string $label, string $help ): void {
@@ -523,5 +551,6 @@ function otv_seo_rows(): void {
 	$check( 'otv_hreflang', __( 'Translations', 'omniatv-theme' ), __( 'Link an article with its translation', 'omniatv-theme' ), __( 'Adds a field to the editor for the address of the same article in another language, on this site or another of the network. Only linked articles are marked as translations.', 'omniatv-theme' ) );
 	$check( 'otv_home_h1', __( 'Front page heading', 'omniatv-theme' ), __( 'Use the site title and tagline as the main heading', 'omniatv-theme' ), __( 'Not visible on the page; read by search engines and screen readers.', 'omniatv-theme' ) );
 	$check( 'otv_auto_alt', __( 'Picture descriptions', 'omniatv-theme' ), __( 'Describe pictures that have no alternative text', 'omniatv-theme' ), __( 'In an article, such a picture is described by its caption, else by the article title. Nothing is saved in the media library.', 'omniatv-theme' ) );
+	$check( 'otv_archive_descriptions', __( 'Archive descriptions', 'omniatv-theme' ), __( 'Give category, topic and author pages a description', 'omniatv-theme' ), __( 'Used with Yoast SEO when a page has no description set there: its own text, else one sentence with its name and the site title.', 'omniatv-theme' ) );
 	$check( 'otv_category_addresses', __( 'Old category addresses', 'omniatv-theme' ), __( 'Send them to the category', 'omniatv-theme' ), __( 'An address under “category” that matches nothing goes to the category with that name, never to a guessed article.', 'omniatv-theme' ) );
 }

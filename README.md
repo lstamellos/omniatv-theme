@@ -13,7 +13,8 @@ works on any WordPress site.
   downloaded and used.
 - **Live programme card** (off until a status address is set, with the
   PeerTube Linear TV plugin): a muted preview of what is on, the size of an
-  article card, with the video's subtitles when it has any.
+  article card, with the video's subtitles when it has any. It asks the
+  player for a resolution that fits the card, 480p at most.
 - **Embeds**: links to the Fediverse instances you allow (PeerTube, Mastodon and
   others) become players and post cards, and YouTube embeds use the
   privacy-enhanced address. Optional featured image and subtitle in feeds.
@@ -116,7 +117,8 @@ works on any WordPress site.
   engines and screen readers, and old `/category/…` addresses sent to the
   category instead of a guessed article, and pictures of an article that have
   no alternative text described by their caption or the article title. With Yoast SEO the sitemaps join its
-  index.
+  index. Category, topic and author pages without a description
+  can be given one.
 - The settings are under Appearance > Theme settings, grouped in tabs (look and
   front page, articles, video and embeds, share buttons, forum, WooCommerce,
   phones, statistics). Small site switches, all off until set:
