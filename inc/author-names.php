@@ -167,7 +167,8 @@ add_action(
 		if ( ! $user ) {
 			$named = get_users( array( 'meta_key' => otv_author_name_key(), 'meta_compare' => 'EXISTS', 'number' => 200 ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 			foreach ( $named as $candidate ) {
-				if ( sanitize_title( otv_site_author_name( (int) $candidate->ID ) ) === $slug ) {
+				$name = otv_site_author_name( (int) $candidate->ID );
+				if ( $slug === ( get_option( 'otv_latin_slugs' ) ? otv_latin_slug( sanitize_title( $name ), $name ) : sanitize_title( $name ) ) ) {
 					$user = $candidate;
 					break;
 				}

@@ -76,5 +76,6 @@ require_once OTV_DIR . '/inc/consent-document.php';
 require_once OTV_DIR . '/inc/consent-settings.php';
 require_once OTV_DIR . '/inc/data-request.php';
 require_once OTV_DIR . '/inc/seo.php';
+require_once OTV_DIR . '/inc/slugs.php';
 require_once OTV_DIR . '/inc/alt-text.php';
 require_once OTV_DIR . '/inc/updater.php';
