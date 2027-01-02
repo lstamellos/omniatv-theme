@@ -11,7 +11,7 @@ if(t.length>200)t=t.slice(0,200).join('').replace(/\s+\S*$/,'')+'…';else t=t.j
 return'[quote="'+u.textContent.trim()+', post:'+n+', topic:'+c.topic+'"]\n'+t+'\n[/quote]\n\n'}
 /* Swaps the quote put in before (if the reader left it as it was) for another, or for nothing. */
 function setQuote(q){var v=ta.value;if(quoted&&v.indexOf(quoted.trim())>-1)v=v.replace(quoted.trim(),'').replace(/^\s+/,'');quoted=q;ta.value=q+v}
-function build(){f=el('form',{className:'otv-dr',noValidate:true});f.appendChild(el('h3',{className:'otv-dr__h'},s.heading));
+function build(){f=el('form',{className:'otv-dr',noValidate:true});f.appendChild(el('h2',{className:'otv-dr__h'},s.heading));
 if(!c.api){f.appendChild(el('a',{className:'otv-dr__btn otv-dr__login',href:c.login},s.login));return}
 tl=el('p',{className:'otv-dr__to',hidden:true});tn=el('span');var cx=el('button',{type:'button'},s.cancel);tl.append(tn,' · ',cx);
 ta=el('textarea',{name:'raw',maxLength:c.max,placeholder:s.placeholder,rows:4});ta.setAttribute('aria-label',s.heading);

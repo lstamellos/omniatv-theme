@@ -249,9 +249,35 @@ add_action(
 			echo '</p>';
 		}
 		echo '</div>';
+		otv_consent_reveal();
 	},
 	25
 );
+
+/**
+ * Shows the banner while the page is still being read, not after the deferred
+ * scripts: on phones it is often the largest thing on screen. The same test as
+ * start() in consent.js, which takes over from here; the choices a Complianz
+ * visitor made count as a choice.
+ */
+function otv_consent_reveal(): void {
+	if ( otv_consent_skipped() ) {
+		return;
+	}
+	$config = otv_consent_config();
+	$chosen = array( $config['prefix'] . 'version=' . $config['version'] );
+	$legacy = 1 === $config['version'] ? array( 'cmplz_banner-status=dismissed', 'cmplz_rt_banner-status=dismissed' ) : array();
+	wp_print_inline_script_tag(
+		sprintf(
+			'(function(c,k,v,o){if(c.indexOf(k)>-1%s)return;if(c.join(";").indexOf(v)<0&&o.some(function(x){return c.indexOf(x)>-1}))return;document.querySelector(".otv-consent").hidden=false})(document.cookie.split("; "),%s,%s,%s);',
+			$config['gpc'] ? '||navigator.globalPrivacyControl===true||navigator.doNotTrack==="1"' : '',
+			wp_json_encode( $chosen[0] ),
+			wp_json_encode( $config['prefix'] . 'version=' ),
+			wp_json_encode( $legacy )
+		),
+		array( 'data-cfasync' => 'false' ) // Cloudflare's Rocket Loader would put it off again.
+	);
+}
 
 /* A way back to the choices at the end of every page (the toolbar on phones adds its own). */
 add_filter(

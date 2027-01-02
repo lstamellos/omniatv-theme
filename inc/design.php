@@ -162,6 +162,55 @@ add_filter(
 	20
 );
 
+/**
+ * Width and height of the light logo. An SVG is read from its file (WordPress
+ * keeps no size for it, and on a network the file may be the main site's),
+ * other pictures from the media library. Kept until the address changes.
+ *
+ * @return float[] Empty when unknown.
+ */
+function otv_logo_light_size( string $url ): array {
+	$kept = get_option( 'otv_logo_light_dims' );
+	if ( is_array( $kept ) && ( $kept['url'] ?? '' ) === $url ) {
+		return $kept['size'];
+	}
+	$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+	if ( str_ends_with( strtolower( $path ), '.svg' ) ) {
+		$size = otv_svg_size( otv_content_file( $path ) );
+	} else {
+		$id   = attachment_url_to_postid( $url );
+		$meta = $id ? wp_get_attachment_metadata( $id ) : false;
+		$size = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? array( (float) $meta['width'], (float) $meta['height'] ) : array();
+	}
+	update_option( 'otv_logo_light_dims', array( 'url' => $url, 'size' => $size ), true );
+	return $size;
+}
+
+/** The file behind an address path inside wp-content, or an empty string. */
+function otv_content_file( string $path ): string {
+	$base = (string) wp_parse_url( content_url( '/' ), PHP_URL_PATH );
+	$at   = strpos( $path, '/' . basename( WP_CONTENT_DIR ) . '/' );
+	if ( 0 === strpos( $path, $base ) ) {
+		$rest = substr( $path, strlen( $base ) );
+	} elseif ( false !== $at ) { // A site under a folder of the network.
+		$rest = substr( $path, $at + strlen( basename( WP_CONTENT_DIR ) ) + 2 );
+	} else {
+		return '';
+	}
+	$file = realpath( WP_CONTENT_DIR . '/' . rawurldecode( $rest ) );
+	return $file && str_starts_with( wp_normalize_path( $file ), trailingslashit( wp_normalize_path( (string) realpath( WP_CONTENT_DIR ) ) ) ) ? $file : '';
+}
+
+/** @return float[] Width and height of an SVG file's viewBox, empty when it has none. */
+function otv_svg_size( string $file ): array {
+	$head = is_readable( $file ) ? (string) file_get_contents( $file, false, null, 0, 4096 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$num  = '[\s,]+(-?[\d.]+)';
+	if ( preg_match( '/<svg\b[^>]*?\sviewBox\s*=\s*["\']\s*-?[\d.]+[\s,]+-?[\d.]+' . $num . $num . '/i', $head, $m ) && $m[1] > 0 && $m[2] > 0 ) {
+		return array( (float) $m[1], (float) $m[2] );
+	}
+	return array();
+}
+
 /*
  * A logo made for a dark header may not show on the new light one: the setting
  * adds a second picture, used in the light color scheme.
@@ -179,6 +228,11 @@ add_filter(
 				$dark  = preg_replace( '/class="/', 'class="otv-logo-dark ', $m[0], 1 );
 				$image = preg_replace( '/\s(?:srcset|sizes|height)="[^"]*"/', '', $m[0] );
 				$image = preg_replace( '/\ssrc="[^"]*"/', ' src="' . esc_url( $light ) . '"', $image, 1 );
+				// The height that keeps this picture's shape, so that its room is there before it loads.
+				$size = otv_logo_light_size( $light );
+				if ( $size && preg_match( '/\swidth="(\d+)"/', $image, $w ) ) {
+					$image = preg_replace( '/<img\b/', '<img height="' . (int) round( $w[1] * $size[1] / $size[0] ) . '"', $image, 1 );
+				}
 				return preg_replace( '/class="/', 'class="otv-logo-light ', $image, 1 ) . $dark;
 			},
 			$html,

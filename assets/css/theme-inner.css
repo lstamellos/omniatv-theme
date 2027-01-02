@@ -758,3 +758,7 @@ html[data-otv-resolved="dark"] .otv-content-box .td_pull_quote { background: #26
 .otv-contributors__role, .otv-contributors__name { display: block; }
 .otv-contributors__role { font-size: 13px; color: var(--ot-muted); }
 .otv-contributors__name { font-family: var(--ot-strong); font-size: 16px; font-weight: var(--ot-w-strong); overflow-wrap: anywhere; }
+
+/* Links inside running text are told apart by more than their colour. */
+body:is(.single, .page:not(.home)) .wp-block-post-content :is(p, li) a:not([class]),
+a.wpdc-discourse-topic-link { text-decoration: underline; text-underline-offset: .15em; }

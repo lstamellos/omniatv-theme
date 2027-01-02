@@ -129,6 +129,7 @@ function otv_settings_table(): array {
 		'otv_home_h1'               => $flag,
 		'otv_category_addresses'    => $flag,
 		'otv_auto_alt'              => $flag,
+		'otv_archive_descriptions'  => $flag,
 		/* WP Telegram (inc/telegram.php). */
 		'otv_telegram_once'         => $flag,
 		/* Checks before publishing (inc/checklist.php). */

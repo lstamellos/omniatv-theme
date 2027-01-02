@@ -3560,3 +3560,25 @@ msgstr ""
 #: inc/telegram.php:1
 msgid "Saving a published article again does not post it a second time, even with “Send to Telegram” still on in the editor. To send it again on purpose, use the send action of WP Telegram in the list of posts."
 msgstr ""
+
+#. translators: 1: category or topic name, 2: site title.
+#: inc/seo.php
+msgid "Articles and videos on %1$s from %2$s."
+msgstr ""
+
+#. translators: 1: author name, 2: site title.
+#: inc/seo.php
+msgid "Articles and videos by %1$s on %2$s."
+msgstr ""
+
+#: inc/seo.php
+msgid "Archive descriptions"
+msgstr ""
+
+#: inc/seo.php
+msgid "Give category, topic and author pages a description"
+msgstr ""
+
+#: inc/seo.php
+msgid "Used with Yoast SEO when a page has no description set there: its own text, else one sentence with its name and the site title."
+msgstr ""

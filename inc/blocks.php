@@ -217,6 +217,35 @@ add_filter(
 );
 
 /**
+ * Cards in the theme's lists and grids are far narrower than the screen, which
+ * is what core's "sizes" assumes: say how wide each picture is shown, so that
+ * the browser takes a small file. The block sets the layout, not the picture,
+ * hence on the list as a whole.
+ */
+add_filter(
+	'render_block_core/post-template',
+	static function ( $html, $block ) {
+		$class = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
+		if ( str_contains( $class, ' otv-list ' ) ) {
+			$sizes = '(max-width: 767px) 92px, 173px';
+		} elseif ( str_contains( $class, ' is-style-cards ' ) && preg_match( '/ otv-cols-([234]) /', $class, $m ) ) {
+			$sizes = '(max-width: 599px) 100vw, (max-width: 1140px) 50vw, ' . array( 2 => 600, 3 => 400, 4 => 300 )[ $m[1] ] . 'px';
+		} else {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag( 'img' ) ) {
+			if ( null !== $tags->get_attribute( 'srcset' ) ) {
+				$tags->set_attribute( 'sizes', $sizes );
+			}
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+
+/**
  * The copy of an image that fills its box behind it. It keeps the sources and
  * loading attributes, so both ask for the same file.
  */

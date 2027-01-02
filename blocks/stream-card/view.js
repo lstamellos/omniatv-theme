@@ -11,6 +11,7 @@
 	function start( card ) {
 		var instance = card.dataset.instance, status = card.dataset.status, fixed = card.dataset.video;
 		var subtitles = card.dataset.subtitles === '1', asked = 0, captioned = false;
+		var sizes = 0, sized = false;
 		var language = ( document.documentElement.lang || '' ).split( '-' )[ 0 ].toLowerCase();
 		if ( still && ! card.querySelector( '.otv-sc__now' ) ) { return; }
 		var media = card.querySelector( '.otv-sc__media' ), frame = null, current = '', timer = 0, visible = true, giveUp = 0, away = 0;
@@ -51,6 +52,18 @@
 			call( 'setCaption', ( own || tracks[ 0 ] ).id );
 		}
 
+		// The player picks a resolution by the connection's speed, up to 1080p for a picture
+		// the size of a card. Ask for the smallest one that fills it, 480p at most.
+		function fit( list ) {
+			list = ( Array.isArray( list ) ? list : [] ).filter( function ( r ) { return r.height > 0; } )
+				.sort( function ( a, b ) { return a.height - b.height; } );
+			if ( ! list.length ) { return; }
+			var want = Math.min( 480, media.clientHeight * ( window.devicePixelRatio || 1 ) );
+			var pick = list.filter( function ( r ) { return r.height >= want; } )[ 0 ] || list[ list.length - 1 ];
+			sized = true;
+			call( 'setResolution', pick.id );
+		}
+
 		// The player's API (jschannel messages). Only an advancing position counts as playing:
 		// the player page also loads, and even reports "playing", when no video comes.
 		window.addEventListener( 'message', function ( e ) {
@@ -62,11 +75,19 @@
 				choose( m.result );
 				return;
 			}
+			if ( m && sizes && m.id === sizes && ! m.method ) {
+				sizes = 0;
+				fit( m.result );
+				return;
+			}
 			if ( ! m || ! m.params ) { return; }
 			if ( m.method === 'peertube::__ready' && m.params.type === 'publish-request' ) {
 				e.source.postMessage( JSON.stringify( { method: 'peertube::__ready', params: { type: 'publish-reply', publish: [] } } ), origin );
 			}
-			if ( m.method !== 'peertube::playbackStatusUpdate' || m.params.playbackState !== 'playing' ) { return; }
+			if ( m.method !== 'peertube::playbackStatusUpdate' ) { return; }
+			// The list is empty until the player has read the video's playlist.
+			if ( ! sized && ! sizes ) { sizes = call( 'getResolutions' ); }
+			if ( m.params.playbackState !== 'playing' ) { return; }
 			var now = Number( m.params.position ) || 0;
 			// The first positions are 0 and then the start offset; neither shows movement.
 			if ( position > 0 && now > position ) {
@@ -89,6 +110,8 @@
 			position = 0;
 			asked = 0;
 			captioned = false;
+			sizes = 0;
+			sized = false;
 			var u = instance + '/videos/embed/' + encodeURIComponent( uuid ) +
 				'?autoplay=1&muted=1&controls=0&title=0&warningTitle=0&peertubeLink=0&p2p=0&loop=0&api=1';
 			if ( offset > 0 ) { u += '&start=' + Math.floor( offset ); }

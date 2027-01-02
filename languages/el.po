@@ -3520,3 +3520,25 @@ msgstr "Κάθε άρθρο να στέλνεται μόνο μία φορά"
 #: inc/telegram.php:1
 msgid "Saving a published article again does not post it a second time, even with “Send to Telegram” still on in the editor. To send it again on purpose, use the send action of WP Telegram in the list of posts."
 msgstr "Όταν αποθηκεύεται ξανά ένα δημοσιευμένο άρθρο, δεν στέλνεται δεύτερη φορά, ακόμη κι αν ο διακόπτης «Send to Telegram» έχει μείνει ανοιχτός στον επεξεργαστή. Για σκόπιμη επαναποστολή, χρησιμοποίησε την ενέργεια αποστολής του WP Telegram στη λίστα άρθρων."
+
+#. translators: 1: category or topic name, 2: site title.
+#: inc/seo.php
+msgid "Articles and videos on %1$s from %2$s."
+msgstr "Άρθρα και βίντεο για το θέμα «%1$s» στο %2$s."
+
+#. translators: 1: author name, 2: site title.
+#: inc/seo.php
+msgid "Articles and videos by %1$s on %2$s."
+msgstr "Άρθρα και βίντεο με υπογραφή %1$s στο %2$s."
+
+#: inc/seo.php
+msgid "Archive descriptions"
+msgstr "Περιγραφές αρχείων"
+
+#: inc/seo.php
+msgid "Give category, topic and author pages a description"
+msgstr "Περιγραφή στις σελίδες κατηγορίας, θέματος και συντάκτη"
+
+#: inc/seo.php
+msgid "Used with Yoast SEO when a page has no description set there: its own text, else one sentence with its name and the site title."
+msgstr "Με το Yoast SEO, όταν δεν έχει οριστεί εκεί περιγραφή: το κείμενο της ίδιας της σελίδας, αλλιώς μία πρόταση με το όνομά της και τον τίτλο του site."
